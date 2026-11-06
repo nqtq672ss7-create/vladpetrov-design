@@ -3,12 +3,46 @@ import { contacts } from '../data/contacts';
 ---
 
 <section class="relative pt-10 pb-0 md:pt-16 lg:pt-20 border-b swiss-border bg-[#F4F1EA] overflow-hidden">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end">
+    <!-- Background Accent: Floating Blue Loop Line (connecting manifest & author) -->
+    <div class="absolute left-[45%] lg:left-[52%] top-[18%] -translate-x-1/2 pointer-events-none z-0 opacity-40 hidden md:block">
+      <img
+        src="/decor/loop-line-blue.png"
+        alt=""
+        width="682"
+        height="806"
+        class="decor-line-pulse w-48 lg:w-60 h-auto block select-none"
+      />
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end relative z-10">
       
       <!-- Left Column: Typographic Poster (Unbounded 900 Black) -->
-      <div class="lg:col-span-7 xl:col-span-7 z-10 pb-14 md:pb-20 lg:pb-28">
+      <div class="lg:col-span-7 xl:col-span-7 z-10 pb-14 md:pb-20 lg:pb-28 relative">
+        
+        <!-- Decor 1: Blue Double Star over "КРАСИВО," -->
+        <div class="absolute -top-3 sm:-top-5 right-2 sm:right-16 pointer-events-none z-20">
+          <img
+            src="/decor/double-star-blue.png"
+            alt=""
+            width="304"
+            height="511"
+            class="decor-twinkle w-7 sm:w-10 h-auto block select-none"
+          />
+        </div>
+
+        <!-- Decor 2: Black Speed Star flanking the manifest on the left -->
+        <div class="absolute top-[42%] -left-6 sm:-left-10 pointer-events-none z-20 hidden sm:block">
+          <img
+            src="/decor/speed-star-black.png"
+            alt=""
+            width="736"
+            height="502"
+            class="decor-float w-10 sm:w-13 h-auto block select-none"
+          />
+        </div>
+
         <h1 class="font-display-black text-3xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-[4.75rem] leading-[1.22] sm:leading-[1.18] md:leading-[1.15] text-[#141517] tracking-[0.01em] [word-spacing:0.24em] pt-2 pb-2 mb-8 select-none">
           
           <!-- Word 1: КРАСИВО, (Slide from Left) -->
@@ -48,7 +82,7 @@ import { contacts } from '../data/contacts';
             Собираю сайты под ключ: Figma, код, лого, графика — всё работает на заявки.
           </p>
 
-          <div>
+          <div class="flex items-center gap-4">
             <a
               href={contacts.telegram}
               target="_blank"
@@ -57,12 +91,35 @@ import { contacts } from '../data/contacts';
             >
               Обсудить задачу
             </a>
+
+            <!-- Decor 4: Black Calligraphy Signature Accent -->
+            <div class="pointer-events-none opacity-75 pl-1 hidden sm:block">
+              <img
+                src="/decor/calligraphy-black.png"
+                alt=""
+                width="549"
+                height="653"
+                class="decor-subtle w-8 sm:w-10 h-auto block select-none"
+              />
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Right Column: Editorial Author Cutout Portrait (Ultra-HD, Shadowless, Enlarged) -->
       <div class="lg:col-span-5 xl:col-span-5 flex justify-center lg:justify-end items-end relative z-0">
+        
+        <!-- Decor 5: Blue Sparkle Star above Author's shoulder -->
+        <div class="absolute -top-6 right-6 sm:right-14 pointer-events-none z-20">
+          <img
+            src="/decor/arc-stars-blue.png"
+            alt=""
+            width="731"
+            height="1024"
+            class="decor-twinkle-alt w-12 sm:w-16 h-auto block select-none"
+          />
+        </div>
+
         <div class="hero-photo-wrapper relative w-full flex justify-center lg:justify-end">
           <img
             src="/vlad-petrov.png"
@@ -206,13 +263,95 @@ import { contacts } from '../data/contacts';
     }
   }
 
-  /* 6. Accessibility: Reduced Motion */
+  /* 6. Living Ambient Decor Animations */
+  .decor-twinkle {
+    will-change: transform, opacity;
+    animation: decorTwinkle 3.4s ease-in-out infinite;
+  }
+
+  @keyframes decorTwinkle {
+    0%, 100% {
+      transform: scale(0.94) rotate(-3deg);
+      opacity: 0.85;
+    }
+    50% {
+      transform: scale(1.08) rotate(5deg);
+      opacity: 1;
+    }
+  }
+
+  .decor-float {
+    will-change: transform;
+    animation: decorFloat 3.8s ease-in-out infinite;
+  }
+
+  @keyframes decorFloat {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(3deg);
+    }
+  }
+
+  .decor-line-pulse {
+    will-change: transform, opacity;
+    animation: decorLine 6s ease-in-out infinite;
+  }
+
+  @keyframes decorLine {
+    0%, 100% {
+      opacity: 0.35;
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      opacity: 0.55;
+      transform: scale(1.02) rotate(1deg);
+    }
+  }
+
+  .decor-twinkle-alt {
+    will-change: transform, opacity;
+    animation: decorTwinkleAlt 2.8s ease-in-out infinite;
+  }
+
+  @keyframes decorTwinkleAlt {
+    0%, 100% {
+      transform: scale(0.92) rotate(4deg);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.1) rotate(-4deg);
+      opacity: 1;
+    }
+  }
+
+  .decor-subtle {
+    will-change: transform;
+    animation: decorSubtle 4.5s ease-in-out infinite;
+  }
+
+  @keyframes decorSubtle {
+    0%, 100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(6deg);
+    }
+  }
+
+  /* 7. Accessibility: Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
     .hero-from-left,
     .hero-from-right,
     .punch-part,
     .hero-fade,
-    .hero-photo {
+    .hero-photo,
+    .decor-twinkle,
+    .decor-float,
+    .decor-line-pulse,
+    .decor-twinkle-alt,
+    .decor-subtle {
       animation: none !important;
       opacity: 1 !important;
       transform: none !important;
