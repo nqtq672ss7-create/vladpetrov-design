@@ -2,48 +2,64 @@
 import { contacts } from '../data/contacts';
 ---
 
-<header class="sticky top-0 z-50 w-full border-b swiss-border bg-[#F4F1EA] transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
-    <!-- Brand / Logo (Enlarged) -->
-    <a href="/" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein">
+<header class="sticky top-0 z-50 w-full border-b swiss-border bg-[#F4F1EA]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+    
+    <!-- Brand / Logo (Trimmed, enlarged presence) -->
+    <a
+      href="/"
+      class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein transition-opacity hover:opacity-80"
+      aria-label="Владислав Петров — Главная"
+    >
       <img
         src="/logo.png"
-        alt="VP-Design"
-        width="240"
-        height="64"
-        class="h-14 sm:h-16 w-auto max-h-[64px] object-contain transition-transform duration-200 hover:scale-[1.02]"
+        alt="Владислав Петров"
+        width="174"
+        height="32"
+        class="h-7 sm:h-8 w-auto object-contain block"
       />
     </a>
 
-    <!-- Clean Navigation -->
-    <nav class="hidden lg:flex items-center gap-8 font-sans text-sm text-[#6B6B66]">
-      <a href="#services" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+    <!-- Swiss Architectural Nav -->
+    <nav class="hidden md:flex items-center gap-1 font-sans text-xs uppercase tracking-wider text-[#6B6B66]">
+      <a
+        href="#works"
+        class="px-3.5 py-1.5 hover:text-[#141517] hover:bg-black/[0.04] rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+      >
         Сайты на коде
       </a>
-      <a href="#services" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
-        Интерфейсы в Figma
+      <a
+        href="#works"
+        class="px-3.5 py-1.5 hover:text-[#141517] hover:bg-black/[0.04] rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+      >
+        Интерфейсы Figma
       </a>
-      <a href="#services" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
-        Брендинг & Логотипы
+      <a
+        href="#works"
+        class="px-3.5 py-1.5 hover:text-[#141517] hover:bg-black/[0.04] rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+      >
+        Графика & Брендинг
       </a>
-      <a href="#services" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
-        Упаковка & Графика
-      </a>
-      <a href="#contact" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+      <a
+        href="#contact"
+        class="px-3.5 py-1.5 hover:text-[#141517] hover:bg-black/[0.04] rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+      >
         Контакты
       </a>
     </nav>
 
-    <!-- Right Controls: Direct CTA -->
-    <div class="flex items-center">
+    <!-- Right Controls: Precise CTA -->
+    <div class="flex items-center shrink-0">
       <a
         href={contacts.telegram}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-klein px-7 py-3.5 text-xs tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
+        class="btn-klein px-4 py-2 text-[11px] tracking-wider rounded-sm flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
       >
-        Написать
+        <span>Написать</span>
+        <span class="text-xs transition-transform duration-150 group-hover:translate-x-0.5">↗</span>
       </a>
     </div>
+
   </div>
 </header>
