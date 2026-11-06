@@ -2,70 +2,59 @@
 import { contacts } from '../data/contacts';
 ---
 
-<header class="sticky top-0 z-50 w-full border-b swiss-border bg-[#F4F1EA]/90 dark:bg-[#141517]/90 backdrop-blur-md transition-colors duration-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-    <!-- Brand / Logo -->
-    <a href="/" class="flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein">
-      <span class="font-swiss font-bold tracking-widest text-sm uppercase text-[#141517] dark:text-[#F4F1EA]">
-        VP <span class="text-[#6B6B66] dark:text-[#8A8A85] font-normal">//</span> DESIGN
-      </span>
+<header class="sticky top-0 z-50 w-full border-b swiss-border bg-[#F4F1EA]/95 backdrop-blur-sm transition-colors duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <!-- Brand / Logo image from user -->
+    <a href="/" class="flex items-center gap-4 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein">
+      <img
+        src="/logo.png"
+        alt="VP-Design — Владислав Петров"
+        class="h-10 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+      />
+      <div class="hidden sm:flex flex-col">
+        <span class="font-display text-xs tracking-wider uppercase text-[#141517]">
+          Владислав Петров
+        </span>
+        <span class="font-code text-[11px] text-[#6B6B66] uppercase tracking-widest">
+          Сайты на коде & Figma
+        </span>
+      </div>
     </a>
 
-    <!-- Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-8 font-code text-xs uppercase tracking-wider text-[#6B6B66] dark:text-[#8A8A85]">
-      <a href="#works" class="hover:text-[#141517] dark:hover:text-[#F4F1EA] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein dark:text-klein-dark">01</span> Работы
+    <!-- Desktop Navigation (Lebedev style categories) -->
+    <nav class="hidden lg:flex items-center gap-7 font-code text-xs uppercase tracking-wider text-[#6B6B66]">
+      <a href="#works" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
+        <span class="text-klein font-semibold">01</span> Сайты
       </a>
-      <a href="#services" class="hover:text-[#141517] dark:hover:text-[#F4F1EA] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein dark:text-klein-dark">02</span> Услуги
+      <a href="#works" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
+        <span class="text-klein font-semibold">02</span> Веб-интерфейсы
       </a>
-      <a href="#process" class="hover:text-[#141517] dark:hover:text-[#F4F1EA] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein dark:text-klein-dark">03</span> Процесс
+      <a href="#services" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
+        <span class="text-klein font-semibold">03</span> Брендинг
       </a>
-      <a href="#reviews" class="hover:text-[#141517] dark:hover:text-[#F4F1EA] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein dark:text-klein-dark">04</span> Отзывы
+      <a href="#works" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
+        <span class="text-klein font-semibold">04</span> Инфографика
       </a>
-      <a href="#faq" class="hover:text-[#141517] dark:hover:text-[#F4F1EA] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein dark:text-klein-dark">05</span> FAQ
+      <a href="#faq" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
+        <span class="text-klein font-semibold">05</span> FAQ
       </a>
     </nav>
 
-    <!-- Right Controls: Theme Toggle & Telegram CTA -->
-    <div class="flex items-center gap-3">
-      <!-- Theme Switcher -->
-      <button
-        id="theme-toggle"
-        type="button"
-        aria-label="Переключить тему оформления"
-        class="w-9 h-9 flex items-center justify-center border swiss-border text-[#141517] dark:text-[#F4F1EA] hover:border-klein transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
-      >
-        <span class="dark:hidden text-xs font-code">DARK</span>
-        <span class="hidden dark:inline text-xs font-code">LIGHT</span>
-      </button>
+    <!-- Right Controls: Status & Direct Telegram CTA -->
+    <div class="flex items-center gap-4">
+      <div class="hidden md:flex flex-col text-right font-code text-[11px] text-[#6B6B66]">
+        <span class="text-[#141517] font-medium">Москва, MSK</span>
+        <span>Лично на связи</span>
+      </div>
 
-      <!-- Telegram Button -->
       <a
         href={contacts.telegram}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-klein px-4 py-2 text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+        class="btn-klein px-5 py-3 text-xs tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
       >
-        Telegram
+        Написать в TG
       </a>
     </div>
   </div>
 </header>
-
-<script is:inline>
-  const toggleBtn = document.getElementById('theme-toggle');
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-      const meta = document.getElementById('theme-color-meta');
-      if (meta) {
-        meta.setAttribute('content', isDark ? '#141517' : '#F4F1EA');
-      }
-    });
-  }
-</script>

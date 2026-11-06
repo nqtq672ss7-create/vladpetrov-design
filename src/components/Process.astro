@@ -3,7 +3,7 @@ import SectionHeader from './SectionHeader.astro';
 import { workflowSteps } from '../data/workflow';
 ---
 
-<section id="process" class="py-20 md:py-28 border-b swiss-border">
+<section id="process" class="py-20 md:py-28 border-b swiss-border bg-[#F4F1EA]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <SectionHeader
       number="03"
@@ -12,18 +12,18 @@ import { workflowSteps } from '../data/workflow';
       subtitle="Простой и предсказуемый процесс от первого сообщения до передачи исходников."
     />
 
-    <!-- Swiss Horizontal / Multi-column steps -->
+    <!-- Swiss Multi-column steps -->
     <div class="grid grid-cols-1 md:grid-cols-5 border-t border-l swiss-border font-swiss">
       {workflowSteps.map((step) => (
-        <div class="p-6 md:p-8 border-r border-b swiss-border flex flex-col justify-between bg-[#F4F1EA] dark:bg-[#141517] transition-colors duration-200">
+        <div class="p-6 md:p-8 border-r border-b swiss-border flex flex-col justify-between bg-white/40 transition-colors duration-200">
           <div>
-            <div class="font-code text-xs text-klein dark:text-klein-dark font-semibold mb-4">
+            <div class="font-code text-xs text-klein font-semibold mb-4">
               [{step.number}]
             </div>
-            <h3 class="font-display text-xl text-[#141517] dark:text-[#F4F1EA] font-normal mb-3">
+            <h3 class="font-display text-lg text-[#141517] font-bold mb-3 tracking-tight">
               {step.title}
             </h3>
-            <p class="text-xs sm:text-sm text-[#6B6B66] dark:text-[#8A8A85] leading-relaxed">
+            <p class="font-body-light text-xs sm:text-sm text-[#6B6B66] leading-relaxed">
               {step.description}
             </p>
           </div>

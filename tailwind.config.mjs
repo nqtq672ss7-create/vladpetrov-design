@@ -1,37 +1,37 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        canvas: {
-          light: '#F4F1EA',
-          dark: '#141517',
-        },
-        graphite: {
-          light: '#141517',
-          dark: '#F4F1EA',
-        },
-        muted: {
-          light: '#6B6B66',
-          dark: '#8A8A85',
-        },
+        canvas: '#F4F1EA',
+        graphite: '#141517',
+        muted: '#6B6B66',
         klein: {
           DEFAULT: '#0029FF',
-          dark: '#6B83FF',
           hover: '#0022D6',
-          hoverDark: '#8AA0FF',
         },
-        borderSubtle: {
-          light: 'rgba(20, 21, 23, 0.12)',
-          dark: 'rgba(244, 241, 234, 0.12)',
-        }
+        borderSubtle: 'rgba(20, 21, 23, 0.12)',
+        borderStrong: 'rgba(20, 21, 23, 0.28)',
       },
       fontFamily: {
-        display: ['"Manrope"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        sans: ['"Manrope"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['"Unbounded"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      animation: {
+        'marquee': 'marquee 35s linear infinite',
+        'marquee-reverse': 'marquee-reverse 35s linear infinite',
+      },
+      keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        'marquee-reverse': {
+          '0%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(0%)' },
+        },
       },
     },
   },

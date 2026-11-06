@@ -1,8 +1,11 @@
-@import '@fontsource/manrope/400.css';
-@import '@fontsource/manrope/500.css';
-@import '@fontsource/manrope/600.css';
-@import '@fontsource/manrope/700.css';
-@import '@fontsource/manrope/800.css';
+@import '@fontsource/unbounded/200.css';
+@import '@fontsource/unbounded/400.css';
+@import '@fontsource/unbounded/700.css';
+@import '@fontsource/unbounded/800.css';
+@import '@fontsource/unbounded/900.css';
+@import '@fontsource/inter/300.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 
@@ -17,26 +20,18 @@
   --accent-klein: #0029FF;
   --accent-klein-hover: #0022D6;
   --border-subtle: rgba(20, 21, 23, 0.12);
-}
-
-.dark {
-  --bg-canvas: #141517;
-  --text-primary: #F4F1EA;
-  --text-muted: #8A8A85;
-  --accent-klein: #6B83FF;
-  --accent-klein-hover: #8AA0FF;
-  --border-subtle: rgba(244, 241, 234, 0.12);
+  --border-strong: rgba(20, 21, 23, 0.28);
 }
 
 html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 body {
@@ -50,40 +45,54 @@ body {
   overflow-x: hidden;
 }
 
-/* Swiss typography classes */
+/* Expressive Bold Typography (Unbounded) */
 .font-display {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
 }
 
-.font-swiss {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+.font-display-black {
+  font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+/* Light & Clean Body Typography */
+.font-body-light {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+}
+
+.font-unbounded-light {
+  font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
+  font-weight: 200;
+  letter-spacing: -0.02em;
 }
 
 .font-code {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Swiss grid & structural rules */
+/* Swiss Grid Utilities */
 .swiss-border {
   border-color: var(--border-subtle);
 }
 
-.swiss-tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+.swiss-border-strong {
+  border-color: var(--border-strong);
 }
 
-/* Buttons and Interactive Elements: Klein Blue accent strictly for interaction */
+/* Klein Blue Accent Buttons & Links */
 .btn-klein {
   background-color: var(--accent-klein);
   color: #FFFFFF;
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 600;
+  font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   border-radius: 0;
   display: inline-flex;
   align-items: center;
@@ -99,8 +108,11 @@ body {
   background-color: transparent;
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 500;
+  font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   border-radius: 0;
   display: inline-flex;
   align-items: center;
@@ -124,6 +136,11 @@ body {
 .link-klein:hover {
   color: var(--accent-klein);
   text-decoration-color: var(--accent-klein);
+}
+
+/* Marquee Row Pausing on hover */
+.marquee-track:hover .marquee-content {
+  animation-play-state: paused;
 }
 
 ::selection {

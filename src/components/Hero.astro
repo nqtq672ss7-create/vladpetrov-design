@@ -1,75 +1,155 @@
 ---
 import { contacts } from '../data/contacts';
+import projectsData from '../data/projects.json';
+
+// Selected showcase items for live motion streams
+const webProjects = projectsData.filter((p) => p.category === 'web' || p.category === 'rich');
+const brandProjects = projectsData.filter((p) => p.category === 'logo' || p.category === 'info' || p.category === 'ads');
+
+// Duplicate for continuous seamless marquee loop
+const trackOne = [...webProjects, ...webProjects];
+const trackTwo = [...brandProjects, ...brandProjects];
 ---
 
-<section class="relative pt-16 pb-20 md:pt-24 md:pb-32 border-b swiss-border">
+<section class="relative pt-12 pb-16 md:pt-16 md:pb-24 border-b swiss-border overflow-hidden bg-[#F4F1EA]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Meta tag row -->
-    <div class="flex items-center gap-3 font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] tracking-widest uppercase mb-6">
-      <span class="text-klein dark:text-klein-dark font-semibold">[ 00 ]</span>
-      <span>//</span>
-      <span>{contacts.author}</span>
-      <span>—</span>
-      <span>{contacts.brand}</span>
+    <!-- Top Index Strip (Swiss Metas) -->
+    <div class="flex flex-wrap items-center justify-between gap-4 font-code text-xs text-[#6B6B66] uppercase tracking-wider pb-6 mb-10 border-b swiss-border">
+      <div class="flex items-center gap-3">
+        <span class="text-klein font-semibold">[ ВИТРИНА РАБОТ ]</span>
+        <span>//</span>
+        <span class="text-[#141517] font-medium">Студия визуальных систем</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <span>69 завершённых проектов</span>
+        <span class="hidden sm:inline">·</span>
+        <span class="hidden sm:inline">Фронтенд + Проектирование</span>
+      </div>
     </div>
 
-    <!-- Main Editorial Headline (Source Serif 4) -->
-    <div class="max-w-5xl mb-8">
-      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-[#141517] dark:text-[#F4F1EA] tracking-tight leading-[1.05]">
-        Проектирую интерфейсы и&nbsp;конверсионную графику.
+    <!-- Massive Typographic Manifesto (Unbounded 900 / Gropled style) -->
+    <div class="mb-10 max-w-6xl">
+      <h1 class="font-display-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] leading-[0.95] text-[#141517] tracking-tight mb-8">
+        Веб-дизайн.<br />
+        Сайты на&nbsp;коде<br />
+        <span class="text-klein">и&nbsp;в&nbsp;Figma.</span>
       </h1>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pt-2">
+        <div class="md:col-span-8">
+          <p class="font-body-light text-base sm:text-xl md:text-2xl text-[#141517] leading-relaxed max-w-3xl">
+            Проектирую и собираю сайты под ключ: от концепта в Figma до рабочего кода. Также создаю фирменный стиль, логотипы, упаковку и графику, которая выделяет продукт и приносит продажи.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 flex flex-wrap items-center gap-4 md:justify-end">
+          <a
+            href={contacts.telegram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-klein px-8 py-4 text-xs tracking-wider"
+          >
+            Обсудить задачу
+          </a>
+          <a
+            href="#works"
+            class="btn-outline px-6 py-4 text-xs tracking-wider font-code"
+          >
+            Все 69 работ ↓
+          </a>
+        </div>
+      </div>
     </div>
 
-    <!-- Subtitle and Direct CTA in Swiss layout -->
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pt-4">
-      <div class="md:col-span-7">
-        <p class="font-swiss text-base sm:text-lg md:text-xl text-[#6B6B66] dark:text-[#8A8A85] leading-relaxed max-w-2xl">
-          От детального анализа ниши до визуального инструмента, повышающего продажи. Создаю инфографику для маркетплейсов, продуманные сайты, логотипы и рекламные креативы.
-        </p>
-      </div>
+    <!-- Interactive Discipline Bar (Focus pills) -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l swiss-border my-12 bg-white/40">
+      <a href="#works" class="group p-5 sm:p-6 border-r border-b swiss-border transition-colors hover:bg-white">
+        <div class="font-code text-xs text-klein font-semibold mb-2">[ 01 ] ВЕБ-ДИЗАЙН</div>
+        <div class="font-display text-sm sm:text-base text-[#141517] group-hover:text-klein transition-colors">Сайты на коде & Figma</div>
+        <div class="font-code text-xs text-[#6B6B66] mt-1">Лендинги, сервисы, UI-киты</div>
+      </a>
 
-      <div class="md:col-span-5 flex flex-wrap items-center gap-4 md:justify-end">
-        <a
-          href={contacts.telegram}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-klein px-6 py-3.5 text-sm uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-        >
-          Обсудить проект
-        </a>
-        <a
-          href="#works"
-          class="btn-outline px-6 py-3.5 text-sm uppercase tracking-wider"
-        >
-          Смотреть работы
-        </a>
+      <a href="#works" class="group p-5 sm:p-6 border-r border-b swiss-border transition-colors hover:bg-white">
+        <div class="font-code text-xs text-klein font-semibold mb-2">[ 02 ] АЙДЕНТИКА</div>
+        <div class="font-display text-sm sm:text-base text-[#141517] group-hover:text-klein transition-colors">Логотипы & Брендинг</div>
+        <div class="font-code text-xs text-[#6B6B66] mt-1">Знак, гайдлайн, фирстиль</div>
+      </a>
+
+      <a href="#works" class="group p-5 sm:p-6 border-r border-b swiss-border transition-colors hover:bg-white">
+        <div class="font-code text-xs text-klein font-semibold mb-2">[ 03 ] ГРАФИКА</div>
+        <div class="font-display text-sm sm:text-base text-[#141517] group-hover:text-klein transition-colors">Упаковка & Креативы</div>
+        <div class="font-code text-xs text-[#6B6B66] mt-1">Баннеры, этикетки, промо</div>
+      </a>
+
+      <a href="#works" class="group p-5 sm:p-6 border-r border-b swiss-border transition-colors hover:bg-white">
+        <div class="font-code text-xs text-klein font-semibold mb-2">[ 04 ] E-COMMERCE</div>
+        <div class="font-display text-sm sm:text-base text-[#141517] group-hover:text-klein transition-colors">Инфографика WB & Ozon</div>
+        <div class="font-code text-xs text-[#6B6B66] mt-1">Rich-контент, карточки товаров</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Lebedev-Style Motion Wall: Infinite Flow of Projects -->
+  <div class="w-full mt-6 space-y-4">
+    <!-- Stream Label -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between font-code text-[11px] text-[#6B6B66] uppercase tracking-wider">
+      <span>Поток работ в реальном времени</span>
+      <span>Наведите курсор, чтобы остановить</span>
+    </div>
+
+    <!-- Track 1: Web & Code Projects (Moving Left) -->
+    <div class="marquee-track overflow-hidden border-y swiss-border py-4 bg-white/30">
+      <div class="marquee-content flex gap-4 w-max animate-marquee">
+        {trackOne.map((item, idx) => (
+          <div class="w-[300px] sm:w-[380px] shrink-0 border swiss-border bg-[#F4F1EA] p-3 group transition-all duration-200 hover:-translate-y-1 hover:border-klein">
+            <div class="aspect-[16/10] bg-black/5 overflow-hidden border swiss-border mb-3 relative">
+              <img
+                src={item.image}
+                alt={item.alt || "Проект"}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              {item.link && (
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="absolute top-2 right-2 btn-klein text-[10px] px-2.5 py-1 tracking-wider"
+                >
+                  Сайт ↗
+                </a>
+              )}
+            </div>
+            <div class="flex items-center justify-between font-code text-xs">
+              <span class="text-klein font-semibold uppercase">{item.category}</span>
+              <span class="text-[#141517] font-medium truncate max-w-[200px]">{item.caption || "VP-Design"}</span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
 
-    <!-- Swiss Grid: Focus Areas Strip -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-0 mt-16 border-t border-l swiss-border font-swiss">
-      <div class="p-6 border-r border-b swiss-border">
-        <span class="font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] block mb-2">[ 01 ]</span>
-        <h3 class="font-bold text-sm sm:text-base text-[#141517] dark:text-[#F4F1EA] mb-1">Инфографика</h3>
-        <p class="text-xs text-[#6B6B66] dark:text-[#8A8A85]">WB & Ozon, Rich-контент</p>
-      </div>
-
-      <div class="p-6 border-r border-b swiss-border">
-        <span class="font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] block mb-2">[ 02 ]</span>
-        <h3 class="font-bold text-sm sm:text-base text-[#141517] dark:text-[#F4F1EA] mb-1">Сайты & Лого</h3>
-        <p class="text-xs text-[#6B6B66] dark:text-[#8A8A85]">Лендинги под ключ, айдентика</p>
-      </div>
-
-      <div class="p-6 border-r border-b swiss-border">
-        <span class="font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] block mb-2">[ 03 ]</span>
-        <h3 class="font-bold text-sm sm:text-base text-[#141517] dark:text-[#F4F1EA] mb-1">Соцсети</h3>
-        <p class="text-xs text-[#6B6B66] dark:text-[#8A8A85]">Упаковка ВК, TG, YouTube</p>
-      </div>
-
-      <div class="p-6 border-r border-b swiss-border">
-        <span class="font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] block mb-2">[ 04 ]</span>
-        <h3 class="font-bold text-sm sm:text-base text-[#141517] dark:text-[#F4F1EA] mb-1">Креативы</h3>
-        <p class="text-xs text-[#6B6B66] dark:text-[#8A8A85]">Баннеры, моушн-анимация</p>
+    <!-- Track 2: Branding, Logos & Media (Moving Right) -->
+    <div class="marquee-track overflow-hidden border-b swiss-border py-4 bg-white/30">
+      <div class="marquee-content flex gap-4 w-max animate-marquee-reverse">
+        {trackTwo.map((item, idx) => (
+          <div class="w-[240px] sm:w-[300px] shrink-0 border swiss-border bg-[#F4F1EA] p-3 group transition-all duration-200 hover:-translate-y-1 hover:border-klein">
+            <div class="aspect-square bg-black/5 overflow-hidden border swiss-border mb-3">
+              <img
+                src={item.image}
+                alt={item.alt || "Проект"}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex items-center justify-between font-code text-xs">
+              <span class="text-[#6B6B66] uppercase">{item.category}</span>
+              <span class="text-[#141517] font-medium truncate max-w-[160px]">{item.caption || "VP-Design"}</span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </div>

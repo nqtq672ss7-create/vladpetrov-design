@@ -3,7 +3,7 @@ import SectionHeader from './SectionHeader.astro';
 import reviewsData from '../data/reviews.json';
 ---
 
-<section id="reviews" class="py-20 md:py-28 border-b swiss-border">
+<section id="reviews" class="py-20 md:py-28 border-b swiss-border bg-[#F4F1EA]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <SectionHeader
       number="04"
@@ -15,40 +15,40 @@ import reviewsData from '../data/reviews.json';
     <!-- Reviews Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {reviewsData.slice(0, 9).map((review) => (
-        <article class="p-6 border swiss-border bg-[#F4F1EA] dark:bg-[#141517] flex flex-col justify-between transition-colors duration-200">
+        <article class="p-6 border swiss-border bg-white/40 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-klein">
           <div>
             <!-- Header: Author, Source & Date -->
             <div class="flex items-start justify-between gap-2 mb-4 pb-3 border-b swiss-border">
               <div>
-                <h4 class="font-swiss font-bold text-sm text-[#141517] dark:text-[#F4F1EA]">
+                <h4 class="font-display font-bold text-sm text-[#141517]">
                   {review.author}
                 </h4>
                 {review.date && (
-                  <span class="font-code text-xs text-[#6B6B66] dark:text-[#8A8A85]">
+                  <span class="font-code text-xs text-[#6B6B66]">
                     {review.date}
                   </span>
                 )}
               </div>
-              <span class="font-code text-xs px-2 py-0.5 border swiss-border uppercase text-[#6B6B66] dark:text-[#8A8A85]">
+              <span class="font-code text-xs px-2 py-0.5 border swiss-border uppercase text-[#6B6B66] bg-white">
                 {review.source}
               </span>
             </div>
 
             <!-- Rating & Deal status -->
             <div class="flex items-center gap-2 mb-3 font-code text-xs">
-              <span class="text-klein dark:text-klein-dark tracking-widest">★★★★★</span>
-              <span class="text-[#6B6B66] dark:text-[#8A8A85]">· {review.deal}</span>
+              <span class="text-klein tracking-widest">★★★★★</span>
+              <span class="text-[#6B6B66]">· {review.deal}</span>
             </div>
 
             <!-- Review Body -->
-            <p class="font-swiss text-sm text-[#141517] dark:text-[#F4F1EA] leading-relaxed mb-6 font-normal">
+            <p class="font-body-light text-sm text-[#141517] leading-relaxed mb-6 font-normal">
               {review.text}
             </p>
           </div>
 
           <!-- Category tag if present -->
           {review.category && (
-            <div class="pt-3 border-t swiss-border font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] truncate">
+            <div class="pt-3 border-t swiss-border font-code text-xs text-[#6B6B66] truncate">
               {review.category}
             </div>
           )}

@@ -3,7 +3,7 @@ import SectionHeader from './SectionHeader.astro';
 import faqsData from '../data/faq.json';
 ---
 
-<section id="faq" class="py-20 md:py-28 border-b swiss-border">
+<section id="faq" class="py-20 md:py-28 border-b swiss-border bg-[#F4F1EA]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <SectionHeader
       number="05"
@@ -16,15 +16,15 @@ import faqsData from '../data/faq.json';
       {faqsData.map((faq, idx) => (
         <details class="group py-6 transition-colors duration-150">
           <summary class="flex items-center justify-between cursor-pointer list-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-            <span class="font-display text-xl sm:text-2xl text-[#141517] dark:text-[#F4F1EA] font-normal group-open:text-klein dark:group-open:text-klein-dark transition-colors">
-              <span class="font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] mr-3">[{String(idx + 1).padStart(2, '0')}]</span>
+            <span class="font-display text-lg sm:text-xl text-[#141517] font-bold group-open:text-klein transition-colors">
+              <span class="font-code text-xs text-[#6B6B66] mr-3 font-normal">[{String(idx + 1).padStart(2, '0')}]</span>
               {faq.question}
             </span>
-            <span class="font-code text-base text-[#6B6B66] dark:text-[#8A8A85] group-open:rotate-45 transition-transform duration-200">
+            <span class="font-code text-base text-[#6B6B66] group-open:rotate-45 transition-transform duration-200">
               +
             </span>
           </summary>
-          <div class="mt-4 pt-2 font-swiss text-sm sm:text-base text-[#6B6B66] dark:text-[#8A8A85] leading-relaxed max-w-3xl pl-8">
+          <div class="mt-4 pt-2 font-body-light text-sm sm:text-base text-[#6B6B66] leading-relaxed max-w-3xl pl-8">
             <p>{faq.answer}</p>
           </div>
         </details>

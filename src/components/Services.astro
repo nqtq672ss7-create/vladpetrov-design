@@ -2,35 +2,42 @@
 import SectionHeader from './SectionHeader.astro';
 import { services } from '../data/services';
 import { contacts } from '../data/contacts';
+
+// Sort services to put websites on top as requested
+const sortedServices = [...services].sort((a, b) => {
+  if (a.id === 'websites') return -1;
+  if (b.id === 'websites') return 1;
+  return 0;
+});
 ---
 
-<section id="services" class="py-20 md:py-28 border-b swiss-border">
+<section id="services" class="py-20 md:py-28 border-b swiss-border bg-[#F4F1EA]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <SectionHeader
       number="02"
       tag="УСЛУГИ & ТАРИФЫ"
-      title="Что я делаю"
+      title="Специализация и цены"
       subtitle="Прозрачные фиксированные цены и понятные сроки без скрытых доплат."
     />
 
     <!-- Swiss 2x2 Modular Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l swiss-border">
-      {services.map((service) => (
-        <article class="p-8 sm:p-10 border-r border-b swiss-border flex flex-col justify-between bg-[#F4F1EA] dark:bg-[#141517] transition-colors duration-200">
+      {sortedServices.map((service, idx) => (
+        <article class="p-8 sm:p-10 border-r border-b swiss-border flex flex-col justify-between bg-white/40 transition-colors duration-200">
           <div>
             <!-- Top tag & number -->
-            <div class="flex items-center justify-between font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] mb-6">
-              <span class="text-klein dark:text-klein-dark font-semibold">[{service.number}]</span>
-              <span class="border swiss-border px-2.5 py-0.5 uppercase tracking-wider">{service.tag}</span>
+            <div class="flex items-center justify-between font-code text-xs text-[#6B6B66] mb-6">
+              <span class="text-klein font-semibold">[0{idx + 1}]</span>
+              <span class="border swiss-border px-2.5 py-0.5 uppercase tracking-wider bg-white">{service.tag}</span>
             </div>
 
-            <!-- Service Title (Source Serif 4) -->
-            <h3 class="font-display text-2xl sm:text-3xl text-[#141517] dark:text-[#F4F1EA] font-normal mb-3">
+            <!-- Service Title (Unbounded Bold) -->
+            <h3 class="font-display text-2xl sm:text-3xl text-[#141517] font-bold mb-3 tracking-tight">
               {service.title}
             </h3>
 
             <!-- Description -->
-            <p class="font-swiss text-sm text-[#6B6B66] dark:text-[#8A8A85] leading-relaxed mb-8">
+            <p class="font-body-light text-sm text-[#6B6B66] leading-relaxed mb-8">
               {service.description}
             </p>
 
@@ -38,8 +45,8 @@ import { contacts } from '../data/contacts';
             <div class="border-t swiss-border divide-y swiss-border font-swiss text-sm mb-8">
               {service.prices.map((p) => (
                 <div class="py-2.5 flex items-center justify-between">
-                  <span class="text-[#6B6B66] dark:text-[#8A8A85]">{p.name}</span>
-                  <span class="font-semibold text-[#141517] dark:text-[#F4F1EA] font-code">{p.price}</span>
+                  <span class="text-[#6B6B66]">{p.name}</span>
+                  <span class="font-semibold text-[#141517] font-code">{p.price}</span>
                 </div>
               ))}
             </div>
@@ -47,14 +54,14 @@ import { contacts } from '../data/contacts';
 
           <!-- Bottom timeline & Action -->
           <div class="pt-4 border-t swiss-border flex items-center justify-between">
-            <div class="font-code text-xs text-[#6B6B66] dark:text-[#8A8A85]">
-              Срок: <span class="text-[#141517] dark:text-[#F4F1EA]">{service.timeline}</span>
+            <div class="font-code text-xs text-[#6B6B66]">
+              Срок: <span class="text-[#141517] font-medium">{service.timeline}</span>
             </div>
             <a
               href={`${contacts.telegram}?text=${encodeURIComponent(`Здравствуйте! Интересует услуга "${service.title}". Хочу обсудить задачу.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-klein px-4 py-2 text-xs uppercase tracking-wider focus-visible:outline-none focus-visible:ring-2"
+              class="btn-klein px-5 py-2.5 text-xs tracking-wider"
             >
               Заказать
             </a>

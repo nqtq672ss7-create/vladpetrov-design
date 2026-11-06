@@ -2,20 +2,20 @@
 import { contacts } from '../data/contacts';
 ---
 
-<section class="py-24 md:py-36 bg-[#F4F1EA] dark:bg-[#141517] transition-colors duration-200">
+<section class="py-24 md:py-36 bg-[#F4F1EA] border-b swiss-border">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border swiss-border p-8 sm:p-14 md:p-20 bg-white/40 dark:bg-black/20">
-      <div class="flex items-center gap-3 font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] tracking-widest uppercase mb-6">
-        <span class="text-klein dark:text-klein-dark font-semibold">[ КОНТАКТЫ ]</span>
+    <div class="border swiss-border p-8 sm:p-14 md:p-20 bg-white/60">
+      <div class="flex items-center gap-3 font-code text-xs text-[#6B6B66] tracking-widest uppercase mb-6">
+        <span class="text-klein font-semibold">[ КОНТАКТЫ ]</span>
         <span>//</span>
         <span>ПРЯМАЯ СВЯЗЬ</span>
       </div>
 
       <div class="max-w-3xl mb-8">
-        <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-normal text-[#141517] dark:text-[#F4F1EA] tracking-tight leading-[1.1] mb-6">
-          Готовы обсудить задачу?
+        <h2 class="font-display-black text-3xl sm:text-5xl md:text-6xl text-[#141517] tracking-tight leading-[1.05] mb-6">
+          Готовы сделать крутой проект?
         </h2>
-        <p class="font-swiss text-base sm:text-lg text-[#6B6B66] dark:text-[#8A8A85] leading-relaxed">
+        <p class="font-body-light text-base sm:text-lg text-[#6B6B66] leading-relaxed">
           Напишите мне в Telegram или отправьте ТЗ на почту. Я лично отвечу, проанализирую вашу задачу и предложу эффективный формат работы.
         </p>
       </div>
@@ -25,13 +25,13 @@ import { contacts } from '../data/contacts';
           href={contacts.telegram}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-klein px-8 py-4 text-sm uppercase tracking-wider font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          class="btn-klein px-8 py-4 text-xs tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
         >
           Написать в Telegram
         </a>
         <a
           href={`mailto:${contacts.email}`}
-          class="btn-outline px-8 py-4 text-sm uppercase tracking-wider"
+          class="btn-outline px-8 py-4 text-xs tracking-wider"
         >
           {contacts.email}
         </a>

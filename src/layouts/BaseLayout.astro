@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = "VP-Design — Проектирование интерфейсов и конверсионной графики",
-  description = "Проектирую интерфейсы и конверсионную графику. От анализа ниши до инструмента, повышающего продажи. Инфографика, сайты, реклама."
+  title = "Владислав Петров — Веб-дизайн, сайты на коде и Figma, графика",
+  description = "Проектирую сайты на коде и в Figma, дизайн интерфейсов, брендинг, логотипы, упаковку и конверсионную графику."
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://vladpetrov-design.ru");
@@ -23,34 +23,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://vladpetr
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
-  <meta name="theme-color" content="#F4F1EA" id="theme-color-meta" />
+  <meta name="theme-color" content="#F4F1EA" />
+  <link rel="icon" type="image/png" href="/logo.png" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
+  <meta property="og:image" content="/logo.png" />
   <meta property="og:locale" content="ru_RU" />
-
-  <!-- Zero-flash theme script -->
-  <script is:inline>
-    (function() {
-      const storedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = storedTheme === 'dark' || (!storedTheme && prefersDark);
-      if (isDark) {
-        document.documentElement.classList.add('dark');
-        const meta = document.getElementById('theme-color-meta');
-        if (meta) meta.setAttribute('content', '#141517');
-      } else {
-        document.documentElement.classList.remove('dark');
-        const meta = document.getElementById('theme-color-meta');
-        if (meta) meta.setAttribute('content', '#F4F1EA');
-      }
-    })();
-  </script>
 </head>
-<body class="selection:bg-klein selection:text-white">
+<body class="selection:bg-klein selection:text-white bg-[#F4F1EA] text-[#141517]">
   <div class="min-h-screen flex flex-col w-full">
     <slot />
   </div>
