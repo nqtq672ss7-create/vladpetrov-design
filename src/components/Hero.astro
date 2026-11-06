@@ -5,14 +5,14 @@ import { contacts } from '../data/contacts';
 <section class="relative pt-6 pb-0 md:pt-10 lg:pt-12 border-b swiss-border bg-[#F4F1EA] overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 
-    <!-- Background Accent: Floating Vibrant Klein Blue Cosmic Orbit Rings in Right Atmosphere (Far from CTA) -->
-    <div class="absolute right-[-15px] sm:right-0 lg:right-[20px] top-[-10px] sm:top-[5px] pointer-events-none z-0 opacity-100 hidden md:block">
+    <!-- Background Accent: Vector Klein Blue Cosmic Orbit Rings, placed right of CTA & left of black calligraphy backdrop, cropped at bottom border -->
+    <div class="absolute left-[280px] sm:left-[320px] lg:left-[42%] xl:left-[44%] -bottom-7 sm:-bottom-10 lg:-bottom-14 pointer-events-none z-10 select-none hidden sm:block">
       <img
-        src="/decor/orbit-rings-blue.png"
+        src="/decor/orbit-rings-blue.svg"
         alt=""
-        width="1387"
-        height="817"
-        class="decor-orbit-float w-[300px] sm:w-[420px] md:w-[480px] lg:w-[540px] xl:w-[580px] h-auto block select-none"
+        width="478"
+        height="289"
+        class="decor-orbit-float w-[210px] sm:w-[260px] md:w-[300px] lg:w-[330px] h-auto block select-none"
       />
     </div>
 
@@ -378,18 +378,16 @@ import { contacts } from '../data/contacts';
   }
 
   .decor-orbit-float {
-    will-change: transform, opacity;
-    animation: decorOrbit 7s ease-in-out infinite;
+    will-change: transform;
+    animation: decorOrbit 6.5s ease-in-out infinite;
   }
 
   @keyframes decorOrbit {
     0%, 100% {
       transform: translateY(0) rotate(0deg);
-      opacity: 0.92;
     }
     50% {
-      transform: translateY(-8px) rotate(-3deg);
-      opacity: 1;
+      transform: translateY(-6px) rotate(-2deg);
     }
   }
 
