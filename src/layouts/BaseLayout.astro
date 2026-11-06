@@ -34,8 +34,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://vladpetr
   <meta property="og:image" content="/logo.png" />
   <meta property="og:locale" content="ru_RU" />
 </head>
-<body class="selection:bg-klein selection:text-white bg-[#F4F1EA] text-[#141517]">
-  <div class="min-h-screen flex flex-col w-full">
+<body class="selection:bg-klein selection:text-white bg-[#F4F1EA] text-[#141517] overflow-x-hidden">
+  <div class="min-h-screen flex flex-col w-full overflow-x-hidden">
     <slot />
   </div>
 </body>

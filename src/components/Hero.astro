@@ -2,30 +2,30 @@
 import { contacts } from '../data/contacts';
 ---
 
-<section class="relative pt-12 pb-20 md:pt-24 md:pb-32 border-b swiss-border bg-[#F4F1EA]">
+<section class="relative pt-12 pb-20 md:pt-24 md:pb-32 border-b swiss-border bg-[#F4F1EA] overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Typographic Poster (Unbounded 900 Black) -->
     <div class="max-w-5xl">
       <h1 class="font-display-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[1.24] sm:leading-[1.20] md:leading-[1.18] lg:leading-[1.16] text-[#141517] tracking-[0.01em] [word-spacing:0.24em] pt-4 pb-2 mb-8 select-none">
         
-        <!-- Word 1: КРАСИВО, (Slide-up mask) -->
+        <!-- Word 1: КРАСИВО, (Slide from Left) -->
         <span class="block overflow-hidden py-0.5">
-          <span class="hero-word hero-word-1 inline-block">
+          <span class="hero-from-left hero-word-1 inline-block">
             КРАСИВО,
           </span>
         </span>
 
-        <!-- Word 2: PSDАТО, (Slide-up mask) -->
+        <!-- Word 2: PSDАТО, (Slide from Right) -->
         <span class="block overflow-hidden py-0.5">
-          <span class="hero-word hero-word-2 inline-block">
+          <span class="hero-from-right hero-word-2 inline-block">
             PSDАТО,
           </span>
         </span>
 
-        <!-- Word 3: ПРОДАЖНО — (Slide-up mask) -->
+        <!-- Word 3: ПРОДАЖНО — (Slide from Left) -->
         <span class="block overflow-hidden py-0.5">
-          <span class="hero-word hero-word-3 inline-block">
+          <span class="hero-from-left hero-word-3 inline-block">
             ПРОДАЖНО&nbsp;—
           </span>
         </span>
@@ -63,38 +63,57 @@ import { contacts } from '../data/contacts';
 </section>
 
 <style>
-  /* 1. Masked Slide-Up for the three primary words */
-  .hero-word {
+  /* 1. Slide in from Left (КРАСИВО, and ПРОДАЖНО —) */
+  .hero-from-left {
     opacity: 0;
-    transform: translateY(115%);
+    transform: translate3d(-105%, 0, 0);
     will-change: transform, opacity;
-    animation: heroWordSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: slideFromLeft 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .hero-word-1 {
     animation-delay: 0.05s;
   }
 
-  .hero-word-2 {
-    animation-delay: 0.18s;
-  }
-
   .hero-word-3 {
-    animation-delay: 0.31s;
+    animation-delay: 0.38s;
   }
 
-  @keyframes heroWordSlide {
+  @keyframes slideFromLeft {
     0% {
       opacity: 0;
-      transform: translateY(115%);
+      transform: translate3d(-105%, 0, 0);
     }
     100% {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
   }
 
-  /* 2. Kinetic Impact / Stamp Punch for "ТРИ ИЗ ТРЁХ" */
+  /* 2. Slide in from Right (PSDАТО,) */
+  .hero-from-right {
+    opacity: 0;
+    transform: translate3d(min(100vw, 900px), 0, 0);
+    will-change: transform, opacity;
+    animation: slideFromRight 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .hero-word-2 {
+    animation-delay: 0.22s;
+  }
+
+  @keyframes slideFromRight {
+    0% {
+      opacity: 0;
+      transform: translate3d(min(100vw, 900px), 0, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  /* 3. Kinetic Impact / Stamp Punch for "ТРИ ИЗ ТРЁХ" */
   .punch-part {
     opacity: 0;
     transform: scale(1.35) translateY(-8px);
@@ -103,15 +122,15 @@ import { contacts } from '../data/contacts';
   }
 
   .punch-1 {
-    animation-delay: 0.46s;
+    animation-delay: 0.55s;
   }
 
   .punch-2 {
-    animation-delay: 0.56s;
+    animation-delay: 0.65s;
   }
 
   .punch-3 {
-    animation-delay: 0.66s;
+    animation-delay: 0.75s;
   }
 
   @keyframes punchImpact {
@@ -132,12 +151,12 @@ import { contacts } from '../data/contacts';
     }
   }
 
-  /* 3. Smooth Fade-in for subtitle copy and CTA */
+  /* 4. Smooth Fade-in for subtitle copy and CTA */
   .hero-fade {
     opacity: 0;
     transform: translateY(12px);
     will-change: transform, opacity;
-    animation: heroFadeSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+    animation: heroFadeSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
   }
 
   @keyframes heroFadeSlide {
@@ -151,9 +170,10 @@ import { contacts } from '../data/contacts';
     }
   }
 
-  /* 4. Accessibility: Reduced Motion */
+  /* 5. Accessibility: Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
-    .hero-word,
+    .hero-from-left,
+    .hero-from-right,
     .punch-part,
     .hero-fade {
       animation: none !important;
