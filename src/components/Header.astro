@@ -2,13 +2,13 @@
 import { contacts } from '../data/contacts';
 ---
 
-<header class="sticky top-0 z-50 w-full border-b swiss-border bg-[#F4F1EA]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+<header class="sticky top-0 sm:top-3.5 z-50 w-full px-0 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto bg-[#F4F1EA] border-b sm:border border-[#141517]/15 sm:rounded-sm shadow-[0_2px_16px_rgba(20,21,23,0.04)] h-14 sm:h-15 flex items-stretch justify-between overflow-hidden">
     
-    <!-- Brand / Logo (Trimmed, enlarged presence) -->
+    <!-- Left Module: Brand / Identity -->
     <a
       href="/"
-      class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein transition-opacity hover:opacity-85"
+      class="flex items-center px-4 sm:px-6 border-r border-[#141517]/10 hover:bg-black/[0.03] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein shrink-0"
       aria-label="Владислав Петров — Главная"
     >
       <img
@@ -16,49 +16,63 @@ import { contacts } from '../data/contacts';
         alt="Владислав Петров"
         width="174"
         height="32"
-        class="h-7 sm:h-8 w-auto object-contain block"
+        class="h-7 sm:h-8 w-auto object-contain block transition-transform duration-150 hover:scale-[1.02]"
       />
     </a>
 
-    <!-- Swiss Architectural Nav (Graphite #141517, sharp legibility) -->
-    <nav class="hidden md:flex items-center gap-1 font-sans text-xs uppercase tracking-wider font-semibold">
-      <a
-        href="#works"
-        class="px-3.5 py-1.5 text-[#141517] hover:bg-black/[0.06] rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-      >
-        Сайты на коде
-      </a>
-      <a
-        href="#works"
-        class="px-3.5 py-1.5 text-[#141517] hover:bg-black/[0.06] rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-      >
-        Интерфейсы Figma
-      </a>
-      <a
-        href="#works"
-        class="px-3.5 py-1.5 text-[#141517] hover:bg-black/[0.06] rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-      >
-        Графика & Брендинг
-      </a>
-      <a
-        href="#contact"
-        class="px-3.5 py-1.5 text-[#141517] hover:bg-black/[0.06] rounded-sm transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-      >
-        Контакты
-      </a>
-    </nav>
+    <!-- Right Integrated Cluster: Swiss Precision Nav & Tactical CTA -->
+    <div class="flex items-stretch shrink-0">
+      
+      <!-- Navigation cells -->
+      <nav class="hidden md:flex items-stretch font-sans text-xs uppercase tracking-wider font-semibold text-[#141517]">
+        <a
+          href="#works"
+          class="group relative flex items-center px-4 lg:px-5 border-l border-[#141517]/10 hover:bg-black/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+        >
+          <span class="transition-colors duration-150 group-hover:text-klein">Сайты на коде</span>
+          <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
+        </a>
 
-    <!-- Right Controls: Precise CTA -->
-    <div class="flex items-center shrink-0">
+        <a
+          href="#works"
+          class="group relative flex items-center px-4 lg:px-5 border-l border-[#141517]/10 hover:bg-black/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+        >
+          <span class="transition-colors duration-150 group-hover:text-klein">Интерфейсы Figma</span>
+          <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
+        </a>
+
+        <a
+          href="#works"
+          class="group relative flex items-center px-4 lg:px-5 border-l border-[#141517]/10 hover:bg-black/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+        >
+          <span class="transition-colors duration-150 group-hover:text-klein">Графика & Брендинг</span>
+          <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
+        </a>
+
+        <a
+          href="#contact"
+          class="group relative flex items-center px-4 lg:px-5 border-l border-[#141517]/10 hover:bg-black/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+        >
+          <span class="transition-colors duration-150 group-hover:text-klein">Контакты</span>
+          <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
+        </a>
+      </nav>
+
+      <!-- Tactical Direct Action CTA -->
       <a
         href={contacts.telegram}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-klein px-4 py-2 text-[11px] tracking-wider rounded-sm flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
+        class="group flex items-stretch bg-klein hover:bg-[#0022D6] text-white active:scale-[0.98] transition-transform duration-100 border-l border-klein focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
       >
-        <span>Написать</span>
-        <span class="text-xs transition-transform duration-150 group-hover:translate-x-0.5">↗</span>
+        <span class="flex items-center px-4 sm:px-6 font-sans font-bold text-[11px] sm:text-xs uppercase tracking-wider">
+          Написать
+        </span>
+        <span class="flex items-center justify-center w-10 sm:w-12 border-l border-white/20 text-sm font-sans transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          ↗
+        </span>
       </a>
+
     </div>
 
   </div>
