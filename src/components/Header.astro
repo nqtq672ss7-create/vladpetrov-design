@@ -4,7 +4,7 @@ import { contacts } from '../data/contacts';
 
 <header class="sticky top-0 z-50 w-full border-b swiss-border bg-[#F4F1EA] transition-colors duration-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <!-- Brand / Logo ONLY (no extra labels) -->
+    <!-- Brand / Logo ONLY -->
     <a href="/" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein">
       <img
         src="/logo.png"
@@ -15,7 +15,7 @@ import { contacts } from '../data/contacts';
       />
     </a>
 
-    <!-- Clean Navigation WITHOUT 01/02 AI-slop numbering -->
+    <!-- Clean Navigation -->
     <nav class="hidden lg:flex items-center gap-8 font-sans text-sm text-[#6B6B66]">
       <a href="#services" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
         Сайты на коде
@@ -34,46 +34,16 @@ import { contacts } from '../data/contacts';
       </a>
     </nav>
 
-    <!-- Right Controls: Plain city time text (no dots/rings) + Direct Telegram CTA -->
-    <div class="flex items-center gap-6">
-      <div class="hidden md:flex flex-col items-end text-right text-xs leading-tight font-sans">
-        <div class="text-[#141517] font-medium">
-          <span>Москва</span>
-          <span class="text-[#6B6B66] mx-1">·</span>
-          <span id="msk-live-time" class="tabular-nums font-mono text-[#141517]">--:-- MSK</span>
-        </div>
-        <span class="text-[#6B6B66] text-[11px] mt-0.5">На связи лично</span>
-      </div>
-
+    <!-- Right Controls: Direct CTA -->
+    <div class="flex items-center">
       <a
         href={contacts.telegram}
         target="_blank"
         rel="noopener noreferrer"
         class="btn-klein px-6 py-3 text-xs tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
       >
-        Написать в Telegram
+        Написать
       </a>
     </div>
   </div>
 </header>
-
-<script is:inline>
-  function updateMskClock() {
-    const el = document.getElementById('msk-live-time');
-    if (!el) return;
-    try {
-      const now = new Date();
-      const formatter = new Intl.DateTimeFormat('ru-RU', {
-        timeZone: 'Europe/Moscow',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      });
-      el.textContent = `${formatter.format(now)} MSK`;
-    } catch {
-      // Fallback
-    }
-  }
-  updateMskClock();
-  setInterval(updateMskClock, 10000);
-</script>
