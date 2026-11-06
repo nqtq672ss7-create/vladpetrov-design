@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import { contacts } from '../data/contacts';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "VP-Design — Проектирование интерфейсов и конверсионной графики",
+  description = "Проектирую интерфейсы и конверсионную графику. От анализа ниши до инструмента, повышающего продажи. Инфографика, сайты, реклама."
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://vladpetrov-design.ru");
+---
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+  <meta name="theme-color" content="#F4F1EA" id="theme-color-meta" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:locale" content="ru_RU" />
+
+  <!-- Zero-flash theme script -->
+  <script is:inline>
+    (function() {
+      const storedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = storedTheme === 'dark' || (!storedTheme && prefersDark);
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', '#141517');
+      } else {
+        document.documentElement.classList.remove('dark');
+        const meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', '#F4F1EA');
+      }
+    })();
+  </script>
+</head>
+<body class="selection:bg-klein selection:text-white">
+  <div class="min-h-screen flex flex-col w-full">
+    <slot />
+  </div>
+</body>
+</html>

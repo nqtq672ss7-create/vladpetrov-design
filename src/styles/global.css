@@ -1,0 +1,132 @@
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+@import '@fontsource/manrope/800.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F4F1EA;
+  --text-primary: #141517;
+  --text-muted: #6B6B66;
+  --accent-klein: #0029FF;
+  --accent-klein-hover: #0022D6;
+  --border-subtle: rgba(20, 21, 23, 0.12);
+}
+
+.dark {
+  --bg-canvas: #141517;
+  --text-primary: #F4F1EA;
+  --text-muted: #8A8A85;
+  --accent-klein: #6B83FF;
+  --accent-klein-hover: #8AA0FF;
+  --border-subtle: rgba(244, 241, 234, 0.12);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Swiss typography classes */
+.font-display {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.font-swiss {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Swiss grid & structural rules */
+.swiss-border {
+  border-color: var(--border-subtle);
+}
+
+.swiss-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Buttons and Interactive Elements: Klein Blue accent strictly for interaction */
+.btn-klein {
+  background-color: var(--accent-klein);
+  color: #FFFFFF;
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-klein:hover {
+  background-color: var(--accent-klein-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-klein);
+  color: var(--accent-klein);
+}
+
+.link-klein {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border-subtle);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.link-klein:hover {
+  color: var(--accent-klein);
+  text-decoration-color: var(--accent-klein);
+}
+
+::selection {
+  background-color: var(--accent-klein);
+  color: #FFFFFF;
+}

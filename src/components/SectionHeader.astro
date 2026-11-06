@@ -1,0 +1,28 @@
+---
+interface Props {
+  number: string;
+  tag: string;
+  title: string;
+  subtitle?: string;
+}
+
+const { number, tag, title, subtitle } = Astro.props;
+---
+
+<div class="border-b swiss-border pb-8 mb-12">
+  <div class="flex items-center gap-3 font-code text-xs text-[#6B6B66] dark:text-[#8A8A85] tracking-widest uppercase mb-3">
+    <span class="text-klein dark:text-klein-dark font-semibold">[{number}]</span>
+    <span>//</span>
+    <span>{tag}</span>
+  </div>
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#141517] dark:text-[#F4F1EA]">
+      {title}
+    </h2>
+    {subtitle && (
+      <p class="font-swiss text-sm md:text-base text-[#6B6B66] dark:text-[#8A8A85] max-w-md">
+        {subtitle}
+      </p>
+    )}
+  </div>
+</div>

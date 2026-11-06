@@ -1,0 +1,122 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import projectsData from '../data/projects.json';
+
+const categories = [
+  { id: 'all', label: 'Все работы' },
+  { id: 'info', label: 'Инфографика' },
+  { id: 'rich', label: 'Rich-контент' },
+  { id: 'web', label: 'Сайты' },
+  { id: 'ads', label: 'Креативы' },
+  { id: 'smm', label: 'Соцсети' },
+  { id: 'logo', label: 'Логотипы' },
+];
+---
+
+<section id="works" class="py-20 md:py-28 border-b swiss-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <SectionHeader
+      number="01"
+      tag="ПОРТФОЛИО"
+      title="Избранные проекты"
+      subtitle="Реальные кейсы карточек маркетплейсов, веб-сайтов, брендинга и визуального контента."
+    />
+
+    <!-- Filter Buttons (Swiss Style) -->
+    <div class="flex flex-wrap gap-2 mb-10 pb-6 border-b swiss-border" id="works-filters" role="tablist">
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          data-filter={cat.id}
+          class:list={[
+            "filter-btn font-code text-xs px-3.5 py-1.5 border transition-all duration-150 uppercase tracking-wider",
+            idx === 0
+              ? "active border-klein text-white bg-klein dark:bg-klein-dark dark:border-klein-dark"
+              : "swiss-border text-[#6B6B66] dark:text-[#8A8A85] hover:text-[#141517] dark:hover:text-[#F4F1EA] hover:border-klein bg-transparent"
+          ]}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Modular Grid of Projects -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+      {projectsData.map((project) => (
+        <article
+          class="project-card border swiss-border bg-[#F4F1EA] dark:bg-[#141517] overflow-hidden flex flex-col group transition-colors duration-200"
+          data-category={project.category}
+        >
+          <!-- Image area -->
+          <div class="relative aspect-[4/5] sm:aspect-square bg-black/5 dark:bg-white/5 overflow-hidden border-b swiss-border flex items-center justify-center">
+            {project.image ? (
+              <img
+                src={project.image}
+                alt={project.alt || "Проект VP-Design"}
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            ) : (
+              <span class="font-code text-xs text-[#6B6B66] dark:text-[#8A8A85]">[ Нет изображения ]</span>
+            )}
+            
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute bottom-3 right-3 btn-klein text-xs px-3 py-1.5 uppercase font-code tracking-wider opacity-90 group-hover:opacity-100 transition-opacity"
+              >
+                Открыть сайт ↗
+              </a>
+            )}
+          </div>
+
+          <!-- Card meta info -->
+          <div class="p-4 flex items-center justify-between font-code text-xs text-[#6B6B66] dark:text-[#8A8A85]">
+            <span class="uppercase tracking-wider">
+              {project.category}
+            </span>
+            {project.caption ? (
+              <span class="text-[#141517] dark:text-[#F4F1EA] font-medium truncate max-w-[200px]">
+                {project.caption}
+              </span>
+            ) : (
+              <span class="text-[#8A8A85]">Проект VP-Design</span>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const filterButtons = document.querySelectorAll('#works-filters .filter-btn');
+  const projectCards = document.querySelectorAll('#projects-grid .project-card');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+
+      // Update active button state
+      filterButtons.forEach(b => {
+        b.classList.remove('active', 'border-klein', 'text-white', 'bg-klein', 'dark:bg-klein-dark', 'dark:border-klein-dark');
+        b.classList.add('swiss-border', 'text-[#6B6B66]', 'dark:text-[#8A8A85]', 'bg-transparent');
+      });
+      btn.classList.add('active', 'border-klein', 'text-white', 'bg-klein', 'dark:bg-klein-dark', 'dark:border-klein-dark');
+      btn.classList.remove('swiss-border', 'text-[#6B6B66]', 'dark:text-[#8A8A85]', 'bg-transparent');
+
+      // Filter cards
+      projectCards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        if (filter === 'all' || cat === filter) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
