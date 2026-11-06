@@ -2,16 +2,18 @@
 import { contacts } from '../data/contacts';
 ---
 
-<header class="sticky top-0 z-50 w-full border-b swiss-border bg-[#F4F1EA]/95 backdrop-blur-sm transition-colors duration-200">
+<header class="sticky top-0 z-50 w-full border-b swiss-border bg-[#F4F1EA] transition-colors duration-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <!-- Brand / Logo image from user -->
-    <a href="/" class="flex items-center gap-4 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein">
+    <!-- Brand / Logo image with strict 40-44px scale -->
+    <a href="/" class="flex items-center gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein">
       <img
         src="/logo.png"
         alt="VP-Design — Владислав Петров"
-        class="h-10 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+        width="160"
+        height="44"
+        class="h-10 sm:h-11 w-auto max-h-[44px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
       />
-      <div class="hidden sm:flex flex-col">
+      <div class="hidden sm:flex flex-col border-l swiss-border pl-3.5 py-0.5">
         <span class="font-display text-xs tracking-wider uppercase text-[#141517]">
           Владислав Петров
         </span>
@@ -21,40 +23,69 @@ import { contacts } from '../data/contacts';
       </div>
     </a>
 
-    <!-- Desktop Navigation (Lebedev style categories) -->
-    <nav class="hidden lg:flex items-center gap-7 font-code text-xs uppercase tracking-wider text-[#6B6B66]">
-      <a href="#works" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein font-semibold">01</span> Сайты
+    <!-- Desktop Navigation (Lebedev style numbered categories) -->
+    <nav class="hidden lg:flex items-center gap-6 font-code text-xs uppercase tracking-wider text-[#6B6B66]">
+      <a href="#works" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        <span class="text-klein font-semibold group-hover/nav:underline">01</span> Сайты
       </a>
-      <a href="#works" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein font-semibold">02</span> Веб-интерфейсы
+      <a href="#works" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        <span class="text-klein font-semibold group-hover/nav:underline">02</span> Веб-интерфейсы
       </a>
-      <a href="#services" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein font-semibold">03</span> Брендинг
+      <a href="#services" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        <span class="text-klein font-semibold group-hover/nav:underline">03</span> Брендинг
       </a>
-      <a href="#works" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein font-semibold">04</span> Инфографика
+      <a href="#works" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        <span class="text-klein font-semibold group-hover/nav:underline">04</span> Инфографика
       </a>
-      <a href="#faq" class="hover:text-[#141517] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein">
-        <span class="text-klein font-semibold">05</span> FAQ
+      <a href="#faq" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        <span class="text-klein font-semibold group-hover/nav:underline">05</span> FAQ
       </a>
     </nav>
 
-    <!-- Right Controls: Status & Direct Telegram CTA -->
-    <div class="flex items-center gap-4">
-      <div class="hidden md:flex flex-col text-right font-code text-[11px] text-[#6B6B66]">
-        <span class="text-[#141517] font-medium">Москва, MSK</span>
-        <span>Лично на связи</span>
+    <!-- Right Controls: Status indicator + MSK time + Direct Telegram CTA -->
+    <div class="flex items-center gap-5">
+      <div class="hidden md:flex flex-col items-end text-right font-code text-[11px] leading-tight">
+        <div class="flex items-center gap-2 text-[#141517] font-medium">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="status-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+          </span>
+          <span>Москва</span>
+          <span class="text-[#6B6B66]">·</span>
+          <span id="msk-live-time" class="tabular-nums tracking-normal text-[#141517]">MSK --:--</span>
+        </div>
+        <span class="text-[#6B6B66] mt-0.5">Лично на связи</span>
       </div>
 
       <a
         href={contacts.telegram}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-klein px-5 py-3 text-xs tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+        class="btn-klein px-5 py-2.5 text-xs tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
       >
         Написать в TG
       </a>
     </div>
   </div>
 </header>
+
+<script is:inline>
+  function updateMskClock() {
+    const el = document.getElementById('msk-live-time');
+    if (!el) return;
+    try {
+      const now = new Date();
+      const timeStr = new Intl.DateTimeFormat('ru-RU', {
+        timeZone: 'Europe/Moscow',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(now);
+      el.textContent = `MSK ${timeStr}`;
+    } catch (e) {
+      el.textContent = 'MSK (UTC+3)';
+    }
+  }
+  updateMskClock();
+  setInterval(updateMskClock, 10000);
+</script>
