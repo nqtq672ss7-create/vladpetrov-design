@@ -20,16 +20,8 @@ import { contacts } from '../data/contacts';
       />
     </a>
 
-    <!-- Clean Spacious Navigation (Главная, Портфолио, Все услуги) -->
+    <!-- Clean Spacious Navigation (Портфолио, Услуги, Контакты) -->
     <nav class="hidden md:flex items-center gap-7 lg:gap-10 font-sans text-xs uppercase tracking-wider font-semibold text-[#141517]">
-      <a
-        href="#"
-        class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-      >
-        <span>Главная</span>
-        <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
-      </a>
-
       <a
         href="#works"
         class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
@@ -42,7 +34,15 @@ import { contacts } from '../data/contacts';
         href="#services"
         class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
       >
-        <span>Все услуги</span>
+        <span>Услуги</span>
+        <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
+      </a>
+
+      <a
+        href="#contact"
+        class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+      >
+        <span>Контакты</span>
         <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
       </a>
     </nav>
