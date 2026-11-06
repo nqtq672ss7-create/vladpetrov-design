@@ -4,62 +4,54 @@ import { contacts } from '../data/contacts';
 
 <header class="sticky top-0 z-50 w-full border-b swiss-border bg-[#F4F1EA] transition-colors duration-200">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <!-- Brand / Logo image with strict 40-44px scale -->
-    <a href="/" class="flex items-center gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein">
+    <!-- Brand / Logo ONLY (no extra labels) -->
+    <a href="/" class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein">
       <img
         src="/logo.png"
-        alt="VP-Design — Владислав Петров"
+        alt="VP-Design"
         width="160"
         height="44"
-        class="h-10 sm:h-11 w-auto max-h-[44px] object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+        class="h-10 sm:h-11 w-auto max-h-[44px] object-contain transition-transform duration-200 hover:scale-[1.02]"
       />
-      <div class="hidden sm:flex flex-col border-l swiss-border pl-3.5 py-0.5">
-        <span class="font-display text-xs tracking-wider uppercase text-[#141517]">
-          Владислав Петров
-        </span>
-        <span class="font-code text-[11px] text-[#6B6B66] uppercase tracking-widest">
-          Сайты на коде & Figma
-        </span>
-      </div>
     </a>
 
-    <!-- Desktop Navigation (Lebedev style numbered categories) -->
-    <nav class="hidden lg:flex items-center gap-6 font-code text-xs uppercase tracking-wider text-[#6B6B66]">
-      <a href="#works" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
-        <span class="text-klein font-semibold group-hover/nav:underline">01</span> Сайты
+    <!-- Clean Navigation WITHOUT 01/02 AI-slop numbering -->
+    <nav class="hidden lg:flex items-center gap-8 font-sans text-sm text-[#6B6B66]">
+      <a href="#services" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        Сайты на коде
       </a>
-      <a href="#works" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
-        <span class="text-klein font-semibold group-hover/nav:underline">02</span> Веб-интерфейсы
+      <a href="#services" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        Интерфейсы в Figma
       </a>
-      <a href="#services" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
-        <span class="text-klein font-semibold group-hover/nav:underline">03</span> Брендинг
+      <a href="#services" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        Брендинг & Логотипы
       </a>
-      <a href="#works" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
-        <span class="text-klein font-semibold group-hover/nav:underline">04</span> Инфографика
+      <a href="#services" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        Упаковка & Графика
       </a>
-      <a href="#faq" class="group/nav hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
-        <span class="text-klein font-semibold group-hover/nav:underline">05</span> FAQ
+      <a href="#contact" class="hover:text-[#141517] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein py-1">
+        Контакты
       </a>
     </nav>
 
-    <!-- Right Controls: MSK time + Direct Telegram CTA -->
-    <div class="flex items-center gap-5">
-      <div class="hidden md:flex flex-col items-end text-right font-code text-[11px] leading-tight">
-        <div class="flex items-center gap-2 text-[#141517] font-medium">
+    <!-- Right Controls: Plain city time text (no dots/rings) + Direct Telegram CTA -->
+    <div class="flex items-center gap-6">
+      <div class="hidden md:flex flex-col items-end text-right text-xs leading-tight font-sans">
+        <div class="text-[#141517] font-medium">
           <span>Москва</span>
-          <span class="text-[#6B6B66]">·</span>
-          <span id="msk-live-time" class="tabular-nums tracking-normal text-[#141517]">MSK --:--</span>
+          <span class="text-[#6B6B66] mx-1">·</span>
+          <span id="msk-live-time" class="tabular-nums font-mono text-[#141517]">--:-- MSK</span>
         </div>
-        <span class="text-[#6B6B66] mt-0.5 font-sans text-[11px]">На связи лично</span>
+        <span class="text-[#6B6B66] text-[11px] mt-0.5">На связи лично</span>
       </div>
 
       <a
         href={contacts.telegram}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn-klein px-5 py-2.5 text-xs tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
+        class="btn-klein px-6 py-3 text-xs tracking-wider focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
       >
-        Написать в TG
+        Написать в Telegram
       </a>
     </div>
   </div>
@@ -71,15 +63,15 @@ import { contacts } from '../data/contacts';
     if (!el) return;
     try {
       const now = new Date();
-      const timeStr = new Intl.DateTimeFormat('ru-RU', {
+      const formatter = new Intl.DateTimeFormat('ru-RU', {
         timeZone: 'Europe/Moscow',
         hour: '2-digit',
         minute: '2-digit',
         hour12: false
-      }).format(now);
-      el.textContent = `MSK ${timeStr}`;
-    } catch (e) {
-      el.textContent = 'MSK (UTC+3)';
+      });
+      el.textContent = `${formatter.format(now)} MSK`;
+    } catch {
+      // Fallback
     }
   }
   updateMskClock();

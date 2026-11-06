@@ -1,237 +1,134 @@
 ---
 import { contacts } from '../data/contacts';
-import projectsData from '../data/projects.json';
-
-// Selected showcase items for live motion streams
-const webProjects = projectsData.filter((p) => p.category === 'web' || p.category === 'rich');
-const brandProjects = projectsData.filter((p) => p.category === 'logo' || p.category === 'info' || p.category === 'ads');
-
-// Duplicate for continuous seamless marquee loop
-const trackOne = [...webProjects, ...webProjects];
-const trackTwo = [...brandProjects, ...brandProjects];
 ---
 
-<section class="relative pt-12 pb-16 md:pt-16 md:pb-24 border-b swiss-border overflow-hidden bg-[#F4F1EA]">
+<section class="relative pt-12 pb-20 md:pt-20 md:pb-32 border-b swiss-border bg-[#F4F1EA]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Top Index Strip (Swiss Metas) -->
-    <div class="flex flex-wrap items-center justify-between gap-4 font-code text-xs text-[#6B6B66] uppercase tracking-wider pb-6 mb-10 border-b swiss-border">
-      <div class="flex items-center gap-3">
-        <span class="text-klein font-semibold">[ ВИТРИНА РАБОТ ]</span>
-        <span class="text-[#6B6B66]/40">//</span>
-        <span class="text-[#141517] font-medium">Студия визуальных систем</span>
-      </div>
-      <div class="flex items-center gap-6">
-        <span class="tabular-nums">69 завершённых проектов</span>
-        <span class="hidden sm:inline text-[#6B6B66]/40">·</span>
-        <span class="hidden sm:inline">Фронтенд + Проектирование</span>
-      </div>
-    </div>
 
-    <!-- Massive Typographic Manifesto (Unbounded 900 Black / Lebedev Swiss Style) -->
-    <div class="mb-12 max-w-6xl">
-      <h1 class="font-display-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.5rem] leading-[0.93] text-[#141517] tracking-tight mb-8">
+    <!-- Massive Typographic Poster (Unbounded 900 Black / Gropled style) -->
+    <div class="mb-14 max-w-6xl">
+      <h1 class="font-display-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.75rem] leading-[0.92] text-[#141517] tracking-tight mb-8">
         Веб-дизайн.<br />
         Сайты на&nbsp;коде<br />
         <span class="text-klein">и&nbsp;в&nbsp;Figma.</span>
       </h1>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pt-2">
-        <div class="md:col-span-8">
-          <p class="font-body-light text-base sm:text-xl md:text-2xl text-[#141517] leading-relaxed max-w-3xl">
-            Проектирую и собираю сайты под ключ: от концепта в Figma до рабочего кода. Также создаю фирменный стиль, логотипы, упаковку и графику, которая выделяет продукт и приносит продажи.
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-2">
+        <div class="lg:col-span-8">
+          <p class="font-body-light text-lg sm:text-2xl text-[#141517] leading-snug max-w-3xl">
+            Разрабатываю сайты под ключ: от интерактивной структуры в Figma до чистого рабочего кода. Проектирую интерфейсы, создаю логотипы, упаковку и графику, которая выделяет бизнес и привлекает клиентов.
           </p>
         </div>
 
-        <div class="md:col-span-4 flex flex-wrap items-center gap-4 md:justify-end">
+        <div class="lg:col-span-4 flex flex-wrap items-center gap-4 lg:justify-end">
           <a
             href={contacts.telegram}
             target="_blank"
             rel="noopener noreferrer"
             class="btn-klein px-8 py-4 text-xs tracking-wider"
           >
-            Обсудить задачу ↗
+            Обсудить задачу
           </a>
           <a
-            href="#works"
+            href={`mailto:${contacts.email}`}
             class="btn-outline px-6 py-4 text-xs tracking-wider font-code"
           >
-            Все 69 работ ↓
+            {contacts.email}
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Interactive Discipline Posters / Filter Panels (Lebedev + Swiss Posters) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l swiss-border my-12 bg-white/40">
-      <!-- Poster 01: Web Design -->
-      <a
-        href="#works"
-        data-hero-filter="web"
-        class="hero-poster-card group p-6 border-r border-b swiss-border block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
-      >
-        <div class="flex items-start justify-between mb-4">
-          <span class="font-display text-2xl sm:text-3xl font-black text-klein tracking-tighter leading-none">[ 01 ]</span>
-          <span class="font-code text-xs text-[#6B6B66] uppercase group-hover:text-klein transition-colors duration-150 flex items-center gap-1">
-            Фильтр <span class="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-          </span>
-        </div>
-        <div class="font-code text-[11px] text-[#6B6B66] uppercase tracking-wider mb-1.5">Направление</div>
-        <div class="font-display text-base sm:text-lg font-bold text-[#141517] group-hover:text-klein transition-colors duration-150 leading-snug mb-2">
-          Сайты на коде & Figma
-        </div>
-        <div class="font-body-light text-xs text-[#6B6B66] leading-relaxed">
-          Лендинги, веб-сервисы, архитектура интерфейсов, дизайн-системы.
-        </div>
-      </a>
-
-      <!-- Poster 02: Branding & Identity -->
-      <a
-        href="#works"
-        data-hero-filter="logo"
-        class="hero-poster-card group p-6 border-r border-b swiss-border block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
-      >
-        <div class="flex items-start justify-between mb-4">
-          <span class="font-display text-2xl sm:text-3xl font-black text-klein tracking-tighter leading-none">[ 02 ]</span>
-          <span class="font-code text-xs text-[#6B6B66] uppercase group-hover:text-klein transition-colors duration-150 flex items-center gap-1">
-            Фильтр <span class="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-          </span>
-        </div>
-        <div class="font-code text-[11px] text-[#6B6B66] uppercase tracking-wider mb-1.5">Направление</div>
-        <div class="font-display text-base sm:text-lg font-bold text-[#141517] group-hover:text-klein transition-colors duration-150 leading-snug mb-2">
-          Логотипы & Брендинг
-        </div>
-        <div class="font-body-light text-xs text-[#6B6B66] leading-relaxed">
-          Товарные знаки, брендбуки, типографика, визуальный код бренда.
-        </div>
-      </a>
-
-      <!-- Poster 03: Graphics & Packaging -->
-      <a
-        href="#works"
-        data-hero-filter="ads"
-        class="hero-poster-card group p-6 border-r border-b swiss-border block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
-      >
-        <div class="flex items-start justify-between mb-4">
-          <span class="font-display text-2xl sm:text-3xl font-black text-klein tracking-tighter leading-none">[ 03 ]</span>
-          <span class="font-code text-xs text-[#6B6B66] uppercase group-hover:text-klein transition-colors duration-150 flex items-center gap-1">
-            Фильтр <span class="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-          </span>
-        </div>
-        <div class="font-code text-[11px] text-[#6B6B66] uppercase tracking-wider mb-1.5">Направление</div>
-        <div class="font-display text-base sm:text-lg font-bold text-[#141517] group-hover:text-klein transition-colors duration-150 leading-snug mb-2">
-          Упаковка & Креативы
-        </div>
-        <div class="font-body-light text-xs text-[#6B6B66] leading-relaxed">
-          Рекламные баннеры, этикетки, презентации, промо-материалы.
-        </div>
-      </a>
-
-      <!-- Poster 04: E-commerce Infographics -->
-      <a
-        href="#works"
-        data-hero-filter="info"
-        class="hero-poster-card group p-6 border-r border-b swiss-border block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
-      >
-        <div class="flex items-start justify-between mb-4">
-          <span class="font-display text-2xl sm:text-3xl font-black text-klein tracking-tighter leading-none">[ 04 ]</span>
-          <span class="font-code text-xs text-[#6B6B66] uppercase group-hover:text-klein transition-colors duration-150 flex items-center gap-1">
-            Фильтр <span class="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
-          </span>
-        </div>
-        <div class="font-code text-[11px] text-[#6B6B66] uppercase tracking-wider mb-1.5">Направление</div>
-        <div class="font-display text-base sm:text-lg font-bold text-[#141517] group-hover:text-klein transition-colors duration-150 leading-snug mb-2">
-          Инфографика WB & Ozon
-        </div>
-        <div class="font-body-light text-xs text-[#6B6B66] leading-relaxed">
-          Rich-контент маркетплейсов, воронки в слайдах, карточки SKU.
-        </div>
-      </a>
-    </div>
-  </div>
-
-  <!-- Lebedev-Style Motion Wall: Infinite Flow of Projects -->
-  <div class="w-full mt-8 space-y-4">
-    <!-- Stream Label -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between font-code text-[11px] text-[#6B6B66] uppercase tracking-wider">
-      <span class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 rounded-full bg-klein"></span>
-        Поток проектов в реальном времени
-      </span>
-      <span>Наведите курсор, чтобы остановить</span>
-    </div>
-
-    <!-- Track 1: Web & Code Projects (Moving Left) -->
-    <div class="marquee-track overflow-hidden border-y swiss-border py-4 bg-white/20">
-      <div class="marquee-content flex gap-4 w-max animate-marquee">
-        {trackOne.map((item, idx) => (
-          <div class="marquee-card w-[300px] sm:w-[380px] shrink-0 border swiss-border bg-[#F4F1EA] p-3 group">
-            <div class="aspect-[16/10] bg-black/5 overflow-hidden border swiss-border mb-3 relative">
-              <img
-                src={item.image}
-                alt={item.alt || "Проект VP-Design"}
-                width="380"
-                height="238"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-              {item.link && (
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="absolute top-2 right-2 btn-klein text-[10px] px-2.5 py-1 tracking-wider"
-                >
-                  Сайт ↗
-                </a>
-              )}
-            </div>
-            <div class="flex items-center justify-between font-code text-xs">
-              <span class="text-klein font-semibold uppercase">{item.category}</span>
-              <span class="text-[#141517] font-medium truncate max-w-[200px]">{item.caption || "VP-Design"}</span>
-            </div>
+    <!-- Editorial Discipline Grid (WITHOUT 01/02 and WITHOUT //) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l swiss-border bg-white/50">
+      
+      <!-- Direction 1: Websites on Code -->
+      <div class="p-8 border-r border-b swiss-border flex flex-col justify-between transition-colors duration-150 hover:bg-white group min-h-[220px]">
+        <div>
+          <div class="font-code text-xs text-klein font-semibold tracking-wider uppercase mb-3">
+            Веб-разработка
           </div>
-        ))}
+          <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-bold tracking-tight mb-3 group-hover:text-klein transition-colors">
+            Сайты на коде
+          </h2>
+          <p class="font-body-light text-sm text-[#6B6B66] leading-relaxed">
+            Чистый модульный код, адаптивная верстка, высокая скорость и запуск без тяжелых конструкторов.
+          </p>
+        </div>
+        <div class="pt-6 font-code text-xs text-[#141517] font-medium flex items-center justify-between border-t swiss-border mt-4">
+          <span>Astro · HTML · CSS</span>
+          <span class="text-klein group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </div>
+
+      <!-- Direction 2: Figma Interfaces -->
+      <div class="p-8 border-r border-b swiss-border flex flex-col justify-between transition-colors duration-150 hover:bg-white group min-h-[220px]">
+        <div>
+          <div class="font-code text-xs text-klein font-semibold tracking-wider uppercase mb-3">
+            Проектирование
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-bold tracking-tight mb-3 group-hover:text-klein transition-colors">
+            Интерфейсы Figma
+          </h2>
+          <p class="font-body-light text-sm text-[#6B6B66] leading-relaxed">
+            Прототипы сервисов, UI-киты, адаптивные компоненты и удобные пользовательские сценарии.
+          </p>
+        </div>
+        <div class="pt-6 font-code text-xs text-[#141517] font-medium flex items-center justify-between border-t swiss-border mt-4">
+          <span>UI/UX · Дизайн-системы</span>
+          <span class="text-klein group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </div>
+
+      <!-- Direction 3: Branding & Identity -->
+      <div class="p-8 border-r border-b swiss-border flex flex-col justify-between transition-colors duration-150 hover:bg-white group min-h-[220px]">
+        <div>
+          <div class="font-code text-xs text-klein font-semibold tracking-wider uppercase mb-3">
+            Айдентика
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-bold tracking-tight mb-3 group-hover:text-klein transition-colors">
+            Брендинг & Лого
+          </h2>
+          <p class="font-body-light text-sm text-[#6B6B66] leading-relaxed">
+            Разработка знака, подбор шрифтовых пар, цветовых палитр и руководства по стилю бренда.
+          </p>
+        </div>
+        <div class="pt-6 font-code text-xs text-[#141517] font-medium flex items-center justify-between border-t swiss-border mt-4">
+          <span>Фирменный стиль · Гайдлайны</span>
+          <span class="text-klein group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </div>
+
+      <!-- Direction 4: Packaging & Graphics -->
+      <div class="p-8 border-r border-b swiss-border flex flex-col justify-between transition-colors duration-150 hover:bg-white group min-h-[220px]">
+        <div>
+          <div class="font-code text-xs text-klein font-semibold tracking-wider uppercase mb-3">
+            Графика
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-bold tracking-tight mb-3 group-hover:text-klein transition-colors">
+            Упаковка & Реклама
+          </h2>
+          <p class="font-body-light text-sm text-[#6B6B66] leading-relaxed">
+            Дизайн упаковок и этикеток, рекламные баннеры, креативы для маркетинга и инфографика.
+          </p>
+        </div>
+        <div class="pt-6 font-code text-xs text-[#141517] font-medium flex items-center justify-between border-t swiss-border mt-4">
+          <span>Упаковка · E-commerce</span>
+          <span class="text-klein group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Principles Strip -->
+    <div class="mt-8 pt-6 border-t swiss-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans text-xs text-[#6B6B66]">
+      <div>
+        Индивидуальная разработка под задачу без шаблонных тем
+      </div>
+      <div class="font-mono text-[11px] text-[#141517]">
+        Москва · Россия · Удалённо по всему миру
       </div>
     </div>
 
-    <!-- Track 2: Branding, Logos & Media (Moving Right) -->
-    <div class="marquee-track overflow-hidden border-b swiss-border py-4 bg-white/20">
-      <div class="marquee-content flex gap-4 w-max animate-marquee-reverse">
-        {trackTwo.map((item, idx) => (
-          <div class="marquee-card w-[240px] sm:w-[300px] shrink-0 border swiss-border bg-[#F4F1EA] p-3 group">
-            <div class="aspect-square bg-black/5 overflow-hidden border swiss-border mb-3">
-              <img
-                src={item.image}
-                alt={item.alt || "Проект VP-Design"}
-                width="300"
-                height="300"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            </div>
-            <div class="flex items-center justify-between font-code text-xs">
-              <span class="text-[#6B6B66] uppercase">{item.category}</span>
-              <span class="text-[#141517] font-medium truncate max-w-[160px]">{item.caption || "VP-Design"}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
   </div>
 </section>
-
-<script is:inline>
-  document.querySelectorAll('[data-hero-filter]').forEach(card => {
-    card.addEventListener('click', () => {
-      const targetCategory = card.getAttribute('data-hero-filter');
-      if (!targetCategory) return;
-      
-      const targetFilterBtn = document.querySelector(`#works-filters button[data-filter="${targetCategory}"]`);
-      if (targetFilterBtn) {
-        targetFilterBtn.click();
-      }
-    });
-  });
-</script>
