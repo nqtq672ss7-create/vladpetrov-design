@@ -2,13 +2,13 @@
 import { contacts } from '../data/contacts';
 ---
 
-<header class="sticky top-0 sm:top-3.5 z-50 w-full px-0 sm:px-6 lg:px-8">
-  <div class="max-w-7xl mx-auto bg-[#F4F1EA] sm:rounded-sm shadow-[0_12px_32px_-4px_rgba(20,21,23,0.09),0_4px_12px_rgba(20,21,23,0.04)] h-14 sm:h-15 flex items-stretch justify-between overflow-hidden">
+<header class="sticky top-0 z-50 w-full bg-[#F4F1EA]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
     
-    <!-- Left Module: Brand / Identity -->
+    <!-- Brand / Logo -->
     <a
       href="/"
-      class="flex items-center px-4 sm:px-6 border-r border-black/[0.06] hover:bg-black/[0.03] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein shrink-0"
+      class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein rounded-sm transition-opacity hover:opacity-80 shrink-0"
       aria-label="Владислав Петров — Главная"
     >
       <img
@@ -20,59 +20,52 @@ import { contacts } from '../data/contacts';
       />
     </a>
 
-    <!-- Right Integrated Cluster: Precision Nav & Tactical CTA -->
-    <div class="flex items-stretch shrink-0">
-      
-      <!-- Navigation cells -->
-      <nav class="hidden md:flex items-stretch font-sans text-xs uppercase tracking-wider font-semibold text-[#141517]">
-        <a
-          href="#works"
-          class="group relative flex items-center px-4 lg:px-5 border-l border-black/[0.06] hover:bg-black/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-        >
-          <span class="transition-colors duration-150 group-hover:text-klein">Сайты на коде</span>
-          <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
-        </a>
+    <!-- Clean Spacious Navigation (No dividers, pure typography) -->
+    <nav class="hidden md:flex items-center gap-7 lg:gap-9 font-sans text-xs uppercase tracking-wider font-semibold text-[#141517]">
+      <a
+        href="#works"
+        class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+      >
+        <span>Сайты на коде</span>
+        <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
+      </a>
 
-        <a
-          href="#works"
-          class="group relative flex items-center px-4 lg:px-5 border-l border-black/[0.06] hover:bg-black/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-        >
-          <span class="transition-colors duration-150 group-hover:text-klein">Интерфейсы Figma</span>
-          <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
-        </a>
+      <a
+        href="#works"
+        class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+      >
+        <span>Интерфейсы Figma</span>
+        <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
+      </a>
 
-        <a
-          href="#works"
-          class="group relative flex items-center px-4 lg:px-5 border-l border-black/[0.06] hover:bg-black/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-        >
-          <span class="transition-colors duration-150 group-hover:text-klein">Графика & Брендинг</span>
-          <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
-        </a>
+      <a
+        href="#works"
+        class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+      >
+        <span>Графика & Брендинг</span>
+        <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
+      </a>
 
-        <a
-          href="#contact"
-          class="group relative flex items-center px-4 lg:px-5 border-l border-black/[0.06] hover:bg-black/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-        >
-          <span class="transition-colors duration-150 group-hover:text-klein">Контакты</span>
-          <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
-        </a>
-      </nav>
+      <a
+        href="#contact"
+        class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+      >
+        <span>Контакты</span>
+        <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
+      </a>
+    </nav>
 
-      <!-- Tactical Direct Action CTA -->
+    <!-- Right: Crisp CTA -->
+    <div class="flex items-center shrink-0">
       <a
         href={contacts.telegram}
         target="_blank"
         rel="noopener noreferrer"
-        class="group flex items-stretch bg-klein hover:bg-[#0022D6] text-white active:scale-[0.98] transition-transform duration-100 border-l border-klein focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein"
+        class="group btn-klein px-5 py-2.5 text-xs tracking-wider rounded-sm flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein active:scale-[0.97] transition-transform duration-100"
       >
-        <span class="flex items-center px-4 sm:px-6 font-sans font-bold text-[11px] sm:text-xs uppercase tracking-wider">
-          Написать
-        </span>
-        <span class="flex items-center justify-center w-10 sm:w-12 border-l border-white/20 text-sm font-sans transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-          ↗
-        </span>
+        <span>Написать</span>
+        <span class="text-xs transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
       </a>
-
     </div>
 
   </div>
