@@ -5,14 +5,25 @@ import { contacts } from '../data/contacts';
 <section class="relative pt-6 pb-0 md:pt-10 lg:pt-12 border-b swiss-border bg-[#F4F1EA] overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 
-    <!-- Background Accent: Floating Blue Loop Line (connecting manifest & author) -->
-    <div class="absolute left-[45%] lg:left-[52%] top-[15%] -translate-x-1/2 pointer-events-none z-0 opacity-40 hidden md:block">
+    <!-- Background Accent 1: Floating Blue Loop Line (connecting manifest & author) -->
+    <div class="absolute left-[45%] lg:left-[50%] top-[14%] -translate-x-1/2 pointer-events-none z-0 opacity-35 hidden md:block">
       <img
         src="/decor/loop-line-blue.png"
         alt=""
         width="682"
         height="806"
-        class="decor-line-pulse w-44 lg:w-56 h-auto block select-none"
+        class="decor-line-pulse w-40 lg:w-52 h-auto block select-none"
+      />
+    </div>
+
+    <!-- Background Accent 2: Floating Orbit Rings with Sparkles -->
+    <div class="absolute left-[38%] lg:left-[44%] bottom-[22%] pointer-events-none z-0 opacity-40 hidden lg:block">
+      <img
+        src="/decor/orbit-rings-blue.png"
+        alt=""
+        width="461"
+        height="272"
+        class="decor-orbit-float w-28 lg:w-36 h-auto block select-none"
       />
     </div>
 
@@ -52,10 +63,19 @@ import { contacts } from '../data/contacts';
             </span>
           </span>
 
-          <!-- Word 2: PSDАТО, (Slide from Right) -->
+          <!-- Word 2: PSDАТО, (Slide from Right) with Graphic Hashtag -->
           <span class="block overflow-hidden py-0.5">
-            <span class="hero-from-right hero-word-2 inline-block">
-              PSDАТО,
+            <span class="hero-from-right hero-word-2 inline-flex items-center gap-1.5 sm:gap-4 whitespace-nowrap">
+              <span>PSDATO,</span>
+              <span class="decor-hashtag pointer-events-none select-none inline-block">
+                <img
+                  src="/decor/hashtag-blue.png"
+                  alt=""
+                  width="272"
+                  height="292"
+                  class="w-5 sm:w-8 md:w-10 lg:w-11 h-auto block"
+                />
+              </span>
             </span>
           </span>
 
@@ -66,12 +86,22 @@ import { contacts } from '../data/contacts';
             </span>
           </span>
 
-          <!-- Climax: ТРИ ИЗ ТРЁХ (Kinetic Stamp Impact) -->
-          <span class="block py-0.5">
+          <!-- Climax: ТРИ ИЗ ТРЁХ (Kinetic Stamp Impact) with Kinetic Burst Star -->
+          <span class="block py-0.5 relative inline-block">
             <span class="hero-punch text-klein inline-flex items-baseline transition-transform duration-200 hover:scale-[1.03] cursor-default">
               <span class="punch-part punch-1 inline-block">ТРИ</span>
               <span class="punch-part punch-2 inline-block mx-[0.24em]">ИЗ</span>
               <span class="punch-part punch-3 inline-block">ТРЁХ</span>
+            </span>
+            <!-- Decor: Black Burst Star rotating subtly near climax -->
+            <span class="absolute -right-8 sm:-right-12 top-0 pointer-events-none z-20 hidden sm:inline-block">
+              <img
+                src="/decor/burst-star-black.png"
+                alt=""
+                width="519"
+                height="608"
+                class="decor-spin-slow w-6 sm:w-9 h-auto block select-none opacity-80"
+              />
             </span>
           </span>
 
@@ -340,7 +370,52 @@ import { contacts } from '../data/contacts';
     }
   }
 
-  /* 7. Accessibility: Reduced Motion */
+  /* 7. New Decor Animations: Hashtag, Burst Star, Orbit Rings */
+  .decor-hashtag {
+    will-change: transform;
+    animation: decorHashtag 4.2s ease-in-out infinite;
+  }
+
+  @keyframes decorHashtag {
+    0%, 100% {
+      transform: rotate(-6deg) scale(0.98);
+    }
+    50% {
+      transform: rotate(2deg) scale(1.05);
+    }
+  }
+
+  .decor-spin-slow {
+    will-change: transform;
+    animation: decorSpinSlow 18s linear infinite;
+  }
+
+  @keyframes decorSpinSlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .decor-orbit-float {
+    will-change: transform, opacity;
+    animation: decorOrbit 7s ease-in-out infinite;
+  }
+
+  @keyframes decorOrbit {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.35;
+    }
+    50% {
+      transform: translateY(-8px) rotate(-3deg);
+      opacity: 0.6;
+    }
+  }
+
+  /* 8. Accessibility: Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
     .hero-from-left,
     .hero-from-right,
@@ -351,7 +426,10 @@ import { contacts } from '../data/contacts';
     .decor-float,
     .decor-line-pulse,
     .decor-twinkle-alt,
-    .decor-subtle {
+    .decor-subtle,
+    .decor-hashtag,
+    .decor-spin-slow,
+    .decor-orbit-float {
       animation: none !important;
       opacity: 1 !important;
       transform: none !important;
