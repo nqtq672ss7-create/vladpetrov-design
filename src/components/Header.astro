@@ -42,19 +42,15 @@ import { contacts } from '../data/contacts';
       </a>
     </nav>
 
-    <!-- Right Controls: Status indicator + MSK time + Direct Telegram CTA -->
+    <!-- Right Controls: MSK time + Direct Telegram CTA -->
     <div class="flex items-center gap-5">
       <div class="hidden md:flex flex-col items-end text-right font-code text-[11px] leading-tight">
         <div class="flex items-center gap-2 text-[#141517] font-medium">
-          <span class="relative flex h-2 w-2" aria-hidden="true">
-            <span class="status-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-          </span>
           <span>Москва</span>
           <span class="text-[#6B6B66]">·</span>
           <span id="msk-live-time" class="tabular-nums tracking-normal text-[#141517]">MSK --:--</span>
         </div>
-        <span class="text-[#6B6B66] mt-0.5">Лично на связи</span>
+        <span class="text-[#6B6B66] mt-0.5 font-sans text-[11px]">На связи лично</span>
       </div>
 
       <a
