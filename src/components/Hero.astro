@@ -2,7 +2,7 @@
 import { contacts } from '../data/contacts';
 ---
 
-<section class="relative pt-6 pb-0 md:pt-10 lg:pt-12 border-b swiss-border bg-[#F4F1EA] overflow-hidden">
+<section class="relative pt-6 pb-0 md:pt-10 lg:pt-12 border-b swiss-border bg-[#F4F1EA] overflow-x-clip">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 
     <!-- Background Accent: Vector Klein Blue Cosmic Orbit Rings, placed right of CTA & left of black calligraphy backdrop, cropped at bottom border -->
@@ -21,14 +21,14 @@ import { contacts } from '../data/contacts';
       <!-- Left Column: Typographic Poster (Elevated higher) -->
       <div class="lg:col-span-7 xl:col-span-7 z-10 pb-8 md:pb-12 lg:pb-16 relative">
         
-        <!-- Decor 1: Blue Double Star over "КРАСИВО," (Enlarged) -->
-        <div class="absolute -top-6 sm:-top-8 right-2 sm:right-12 pointer-events-none z-20">
+        <!-- Decor 1: Enlarged Vector Klein Blue Burst Star over "КРАСИВО,", extending up behind Header navigation -->
+        <div class="absolute -top-16 sm:-top-24 md:-top-28 lg:-top-32 xl:-top-36 left-24 sm:left-40 md:left-56 lg:left-64 xl:left-72 pointer-events-none z-0 select-none">
           <img
-            src="/decor/double-star-blue.png"
+            src="/decor/burst-star-blue.svg"
             alt=""
-            width="304"
-            height="511"
-            class="decor-twinkle w-10 sm:w-14 md:w-16 h-auto block select-none"
+            width="546"
+            height="635"
+            class="decor-twinkle w-24 sm:w-32 md:w-40 lg:w-48 h-auto block select-none"
           />
         </div>
 
@@ -75,22 +75,12 @@ import { contacts } from '../data/contacts';
             </span>
           </span>
 
-          <!-- Climax: ТРИ ИЗ ТРЁХ (Kinetic Stamp Impact) with Enlarged Blue Burst Star -->
-          <span class="block py-0.5 relative inline-block">
+          <!-- Climax: ТРИ ИЗ ТРЁХ (Kinetic Stamp Impact) -->
+          <span class="block py-0.5">
             <span class="hero-punch text-klein inline-flex items-baseline transition-transform duration-200 hover:scale-[1.03] cursor-default">
               <span class="punch-part punch-1 inline-block">ТРИ</span>
               <span class="punch-part punch-2 inline-block mx-[0.24em]">ИЗ</span>
               <span class="punch-part punch-3 inline-block">ТРЁХ</span>
-            </span>
-            <!-- Decor: Enlarged Blue Burst Star rotating near climax -->
-            <span class="absolute -right-14 sm:-right-20 top-1/2 -translate-y-1/2 pointer-events-none z-20 hidden sm:inline-block">
-              <img
-                src="/decor/burst-star-blue.png"
-                alt=""
-                width="519"
-                height="608"
-                class="decor-spin-slow w-10 sm:w-14 md:w-16 h-auto block select-none opacity-85"
-              />
             </span>
           </span>
 
