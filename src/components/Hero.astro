@@ -2,131 +2,34 @@
 import { contacts } from '../data/contacts';
 ---
 
-<section class="relative pt-12 pb-20 md:pt-20 md:pb-32 border-b swiss-border bg-[#F4F1EA]">
+<section class="relative pt-16 pb-24 md:pt-28 md:pb-40 border-b swiss-border bg-[#F4F1EA]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <!-- Massive Typographic Poster (Unbounded 900 Black / Gropled style) -->
-    <div class="mb-14 max-w-6xl">
+    <!-- Massive Typographic Poster (Unbounded 900 Black) -->
+    <div class="max-w-6xl">
       <h1 class="font-display-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.75rem] leading-[0.92] text-[#141517] tracking-tight mb-8">
         Веб-дизайн.<br />
         Сайты на&nbsp;коде<br />
         <span class="text-klein">и&nbsp;в&nbsp;Figma.</span>
       </h1>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-2">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-4">
         <div class="lg:col-span-8">
           <p class="font-body-light text-lg sm:text-2xl text-[#141517] leading-snug max-w-3xl">
             Разрабатываю сайты под ключ: от интерактивной структуры в Figma до чистого рабочего кода. Проектирую интерфейсы, создаю логотипы, упаковку и графику, которая выделяет бизнес и привлекает клиентов.
           </p>
         </div>
 
-        <div class="lg:col-span-4 flex flex-wrap items-center gap-4 lg:justify-end">
+        <div class="lg:col-span-4 flex items-center lg:justify-end">
           <a
             href={contacts.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-klein px-8 py-4 text-xs tracking-wider"
+            class="btn-klein px-9 py-4 text-xs tracking-wider"
           >
             Обсудить задачу
           </a>
-          <a
-            href={`mailto:${contacts.email}`}
-            class="btn-outline px-6 py-4 text-xs tracking-wider font-code"
-          >
-            {contacts.email}
-          </a>
         </div>
-      </div>
-    </div>
-
-    <!-- Editorial Discipline Grid (WITHOUT 01/02 and WITHOUT //) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-l swiss-border bg-white/50">
-      
-      <!-- Direction 1: Websites on Code -->
-      <div class="p-8 border-r border-b swiss-border flex flex-col justify-between transition-colors duration-150 hover:bg-white group min-h-[220px]">
-        <div>
-          <div class="font-code text-xs text-klein font-semibold tracking-wider uppercase mb-3">
-            Веб-разработка
-          </div>
-          <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-bold tracking-tight mb-3 group-hover:text-klein transition-colors">
-            Сайты на коде
-          </h2>
-          <p class="font-body-light text-sm text-[#6B6B66] leading-relaxed">
-            Чистый модульный код, адаптивная верстка, высокая скорость и запуск без тяжелых конструкторов.
-          </p>
-        </div>
-        <div class="pt-6 font-code text-xs text-[#141517] font-medium flex items-center justify-between border-t swiss-border mt-4">
-          <span>Astro · HTML · CSS</span>
-          <span class="text-klein group-hover:translate-x-1 transition-transform">→</span>
-        </div>
-      </div>
-
-      <!-- Direction 2: Figma Interfaces -->
-      <div class="p-8 border-r border-b swiss-border flex flex-col justify-between transition-colors duration-150 hover:bg-white group min-h-[220px]">
-        <div>
-          <div class="font-code text-xs text-klein font-semibold tracking-wider uppercase mb-3">
-            Проектирование
-          </div>
-          <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-bold tracking-tight mb-3 group-hover:text-klein transition-colors">
-            Интерфейсы Figma
-          </h2>
-          <p class="font-body-light text-sm text-[#6B6B66] leading-relaxed">
-            Прототипы сервисов, UI-киты, адаптивные компоненты и удобные пользовательские сценарии.
-          </p>
-        </div>
-        <div class="pt-6 font-code text-xs text-[#141517] font-medium flex items-center justify-between border-t swiss-border mt-4">
-          <span>UI/UX · Дизайн-системы</span>
-          <span class="text-klein group-hover:translate-x-1 transition-transform">→</span>
-        </div>
-      </div>
-
-      <!-- Direction 3: Branding & Identity -->
-      <div class="p-8 border-r border-b swiss-border flex flex-col justify-between transition-colors duration-150 hover:bg-white group min-h-[220px]">
-        <div>
-          <div class="font-code text-xs text-klein font-semibold tracking-wider uppercase mb-3">
-            Айдентика
-          </div>
-          <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-bold tracking-tight mb-3 group-hover:text-klein transition-colors">
-            Брендинг & Лого
-          </h2>
-          <p class="font-body-light text-sm text-[#6B6B66] leading-relaxed">
-            Разработка знака, подбор шрифтовых пар, цветовых палитр и руководства по стилю бренда.
-          </p>
-        </div>
-        <div class="pt-6 font-code text-xs text-[#141517] font-medium flex items-center justify-between border-t swiss-border mt-4">
-          <span>Фирменный стиль · Гайдлайны</span>
-          <span class="text-klein group-hover:translate-x-1 transition-transform">→</span>
-        </div>
-      </div>
-
-      <!-- Direction 4: Packaging & Graphics -->
-      <div class="p-8 border-r border-b swiss-border flex flex-col justify-between transition-colors duration-150 hover:bg-white group min-h-[220px]">
-        <div>
-          <div class="font-code text-xs text-klein font-semibold tracking-wider uppercase mb-3">
-            Графика
-          </div>
-          <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-bold tracking-tight mb-3 group-hover:text-klein transition-colors">
-            Упаковка & Реклама
-          </h2>
-          <p class="font-body-light text-sm text-[#6B6B66] leading-relaxed">
-            Дизайн упаковок и этикеток, рекламные баннеры, креативы для маркетинга и инфографика.
-          </p>
-        </div>
-        <div class="pt-6 font-code text-xs text-[#141517] font-medium flex items-center justify-between border-t swiss-border mt-4">
-          <span>Упаковка · E-commerce</span>
-          <span class="text-klein group-hover:translate-x-1 transition-transform">→</span>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Bottom Principles Strip -->
-    <div class="mt-8 pt-6 border-t swiss-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans text-xs text-[#6B6B66]">
-      <div>
-        Индивидуальная разработка под задачу без шаблонных тем
-      </div>
-      <div class="font-mono text-[11px] text-[#141517]">
-        Москва · Россия · Удалённо по всему миру
       </div>
     </div>
 
