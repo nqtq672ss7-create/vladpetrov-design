@@ -2,34 +2,30 @@
 import { contacts } from '../data/contacts';
 ---
 
-<section class="relative pt-16 pb-24 md:pt-28 md:pb-40 border-b swiss-border bg-[#F4F1EA]">
+<section class="relative pt-16 pb-24 md:pt-28 md:pb-36 border-b swiss-border bg-[#F4F1EA]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <!-- Massive Typographic Poster (Unbounded 900 Black) -->
-    <div class="max-w-6xl">
+    <!-- Typographic Poster (Unbounded 900 Black) -->
+    <div class="max-w-5xl">
       <h1 class="font-display-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[5.75rem] leading-[0.92] text-[#141517] tracking-tight mb-8">
         Веб-дизайн.<br />
         Сайты на&nbsp;коде<br />
         <span class="text-klein">и&nbsp;в&nbsp;Figma.</span>
       </h1>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pt-4">
-        <div class="lg:col-span-8">
-          <p class="font-body-light text-lg sm:text-2xl text-[#141517] leading-snug max-w-3xl">
-            Разрабатываю сайты под ключ: от интерактивной структуры в Figma до чистого рабочего кода. Проектирую интерфейсы, создаю логотипы, упаковку и графику, которая выделяет бизнес и привлекает клиентов.
-          </p>
-        </div>
+      <p class="font-body-light text-lg sm:text-2xl text-[#141517] leading-snug max-w-3xl mb-10">
+        Разрабатываю сайты под ключ: от интерактивной структуры в Figma до чистого рабочего кода. Проектирую интерфейсы, создаю логотипы, упаковку и графику, которая выделяет бизнес и привлекает клиентов.
+      </p>
 
-        <div class="lg:col-span-4 flex items-center lg:justify-end">
-          <a
-            href={contacts.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-klein px-9 py-4 text-xs tracking-wider"
-          >
-            Обсудить задачу
-          </a>
-        </div>
+      <div>
+        <a
+          href={contacts.telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-klein px-9 py-4 text-xs tracking-wider"
+        >
+          Обсудить задачу
+        </a>
       </div>
     </div>
 
