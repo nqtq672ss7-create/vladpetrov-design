@@ -7,27 +7,158 @@ import { contacts } from '../data/contacts';
 
     <!-- Typographic Poster (Unbounded 900 Black) -->
     <div class="max-w-5xl">
-      <h1 class="font-display-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[1.24] sm:leading-[1.20] md:leading-[1.18] lg:leading-[1.16] text-[#141517] tracking-[0.01em] [word-spacing:0.24em] pt-4 pb-2 mb-8">
-        КРАСИВО,<br />
-        PSDАТО,<br />
-        ПРОДАЖНО&nbsp;—<br class="sm:hidden" /> <span class="text-klein">ТРИ&nbsp;ИЗ&nbsp;ТРЁХ</span>
+      <h1 class="font-display-black text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[1.24] sm:leading-[1.20] md:leading-[1.18] lg:leading-[1.16] text-[#141517] tracking-[0.01em] [word-spacing:0.24em] pt-4 pb-2 mb-8 select-none">
+        
+        <!-- Word 1: КРАСИВО, (Slide-up mask) -->
+        <span class="block overflow-hidden py-0.5">
+          <span class="hero-word hero-word-1 inline-block">
+            КРАСИВО,
+          </span>
+        </span>
+
+        <!-- Word 2: PSDАТО, (Slide-up mask) -->
+        <span class="block overflow-hidden py-0.5">
+          <span class="hero-word hero-word-2 inline-block">
+            PSDАТО,
+          </span>
+        </span>
+
+        <!-- Word 3: ПРОДАЖНО — (Slide-up mask) -->
+        <span class="block overflow-hidden py-0.5">
+          <span class="hero-word hero-word-3 inline-block">
+            ПРОДАЖНО&nbsp;—
+          </span>
+        </span>
+
+        <!-- Climax: ТРИ ИЗ ТРЁХ (Kinetic Stamp Impact) -->
+        <span class="block py-0.5">
+          <span class="hero-punch text-klein inline-flex items-baseline transition-transform duration-200 hover:scale-[1.03] cursor-default">
+            <span class="punch-part punch-1 inline-block">ТРИ</span>
+            <span class="punch-part punch-2 inline-block mx-[0.24em]">ИЗ</span>
+            <span class="punch-part punch-3 inline-block">ТРЁХ</span>
+          </span>
+        </span>
+
       </h1>
 
-      <p class="font-body-light text-lg sm:text-2xl text-[#141517] leading-snug max-w-3xl mb-10">
-        Собираю сайты под ключ: Figma, код, лого, графика — всё работает на заявки.
-      </p>
+      <div class="hero-fade">
+        <p class="font-body-light text-lg sm:text-2xl text-[#141517] leading-snug max-w-3xl mb-10">
+          Собираю сайты под ключ: Figma, код, лого, графика — всё работает на заявки.
+        </p>
 
-      <div>
-        <a
-          href={contacts.telegram}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-klein px-9 py-4 text-xs tracking-wider"
-        >
-          Обсудить задачу
-        </a>
+        <div>
+          <a
+            href={contacts.telegram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-klein px-9 py-4 text-xs tracking-wider"
+          >
+            Обсудить задачу
+          </a>
+        </div>
       </div>
     </div>
 
   </div>
 </section>
+
+<style>
+  /* 1. Masked Slide-Up for the three primary words */
+  .hero-word {
+    opacity: 0;
+    transform: translateY(115%);
+    will-change: transform, opacity;
+    animation: heroWordSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .hero-word-1 {
+    animation-delay: 0.05s;
+  }
+
+  .hero-word-2 {
+    animation-delay: 0.18s;
+  }
+
+  .hero-word-3 {
+    animation-delay: 0.31s;
+  }
+
+  @keyframes heroWordSlide {
+    0% {
+      opacity: 0;
+      transform: translateY(115%);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 2. Kinetic Impact / Stamp Punch for "ТРИ ИЗ ТРЁХ" */
+  .punch-part {
+    opacity: 0;
+    transform: scale(1.35) translateY(-8px);
+    will-change: transform, opacity;
+    animation: punchImpact 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .punch-1 {
+    animation-delay: 0.46s;
+  }
+
+  .punch-2 {
+    animation-delay: 0.56s;
+  }
+
+  .punch-3 {
+    animation-delay: 0.66s;
+  }
+
+  @keyframes punchImpact {
+    0% {
+      opacity: 0;
+      transform: scale(1.35) translateY(-8px);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.96) translateY(1px);
+    }
+    85% {
+      transform: scale(1.02) translateY(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  /* 3. Smooth Fade-in for subtitle copy and CTA */
+  .hero-fade {
+    opacity: 0;
+    transform: translateY(12px);
+    will-change: transform, opacity;
+    animation: heroFadeSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+  }
+
+  @keyframes heroFadeSlide {
+    0% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 4. Accessibility: Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-word,
+    .punch-part,
+    .hero-fade {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
