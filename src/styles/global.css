@@ -49,11 +49,9 @@ body {
   overflow-x: hidden;
 }
 
-/* Expressive Bold Typography (Unbounded) */
+/* Expressive Typography (Unbounded) */
 .font-display {
   font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.04em;
 }
 
 .font-display-black {
