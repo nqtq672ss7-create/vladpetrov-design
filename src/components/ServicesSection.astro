@@ -1,0 +1,365 @@
+---
+import { servicesV2 } from '../data/servicesV2';
+import { contacts } from '../data/contacts';
+
+const servicesJson = JSON.stringify(servicesV2);
+const telegramBase = contacts.telegram;
+---
+
+<section id="services" class="py-16 md:py-24 bg-[#F4F1EA] border-b swiss-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Top Signature Banner: Interactive "Три из трёх" Mechanical Switches -->
+    <div class="border-2 border-[#0A0A0C] bg-[#0A0A0C] text-[#F4F1EA] p-6 sm:p-8 lg:p-10 mb-12 shadow-[8px_8px_0px_#0029FF]">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+        <div class="max-w-md">
+          <h2 class="font-display-black text-3xl sm:text-4xl lg:text-5xl leading-[1.02] mb-2.5">
+            ТРИ ИЗ ТРЁХ
+          </h2>
+          <p data-srv-quip class="font-medium text-sm sm:text-base text-white/80 leading-relaxed min-h-[2.75rem]">
+            Обычно просят выбрать два из трёх. Здесь работают все три сразу. Попробуй выключить любой тумблер.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          {['КРАСИВО', 'БЫСТРО', 'ПРОДАЖНО'].map((label, idx) => (
+            <button
+              type="button"
+              data-srv-switch={idx}
+              aria-pressed="true"
+              class="flex items-center gap-3 px-4 py-3 border-2 border-white/25 hover:border-white transition-colors bg-white/5 active:scale-[0.98]"
+            >
+              <span class="font-display font-bold text-xs sm:text-sm tracking-wider">{label}</span>
+              <span data-srv-track class="relative w-12 h-6 bg-klein border border-white/40 transition-colors flex items-center px-0.5">
+                <span data-srv-knob class="w-4 h-4 bg-white transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] translate-x-6"></span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Split: Spec Constructor (Left) + Live Thermal Receipt (Right) -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <h3 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] leading-tight">
+        СОБЕРИ СВОЮ ЗАДАЧУ
+      </h3>
+      <p class="font-medium text-sm text-[#141517]/75 max-w-md">
+        Отметь нужные направления: увидишь состав работ и ориентир по срокам, а чек сам соберёт сообщение в Telegram.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- Left: Expandable Spec Cards + Selection -->
+      <div class="lg:col-span-7 space-y-3.5">
+        {servicesV2.map((srv, idx) => (
+          <div
+            data-srv-card={srv.id}
+            class:list={[
+              'border-2 border-[#0A0A0C] transition-all duration-200',
+              idx === 0
+                ? 'bg-[#FFFDF9] shadow-[6px_6px_0px_#0029FF]'
+                : 'bg-[#F4F1EA] shadow-[4px_4px_0px_#0A0A0C] hover:border-klein',
+            ]}
+          >
+            <button
+              type="button"
+              data-srv-toggle={srv.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 group"
+            >
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
+                  <span class="font-display font-bold text-base sm:text-xl uppercase tracking-tight text-[#0A0A0C] group-hover:text-klein transition-colors">
+                    {srv.title}
+                  </span>
+                  <span class="font-code text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#0A0A0C] text-[#F4F1EA]">
+                    {srv.accentTag}
+                  </span>
+                  <span class="font-code text-[11px] uppercase text-klein font-semibold">
+                    {srv.timeline}
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#141517]/75 leading-relaxed">
+                  {srv.tagline}
+                </p>
+              </div>
+
+              <!-- Tactile Check Box -->
+              <span
+                data-srv-box
+                class:list={[
+                  'shrink-0 w-7 h-7 border-2 flex items-center justify-center font-code text-sm font-bold transition-colors mt-0.5',
+                  idx === 0
+                    ? 'bg-klein border-klein text-white'
+                    : 'border-[#0A0A0C] bg-white text-transparent',
+                ]}
+              >
+                ✓
+              </span>
+            </button>
+
+            <!-- Spec Deliverables (Visible when selected) -->
+            <div
+              data-srv-spec
+              class:list={[
+                'px-5 sm:px-6 pb-5 pt-1 border-t border-[#0A0A0C]/15',
+                idx === 0 ? 'block' : 'hidden',
+              ]}
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3">
+                {srv.deliverables.map((item) => (
+                  <div class="flex items-start gap-2 text-xs sm:text-sm font-medium text-[#0A0A0C]">
+                    <span class="text-klein font-bold shrink-0">→</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+
+        <!-- Fast Priority Option -->
+        <button
+          type="button"
+          data-srv-urgent
+          aria-pressed="false"
+          class="w-full text-left border-2 border-dashed border-[#0A0A0C]/50 p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-klein transition-colors bg-white/40"
+        >
+          <div class="flex items-center gap-3">
+            <span class="font-code text-xs uppercase px-2 py-0.5 bg-klein text-white font-bold">FAST</span>
+            <span class="font-display font-bold text-xs sm:text-sm uppercase text-[#0A0A0C]">
+              Нужно срочно (в приоритете)
+            </span>
+          </div>
+          <span data-srv-urgent-box class="w-6 h-6 border-2 border-[#0A0A0C] bg-white flex items-center justify-center font-code text-xs font-bold text-transparent">
+            ✓
+          </span>
+        </button>
+      </div>
+
+      <!-- Right: Live Thermal Receipt -->
+      <div class="lg:col-span-5 lg:sticky lg:top-24">
+        <!-- Printer Slot -->
+        <div class="h-4 bg-[#0A0A0C] mx-2 rounded-t-sm relative z-20 flex items-center justify-center">
+          <div class="w-4/5 h-1 bg-white/20"></div>
+        </div>
+
+        <!-- Paper Receipt -->
+        <div
+          data-srv-receipt
+          class="relative z-10 -mt-1 mx-4 bg-[#FFFDF9] border-x-2 border-t-2 border-[#0A0A0C] shadow-[8px_10px_0px_#0A0A0C] p-6 sm:p-7 font-code text-[#0A0A0C]"
+        >
+          <div class="text-center pb-4 mb-4 border-b-2 border-dashed border-[#0A0A0C]/30">
+            <div class="font-display font-bold text-lg tracking-tight uppercase">PETROV DESIGN</div>
+            <div class="text-[11px] text-[#6B6B66] mt-0.5">САМОЗАНЯТЫЙ · НПД · ОФИЦИАЛЬНЫЙ ЧЕК</div>
+          </div>
+
+          <!-- Selected Items -->
+          <div data-srv-items class="space-y-2.5 min-h-[72px] pb-4 mb-4 border-b-2 border-dashed border-[#0A0A0C]/30 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold uppercase">Сайт под ключ</span>
+              <span class="text-[#6B6B66]">от 7 дней</span>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="space-y-2 text-xs pb-5 mb-5 border-b-2 border-dashed border-[#0A0A0C]/30">
+            <div class="flex items-center justify-between">
+              <span class="text-[#6B6B66] uppercase">Ориентир срока:</span>
+              <span data-srv-days class="font-bold text-sm text-klein">7-12 дней</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[#6B6B66] uppercase">Стоимость:</span>
+              <span class="font-bold uppercase text-[#0A0A0C]">Индивидуально</span>
+            </div>
+            <div class="text-[11px] text-[#6B6B66] pt-1 leading-relaxed">
+              Точную смету посчитаю в Telegram за 15 минут после 2 вопросов о проекте.
+            </div>
+          </div>
+
+          <!-- Send Receipt CTA -->
+          <a
+            data-srv-send
+            href={`${telegramBase}?text=${encodeURIComponent('Привет, Влад! Собрал запрос на сайте: Сайт под ключ. Обсудим задачу и стоимость?')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-magnetic
+            data-magnetic-strength="6"
+            class="btn-klein w-full py-3.5 text-xs tracking-wider text-center"
+          >
+            Отправить чек в Telegram ↗
+          </a>
+
+          <!-- Barcode -->
+          <div class="mt-5 pt-3 flex flex-col items-center opacity-75">
+            <div class="flex items-stretch gap-[2px] h-7 w-full justify-center">
+              {[3,1,2,4,1,2,1,3,2,1,4,2,1,3,1,2,3,1,2,4,1,2,3,1,2,1,3,2].map((w) => (
+                <span class="bg-[#0A0A0C]" style={`width: ${w}px;`}></span>
+              ))}
+            </div>
+            <span class="text-[10px] tracking-[0.25em] mt-1.5 text-[#6B6B66]">ТРИ ИЗ ТРЁХ</span>
+          </div>
+        </div>
+
+        <!-- Zigzag bottom edge -->
+        <div
+          class="mx-4 h-3 bg-repeat-x"
+          style="background-image: linear-gradient(135deg, #FFFDF9 50%, transparent 50%), linear-gradient(225deg, #FFFDF9 50%, transparent 50%); background-size: 14px 14px;"
+        ></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ servicesJson, telegramBase }}>
+  function initServicesBlock() {
+    const root = document.getElementById('services');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    // 1. "Три из трёх" playful switches
+    const switches = root.querySelectorAll('[data-srv-switch]');
+    const quip = root.querySelector('[data-srv-quip]');
+    const quips = [
+      'Некрасиво делать не умею. Включаю обратно.',
+      'Тянуть месяцами не в моих правилах. Возвращаю скорость.',
+      'Картинка ради картинки без заявок не нужна. Включаю обратно.',
+    ];
+
+    switches.forEach((sw, i) => {
+      sw.addEventListener('click', () => {
+        const track = sw.querySelector('[data-srv-track]');
+        const knob = sw.querySelector('[data-srv-knob]');
+        if (!track || !knob) return;
+        track.classList.remove('bg-klein');
+        track.classList.add('bg-white/20');
+        knob.classList.remove('translate-x-6');
+        knob.classList.add('translate-x-0');
+        if (quip) quip.textContent = quips[i] || 'Работают все три сразу.';
+
+        setTimeout(() => {
+          track.classList.add('bg-klein');
+          track.classList.remove('bg-white/20');
+          knob.classList.add('translate-x-6');
+          knob.classList.remove('translate-x-0');
+        }, 550);
+      });
+    });
+
+    // 2. Spec Cards + Live Receipt
+    const data = JSON.parse(servicesJson);
+    const selected = new Set(['web']);
+    let urgent = false;
+
+    const cards = root.querySelectorAll('[data-srv-card]');
+    const urgentBtn = root.querySelector('[data-srv-urgent]');
+    const urgentBox = root.querySelector('[data-srv-urgent-box]');
+    const itemsEl = root.querySelector('[data-srv-items]');
+    const daysEl = root.querySelector('[data-srv-days]');
+    const sendEl = root.querySelector('[data-srv-send]');
+    const receiptEl = root.querySelector('[data-srv-receipt]');
+
+    function updateReceipt() {
+      if (!itemsEl || !daysEl || !sendEl) return;
+      const list = data.filter((s) => selected.has(s.id));
+
+      if (list.length === 0) {
+        itemsEl.innerHTML = '<div class="text-[#6B6B66] italic">Выбери хотя бы одно направление слева...</div>';
+        daysEl.textContent = 'по задаче';
+      } else {
+        let minD = 0;
+        let maxD = 0;
+        itemsEl.innerHTML =
+          list
+            .map((s) => {
+              minD += s.minDays;
+              maxD += s.maxDays;
+              return `<div class="flex items-center justify-between gap-2">
+                <span class="font-bold uppercase">${s.shortTitle}</span>
+                <span class="text-[#6B6B66]">${s.timeline}</span>
+              </div>`;
+            })
+            .join('') +
+          (urgent
+            ? '<div class="flex items-center justify-between gap-2 text-klein"><span class="font-bold uppercase">+ Срочный приоритет</span><span>Ускорение</span></div>'
+            : '');
+
+        if (list.length > 1) {
+          minD = Math.max(3, Math.round(minD * 0.75));
+          maxD = Math.max(minD + 2, Math.round(maxD * 0.8));
+        }
+        if (urgent) {
+          minD = Math.max(2, Math.round(minD * 0.7));
+          maxD = Math.max(minD + 1, Math.round(maxD * 0.7));
+        }
+        daysEl.textContent = `${minD}-${maxD} дней`;
+      }
+
+      const names = list.map((s) => s.shortTitle).join(' + ') || 'Обсудить проект';
+      const msg = `Привет, Влад! Собрал запрос на сайте: ${names}${urgent ? ' (срочно)' : ''}. Обсудим задачу и стоимость?`;
+      sendEl.href = `${telegramBase}?text=${encodeURIComponent(msg)}`;
+
+      if (receiptEl && receiptEl.animate) {
+        receiptEl.animate(
+          [{ transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }],
+          { duration: 220, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+        );
+      }
+    }
+
+    cards.forEach((card) => {
+      const id = card.getAttribute('data-srv-card');
+      const btn = card.querySelector('[data-srv-toggle]');
+      const box = card.querySelector('[data-srv-box]');
+      const spec = card.querySelector('[data-srv-spec]');
+      if (!id || !btn) return;
+
+      btn.addEventListener('click', () => {
+        const active = !selected.has(id);
+        if (active) selected.add(id);
+        else selected.delete(id);
+
+        btn.setAttribute('aria-pressed', String(active));
+        card.classList.toggle('bg-[#FFFDF9]', active);
+        card.classList.toggle('shadow-[6px_6px_0px_#0029FF]', active);
+        card.classList.toggle('bg-[#F4F1EA]', !active);
+        card.classList.toggle('shadow-[4px_4px_0px_#0A0A0C]', !active);
+
+        if (box) {
+          box.classList.toggle('bg-klein', active);
+          box.classList.toggle('border-klein', active);
+          box.classList.toggle('text-white', active);
+          box.classList.toggle('border-[#0A0A0C]', !active);
+          box.classList.toggle('bg-white', !active);
+          box.classList.toggle('text-transparent', !active);
+        }
+        if (spec) {
+          spec.classList.toggle('hidden', !active);
+          spec.classList.toggle('block', active);
+        }
+        updateReceipt();
+      });
+    });
+
+    urgentBtn?.addEventListener('click', () => {
+      urgent = !urgent;
+      urgentBtn.setAttribute('aria-pressed', String(urgent));
+      urgentBtn.classList.toggle('border-klein', urgent);
+      urgentBtn.classList.toggle('bg-klein/10', urgent);
+      if (urgentBox) {
+        urgentBox.classList.toggle('bg-klein', urgent);
+        urgentBox.classList.toggle('border-klein', urgent);
+        urgentBox.classList.toggle('text-white', urgent);
+        urgentBox.classList.toggle('bg-white', !urgent);
+        urgentBox.classList.toggle('text-transparent', !urgent);
+      }
+      updateReceipt();
+    });
+  }
+
+  initServicesBlock();
+  document.addEventListener('astro:page-load', initServicesBlock);
+</script>
