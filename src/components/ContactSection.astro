@@ -1,0 +1,160 @@
+---
+import { contacts } from '../data/contacts';
+
+const tgUrl = contacts.telegram;
+const tgHandle = contacts.telegramUsername;
+---
+
+<section
+  id="contact"
+  data-contact-stage
+  class="relative scroll-mt-[5.5rem] py-20 md:py-28 bg-klein text-white overflow-hidden select-none cursor-crosshair"
+>
+  <div class="vp-container relative z-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <!-- Left: Giant Klein Blue Monolith Poster + Copy Handle -->
+      <div class="lg:col-span-6">
+        <div class="font-code text-xs uppercase tracking-widest text-white/75 mb-4">
+          Кликни по синему фону, чтобы поставить штамп
+        </div>
+        <h2 class="font-display-black text-4xl sm:text-5xl lg:text-6xl leading-[0.98] mb-5">
+          ЕСТЬ ЗАДАЧА?<br />ПИШИ В TELEGRAM
+        </h2>
+        <p class="font-medium text-base sm:text-lg text-white/85 max-w-lg leading-relaxed mb-8">
+          Отвечаю лично, без менеджеров и брифов на 40 вопросов. Напиши суть в двух словах справа или скопируй ник и напиши напрямую.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <button
+            type="button"
+            data-contact-copy
+            class="inline-flex items-center gap-2 border-2 border-white/70 hover:border-white hover:bg-white hover:text-[#0A0A0C] px-5 py-3.5 font-code text-xs uppercase tracking-wider text-white transition-colors"
+          >
+            <span data-contact-copy-label>Скопировать {tgHandle}</span>
+          </button>
+
+          <a
+            href={tgUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider text-white/85 hover:text-white underline underline-offset-4 px-2 py-2"
+          >
+            <span>Открыть чат напрямую ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Quick Message Launcher straight into Telegram -->
+      <div class="lg:col-span-6">
+        <form
+          data-contact-form
+          class="border-2 border-[#0A0A0C] bg-[#0A0A0C] p-6 sm:p-8 shadow-[10px_10px_0px_#F4F1EA] space-y-5 cursor-default select-text"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <label for="contact-msg" class="font-code text-xs uppercase tracking-wider text-white/75">
+              Напиши в двух словах для {tgHandle}
+            </label>
+            <span class="font-code text-[10px] uppercase text-white/45 hidden sm:inline">
+              Enter -> Telegram
+            </span>
+          </div>
+
+          <textarea
+            id="contact-msg"
+            data-contact-input
+            rows="3"
+            placeholder="Например: нужен сайт под ключ для студии детейлинга и логотип..."
+            class="w-full bg-[#141517] border-2 border-white/25 focus:border-klein focus:outline-none p-4 text-sm sm:text-base text-white placeholder:text-white/35 resize-none"
+          ></textarea>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+            <span class="font-code text-[11px] text-white/55">
+              Откроется Telegram с этим текстом
+            </span>
+            <button
+              type="submit"
+              data-magnetic
+              data-magnetic-strength="6"
+              class="btn-klein px-7 py-4 text-xs tracking-wider shrink-0"
+            >
+              Отправить в Telegram ↗
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ tgUrl, tgHandle }}>
+  function initContactSection() {
+    const stage = document.querySelector('[data-contact-stage]');
+    if (!stage || stage.dataset.bound === 'true') return;
+    stage.dataset.bound = 'true';
+
+    // 1. Copy @vladpetroov
+    const copyBtn = stage.querySelector('[data-contact-copy]');
+    const copyLbl = stage.querySelector('[data-contact-copy-label]');
+    copyBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navigator.clipboard?.writeText(tgHandle).catch(() => {});
+      if (!copyLbl) return;
+      const orig = copyLbl.textContent;
+      copyLbl.textContent = 'СКОПИРОВАНО ✓';
+      setTimeout(() => { copyLbl.textContent = orig; }, 1600);
+    });
+
+    // 2. Quick message launcher
+    const form = stage.querySelector('[data-contact-form]');
+    const input = stage.querySelector('[data-contact-input]');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = (input?.value || '').trim();
+      const text = val || 'Привет, Влад! Есть задача, давай обсудим.';
+      window.open(`${tgUrl}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        form?.requestSubmit();
+      }
+    });
+
+    // 3. Click anywhere on blue background to stamp
+    const words = ['В РАБОТУ', 'ТРИ ИЗ ТРЁХ', 'PSDATO', 'СДЕЛАЕМ', 'КРАСИВО'];
+    let stampIdx = 0;
+    stage.addEventListener('click', (e) => {
+      if (e.target.closest('a, button, form, textarea, label')) return;
+      const rect = stage.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rot = (Math.random() - 0.5) * 24;
+      const stamp = document.createElement('div');
+      stamp.className = 'vp-contact-stamp absolute pointer-events-none z-10 border-2 border-white bg-[#0A0A0C] text-white font-display-black text-xs sm:text-sm uppercase px-3 py-1.5 shadow-[4px_4px_0px_#F4F1EA]';
+      stamp.style.left = `${x}px`;
+      stamp.style.top = `${y}px`;
+      stamp.style.transform = `translate(-50%, -50%) rotate(${rot}deg)`;
+      stamp.textContent = words[stampIdx++ % words.length];
+      stage.appendChild(stamp);
+
+      if (stamp.animate) {
+        stamp.animate(
+          [
+            { transform: `translate(-50%, -50%) rotate(${rot}deg) scale(1.6)`, opacity: 0 },
+            { transform: `translate(-50%, -50%) rotate(${rot}deg) scale(1)`, opacity: 1 },
+          ],
+          { duration: 220, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+        );
+      }
+
+      const all = stage.querySelectorAll('.vp-contact-stamp');
+      if (all.length > 14) all[0].remove();
+    });
+  }
+
+  initContactSection();
+  document.addEventListener('astro:page-load', initContactSection);
+</script>
