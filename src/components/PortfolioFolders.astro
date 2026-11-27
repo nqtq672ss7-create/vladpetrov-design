@@ -1,0 +1,102 @@
+---
+import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers';
+---
+
+<section id="works" class="py-20 md:py-28 bg-[#F4F1EA] border-b swiss-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
+      <div>
+        <div class="font-code text-xs uppercase tracking-[0.14em] text-klein font-medium mb-3">
+          [ 01 / ПОРТФОЛИО ]
+        </div>
+        <h2 class="font-display-black text-3xl sm:text-5xl lg:text-6xl text-[#0A0A0C] leading-[1.02]">
+          ОТКРОЙ ПАПКУ
+        </h2>
+      </div>
+      <p class="font-medium text-sm sm:text-base text-[#141517]/80 max-w-sm leading-relaxed">
+        Выбери направление: при наведении папка раскроется веером, а по клику откроется страница с работами.
+      </p>
+    </div>
+
+    <!-- 5 Interactive Fan Folders -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-7 lg:gap-6 pt-8">
+      {portfolioFolders.map((folder) => {
+        const items = getProjectsByFolder(folder.slug);
+        const previews = items.slice(0, 3);
+        const hasRealPreviews = previews.length > 0;
+
+        return (
+          <a
+            href={`/portfolio/${folder.slug}`}
+            class="group relative block text-left pt-12 focus:outline-none focus-visible:ring-2 focus-visible:ring-klein transition-transform duration-200 hover:-translate-y-1.5"
+          >
+            <!-- Fan cards peeking out on hover -->
+            <div class="relative h-28 mx-3 pointer-events-none">
+              {hasRealPreviews ? (
+                previews.map((item, pIdx) => (
+                  <img
+                    src={item.image}
+                    alt={item.title || folder.title}
+                    loading="lazy"
+                    class:list={[
+                      'absolute inset-x-0 bottom-0 h-28 w-full object-cover border-2 border-[#0A0A0C] bg-white transition-all duration-300 ease-out origin-bottom',
+                      pIdx === 0 && 'rotate-[-5deg] translate-y-2 group-hover:rotate-[-15deg] group-hover:-translate-x-4 group-hover:-translate-y-5 z-10',
+                      pIdx === 1 && 'translate-y-1 group-hover:-translate-y-7 z-20',
+                      pIdx === 2 && 'rotate-[5deg] translate-y-2 group-hover:rotate-[15deg] group-hover:translate-x-4 group-hover:-translate-y-5 z-10',
+                    ]}
+                  />
+                ))
+              ) : (
+                folder.sheets.map((label, sIdx) => (
+                  <div
+                    class:list={[
+                      'absolute inset-x-0 bottom-0 h-28 w-full border-2 border-[#0A0A0C] px-3 pt-2.5 pb-8 flex flex-col justify-between transition-all duration-300 ease-out origin-bottom',
+                      sIdx === 0 && 'bg-[#F4F1EA] text-[#0A0A0C] rotate-[-5deg] translate-y-3 group-hover:rotate-[-15deg] group-hover:-translate-x-4 group-hover:-translate-y-5 z-10',
+                      sIdx === 1 && 'bg-[#0A0A0C] text-[#F4F1EA] translate-y-1.5 group-hover:-translate-y-7 z-20',
+                      sIdx === 2 && 'bg-klein text-white rotate-[5deg] translate-y-3 group-hover:rotate-[15deg] group-hover:translate-x-4 group-hover:-translate-y-5 z-10',
+                    ]}
+                  >
+                    <div class="flex items-center justify-between font-code text-[9px] opacity-75">
+                      <span>{folder.num}.{sIdx + 1}</span>
+                      <span>↗</span>
+                    </div>
+                    <div class="font-display font-bold text-xs tracking-tight uppercase">
+                      {label}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <!-- Folder front body -->
+            <div class="relative z-30 min-h-[148px] flex flex-col justify-between border-2 border-[#0A0A0C] bg-[#F4F1EA] group-hover:bg-klein group-hover:text-white p-5 shadow-[6px_6px_0px_#0A0A0C] group-hover:shadow-[8px_8px_0px_#0A0A0C] transition-colors duration-200">
+              <!-- Top folder tab -->
+              <div class="absolute -top-3.5 left-[-2px] h-3.5 w-16 border-t-2 border-l-2 border-r-2 border-[#0A0A0C] bg-[#F4F1EA] group-hover:bg-klein transition-colors duration-200"></div>
+
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-code text-xs font-bold text-klein group-hover:text-white transition-colors">
+                  {folder.num}
+                </span>
+                <span class="font-code text-[11px] px-2 py-0.5 bg-[#0A0A0C] text-[#F4F1EA] group-hover:bg-white group-hover:text-[#0A0A0C] transition-colors">
+                  {items.length > 0 ? `${items.length} шт.` : 'Открыть ↗'}
+                </span>
+              </div>
+
+              <div>
+                <div class="font-display font-bold text-sm sm:text-base uppercase tracking-tight text-[#0A0A0C] group-hover:text-white transition-colors mb-1">
+                  {folder.title}
+                </div>
+                <div class="font-sans text-xs text-[#6B6B66] group-hover:text-white/80 transition-colors">
+                  {folder.subtitle}
+                </div>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+
+  </div>
+</section>

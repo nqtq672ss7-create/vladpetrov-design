@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { contacts } from '../../data/contacts';
+import { portfolioFolders, getProjectsByFolder, type FolderConfig } from '../../data/portfolioHelpers';
+
+export function getStaticPaths() {
+  return portfolioFolders.map((folder) => ({
+    params: { category: folder.slug },
+    props: { folder },
+  }));
+}
+
+interface Props {
+  folder: FolderConfig;
+}
+
+const { folder } = Astro.props;
+const projects = getProjectsByFolder(folder.slug);
+---
+
+<BaseLayout
+  title={`${folder.title} · Портфолио Владислава Петрова`}
+  description={folder.description}
+>
+  <Header />
+
+  <main class="w-full flex-1 bg-[#F4F1EA]">
+    <section class="py-12 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Top Back & Sibling Folder Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b-2 border-[#0A0A0C]">
+          <a
+            href="/#works"
+            class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider px-4 py-2 border-2 border-[#0A0A0C] bg-[#F4F1EA] hover:bg-[#0A0A0C] hover:text-[#F4F1EA] transition-colors"
+          >
+            <span>←</span>
+            <span>Все папки</span>
+          </a>
+
+          <div class="flex flex-wrap items-center gap-2">
+            {portfolioFolders.map((f) => {
+              const isCurrent = f.slug === folder.slug;
+              return (
+                <a
+                  href={`/portfolio/${f.slug}`}
+                  class:list={[
+                    'font-code text-xs uppercase tracking-wider px-3 py-1.5 border transition-colors',
+                    isCurrent
+                      ? 'bg-klein text-white border-klein'
+                      : 'border-[#0A0A0C]/25 text-[#0A0A0C] hover:border-klein hover:text-klein',
+                  ]}
+                >
+                  {f.num} {f.shortTitle}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Category Hero Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <div class="font-code text-xs uppercase tracking-[0.14em] text-klein font-medium mb-3">
+              [ ПАПКА {folder.num} / {folder.subtitle.toUpperCase()} ]
+            </div>
+            <h1 class="font-display-black text-4xl sm:text-5xl lg:text-6xl text-[#0A0A0C] leading-[1.02]">
+              {folder.title}
+            </h1>
+          </div>
+          <p class="font-medium text-sm sm:text-base text-[#141517]/80 max-w-md leading-relaxed">
+            {folder.description}
+          </p>
+        </div>
+
+        <!-- Projects Grid OR Empty State Ready for New Works -->
+        {projects.length > 0 ? (
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((project, idx) => (
+              <article class="border-2 border-[#0A0A0C] bg-[#F4F1EA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group">
+                <div class="relative aspect-[4/3] bg-black/5 overflow-hidden border-b-2 border-[#0A0A0C]">
+                  <img
+                    src={project.image}
+                    alt={project.alt || project.title || folder.title}
+                    loading="lazy"
+                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div class="p-5 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="font-code text-[11px] text-klein font-bold mb-1">
+                      {String(idx + 1).padStart(2, '0')}
+                    </div>
+                    <h2 class="font-display font-bold text-base uppercase text-[#0A0A0C]">
+                      {project.title || `${folder.shortTitle} #${idx + 1}`}
+                    </h2>
+                    {project.subtitle && (
+                      <div class="font-code text-xs text-[#6B6B66] mt-0.5">{project.subtitle}</div>
+                    )}
+                  </div>
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-klein px-4 py-2.5 text-xs shrink-0"
+                    >
+                      Открыть ↗
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="border-2 border-dashed border-[#0A0A0C]/40 bg-white/40 p-10 sm:p-16 text-center">
+            <div class="inline-block font-code text-xs uppercase tracking-widest px-3 py-1 bg-[#0A0A0C] text-[#F4F1EA] mb-5">
+              ПАПКА {folder.num} · ПУСТО
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase text-[#0A0A0C] mb-3">
+              Свежие кейсы скоро здесь появятся
+            </h2>
+            <p class="font-medium text-sm sm:text-base text-[#141517]/75 max-w-lg mx-auto mb-8 leading-relaxed">
+              Мы обновляем архив раздела «{folder.title}». Если нужен пример похожей задачи прямо сейчас, напиши в Telegram: скину актуальные работы лично.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href={contacts.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-klein px-7 py-3.5 text-xs tracking-wider"
+              >
+                Запросить примеры в Telegram ↗
+              </a>
+              <a
+                href="/#works"
+                class="btn-outline px-6 py-3.5 text-xs tracking-wider border-[#0A0A0C]"
+              >
+                ← Вернуться к папкам
+              </a>
+            </div>
+          </div>
+        )}
+
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
