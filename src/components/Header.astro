@@ -1,10 +1,17 @@
 ---
 import { contacts } from '../data/contacts';
+import { portfolioFolders } from '../data/portfolioHelpers';
+
+const navLinks = [
+  { href: '/#works', label: 'Портфолио' },
+  { href: '/#services', label: 'Услуги' },
+  { href: '/#contact', label: 'Контакты' },
+];
 ---
 
-<header class="sticky top-0 z-50 w-full bg-[#F4F1EA]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-    
+<header class="sticky top-0 z-50 w-full bg-[#F4F1EA]/90 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+
     <!-- Brand / Logo -->
     <a
       href="/"
@@ -20,47 +27,155 @@ import { contacts } from '../data/contacts';
       />
     </a>
 
-    <!-- Clean Spacious Navigation (Портфолио, Услуги, Контакты) -->
-    <nav class="hidden md:flex items-center gap-7 lg:gap-10 font-display font-normal text-xs uppercase tracking-[0.04em] text-[#141517]">
-      <a
-        href="/#works"
-        class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-      >
-        <span>Портфолио</span>
-        <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
-      </a>
-
-      <a
-        href="/#services"
-        class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-      >
-        <span>Услуги</span>
-        <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
-      </a>
-
-      <a
-        href="/#contact"
-        class="group relative py-1 hover:text-klein transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
-      >
-        <span>Контакты</span>
-        <span class="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-klein scale-x-0 group-hover:scale-x-100 transition-transform duration-150 origin-left"></span>
-      </a>
+    <!-- Desktop: Floating Brutalist Black Dock with Gliding Klein Blue Pill -->
+    <nav
+      data-hdr-dock
+      class="hidden md:flex relative items-center bg-[#0A0A0C] border-2 border-[#0A0A0C] p-1 shadow-[5px_5px_0px_#0029FF] font-display font-normal text-[11px] uppercase tracking-[0.06em]"
+    >
+      <span
+        data-hdr-pill
+        class="absolute top-1 bottom-1 left-1 bg-klein pointer-events-none transition-all duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-0"
+      ></span>
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-hdr-link
+          class="relative z-10 px-5 py-2 text-[#F4F1EA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-klein"
+        >
+          {link.label}
+        </a>
+      ))}
     </nav>
 
-    <!-- Right: Crisp CTA -->
-    <div class="flex items-center shrink-0">
+    <!-- Right: Magnetic CTA + Mobile Drawer Trigger -->
+    <div class="flex items-center gap-2.5 shrink-0">
       <a
         href={contacts.telegram}
         target="_blank"
         rel="noopener noreferrer"
         data-magnetic
         data-magnetic-strength="7"
-        class="group btn-klein px-5 py-2.5 text-xs tracking-wider rounded-sm flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein active:scale-[0.97]"
+        class="group btn-klein px-4 sm:px-5 py-2.5 text-xs tracking-wider flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein active:scale-[0.97]"
       >
         <span>Написать</span>
         <span class="text-xs transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
       </a>
+
+      <!-- Mobile only: Fullscreen Menu Button -->
+      <button
+        type="button"
+        data-hdr-open
+        aria-label="Открыть меню"
+        class="md:hidden border-2 border-[#0A0A0C] bg-[#F4F1EA] hover:bg-[#0A0A0C] hover:text-[#F4F1EA] px-3 py-2 font-display font-bold text-[11px] uppercase tracking-wider transition-colors flex items-center gap-1.5"
+      >
+        <span>Меню</span>
+        <span class="font-code text-sm leading-none">=</span>
+      </button>
     </div>
 
   </div>
 </header>
+
+<!-- Mobile Fullscreen Brutalist Drawer -->
+<div
+  data-hdr-drawer
+  class="fixed inset-0 z-[90] bg-[#0A0A0C] text-[#F4F1EA] hidden flex-col justify-between p-6 sm:p-10"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Навигация"
+>
+  <div class="w-full flex items-center justify-between">
+    <a href="/" data-hdr-drawer-link>
+      <img src="/logo.png" alt="Владислав Петров" width="174" height="32" class="h-7 w-auto invert brightness-200" />
+    </a>
+    <button
+      type="button"
+      data-hdr-close
+      class="border-2 border-white/40 hover:border-klein hover:bg-klein px-3.5 py-2 font-code text-xs uppercase tracking-wider transition-colors"
+    >
+      Закрыть ✕
+    </button>
+  </div>
+
+  <div class="my-auto py-8 space-y-8">
+    <nav class="flex flex-col gap-3">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-hdr-drawer-link
+          class="font-display-black text-4xl sm:text-5xl uppercase hover:text-klein transition-colors leading-none"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="space-y-3 border-t border-white/20 pt-6">
+      <div class="font-code text-[11px] uppercase text-white/50">Папки портфолио</div>
+      <div class="flex flex-wrap gap-2">
+        {portfolioFolders.map((f) => (
+          <a
+            href={`/portfolio/${f.slug}`}
+            data-hdr-drawer-link
+            class="font-code text-xs uppercase px-3 py-1.5 border border-white/25 hover:border-klein hover:bg-klein transition-colors"
+          >
+            {f.title} ↗
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between font-code text-xs text-white/50 border-t border-white/15 pt-5">
+    <span>{contacts.legalStatus}</span>
+    <a href={contacts.telegram} target="_blank" rel="noopener noreferrer" class="text-white hover:text-klein">
+      Telegram ↗
+    </a>
+  </div>
+</div>
+
+<script is:inline>
+  function initHeaderNav() {
+    const dock = document.querySelector('[data-hdr-dock]');
+    const pill = document.querySelector('[data-hdr-pill]');
+    const links = document.querySelectorAll('[data-hdr-link]');
+    if (dock && pill && dock.dataset.bound !== 'true') {
+      dock.dataset.bound = 'true';
+      links.forEach((a) => {
+        a.addEventListener('mouseenter', () => {
+          pill.style.width = `${a.offsetWidth}px`;
+          pill.style.transform = `translate3d(${a.offsetLeft - 4}px, 0, 0)`;
+          pill.style.opacity = '1';
+        });
+      });
+      dock.addEventListener('mouseleave', () => {
+        pill.style.opacity = '0';
+      });
+    }
+
+    const drawer = document.querySelector('[data-hdr-drawer]');
+    const openBtn = document.querySelector('[data-hdr-open]');
+    const closeBtn = document.querySelector('[data-hdr-close]');
+    if (drawer && openBtn && openBtn.dataset.bound !== 'true') {
+      openBtn.dataset.bound = 'true';
+      const closeDrawer = () => {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      };
+      openBtn.addEventListener('click', () => {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      });
+      closeBtn?.addEventListener('click', closeDrawer);
+      drawer.querySelectorAll('[data-hdr-drawer-link]').forEach((l) => {
+        l.addEventListener('click', closeDrawer);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeDrawer();
+      });
+    }
+  }
+
+  initHeaderNav();
+  document.addEventListener('astro:page-load', initHeaderNav);
+</script>
