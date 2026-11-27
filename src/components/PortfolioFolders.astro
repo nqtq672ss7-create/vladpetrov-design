@@ -9,7 +9,7 @@ import Icon from './Icon.astro';
     <div class="vp-head-row">
       <h2 class="vp-h2">РАБОТЫ</h2>
       <p class="vp-lead">
-        Наведи на нужную папку или кликай сразу: откроется страница раздела.
+        Наведи на папку или кликай сразу: откроется страница раздела.
       </p>
     </div>
 
@@ -20,8 +20,8 @@ import Icon from './Icon.astro';
         const hasRealPreviews = previews.length > 0;
 
         return (
-          <a href={`/portfolio/${folder.slug}`} data-folder-card class="vp-folder-card group">
-            <div class="relative h-28 mx-3 pointer-events-none">
+          <a href={`/portfolio/${folder.slug}`} data-folder-card class="vp-folder-card">
+            <div class="vp-folder-fan">
               {hasRealPreviews ? (
                 previews.map((item, pIdx) => (
                   <img
@@ -29,7 +29,8 @@ import Icon from './Icon.astro';
                     src={item.image}
                     alt={item.title || folder.title}
                     loading="lazy"
-                    class:list={['vp-folder-sheet object-cover bg-white !p-0', pIdx === 1 ? 'z-20' : 'z-10']}
+                    class:list={['vp-folder-sheet', pIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper']}
+                    style="padding: 0; object-fit: cover;"
                   />
                 ))
               ) : (
@@ -38,15 +39,15 @@ import Icon from './Icon.astro';
                     data-folder-sheet
                     class:list={[
                       'vp-folder-sheet',
-                      sIdx === 0 && 'bg-[#F4F1EA] text-[#0A0A0C] z-10',
-                      sIdx === 1 && 'bg-[#0A0A0C] text-[#F4F1EA] z-20',
-                      sIdx === 2 && 'bg-klein text-white z-10',
+                      sIdx === 0 && 'vp-folder-sheet--paper',
+                      sIdx === 1 && 'vp-folder-sheet--dark',
+                      sIdx === 2 && 'vp-folder-sheet--blue',
                     ]}
                   >
-                    <div class="flex justify-end opacity-75">
+                    <div class="vp-folder-sheet-head">
                       <Icon name="arrow-up-right" class="w-2.5 h-2.5" />
                     </div>
-                    <div class="font-display font-bold text-xs uppercase">{label}</div>
+                    <div class="vp-folder-sheet-lbl">{label}</div>
                   </div>
                 ))
               )}
@@ -55,20 +56,18 @@ import Icon from './Icon.astro';
             <div data-folder-body class="vp-folder-body">
               <div class="vp-folder-tab"></div>
 
-              <div class="flex justify-end mb-4">
-                <span class="font-code text-[11px] px-2 py-0.5 bg-[#0A0A0C] text-[#F4F1EA] group-hover:bg-white group-hover:text-[#0A0A0C] inline-flex items-center gap-1">
+              <div class="vp-folder-top">
+                <span class="vp-folder-badge">
                   <span>{items.length > 0 ? `${items.length} шт.` : 'Открыть'}</span>
                   {items.length === 0 && <Icon name="arrow-up-right" class="w-2.5 h-2.5" />}
                 </span>
               </div>
 
               <div>
-                <h3 transition:name={`folder-title-${folder.slug}`} class="font-display font-bold text-sm sm:text-base uppercase mb-1">
+                <h3 transition:name={`folder-title-${folder.slug}`} class="vp-folder-title">
                   {folder.title}
                 </h3>
-                <p class="text-xs text-[#6B6B66] group-hover:text-white/80">
-                  {folder.subtitle}
-                </p>
+                <p class="vp-folder-sub">{folder.subtitle}</p>
               </div>
             </div>
           </a>

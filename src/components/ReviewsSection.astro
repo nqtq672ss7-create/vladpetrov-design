@@ -10,7 +10,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
   <div class="vp-container">
 
     <div class="vp-head-row">
-      <h2 class="vp-h2 max-w-2xl">
+      <h2 class="vp-h2" style="max-width: 42rem;">
         ЧТО ПИШУТ ЛЮДИ, КОТОРЫЕ УЖЕ ЗАКАЗАЛИ
       </h2>
       <p class="vp-lead">
@@ -20,61 +20,43 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
 
     <div class="vp-split">
 
-      <div class="vp-col-5 vp-sticky-col vp-dispenser-box p-6 sm:p-8">
-        <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/15 font-code text-xs">
-          <span class="text-white/75 uppercase">АВИТО · РЕЙТИНГ 5.0 / 5</span>
-          <span data-rev-counter class="px-2.5 py-0.5 bg-klein text-white font-bold">
-            2 / {reviewsData.length}
-          </span>
+      <div class="vp-col-5 vp-sticky-col vp-dispenser-box vp-disp-pad">
+        <div class="vp-disp-top">
+          <span class="vp-disp-rating">АВИТО · РЕЙТИНГ 5.0 / 5</span>
+          <span data-rev-counter class="vp-disp-count">2 / {reviewsData.length}</span>
         </div>
 
-        <div class="border-2 border-white/25 bg-[#141517] p-5 mb-6 overflow-hidden">
-          <div class="font-code text-[10px] uppercase tracking-widest text-white/45 mb-2">
-            КЛИЕНТ НА ТАБЛО
-          </div>
-          <div data-rev-reel class="font-display-black text-xl sm:text-2xl uppercase text-white truncate">
-            {initialReviews[0]?.author}
-          </div>
-          <div data-rev-reel-cat class="font-code text-[11px] text-[#7D9BFF] mt-1 truncate">
-            {initialReviews[0]?.category}
-          </div>
+        <div class="vp-disp-screen">
+          <div class="vp-disp-label">КЛИЕНТ НА ТАБЛО</div>
+          <div data-rev-reel class="vp-disp-name">{initialReviews[0]?.author}</div>
+          <div data-rev-reel-cat class="vp-disp-cat">{initialReviews[0]?.category}</div>
         </div>
 
         <button type="button" data-rev-pull class="btn-klein vp-lever-btn">
           <span data-rev-btn-label>ДЁРНУТЬ РЫЧАГ</span>
-          <span data-rev-lever class="inline-flex">
-            <Icon name="arrow-down" class="w-4 h-4" />
-          </span>
+          <span data-rev-lever><Icon name="arrow-down" class="w-4 h-4" /></span>
         </button>
 
-        <div data-rev-status class="mt-4 font-code text-[11px] text-white/60 min-h-[1.25rem]">
+        <div data-rev-status class="vp-disp-status">
           Жми, чтобы выбить случайный отзыв в ленту
         </div>
       </div>
 
-      <div class="vp-col-7 space-y-5" data-rev-feed>
+      <div class="vp-col-7 vp-rev-feed" data-rev-feed>
         {initialReviews.map((r, idx) => (
           <article class:list={['vp-review-card', idx === 1 && 'vp-review-card--alt']}>
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#0A0A0C]/15">
+            <div class="vp-rev-head">
               <div>
-                <h4 class="font-display font-bold text-base sm:text-lg uppercase text-[#0A0A0C]">
-                  {r.author}
-                </h4>
-                <div class="font-code text-[11px] text-[#6B6B66]">
-                  {r.date} · {r.source}
-                </div>
+                <h4 class="vp-rev-author">{r.author}</h4>
+                <div class="vp-rev-meta">{r.date} · {r.source}</div>
               </div>
-              <span class="font-code text-[11px] uppercase px-2.5 py-1 bg-[#0A0A0C] text-[#F4F1EA] font-bold">
-                {r.deal} · 5.0
-              </span>
+              <span class="vp-rev-badge">{r.deal} · 5.0</span>
             </div>
 
-            <p class="font-medium text-sm sm:text-base text-[#0A0A0C] leading-relaxed mb-4">
-              {r.text}
-            </p>
+            <p class="vp-rev-text">{r.text}</p>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#0A0A0C]/10">
-              <div class="flex items-center gap-1.5">
+            <div class="vp-rev-foot">
+              <div class="vp-rev-actions">
                 <button type="button" data-rev-react class="vp-react-btn">
                   +1 · <span data-rev-rcount>{idx === 0 ? 11 : 7}</span>
                 </button>
@@ -82,9 +64,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
                   ТОП · <span data-rev-rcount>{idx === 0 ? 6 : 4}</span>
                 </button>
               </div>
-              <span class="font-code text-[10px] uppercase text-[#6B6B66]">
-                {r.category}
-              </span>
+              <span class="vp-rev-cat">{r.category}</span>
             </div>
           </article>
         ))}
@@ -122,9 +102,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
           const num = btn.querySelector('[data-rev-rcount]');
           if (num) num.textContent = String(Number(num.textContent) + (active ? 1 : -1));
           if (btn.animate) {
-            btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], {
-              duration: 200,
-            });
+            btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 200 });
           }
         });
       });
@@ -138,10 +116,8 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
       if (!unseen.length) return;
 
       spinning = true;
-      leverEl?.classList.add('translate-y-1.5');
       const nextIdx = unseen[Math.floor(Math.random() * unseen.length)];
       const next = reviews[nextIdx];
-
       if (statusEl) statusEl.textContent = `${next.author} печатает отзыв...`;
 
       let ticks = 0;
@@ -160,60 +136,44 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
 
           const card = document.createElement('article');
           const isDark = shownIndices.size % 3 === 0;
-          card.className = `vp-review-card ${
-            isDark ? '!bg-[#0A0A0C] !text-[#F4F1EA] !shadow-[6px_6px_0_#0029FF]' : '!shadow-[6px_6px_0_#0029FF]'
-          }`;
+          card.className = 'vp-review-card';
+          if (isDark) {
+            card.style.background = '#0A0A0C';
+            card.style.color = '#F4F1EA';
+            card.style.boxShadow = '6px 6px 0 #0029FF';
+          } else {
+            card.style.boxShadow = '6px 6px 0 #0029FF';
+          }
           card.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b ${
-              isDark ? 'border-white/15' : 'border-[#0A0A0C]/15'
-            }">
+            <div class="vp-rev-head">
               <div>
-                <h4 class="font-display font-bold text-base sm:text-lg uppercase">${next.author}</h4>
-                <div class="font-code text-[11px] ${isDark ? 'text-white/55' : 'text-[#6B6B66]'}">
-                  ${next.date} · ${next.source}
-                </div>
+                <h4 class="vp-rev-author" style="${isDark ? 'color:#F4F1EA' : ''}">${next.author}</h4>
+                <div class="vp-rev-meta" style="${isDark ? 'color:rgba(255,255,255,0.55)' : ''}">${next.date} · ${next.source}</div>
               </div>
-              <span class="font-code text-[11px] uppercase px-2.5 py-1 bg-klein text-white font-bold">
-                ${next.deal} · 5.0
-              </span>
+              <span class="vp-rev-badge" style="background:#0029FF">${next.deal} · 5.0</span>
             </div>
-            <p class="font-medium text-sm sm:text-base leading-relaxed mb-4">${next.text}</p>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t ${
-              isDark ? 'border-white/15' : 'border-[#0A0A0C]/10'
-            }">
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-rev-react class="vp-react-btn">
-                  +1 · <span data-rev-rcount>${3 + (nextIdx % 7)}</span>
-                </button>
-                <button type="button" data-rev-react class="vp-react-btn">
-                  ТОП · <span data-rev-rcount>${2 + (nextIdx % 4)}</span>
-                </button>
+            <p class="vp-rev-text" style="${isDark ? 'color:#F4F1EA' : ''}">${next.text}</p>
+            <div class="vp-rev-foot">
+              <div class="vp-rev-actions">
+                <button type="button" data-rev-react class="vp-react-btn">+1 · <span data-rev-rcount>${3 + (nextIdx % 7)}</span></button>
+                <button type="button" data-rev-react class="vp-react-btn">ТОП · <span data-rev-rcount>${2 + (nextIdx % 4)}</span></button>
               </div>
-              <span class="font-code text-[10px] uppercase ${isDark ? 'text-white/55' : 'text-[#6B6B66]'}">
-                ${next.category}
-              </span>
+              <span class="vp-rev-cat" style="${isDark ? 'color:rgba(255,255,255,0.55)' : ''}">${next.category}</span>
             </div>
           `;
 
           feedEl?.prepend(card);
           bindReactions(card);
-
           if (card.animate) {
             card.animate(
-              [
-                { transform: 'translateY(-18px) scale(0.97)', opacity: 0 },
-                { transform: 'translateY(3px) scale(1)', opacity: 1 },
-                { transform: 'translateY(0)', opacity: 1 },
-              ],
-              { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+              [{ transform: 'translateY(-18px) scale(0.97)', opacity: 0 }, { transform: 'translateY(0) scale(1)', opacity: 1 }],
+              { duration: 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
             );
           }
 
-          leverEl?.classList.remove('translate-y-1.5');
           if (shownIndices.size >= reviews.length) {
             if (btnLabel) btnLabel.textContent = 'ВСЕ 20 ОТЗЫВОВ ПОКАЗАНЫ';
             pullBtn.setAttribute('disabled', 'true');
-            pullBtn.classList.add('opacity-60');
             if (statusEl) statusEl.textContent = 'Все подтверждённые отзывы с Авито в ленте.';
           } else if (statusEl) {
             statusEl.textContent = `Осталось ещё ${reviews.length - shownIndices.size} отзывов. Дёргай ещё!`;

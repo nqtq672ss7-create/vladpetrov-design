@@ -10,32 +10,28 @@ const telegramBase = contacts.telegram;
 <section id="services" class="vp-section-services">
   <div class="vp-container">
 
-    <div class="vp-banner-dark p-6 sm:p-8 lg:p-10 mb-14">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-7">
-        <div class="max-w-md">
-          <h2 class="font-display-black text-3xl sm:text-4xl lg:text-5xl leading-[1.02] mb-2.5">
-            ТРИ ИЗ ТРЁХ
-          </h2>
-          <p data-srv-quip class="font-medium text-sm sm:text-base text-white/80 leading-relaxed min-h-[2.75rem]">
-            Обычно говорят «выбери любые два». Тут работают все три сразу. Попробуй выключить.
-          </p>
-        </div>
+    <div class="vp-banner-dark vp-banner-inner">
+      <div class="vp-banner-copy">
+        <h2 class="vp-banner-title">ТРИ ИЗ ТРЁХ</h2>
+        <p data-srv-quip class="vp-banner-quip">
+          Обычно говорят «выбери любые два». Тут работают все три сразу. Попробуй выключить.
+        </p>
+      </div>
 
-        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-          {['КРАСИВО', 'БЫСТРО', 'ПРОДАЖНО'].map((label, idx) => (
-            <button type="button" data-srv-switch={idx} aria-pressed="true" class="vp-switch-btn">
-              <span class="font-display font-bold text-xs sm:text-sm tracking-wider">{label}</span>
-              <span data-srv-track class="vp-switch-track">
-                <span data-srv-knob class="vp-switch-knob"></span>
-              </span>
-            </button>
-          ))}
-        </div>
+      <div class="vp-switches">
+        {['КРАСИВО', 'БЫСТРО', 'ПРОДАЖНО'].map((label, idx) => (
+          <button type="button" data-srv-switch={idx} aria-pressed="true" class="vp-switch-btn">
+            <span class="vp-switch-lbl">{label}</span>
+            <span data-srv-track class="vp-switch-track">
+              <span data-srv-knob class="vp-switch-knob"></span>
+            </span>
+          </button>
+        ))}
       </div>
     </div>
 
     <div class="vp-head-row">
-      <h3 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] leading-tight max-w-2xl">
+      <h3 class="vp-h2" style="max-width: 42rem; font-size: clamp(1.6rem, 3.2vw, 2.5rem);">
         СОБЕРИ ЗАДАЧУ, А Я ПОСЧИТАЮ СРОКИ
       </h3>
       <p class="vp-lead">
@@ -45,42 +41,34 @@ const telegramBase = contacts.telegram;
 
     <div class="vp-split">
 
-      <div class="vp-col-7 space-y-3.5">
+      <div class="vp-col-7 vp-spec-list">
         {servicesV2.map((srv, idx) => (
           <div data-srv-card={srv.id} class:list={['vp-spec-card', idx === 0 && 'is-selected']}>
             <button
               type="button"
               data-srv-toggle={srv.id}
               aria-pressed={idx === 0 ? 'true' : 'false'}
-              class="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 group"
+              class="vp-spec-btn"
             >
               <div>
-                <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
-                  <h4 class="font-display font-bold text-base sm:text-xl uppercase text-[#0A0A0C] group-hover:text-klein">
-                    {srv.title}
-                  </h4>
-                  <span class="font-code text-[10px] uppercase px-2 py-0.5 bg-[#0A0A0C] text-[#F4F1EA]">
-                    {srv.accentTag}
-                  </span>
-                  <span class="font-code text-[11px] uppercase text-klein font-semibold">
-                    {srv.timeline}
-                  </span>
+                <div class="vp-spec-meta">
+                  <h4 class="vp-spec-title">{srv.title}</h4>
+                  <span class="vp-spec-tag">{srv.accentTag}</span>
+                  <span class="vp-spec-time">{srv.timeline}</span>
                 </div>
-                <p class="text-xs sm:text-sm text-[#141517]/80 leading-relaxed">
-                  {srv.tagline}
-                </p>
+                <p class="vp-spec-desc">{srv.tagline}</p>
               </div>
 
-              <span data-srv-box class:list={['vp-checkbox mt-0.5', idx === 0 && 'is-checked']}>
+              <span data-srv-box class:list={['vp-checkbox', idx === 0 && 'is-checked']}>
                 <Icon name="check" class="w-3.5 h-3.5" />
               </span>
             </button>
 
-            <div data-srv-spec class:list={['px-5 sm:px-6 pb-5 pt-1 border-t border-[#0A0A0C]/15', idx === 0 ? 'block' : 'hidden']}>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3">
+            <div data-srv-spec class:list={['vp-spec-panel', idx !== 0 && 'hidden']}>
+              <div class="vp-spec-grid">
                 {srv.deliverables.map((item) => (
-                  <div class="flex items-start gap-2 text-xs sm:text-sm font-medium text-[#0A0A0C]">
-                    <span class="text-klein mt-1">
+                  <div class="vp-spec-item">
+                    <span class="vp-spec-arrow">
                       <Icon name="arrow-right" class="w-3 h-3" />
                     </span>
                     <span>{item}</span>
@@ -91,17 +79,10 @@ const telegramBase = contacts.telegram;
           </div>
         ))}
 
-        <button
-          type="button"
-          data-srv-urgent
-          aria-pressed="false"
-          class="w-full text-left border-2 border-dashed border-[#0A0A0C]/50 p-4 sm:p-5 flex items-center justify-between gap-4 hover:border-klein bg-white/40"
-        >
-          <div class="flex items-center gap-3">
-            <span class="font-code text-xs uppercase px-2 py-0.5 bg-klein text-white font-bold">FAST</span>
-            <span class="font-display font-bold text-xs sm:text-sm uppercase text-[#0A0A0C]">
-              Горит, нужно вчера (в приоритете)
-            </span>
+        <button type="button" data-srv-urgent aria-pressed="false" class="vp-urgent-btn">
+          <div class="vp-urgent-left">
+            <span class="vp-urgent-tag">FAST</span>
+            <span class="vp-urgent-lbl">Горит, нужно вчера (в приоритете)</span>
           </div>
           <span data-srv-urgent-box class="vp-checkbox">
             <Icon name="check" class="w-3.5 h-3.5" />
@@ -110,33 +91,31 @@ const telegramBase = contacts.telegram;
       </div>
 
       <div class="vp-col-5 vp-sticky-col">
-        <div class="h-4 bg-[#0A0A0C] mx-2 rounded-t-sm relative z-20 flex items-center justify-center">
-          <div class="w-4/5 h-1 bg-white/20"></div>
-        </div>
+        <div class="vp-receipt-slot"><div class="vp-receipt-slit"></div></div>
 
-        <div data-srv-receipt class="vp-receipt-paper p-6 sm:p-7">
-          <div class="text-center pb-4 mb-4 border-b-2 border-dashed border-[#0A0A0C]/30">
-            <div class="font-display font-bold text-lg uppercase">PETROV DESIGN</div>
-            <div class="text-[11px] text-[#6B6B66] mt-0.5">САМОЗАНЯТЫЙ · НПД · ОФИЦИАЛЬНЫЙ ЧЕК</div>
+        <div data-srv-receipt class="vp-receipt-paper vp-receipt-pad">
+          <div class="vp-receipt-head">
+            <div class="vp-receipt-brand">PETROV DESIGN</div>
+            <div class="vp-receipt-sub">САМОЗАНЯТЫЙ · НПД · ОФИЦИАЛЬНЫЙ ЧЕК</div>
           </div>
 
-          <div data-srv-items class="space-y-2.5 min-h-[72px] pb-4 mb-4 border-b-2 border-dashed border-[#0A0A0C]/30 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold uppercase">Сайт под ключ</span>
-              <span class="text-[#6B6B66]">от 7 дней</span>
+          <div data-srv-items class="vp-receipt-items">
+            <div class="vp-receipt-row">
+              <span style="font-weight:700;text-transform:uppercase;">Сайт под ключ</span>
+              <span style="color:#6B6B66;">от 7 дней</span>
             </div>
           </div>
 
-          <div class="space-y-2 text-xs pb-5 mb-5 border-b-2 border-dashed border-[#0A0A0C]/30">
-            <div class="flex items-center justify-between">
-              <span class="text-[#6B6B66] uppercase">Ориентир срока:</span>
-              <span data-srv-days class="font-bold text-sm text-klein">7-12 дней</span>
+          <div class="vp-receipt-summary">
+            <div class="vp-receipt-row">
+              <span style="color:#6B6B66;text-transform:uppercase;">Ориентир срока:</span>
+              <span data-srv-days style="font-weight:700;font-size:0.875rem;color:#0029FF;">7-12 дней</span>
             </div>
-            <div class="flex items-center justify-between">
-              <span class="text-[#6B6B66] uppercase">Стоимость:</span>
-              <span class="font-bold uppercase text-[#0A0A0C]">Индивидуально</span>
+            <div class="vp-receipt-row">
+              <span style="color:#6B6B66;text-transform:uppercase;">Стоимость:</span>
+              <span style="font-weight:700;text-transform:uppercase;">Индивидуально</span>
             </div>
-            <div class="text-[11px] text-[#6B6B66] pt-1 leading-relaxed">
+            <div class="vp-receipt-note">
               Назову точную сумму в Telegram за 15 минут.
             </div>
           </div>
@@ -148,26 +127,40 @@ const telegramBase = contacts.telegram;
             rel="noopener noreferrer"
             data-magnetic
             data-magnetic-strength="6"
-            class="btn-klein w-full py-3.5 gap-2"
+            class="btn-klein vp-receipt-cta"
           >
             <span>Отправить чек в Telegram</span>
             <Icon name="arrow-up-right" class="w-3 h-3" />
           </a>
 
-          <div class="mt-5 pt-3 flex flex-col items-center opacity-75">
-            <div class="flex items-stretch gap-[2px] h-7 w-full justify-center">
-              {[3,1,2,4,1,2,1,3,2,1,4,2,1,3,1,2,3,1,2,4,1,2,3,1,2,1,3,2].map((w) => (
-                <span class="bg-[#0A0A0C]" style={`width: ${w}px;`}></span>
-              ))}
-            </div>
-            <span class="text-[10px] tracking-[0.25em] mt-1.5 text-[#6B6B66]">ТРИ ИЗ ТРЁХ</span>
+          <div class="vp-barcode-wrap">
+            <svg width="210" height="28" viewBox="0 0 210 28" fill="#0A0A0C" aria-hidden="true">
+              <rect x="0" y="0" width="3" height="28" /><rect x="6" y="0" width="1" height="28" />
+              <rect x="10" y="0" width="4" height="28" /><rect x="17" y="0" width="2" height="28" />
+              <rect x="22" y="0" width="1" height="28" /><rect x="26" y="0" width="3" height="28" />
+              <rect x="33" y="0" width="2" height="28" /><rect x="38" y="0" width="4" height="28" />
+              <rect x="46" y="0" width="1" height="28" /><rect x="50" y="0" width="3" height="28" />
+              <rect x="56" y="0" width="2" height="28" /><rect x="62" y="0" width="1" height="28" />
+              <rect x="66" y="0" width="4" height="28" /><rect x="74" y="0" width="2" height="28" />
+              <rect x="79" y="0" width="3" height="28" /><rect x="86" y="0" width="1" height="28" />
+              <rect x="90" y="0" width="4" height="28" /><rect x="98" y="0" width="2" height="28" />
+              <rect x="104" y="0" width="3" height="28" /><rect x="111" y="0" width="1" height="28" />
+              <rect x="115" y="0" width="4" height="28" /><rect x="123" y="0" width="2" height="28" />
+              <rect x="129" y="0" width="3" height="28" /><rect x="136" y="0" width="1" height="28" />
+              <rect x="140" y="0" width="2" height="28" /><rect x="146" y="0" width="4" height="28" />
+              <rect x="154" y="0" width="1" height="28" /><rect x="158" y="0" width="3" height="28" />
+              <rect x="165" y="0" width="2" height="28" /><rect x="171" y="0" width="4" height="28" />
+              <rect x="179" y="0" width="1" height="28" /><rect x="184" y="0" width="3" height="28" />
+              <rect x="191" y="0" width="2" height="28" /><rect x="197" y="0" width="4" height="28" />
+              <rect x="205" y="0" width="2" height="28" />
+            </svg>
+            <span class="vp-barcode-txt">ТРИ ИЗ ТРЁХ</span>
           </div>
         </div>
 
-        <div
-          class="mx-4 h-3 bg-repeat-x"
-          style="background-image: linear-gradient(135deg, #FFFDF9 50%, transparent 50%), linear-gradient(225deg, #FFFDF9 50%, transparent 50%); background-size: 14px 14px;"
-        ></div>
+        <svg class="vp-receipt-zig" viewBox="0 0 280 12" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L7,12 L14,0 L21,12 L28,0 L35,12 L42,0 L49,12 L56,0 L63,12 L70,0 L77,12 L84,0 L91,12 L98,0 L105,12 L112,0 L119,12 L126,0 L133,12 L140,0 L147,12 L154,0 L161,12 L168,0 L175,12 L182,0 L189,12 L196,0 L203,12 L210,0 L217,12 L224,0 L231,12 L238,0 L245,12 L252,0 L259,12 L266,0 L273,12 L280,0 Z" fill="#FFFDF9" />
+        </svg>
       </div>
 
     </div>
@@ -194,9 +187,7 @@ const telegramBase = contacts.telegram;
         if (!track) return;
         track.classList.add('is-off');
         if (quip) quip.textContent = quips[i] || 'Работают все три сразу.';
-        setTimeout(() => {
-          track.classList.remove('is-off');
-        }, 550);
+        setTimeout(() => track.classList.remove('is-off'), 550);
       });
     });
 
@@ -217,25 +208,17 @@ const telegramBase = contacts.telegram;
       const list = data.filter((s) => selected.has(s.id));
 
       if (list.length === 0) {
-        itemsEl.innerHTML = '<div class="text-[#6B6B66] italic">Отметь хотя бы один пункт слева...</div>';
+        itemsEl.innerHTML = '<div style="color:#6B6B66;font-style:italic;">Отметь хотя бы один пункт слева...</div>';
         daysEl.textContent = 'по задаче';
       } else {
-        let minD = 0;
-        let maxD = 0;
+        let minD = 0, maxD = 0;
         itemsEl.innerHTML =
-          list
-            .map((s) => {
-              minD += s.minDays;
-              maxD += s.maxDays;
-              return `<div class="flex items-center justify-between gap-2">
-                <span class="font-bold uppercase">${s.shortTitle}</span>
-                <span class="text-[#6B6B66]">${s.timeline}</span>
-              </div>`;
-            })
-            .join('') +
-          (urgent
-            ? '<div class="flex items-center justify-between gap-2 text-klein"><span class="font-bold uppercase">+ Срочный приоритет</span><span>Ускорение</span></div>'
-            : '');
+          list.map((s) => {
+            minD += s.minDays;
+            maxD += s.maxDays;
+            return `<div class="vp-receipt-row"><span style="font-weight:700;text-transform:uppercase;">${s.shortTitle}</span><span style="color:#6B6B66;">${s.timeline}</span></div>`;
+          }).join('') +
+          (urgent ? '<div class="vp-receipt-row" style="color:#0029FF;"><span style="font-weight:700;text-transform:uppercase;">+ Срочный приоритет</span><span>Ускорение</span></div>' : '');
 
         if (list.length > 1) {
           minD = Math.max(3, Math.round(minD * 0.75));
@@ -253,10 +236,7 @@ const telegramBase = contacts.telegram;
       sendEl.href = `${telegramBase}?text=${encodeURIComponent(msg)}`;
 
       if (receiptEl && receiptEl.animate) {
-        receiptEl.animate(
-          [{ transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }],
-          { duration: 220, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
-        );
+        receiptEl.animate([{ transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }], { duration: 220 });
       }
     }
 
@@ -275,10 +255,7 @@ const telegramBase = contacts.telegram;
         btn.setAttribute('aria-pressed', String(active));
         card.classList.toggle('is-selected', active);
         box?.classList.toggle('is-checked', active);
-        if (spec) {
-          spec.classList.toggle('hidden', !active);
-          spec.classList.toggle('block', active);
-        }
+        spec?.classList.toggle('hidden', !active);
         updateReceipt();
       });
     });
@@ -286,8 +263,7 @@ const telegramBase = contacts.telegram;
     urgentBtn?.addEventListener('click', () => {
       urgent = !urgent;
       urgentBtn.setAttribute('aria-pressed', String(urgent));
-      urgentBtn.classList.toggle('border-klein', urgent);
-      urgentBtn.classList.toggle('bg-klein/10', urgent);
+      urgentBtn.classList.toggle('is-active', urgent);
       urgentBox?.classList.toggle('is-checked', urgent);
       updateReceipt();
     });
