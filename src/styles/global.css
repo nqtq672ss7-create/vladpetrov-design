@@ -257,6 +257,7 @@ body {
 .vp-section-folders {
   padding-top: 4.5rem;
   padding-bottom: 6.5rem;
+  scroll-margin-top: 5.5rem;
   background-color: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -264,13 +265,15 @@ body {
 .vp-section-services {
   padding-top: 6.25rem;
   padding-bottom: 4.25rem;
+  scroll-margin-top: 5.5rem;
   background-color: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .vp-section-reviews {
-  padding-top: 3.75rem;
+  padding-top: 4.25rem;
   padding-bottom: 7.5rem;
+  scroll-margin-top: 5.5rem;
   background-color: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
 }
