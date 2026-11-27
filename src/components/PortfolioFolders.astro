@@ -6,7 +6,7 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
     <!-- Section Header -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 md:mb-8">
       <div>
         <h2 class="font-display-black text-3xl sm:text-5xl lg:text-6xl text-[#0A0A0C] leading-[1.02]">
           ОТКРОЙ ПАПКУ
@@ -18,7 +18,7 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
     </div>
 
     <!-- 5 Interactive Fan Folders -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-7 lg:gap-6 pt-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-7 lg:gap-6 pt-2">
       {portfolioFolders.map((folder) => {
         const items = getProjectsByFolder(folder.slug);
         const previews = items.slice(0, 3);
@@ -27,7 +27,7 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
         return (
           <a
             href={`/portfolio/${folder.slug}`}
-            class="group relative block text-left pt-12 focus:outline-none focus-visible:ring-2 focus-visible:ring-klein transition-transform duration-200 hover:-translate-y-1.5"
+            class="group relative block text-left pt-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-klein transition-transform duration-200 hover:-translate-y-1.5"
           >
             <!-- Fan cards peeking out on hover -->
             <div class="relative h-28 mx-3 pointer-events-none">
