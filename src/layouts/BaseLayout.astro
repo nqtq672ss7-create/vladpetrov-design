@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { contacts } from '../data/contacts';
 
@@ -33,10 +34,27 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://vladpetr
   <meta property="og:description" content={description} />
   <meta property="og:image" content="/logo.png" />
   <meta property="og:locale" content="ru_RU" />
+  <ClientRouter />
 </head>
 <body class="selection:bg-klein selection:text-white bg-[#F4F1EA] text-[#141517] overflow-x-clip">
+  <!-- GPU Scroll Progress Line -->
+  <div
+    data-scroll-progress
+    class="fixed top-0 left-0 right-0 h-[2.5px] bg-klein origin-left z-[60] pointer-events-none"
+    style="transform: scaleX(0);"
+  ></div>
+
   <div class="min-h-screen flex flex-col w-full overflow-x-clip">
     <slot />
   </div>
+
+  <script>
+    import { initMotionEngine } from '../scripts/motionEngine';
+
+    initMotionEngine();
+    document.addEventListener('astro:page-load', () => {
+      initMotionEngine();
+    });
+  </script>
 </body>
 </html>

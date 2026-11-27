@@ -1,0 +1,149 @@
+import { animate, scroll } from 'motion';
+
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const isCoarsePointer = () =>
+  window.matchMedia('(pointer: coarse)').matches;
+
+export function initMotionEngine() {
+  if (prefersReducedMotion()) return;
+
+  // 1. Top Scroll Progress Bar (GPU scaleX)
+  const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+  if (progressBar) {
+    scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' }));
+  }
+
+  // 2. Hero Scroll-Linked Parallax (120fps Web Animations API)
+  const heroSection = document.querySelector<HTMLElement>('[data-motion-hero]');
+  if (heroSection) {
+    const orbit = heroSection.querySelector<HTMLElement>('[data-motion-orbit]');
+    const comet = heroSection.querySelector<HTMLElement>('[data-motion-comet]');
+    const star = heroSection.querySelector<HTMLElement>('[data-motion-star]');
+    const calligraphy = heroSection.querySelector<HTMLElement>('[data-motion-calligraphy]');
+
+    const scrollOpts = {
+      target: heroSection,
+      offset: ['start start', 'end start'] as ['start start', 'end start'],
+    };
+
+    if (orbit) {
+      scroll(animate(orbit, { y: [0, -38], rotate: [0, 14] }, { ease: 'linear' }), scrollOpts);
+    }
+    if (comet) {
+      scroll(animate(comet, { x: [0, 56], y: [0, -28], rotate: [0, 8] }, { ease: 'linear' }), scrollOpts);
+    }
+    if (star) {
+      scroll(animate(star, { y: [0, -24], rotate: [0, 32] }, { ease: 'linear' }), scrollOpts);
+    }
+    if (calligraphy) {
+      scroll(animate(calligraphy, { y: [0, 48] }, { ease: 'linear' }), scrollOpts);
+    }
+  }
+
+  if (isCoarsePointer()) return;
+
+  // 3. Magnetic Spring Buttons
+  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+    if (el.dataset.magneticBound === 'true') return;
+    el.dataset.magneticBound = 'true';
+
+    const strength = Number(el.dataset.magneticStrength || 8);
+
+    el.addEventListener('pointermove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width - 0.5;
+      const relY = (e.clientY - rect.top) / rect.height - 0.5;
+      animate(
+        el,
+        { x: relX * strength * 2, y: relY * strength * 2 },
+        { type: 'spring', stiffness: 360, damping: 20, mass: 0.5 }
+      );
+    });
+
+    el.addEventListener('pointerleave', () => {
+      animate(
+        el,
+        { x: 0, y: 0 },
+        { type: 'spring', stiffness: 320, damping: 18, mass: 0.6 }
+      );
+    });
+  });
+
+  // 4. Interactive Spring Fan Folders with Pointer-Driven Tilt
+  document.querySelectorAll<HTMLElement>('[data-folder-card]').forEach((card) => {
+    if (card.dataset.folderBound === 'true') return;
+    card.dataset.folderBound = 'true';
+
+    const sheets = Array.from(card.querySelectorAll<HTMLElement>('[data-folder-sheet]'));
+    const body = card.querySelector<HTMLElement>('[data-folder-body]');
+    if (!sheets.length) return;
+
+    const restStates = [
+      { rotate: -5, x: 0, y: 12 },
+      { rotate: 0, x: 0, y: 6 },
+      { rotate: 5, x: 0, y: 12 },
+    ];
+
+    const openStates = [
+      { rotate: -17, x: -18, y: -22 },
+      { rotate: 0, x: 0, y: -32 },
+      { rotate: 17, x: 18, y: -22 },
+    ];
+
+    // Set initial rest transforms cleanly
+    sheets.forEach((sheet, i) => {
+      const r = restStates[i] || restStates[1];
+      sheet.style.transform = `translate3d(${r.x}px, ${r.y}px, 0) rotate(${r.rotate}deg)`;
+    });
+
+    card.addEventListener('pointerenter', () => {
+      sheets.forEach((sheet, i) => {
+        const target = openStates[i] || openStates[1];
+        animate(
+          sheet,
+          { x: target.x, y: target.y, rotate: target.rotate },
+          { type: 'spring', stiffness: 420, damping: 22, delay: i * 0.035 }
+        );
+      });
+      if (body) {
+        animate(body, { y: -5 }, { type: 'spring', stiffness: 450, damping: 24 });
+      }
+    });
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+      sheets.forEach((sheet, i) => {
+        const base = openStates[i] || openStates[1];
+        const factor = i === 1 ? 1.3 : 0.9;
+        animate(
+          sheet,
+          {
+            x: base.x + nx * 16 * factor,
+            y: base.y + ny * 8 * factor,
+            rotate: base.rotate + nx * 10 * factor,
+          },
+          { type: 'spring', stiffness: 280, damping: 22, mass: 0.4 }
+        );
+      });
+    });
+
+    card.addEventListener('pointerleave', () => {
+      sheets.forEach((sheet, i) => {
+        const rest = restStates[i] || restStates[1];
+        animate(
+          sheet,
+          { x: rest.x, y: rest.y, rotate: rest.rotate },
+          { type: 'spring', stiffness: 360, damping: 24, delay: (2 - i) * 0.02 }
+        );
+      });
+      if (body) {
+        animate(body, { y: 0 }, { type: 'spring', stiffness: 400, damping: 24 });
+      }
+    });
+  });
+}
