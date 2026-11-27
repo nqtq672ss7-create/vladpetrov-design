@@ -7,14 +7,14 @@ const servicesJson = JSON.stringify(servicesV2);
 const telegramBase = contacts.telegram;
 ---
 
-<section id="services" class="vp-section-services">
+<div id="constructor" role="region" aria-label="Конструктор задач" class="vp-section-services">
   <div class="vp-container">
 
     <div class="vp-banner-dark vp-banner-inner">
       <div class="vp-banner-copy">
         <h2 class="vp-banner-title">ТРИ ИЗ ТРЁХ</h2>
         <p data-srv-quip class="vp-banner-quip">
-          Обычно говорят «выбери любые два». Тут работают все три сразу. Попробуй выключить.
+          Обычно на рынке говорят «выбери любые два», ага... Тут работают все три сразу. Попробуй выключить)
         </p>
       </div>
 
@@ -165,11 +165,11 @@ const telegramBase = contacts.telegram;
 
     </div>
   </div>
-</section>
+</div>
 
 <script is:inline define:vars={{ servicesJson, telegramBase }}>
   function initServicesBlock() {
-    const root = document.getElementById('services');
+    const root = document.getElementById('constructor');
     if (!root || root.dataset.bound === 'true') return;
     root.dataset.bound = 'true';
 

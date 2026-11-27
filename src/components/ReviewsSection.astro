@@ -6,7 +6,7 @@ const reviewsJson = JSON.stringify(reviewsData);
 const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
 ---
 
-<section id="reviews" class="vp-section-reviews">
+<div id="avito" role="region" aria-label="Отзывы клиентов" class="vp-section-reviews">
   <div class="vp-container">
 
     <div class="vp-head-row">
@@ -14,7 +14,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
         ЧТО ПИШУТ ЛЮДИ, КОТОРЫЕ УЖЕ ЗАКАЗАЛИ
       </h2>
       <p class="vp-lead">
-        Все 20 отзывов взяты с Авито (статус «Сделка состоялась»). Дёргай рычаг слева, чтобы выбить случайный отзыв прямо в ленту.
+        Все 20 штук живые, с Авито (статус «Сделка состоялась», без накрутки и прочей ерунды). Дёргай рычаг слева: в ленту вылетит новый отзыв!
       </p>
     </div>
 
@@ -72,11 +72,11 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
 
     </div>
   </div>
-</section>
+</div>
 
 <script is:inline define:vars={{ reviewsJson }}>
   function initReviewsSection() {
-    const root = document.getElementById('reviews');
+    const root = document.getElementById('avito');
     if (!root || root.dataset.bound === 'true') return;
     root.dataset.bound = 'true';
 
