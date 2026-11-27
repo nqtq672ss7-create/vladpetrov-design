@@ -23,7 +23,7 @@ const navLinks = [
         alt="Владислав Петров"
         width="174"
         height="32"
-        class="h-7 sm:h-8 w-auto object-contain block transition-transform duration-150 hover:scale-[1.02]"
+        class="h-6 sm:h-8 w-auto object-contain block transition-transform duration-150 hover:scale-[1.02]"
       />
     </a>
 
@@ -48,14 +48,14 @@ const navLinks = [
     </nav>
 
     <!-- Right: Magnetic CTA + Mobile Drawer Trigger -->
-    <div class="flex items-center gap-2.5 shrink-0">
+    <div class="flex items-center gap-2 shrink-0">
       <a
         href={contacts.telegram}
         target="_blank"
         rel="noopener noreferrer"
         data-magnetic
         data-magnetic-strength="7"
-        class="group btn-klein px-4 sm:px-5 py-2.5 text-xs tracking-wider flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein active:scale-[0.97]"
+        class="group btn-klein px-3.5 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs tracking-wider flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-klein active:scale-[0.97]"
       >
         <span>Написать</span>
         <span class="text-xs transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
@@ -66,10 +66,10 @@ const navLinks = [
         type="button"
         data-hdr-open
         aria-label="Открыть меню"
-        class="md:hidden border-2 border-[#0A0A0C] bg-[#F4F1EA] hover:bg-[#0A0A0C] hover:text-[#F4F1EA] px-3 py-2 font-display font-bold text-[11px] uppercase tracking-wider transition-colors flex items-center gap-1.5"
+        class="md:hidden border-2 border-[#0A0A0C] bg-[#F4F1EA] hover:bg-[#0A0A0C] hover:text-[#F4F1EA] w-9 h-9 sm:w-auto sm:px-3.5 font-display font-bold text-[11px] uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5"
       >
-        <span>Меню</span>
-        <span class="font-code text-sm leading-none">=</span>
+        <span class="hidden sm:inline">Меню</span>
+        <span class="font-code text-base leading-none">=</span>
       </button>
     </div>
 
