@@ -4,30 +4,21 @@ import { contacts } from '../data/contacts';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="w-full bg-[#F4F1EA] border-t swiss-border mt-auto">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      
-      <!-- Identity -->
-      <div class="flex items-center gap-3">
-        <img src="/logo.png" alt="VP-Design" class="h-6 w-auto object-contain" />
-        <span class="font-sans text-xs text-[#6B6B66]">
-          {contacts.legalStatus}
-        </span>
-      </div>
+<footer class="vp-footer">
+  <div class="vp-footer-inner">
+    <div class="flex items-center gap-3">
+      <img src="/logo.png" alt="VP-Design" class="h-6 w-auto object-contain" />
+      <span class="text-xs text-[#6B6B66]">{contacts.legalStatus}</span>
+    </div>
 
-      <!-- Legal links -->
-      <div class="flex flex-wrap items-center gap-6 font-sans text-xs text-[#6B6B66]">
-        <a href="/offer.html" class="hover:text-[#141517] transition-colors">Договор оферты</a>
-        <a href="/privacy.html" class="hover:text-[#141517] transition-colors">Политика конфиденциальности</a>
-        <a href="/terms.html" class="hover:text-[#141517] transition-colors">Пользовательское соглашение</a>
-      </div>
+    <div class="flex flex-wrap items-center gap-6 text-xs text-[#6B6B66]">
+      <a href="/offer.html" class="hover:text-[#141517]">Договор оферты</a>
+      <a href="/privacy.html" class="hover:text-[#141517]">Политика конфиденциальности</a>
+      <a href="/terms.html" class="hover:text-[#141517]">Пользовательское соглашение</a>
+    </div>
 
-      <!-- Copyright -->
-      <div class="font-sans text-xs text-[#6B6B66]">
-        © {currentYear} {contacts.brand}
-      </div>
-
+    <div class="text-xs text-[#6B6B66]">
+      © {currentYear} {contacts.brand}
     </div>
   </div>
 </footer>

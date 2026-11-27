@@ -1,0 +1,38 @@
+---
+interface Props {
+  name: 'arrow-up-right' | 'arrow-down' | 'arrow-right' | 'check' | 'menu' | 'close';
+  class?: string;
+}
+const { name, class: className = 'w-3.5 h-3.5 shrink-0' } = Astro.props;
+---
+
+{name === 'arrow-up-right' && (
+  <svg class={className} viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+    <path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" />
+  </svg>
+)}
+{name === 'arrow-down' && (
+  <svg class={className} viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+    <path d="M6 2v8M2.5 6.5L6 10l3.5-3.5" />
+  </svg>
+)}
+{name === 'arrow-right' && (
+  <svg class={className} viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+    <path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" />
+  </svg>
+)}
+{name === 'check' && (
+  <svg class={className} viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+    <path d="M2 6.5L4.8 9.2L10 3" />
+  </svg>
+)}
+{name === 'menu' && (
+  <svg class={className} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M2 5.5h12M2 10.5h12" />
+  </svg>
+)}
+{name === 'close' && (
+  <svg class={className} viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M2.5 2.5l9 9M11.5 2.5l-9 9" />
+  </svg>
+)}

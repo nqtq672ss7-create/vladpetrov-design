@@ -1,5 +1,6 @@
 ---
 import reviewsData from '../data/reviews.json';
+import Icon from './Icon.astro';
 
 const reviewsJson = JSON.stringify(reviewsData);
 const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
@@ -8,19 +9,18 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
 <section id="reviews" class="vp-section-reviews">
   <div class="vp-container">
 
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-      <h2 class="font-display-black text-3xl sm:text-5xl text-[#0A0A0C] leading-[1.04] max-w-2xl">
+    <div class="vp-head-row">
+      <h2 class="vp-h2 max-w-2xl">
         ЧТО ПИШУТ ЛЮДИ, КОТОРЫЕ УЖЕ ЗАКАЗАЛИ
       </h2>
-      <p class="font-medium text-sm sm:text-base text-[#141517]/80 max-w-sm leading-relaxed">
-        Все 20 штук взяты с Авито со статусом «Сделка состоялась». Дёргай рычаг слева, чтобы выбить в ленту новый отзыв.
+      <p class="vp-lead">
+        Все 20 отзывов взяты с Авито (статус «Сделка состоялась»). Дёргай рычаг слева, чтобы выбить случайный отзыв прямо в ленту.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="vp-split">
 
-      <!-- Left: Sticky Brutalist Dispenser Machine -->
-      <div class="lg:col-span-5 lg:sticky lg:top-24 vp-dispenser-box p-6 sm:p-8">
+      <div class="vp-col-5 vp-sticky-col vp-dispenser-box p-6 sm:p-8">
         <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/15 font-code text-xs">
           <span class="text-white/75 uppercase">АВИТО · РЕЙТИНГ 5.0 / 5</span>
           <span data-rev-counter class="px-2.5 py-0.5 bg-klein text-white font-bold">
@@ -32,10 +32,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
           <div class="font-code text-[10px] uppercase tracking-widest text-white/45 mb-2">
             КЛИЕНТ НА ТАБЛО
           </div>
-          <div
-            data-rev-reel
-            class="font-display-black text-xl sm:text-2xl uppercase text-white truncate"
-          >
+          <div data-rev-reel class="font-display-black text-xl sm:text-2xl uppercase text-white truncate">
             {initialReviews[0]?.author}
           </div>
           <div data-rev-reel-cat class="font-code text-[11px] text-[#7D9BFF] mt-1 truncate">
@@ -43,13 +40,11 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
           </div>
         </div>
 
-        <button
-          type="button"
-          data-rev-pull
-          class="w-full btn-klein py-4 sm:py-5 text-xs sm:text-sm tracking-wider flex items-center justify-center gap-3 active:translate-y-1 transition-transform shadow-[0_6px_0_#00178F] active:shadow-[0_2px_0_#00178F]"
-        >
+        <button type="button" data-rev-pull class="btn-klein vp-lever-btn">
           <span data-rev-btn-label>ДЁРНУТЬ РЫЧАГ</span>
-          <span data-rev-lever class="font-code text-lg leading-none transition-transform duration-200">↓</span>
+          <span data-rev-lever class="inline-flex">
+            <Icon name="arrow-down" class="w-4 h-4" />
+          </span>
         </button>
 
         <div data-rev-status class="mt-4 font-code text-[11px] text-white/60 min-h-[1.25rem]">
@@ -57,8 +52,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
         </div>
       </div>
 
-      <!-- Right: Live Reviews Stream with Clean Typographic Reactions (No Emojis) -->
-      <div class="lg:col-span-7 space-y-5" data-rev-feed>
+      <div class="vp-col-7 space-y-5" data-rev-feed>
         {initialReviews.map((r, idx) => (
           <article class:list={['vp-review-card', idx === 1 && 'vp-review-card--alt']}>
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#0A0A0C]/15">
