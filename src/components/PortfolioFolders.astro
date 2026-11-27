@@ -8,9 +8,6 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
     <!-- Section Header -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 md:mb-20">
       <div>
-        <div class="font-code text-xs uppercase tracking-[0.14em] text-klein font-medium mb-3">
-          [ 01 / ПОРТФОЛИО ]
-        </div>
         <h2 class="font-display-black text-3xl sm:text-5xl lg:text-6xl text-[#0A0A0C] leading-[1.02]">
           ОТКРОЙ ПАПКУ
         </h2>
@@ -58,8 +55,7 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
                       sIdx === 2 && 'bg-klein text-white rotate-[5deg] translate-y-3 group-hover:rotate-[15deg] group-hover:translate-x-4 group-hover:-translate-y-5 z-10',
                     ]}
                   >
-                    <div class="flex items-center justify-between font-code text-[9px] opacity-75">
-                      <span>{folder.num}.{sIdx + 1}</span>
+                    <div class="flex justify-end font-code text-[10px] opacity-75">
                       <span>↗</span>
                     </div>
                     <div class="font-display font-bold text-xs tracking-tight uppercase">
@@ -71,14 +67,11 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
             </div>
 
             <!-- Folder front body -->
-            <div class="relative z-30 min-h-[148px] flex flex-col justify-between border-2 border-[#0A0A0C] bg-[#F4F1EA] group-hover:bg-klein group-hover:text-white p-5 shadow-[6px_6px_0px_#0A0A0C] group-hover:shadow-[8px_8px_0px_#0A0A0C] transition-colors duration-200">
+            <div class="relative z-30 min-h-[144px] flex flex-col justify-between border-2 border-[#0A0A0C] bg-[#F4F1EA] group-hover:bg-klein group-hover:text-white p-5 shadow-[6px_6px_0px_#0A0A0C] group-hover:shadow-[8px_8px_0px_#0A0A0C] transition-colors duration-200">
               <!-- Top folder tab -->
               <div class="absolute -top-3.5 left-[-2px] h-3.5 w-16 border-t-2 border-l-2 border-r-2 border-[#0A0A0C] bg-[#F4F1EA] group-hover:bg-klein transition-colors duration-200"></div>
 
-              <div class="flex items-center justify-between mb-4">
-                <span class="font-code text-xs font-bold text-klein group-hover:text-white transition-colors">
-                  {folder.num}
-                </span>
+              <div class="flex items-center justify-end mb-4">
                 <span class="font-code text-[11px] px-2 py-0.5 bg-[#0A0A0C] text-[#F4F1EA] group-hover:bg-white group-hover:text-[#0A0A0C] transition-colors">
                   {items.length > 0 ? `${items.length} шт.` : 'Открыть ↗'}
                 </span>
