@@ -5,30 +5,29 @@ const reviewsJson = JSON.stringify(reviewsData);
 const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
 ---
 
-<section id="reviews" class="py-16 md:py-24 bg-[#F4F1EA] border-b swiss-border">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="reviews" class="vp-section-reviews">
+  <div class="vp-container">
 
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-      <h2 class="font-display-black text-3xl sm:text-5xl lg:text-6xl text-[#0A0A0C] leading-[1.02]">
-        ПРОВЕРЬ<br />РЕПУТАЦИЮ
+      <h2 class="font-display-black text-3xl sm:text-5xl text-[#0A0A0C] leading-[1.04] max-w-2xl">
+        ЧТО ПИШУТ ЛЮДИ, КОТОРЫЕ УЖЕ ЗАКАЗАЛИ
       </h2>
-      <p class="font-medium text-sm sm:text-base text-[#141517]/80 max-w-md leading-relaxed">
-        Реальные отзывы со статусом «Сделка состоялась» на Авито. Дёргай рычаг слева: в ленту прилетит новый отзыв.
+      <p class="font-medium text-sm sm:text-base text-[#141517]/80 max-w-sm leading-relaxed">
+        Все 20 штук взяты с Авито со статусом «Сделка состоялась». Дёргай рычаг слева, чтобы выбить в ленту новый отзыв.
       </p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
       <!-- Left: Sticky Brutalist Dispenser Machine -->
-      <div class="lg:col-span-5 lg:sticky lg:top-24 border-2 border-[#0A0A0C] bg-[#0A0A0C] text-[#F4F1EA] p-6 sm:p-8 shadow-[8px_8px_0px_#0029FF]">
+      <div class="lg:col-span-5 lg:sticky lg:top-24 vp-dispenser-box p-6 sm:p-8">
         <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/15 font-code text-xs">
-          <span class="text-white/75 uppercase">АВИТО · РЕЙТИНГ 5.0 ★</span>
+          <span class="text-white/75 uppercase">АВИТО · РЕЙТИНГ 5.0 / 5</span>
           <span data-rev-counter class="px-2.5 py-0.5 bg-klein text-white font-bold">
             2 / {reviewsData.length}
           </span>
         </div>
 
-        <!-- Spinning Reel Display -->
         <div class="border-2 border-white/25 bg-[#141517] p-5 mb-6 overflow-hidden">
           <div class="font-code text-[10px] uppercase tracking-widest text-white/45 mb-2">
             КЛИЕНТ НА ТАБЛО
@@ -44,7 +43,6 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
           </div>
         </div>
 
-        <!-- Tactile Lever CTA -->
         <button
           type="button"
           data-rev-pull
@@ -55,30 +53,25 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
         </button>
 
         <div data-rev-status class="mt-4 font-code text-[11px] text-white/60 min-h-[1.25rem]">
-          Нажми, чтобы выбить случайный отзыв в ленту
+          Жми, чтобы выбить случайный отзыв в ленту
         </div>
       </div>
 
-      <!-- Right: Live Reviews Stream with Clickable Reactions -->
+      <!-- Right: Live Reviews Stream with Clean Typographic Reactions (No Emojis) -->
       <div class="lg:col-span-7 space-y-5" data-rev-feed>
         {initialReviews.map((r, idx) => (
-          <article
-            class:list={[
-              'border-2 border-[#0A0A0C] p-6 sm:p-7 shadow-[6px_6px_0px_#0A0A0C]',
-              idx === 0 ? 'bg-[#FFFDF9]' : 'bg-[#F4F1EA]',
-            ]}
-          >
+          <article class:list={['vp-review-card', idx === 1 && 'vp-review-card--alt']}>
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-[#0A0A0C]/15">
               <div>
-                <h3 class="font-display font-bold text-base sm:text-lg uppercase text-[#0A0A0C]">
+                <h4 class="font-display font-bold text-base sm:text-lg uppercase text-[#0A0A0C]">
                   {r.author}
-                </h3>
+                </h4>
                 <div class="font-code text-[11px] text-[#6B6B66]">
                   {r.date} · {r.source}
                 </div>
               </div>
               <span class="font-code text-[11px] uppercase px-2.5 py-1 bg-[#0A0A0C] text-[#F4F1EA] font-bold">
-                {r.deal} ★ 5.0
+                {r.deal} · 5.0
               </span>
             </div>
 
@@ -88,19 +81,11 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#0A0A0C]/10">
               <div class="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  data-rev-react
-                  class="font-code text-[11px] px-2.5 py-1 border border-[#0A0A0C]/25 bg-white hover:border-klein transition-all"
-                >
-                  🔥 <span data-rev-rcount>{idx === 0 ? 11 : 7}</span>
+                <button type="button" data-rev-react class="vp-react-btn">
+                  +1 · <span data-rev-rcount>{idx === 0 ? 11 : 7}</span>
                 </button>
-                <button
-                  type="button"
-                  data-rev-react
-                  class="font-code text-[11px] px-2.5 py-1 border border-[#0A0A0C]/25 bg-white hover:border-klein transition-all"
-                >
-                  👊 <span data-rev-rcount>{idx === 0 ? 6 : 4}</span>
+                <button type="button" data-rev-react class="vp-react-btn">
+                  ТОП · <span data-rev-rcount>{idx === 0 ? 6 : 4}</span>
                 </button>
               </div>
               <span class="font-code text-[10px] uppercase text-[#6B6B66]">
@@ -139,15 +124,12 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
         if (btn.dataset.bound === 'true') return;
         btn.dataset.bound = 'true';
         btn.addEventListener('click', () => {
-          const active = btn.classList.toggle('bg-klein');
-          btn.classList.toggle('text-white', active);
-          btn.classList.toggle('border-klein', active);
-          btn.classList.toggle('bg-white', !active);
+          const active = btn.classList.toggle('is-liked');
           const num = btn.querySelector('[data-rev-rcount]');
           if (num) num.textContent = String(Number(num.textContent) + (active ? 1 : -1));
           if (btn.animate) {
-            btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], {
-              duration: 220,
+            btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], {
+              duration: 200,
             });
           }
         });
@@ -184,21 +166,21 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
 
           const card = document.createElement('article');
           const isDark = shownIndices.size % 3 === 0;
-          card.className = `border-2 border-[#0A0A0C] p-6 sm:p-7 shadow-[6px_6px_0px_#0029FF] ${
-            isDark ? 'bg-[#0A0A0C] text-[#F4F1EA]' : 'bg-[#FFFDF9] text-[#0A0A0C]'
+          card.className = `vp-review-card ${
+            isDark ? '!bg-[#0A0A0C] !text-[#F4F1EA] !shadow-[6px_6px_0_#0029FF]' : '!shadow-[6px_6px_0_#0029FF]'
           }`;
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b ${
               isDark ? 'border-white/15' : 'border-[#0A0A0C]/15'
             }">
               <div>
-                <h3 class="font-display font-bold text-base sm:text-lg uppercase">${next.author}</h3>
+                <h4 class="font-display font-bold text-base sm:text-lg uppercase">${next.author}</h4>
                 <div class="font-code text-[11px] ${isDark ? 'text-white/55' : 'text-[#6B6B66]'}">
                   ${next.date} · ${next.source}
                 </div>
               </div>
               <span class="font-code text-[11px] uppercase px-2.5 py-1 bg-klein text-white font-bold">
-                ${next.deal} ★ 5.0
+                ${next.deal} · 5.0
               </span>
             </div>
             <p class="font-medium text-sm sm:text-base leading-relaxed mb-4">${next.text}</p>
@@ -206,11 +188,11 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
               isDark ? 'border-white/15' : 'border-[#0A0A0C]/10'
             }">
               <div class="flex items-center gap-1.5">
-                <button type="button" data-rev-react class="font-code text-[11px] px-2.5 py-1 border border-[#0A0A0C]/25 bg-white text-[#0A0A0C] hover:border-klein transition-all">
-                  🔥 <span data-rev-rcount>${3 + (nextIdx % 7)}</span>
+                <button type="button" data-rev-react class="vp-react-btn">
+                  +1 · <span data-rev-rcount>${3 + (nextIdx % 7)}</span>
                 </button>
-                <button type="button" data-rev-react class="font-code text-[11px] px-2.5 py-1 border border-[#0A0A0C]/25 bg-white text-[#0A0A0C] hover:border-klein transition-all">
-                  👊 <span data-rev-rcount>${2 + (nextIdx % 4)}</span>
+                <button type="button" data-rev-react class="vp-react-btn">
+                  ТОП · <span data-rev-rcount>${2 + (nextIdx % 4)}</span>
                 </button>
               </div>
               <span class="font-code text-[10px] uppercase ${isDark ? 'text-white/55' : 'text-[#6B6B66]'}">
@@ -235,7 +217,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
 
           leverEl?.classList.remove('translate-y-1.5');
           if (shownIndices.size >= reviews.length) {
-            if (btnLabel) btnLabel.textContent = 'ВСЕ 20 ОТЗЫВОВ ПОКАЗАНЫ ✓';
+            if (btnLabel) btnLabel.textContent = 'ВСЕ 20 ОТЗЫВОВ ПОКАЗАНЫ';
             pullBtn.setAttribute('disabled', 'true');
             pullBtn.classList.add('opacity-60');
             if (statusEl) statusEl.textContent = 'Все подтверждённые отзывы с Авито в ленте.';

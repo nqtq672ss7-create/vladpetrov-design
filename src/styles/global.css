@@ -5,9 +5,10 @@
 @import '@fontsource/unbounded/700.css';
 @import '@fontsource/unbounded/800.css';
 @import '@fontsource/unbounded/900.css';
-@import '@fontsource/inter/300.css';
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 
@@ -30,8 +31,8 @@
 html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 300;
+  font-family: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
   scroll-behavior: smooth;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -63,8 +64,8 @@ body {
 
 /* Light & Clean Body Typography */
 .font-body-light {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-weight: 300;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
 }
 
 .font-unbounded-light {
@@ -248,5 +249,175 @@ body {
 
 ::selection {
   background-color: var(--accent-klein);
+  color: #FFFFFF;
+}
+
+
+/* Semantic Brutalist Poster Components (Anti-Utility-Bloat & Varied Editorial Rhythm) */
+.vp-section-folders {
+  padding-top: 4.5rem;
+  padding-bottom: 6.5rem;
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vp-section-services {
+  padding-top: 6.25rem;
+  padding-bottom: 4.25rem;
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vp-section-reviews {
+  padding-top: 3.75rem;
+  padding-bottom: 7.5rem;
+  background-color: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.vp-container {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .vp-container { padding-inline: 1.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .vp-container { padding-inline: 2rem; }
+}
+
+.vp-folder-card {
+  position: relative;
+  display: block;
+  text-align: left;
+  padding-top: 1rem;
+}
+
+.vp-folder-body {
+  position: relative;
+  z-index: 30;
+  min-height: 144px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid #0A0A0C;
+  background-color: #F4F1EA;
+  padding: 1.25rem;
+  box-shadow: 6px 6px 0 #0A0A0C;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  will-change: transform;
+}
+
+.vp-folder-card:hover .vp-folder-body {
+  background-color: var(--accent-klein);
+  color: #FFFFFF;
+  box-shadow: 8px 8px 0 #0A0A0C;
+}
+
+.vp-folder-tab {
+  position: absolute;
+  top: -14px;
+  left: -2px;
+  height: 14px;
+  width: 64px;
+  border-top: 2px solid #0A0A0C;
+  border-left: 2px solid #0A0A0C;
+  border-right: 2px solid #0A0A0C;
+  background-color: #F4F1EA;
+  transition: background-color 200ms ease;
+}
+
+.vp-folder-card:hover .vp-folder-tab {
+  background-color: var(--accent-klein);
+}
+
+.vp-folder-sheet {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 7rem;
+  width: 100%;
+  border: 2px solid #0A0A0C;
+  padding: 0.625rem 0.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform-origin: bottom;
+  will-change: transform;
+}
+
+.vp-banner-dark {
+  border: 2px solid #0A0A0C;
+  background-color: #0A0A0C;
+  color: #F4F1EA;
+  box-shadow: 8px 8px 0 var(--accent-klein);
+}
+
+.vp-spec-card {
+  border: 2px solid #0A0A0C;
+  background-color: #F4F1EA;
+  box-shadow: 4px 4px 0 #0A0A0C;
+  transition: background-color 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.vp-spec-card.is-selected {
+  background-color: #FFFDF9;
+  box-shadow: 6px 6px 0 var(--accent-klein);
+}
+
+.vp-receipt-paper {
+  position: relative;
+  z-index: 10;
+  margin-top: -4px;
+  margin-inline: 1rem;
+  background-color: #FFFDF9;
+  border-left: 2px solid #0A0A0C;
+  border-right: 2px solid #0A0A0C;
+  border-top: 2px solid #0A0A0C;
+  box-shadow: 8px 10px 0 #0A0A0C;
+  font-family: 'JetBrains Mono', monospace;
+  color: #0A0A0C;
+}
+
+.vp-dispenser-box {
+  border: 2px solid #0A0A0C;
+  background-color: #0A0A0C;
+  color: #F4F1EA;
+  box-shadow: 8px 8px 0 var(--accent-klein);
+}
+
+.vp-review-card {
+  border: 2px solid #0A0A0C;
+  background-color: #FFFDF9;
+  box-shadow: 6px 6px 0 #0A0A0C;
+  padding: 1.5rem;
+}
+
+.vp-review-card--alt {
+  background-color: #F4F1EA;
+}
+
+.vp-react-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgba(10, 10, 12, 0.28);
+  background-color: #FFFFFF;
+  color: #0A0A0C;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.vp-react-btn:hover {
+  border-color: var(--accent-klein);
+}
+
+.vp-react-btn.is-liked {
+  background-color: var(--accent-klein);
+  border-color: var(--accent-klein);
   color: #FFFFFF;
 }

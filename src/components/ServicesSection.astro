@@ -6,18 +6,18 @@ const servicesJson = JSON.stringify(servicesV2);
 const telegramBase = contacts.telegram;
 ---
 
-<section id="services" class="py-16 md:py-24 bg-[#F4F1EA] border-b swiss-border">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="services" class="vp-section-services">
+  <div class="vp-container">
 
     <!-- Top Signature Banner: Interactive "Три из трёх" Mechanical Switches -->
-    <div class="border-2 border-[#0A0A0C] bg-[#0A0A0C] text-[#F4F1EA] p-6 sm:p-8 lg:p-10 mb-12 shadow-[8px_8px_0px_#0029FF]">
+    <div class="vp-banner-dark p-6 sm:p-8 lg:p-10 mb-14">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-7">
         <div class="max-w-md">
           <h2 class="font-display-black text-3xl sm:text-4xl lg:text-5xl leading-[1.02] mb-2.5">
             ТРИ ИЗ ТРЁХ
           </h2>
           <p data-srv-quip class="font-medium text-sm sm:text-base text-white/80 leading-relaxed min-h-[2.75rem]">
-            Обычно просят выбрать два из трёх. Здесь работают все три сразу. Попробуй выключить любой тумблер.
+            Обычно говорят «выбери любые два». Тут работают все три сразу. Не веришь: попробуй выключить.
           </p>
         </div>
 
@@ -41,11 +41,11 @@ const telegramBase = contacts.telegram;
 
     <!-- Main Split: Spec Constructor (Left) + Live Thermal Receipt (Right) -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-      <h3 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] leading-tight">
-        СОБЕРИ СВОЮ ЗАДАЧУ
+      <h3 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] leading-tight max-w-2xl">
+        СОБЕРИ ЗАДАЧУ, А Я ПОСЧИТАЮ СРОКИ
       </h3>
-      <p class="font-medium text-sm text-[#141517]/75 max-w-md">
-        Отметь нужные направления: увидишь состав работ и ориентир по срокам, а чек сам соберёт сообщение в Telegram.
+      <p class="font-medium text-sm text-[#141517]/75 max-w-sm">
+        Потыкай нужные пункты: внутри сразу видно, что ты получишь на руки, а чек сам соберёт текст для Telegram.
       </p>
     </div>
 
@@ -56,12 +56,7 @@ const telegramBase = contacts.telegram;
         {servicesV2.map((srv, idx) => (
           <div
             data-srv-card={srv.id}
-            class:list={[
-              'border-2 border-[#0A0A0C] transition-all duration-200',
-              idx === 0
-                ? 'bg-[#FFFDF9] shadow-[6px_6px_0px_#0029FF]'
-                : 'bg-[#F4F1EA] shadow-[4px_4px_0px_#0A0A0C] hover:border-klein',
-            ]}
+            class:list={['vp-spec-card', idx === 0 && 'is-selected']}
           >
             <button
               type="button"
@@ -71,9 +66,9 @@ const telegramBase = contacts.telegram;
             >
               <div>
                 <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
-                  <span class="font-display font-bold text-base sm:text-xl uppercase tracking-tight text-[#0A0A0C] group-hover:text-klein transition-colors">
+                  <h4 class="font-display font-bold text-base sm:text-xl uppercase tracking-tight text-[#0A0A0C] group-hover:text-klein transition-colors">
                     {srv.title}
-                  </span>
+                  </h4>
                   <span class="font-code text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#0A0A0C] text-[#F4F1EA]">
                     {srv.accentTag}
                   </span>
@@ -81,7 +76,7 @@ const telegramBase = contacts.telegram;
                     {srv.timeline}
                   </span>
                 </div>
-                <p class="text-xs sm:text-sm text-[#141517]/75 leading-relaxed">
+                <p class="text-xs sm:text-sm text-[#141517]/80 leading-relaxed">
                   {srv.tagline}
                 </p>
               </div>
@@ -130,7 +125,7 @@ const telegramBase = contacts.telegram;
           <div class="flex items-center gap-3">
             <span class="font-code text-xs uppercase px-2 py-0.5 bg-klein text-white font-bold">FAST</span>
             <span class="font-display font-bold text-xs sm:text-sm uppercase text-[#0A0A0C]">
-              Нужно срочно (в приоритете)
+              Горит, нужно вчера (в приоритете)
             </span>
           </div>
           <span data-srv-urgent-box class="w-6 h-6 border-2 border-[#0A0A0C] bg-white flex items-center justify-center font-code text-xs font-bold text-transparent">
@@ -141,22 +136,16 @@ const telegramBase = contacts.telegram;
 
       <!-- Right: Live Thermal Receipt -->
       <div class="lg:col-span-5 lg:sticky lg:top-24">
-        <!-- Printer Slot -->
         <div class="h-4 bg-[#0A0A0C] mx-2 rounded-t-sm relative z-20 flex items-center justify-center">
           <div class="w-4/5 h-1 bg-white/20"></div>
         </div>
 
-        <!-- Paper Receipt -->
-        <div
-          data-srv-receipt
-          class="relative z-10 -mt-1 mx-4 bg-[#FFFDF9] border-x-2 border-t-2 border-[#0A0A0C] shadow-[8px_10px_0px_#0A0A0C] p-6 sm:p-7 font-code text-[#0A0A0C]"
-        >
+        <div data-srv-receipt class="vp-receipt-paper p-6 sm:p-7">
           <div class="text-center pb-4 mb-4 border-b-2 border-dashed border-[#0A0A0C]/30">
             <div class="font-display font-bold text-lg tracking-tight uppercase">PETROV DESIGN</div>
             <div class="text-[11px] text-[#6B6B66] mt-0.5">САМОЗАНЯТЫЙ · НПД · ОФИЦИАЛЬНЫЙ ЧЕК</div>
           </div>
 
-          <!-- Selected Items -->
           <div data-srv-items class="space-y-2.5 min-h-[72px] pb-4 mb-4 border-b-2 border-dashed border-[#0A0A0C]/30 text-xs">
             <div class="flex items-center justify-between gap-2">
               <span class="font-bold uppercase">Сайт под ключ</span>
@@ -164,7 +153,6 @@ const telegramBase = contacts.telegram;
             </div>
           </div>
 
-          <!-- Summary -->
           <div class="space-y-2 text-xs pb-5 mb-5 border-b-2 border-dashed border-[#0A0A0C]/30">
             <div class="flex items-center justify-between">
               <span class="text-[#6B6B66] uppercase">Ориентир срока:</span>
@@ -175,11 +163,10 @@ const telegramBase = contacts.telegram;
               <span class="font-bold uppercase text-[#0A0A0C]">Индивидуально</span>
             </div>
             <div class="text-[11px] text-[#6B6B66] pt-1 leading-relaxed">
-              Точную смету посчитаю в Telegram за 15 минут после 2 вопросов о проекте.
+              Назову точную сумму в Telegram за 15 минут (просто скинь этот чек, а я задам пару коротких вопросов).
             </div>
           </div>
 
-          <!-- Send Receipt CTA -->
           <a
             data-srv-send
             href={`${telegramBase}?text=${encodeURIComponent('Привет, Влад! Собрал запрос на сайте: Сайт под ключ. Обсудим задачу и стоимость?')}`}
@@ -192,7 +179,6 @@ const telegramBase = contacts.telegram;
             Отправить чек в Telegram ↗
           </a>
 
-          <!-- Barcode -->
           <div class="mt-5 pt-3 flex flex-col items-center opacity-75">
             <div class="flex items-stretch gap-[2px] h-7 w-full justify-center">
               {[3,1,2,4,1,2,1,3,2,1,4,2,1,3,1,2,3,1,2,4,1,2,3,1,2,1,3,2].map((w) => (
@@ -203,7 +189,6 @@ const telegramBase = contacts.telegram;
           </div>
         </div>
 
-        <!-- Zigzag bottom edge -->
         <div
           class="mx-4 h-3 bg-repeat-x"
           style="background-image: linear-gradient(135deg, #FFFDF9 50%, transparent 50%), linear-gradient(225deg, #FFFDF9 50%, transparent 50%); background-size: 14px 14px;"
@@ -220,13 +205,12 @@ const telegramBase = contacts.telegram;
     if (!root || root.dataset.bound === 'true') return;
     root.dataset.bound = 'true';
 
-    // 1. "Три из трёх" playful switches
     const switches = root.querySelectorAll('[data-srv-switch]');
     const quip = root.querySelector('[data-srv-quip]');
     const quips = [
       'Некрасиво делать не умею. Включаю обратно.',
       'Тянуть месяцами не в моих правилах. Возвращаю скорость.',
-      'Картинка ради картинки без заявок не нужна. Включаю обратно.',
+      'Картинка ради картинки без заявок никому не нужна. Включаю обратно.',
     ];
 
     switches.forEach((sw, i) => {
@@ -249,7 +233,6 @@ const telegramBase = contacts.telegram;
       });
     });
 
-    // 2. Spec Cards + Live Receipt
     const data = JSON.parse(servicesJson);
     const selected = new Set(['web']);
     let urgent = false;
@@ -267,7 +250,7 @@ const telegramBase = contacts.telegram;
       const list = data.filter((s) => selected.has(s.id));
 
       if (list.length === 0) {
-        itemsEl.innerHTML = '<div class="text-[#6B6B66] italic">Выбери хотя бы одно направление слева...</div>';
+        itemsEl.innerHTML = '<div class="text-[#6B6B66] italic">Отметь хотя бы один пункт слева...</div>';
         daysEl.textContent = 'по задаче';
       } else {
         let minD = 0;
@@ -323,10 +306,7 @@ const telegramBase = contacts.telegram;
         else selected.delete(id);
 
         btn.setAttribute('aria-pressed', String(active));
-        card.classList.toggle('bg-[#FFFDF9]', active);
-        card.classList.toggle('shadow-[6px_6px_0px_#0029FF]', active);
-        card.classList.toggle('bg-[#F4F1EA]', !active);
-        card.classList.toggle('shadow-[4px_4px_0px_#0A0A0C]', !active);
+        card.classList.toggle('is-selected', active);
 
         if (box) {
           box.classList.toggle('bg-klein', active);

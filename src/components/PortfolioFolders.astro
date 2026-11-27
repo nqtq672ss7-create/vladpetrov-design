@@ -2,18 +2,16 @@
 import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers';
 ---
 
-<section id="works" class="py-20 md:py-28 bg-[#F4F1EA] border-b swiss-border">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section id="works" class="vp-section-folders">
+  <div class="vp-container">
 
     <!-- Section Header -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 md:mb-8">
-      <div>
-        <h2 class="font-display-black text-3xl sm:text-5xl lg:text-6xl text-[#0A0A0C] leading-[1.02]">
-          ОТКРОЙ ПАПКУ
-        </h2>
-      </div>
+      <h2 class="font-display-black text-3xl sm:text-5xl lg:text-6xl text-[#0A0A0C] leading-[1.02]">
+        РАБОТЫ
+      </h2>
       <p class="font-medium text-sm sm:text-base text-[#141517]/80 max-w-sm leading-relaxed">
-        Выбери направление: при наведении папка раскроется веером, а по клику откроется страница с работами.
+        Наведи на нужную папку, чтобы заглянуть внутрь, или кликай сразу: откроется отдельная страница с проектами.
       </p>
     </div>
 
@@ -28,7 +26,7 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
           <a
             href={`/portfolio/${folder.slug}`}
             data-folder-card
-            class="group relative block text-left pt-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-klein"
+            class="vp-folder-card group focus:outline-none focus-visible:ring-2 focus-visible:ring-klein"
           >
             <!-- Fan cards driven by Motion spring physics -->
             <div class="relative h-28 mx-3 pointer-events-none">
@@ -40,10 +38,8 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
                     alt={item.title || folder.title}
                     loading="lazy"
                     class:list={[
-                      'absolute inset-x-0 bottom-0 h-28 w-full object-cover border-2 border-[#0A0A0C] bg-white origin-bottom will-change-transform',
-                      pIdx === 0 && 'z-10',
-                      pIdx === 1 && 'z-20',
-                      pIdx === 2 && 'z-10',
+                      'vp-folder-sheet object-cover bg-white !p-0',
+                      pIdx === 1 ? 'z-20' : 'z-10',
                     ]}
                   />
                 ))
@@ -52,7 +48,7 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
                   <div
                     data-folder-sheet
                     class:list={[
-                      'absolute inset-x-0 bottom-0 h-28 w-full border-2 border-[#0A0A0C] px-3 pt-2.5 pb-8 flex flex-col justify-between origin-bottom will-change-transform',
+                      'vp-folder-sheet',
                       sIdx === 0 && 'bg-[#F4F1EA] text-[#0A0A0C] z-10',
                       sIdx === 1 && 'bg-[#0A0A0C] text-[#F4F1EA] z-20',
                       sIdx === 2 && 'bg-klein text-white z-10',
@@ -70,9 +66,8 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
             </div>
 
             <!-- Folder front body -->
-            <div data-folder-body class="relative z-30 min-h-[144px] flex flex-col justify-between border-2 border-[#0A0A0C] bg-[#F4F1EA] group-hover:bg-klein group-hover:text-white p-5 shadow-[6px_6px_0px_#0A0A0C] group-hover:shadow-[8px_8px_0px_#0A0A0C] transition-colors duration-200 will-change-transform">
-              <!-- Top folder tab -->
-              <div class="absolute -top-3.5 left-[-2px] h-3.5 w-16 border-t-2 border-l-2 border-r-2 border-[#0A0A0C] bg-[#F4F1EA] group-hover:bg-klein transition-colors duration-200"></div>
+            <div data-folder-body class="vp-folder-body">
+              <div class="vp-folder-tab"></div>
 
               <div class="flex items-center justify-end mb-4">
                 <span class="font-code text-[11px] px-2 py-0.5 bg-[#0A0A0C] text-[#F4F1EA] group-hover:bg-white group-hover:text-[#0A0A0C] transition-colors">
@@ -81,15 +76,15 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
               </div>
 
               <div>
-                <div
+                <h3
                   transition:name={`folder-title-${folder.slug}`}
-                  class="font-display font-bold text-sm sm:text-base uppercase tracking-tight text-[#0A0A0C] group-hover:text-white transition-colors mb-1"
+                  class="font-display font-bold text-sm sm:text-base uppercase tracking-tight mb-1"
                 >
                   {folder.title}
-                </div>
-                <div class="font-sans text-xs text-[#6B6B66] group-hover:text-white/80 transition-colors">
+                </h3>
+                <p class="text-xs text-[#6B6B66] group-hover:text-white/80 transition-colors">
                   {folder.subtitle}
-                </div>
+                </p>
               </div>
             </div>
           </a>
