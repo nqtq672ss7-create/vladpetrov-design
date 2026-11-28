@@ -80,5 +80,117 @@
     "image": "/portfolio/web/duplexapartment.webp",
     "link": "https://duplexapartment.ru",
     "alt": "Сайт студии архитектуры и дизайна интерьеров Duplex"
+  },
+  {
+    "id": "logo-takt",
+    "category": "logo",
+    "title": "ТАКТ",
+    "subtitle": "Шрифтовой логотип · Брендинг",
+    "image": "/portfolio/logo/logo-takt.webp",
+    "alt": "Логотип ТАКТ"
+  },
+  {
+    "id": "logo-diamond",
+    "category": "logo",
+    "title": "DIAMOND",
+    "subtitle": "Графический знак · Айдентика",
+    "image": "/portfolio/logo/logo-diamond.webp",
+    "alt": "Графический знак бриллиант на синем фоне"
+  },
+  {
+    "id": "logo-kuper-mozhet",
+    "category": "logo",
+    "title": "КУПЕР МОЖЕТ",
+    "subtitle": "Логотип и знак · Сервис",
+    "image": "/portfolio/logo/logo-kuper-mozhet.webp",
+    "alt": "Логотип Купер Может"
+  },
+  {
+    "id": "logo-delo-v-chae",
+    "category": "logo",
+    "title": "ДЕЛО В ЧАЕ",
+    "subtitle": "Логотип и персонаж · Чайная",
+    "image": "/portfolio/logo/logo-delo-v-chae.webp",
+    "alt": "Логотип и маскот Дело в чае"
+  },
+  {
+    "id": "logo-impuls",
+    "category": "logo",
+    "title": "ИМПУЛЬС",
+    "subtitle": "Студия танцев · Логотип",
+    "image": "/portfolio/logo/logo-impuls.webp",
+    "alt": "Логотип студии танцев Импульс"
+  },
+  {
+    "id": "logo-orbyta",
+    "category": "logo",
+    "title": "ORBYTA DIGITAL",
+    "subtitle": "Айдентика · Диджитал-агентство",
+    "image": "/portfolio/logo/logo-orbyta.webp",
+    "alt": "Логотип Orbyta Digital"
+  },
+  {
+    "id": "logo-nasledie",
+    "category": "logo",
+    "title": "НАСЛЕДИЕ",
+    "subtitle": "Коттеджный посёлок · Знак",
+    "image": "/portfolio/logo/logo-nasledie.webp",
+    "alt": "Логотип коттеджного посёлка Наследие"
+  },
+  {
+    "id": "logo-berezka",
+    "category": "logo",
+    "title": "БЕРЁЗКА",
+    "subtitle": "Редизайн логотипа · Лигатура",
+    "image": "/portfolio/logo/logo-berezka.webp",
+    "alt": "Логотип Берёзка"
+  },
+  {
+    "id": "logo-mayskiy-tsvet",
+    "category": "logo",
+    "title": "МАЙСКИЙ ЦВЕТ",
+    "subtitle": "Флористика · Логотип",
+    "image": "/portfolio/logo/logo-mayskiy-tsvet.webp",
+    "alt": "Логотип Майский цвет"
+  },
+  {
+    "id": "logo-clover",
+    "category": "logo",
+    "title": "CLOVER",
+    "subtitle": "Геометрический знак · Айдентика",
+    "image": "/portfolio/logo/logo-clover.webp",
+    "alt": "Геометрический знак на изумрудном фоне"
+  },
+  {
+    "id": "logo-kofe",
+    "category": "logo",
+    "title": "КОФЕ",
+    "subtitle": "Леттеринг · Кофейня",
+    "image": "/portfolio/logo/logo-kofe.webp",
+    "alt": "Леттеринг логотип Кофе"
+  },
+  {
+    "id": "logo-rayonka",
+    "category": "logo",
+    "title": "РАЙОНКА",
+    "subtitle": "Логотип и иконка · Сервис",
+    "image": "/portfolio/logo/logo-rayonka.webp",
+    "alt": "Логотип Районка"
+  },
+  {
+    "id": "logo-sami-s-usami",
+    "category": "logo",
+    "title": "САМИ С УСАМИ",
+    "subtitle": "Зоомагазин · Иллюстративный знак",
+    "image": "/portfolio/logo/logo-sami-s-usami.webp",
+    "alt": "Логотип Сами с усами"
+  },
+  {
+    "id": "logo-boxing",
+    "category": "logo",
+    "title": "БОЙЦОВСКИЙ КЛУБ",
+    "subtitle": "Спортивный знак · Иллюстрация",
+    "image": "/portfolio/logo/logo-boxing.webp",
+    "alt": "Спортивный логотип боксёра"
   }
 ]

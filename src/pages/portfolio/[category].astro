@@ -18,6 +18,15 @@ interface Props {
 
 const { folder } = Astro.props;
 const projects = getProjectsByFolder(folder.slug);
+const isSquareMedia = folder.slug === 'logo';
+const lightboxItemsJson = JSON.stringify(
+  projects.map((p, i) => ({
+    src: p.image,
+    title: p.title || `${folder.shortTitle} #${i + 1}`,
+    subtitle: p.subtitle || '',
+    link: p.link || '',
+  }))
+);
 ---
 
 <BaseLayout
@@ -85,8 +94,20 @@ const projects = getProjectsByFolder(folder.slug);
         {projects.length > 0 ? (
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project, idx) => (
-              <article data-cursor="ОТКРЫТЬ" class="border-2 border-[#0A0A0C] bg-[#F4F1EA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group">
-                <div class="relative aspect-[4/3] bg-black/5 overflow-hidden border-b-2 border-[#0A0A0C]">
+              <article
+                data-cursor={project.link ? 'ОТКРЫТЬ' : 'УВЕЛИЧИТЬ'}
+                class="border-2 border-[#0A0A0C] bg-[#F4F1EA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group"
+              >
+                <div
+                  data-lb-trigger={!project.link ? String(idx) : undefined}
+                  role={!project.link ? 'button' : undefined}
+                  tabindex={!project.link ? '0' : undefined}
+                  class:list={[
+                    'relative bg-black/5 overflow-hidden border-b-2 border-[#0A0A0C]',
+                    isSquareMedia ? 'aspect-square' : 'aspect-[4/3]',
+                    !project.link && 'cursor-pointer',
+                  ]}
+                >
                   {project.video ? (
                     <video
                       data-preview-video
@@ -120,7 +141,7 @@ const projects = getProjectsByFolder(folder.slug);
                       <div class="font-code text-xs text-[#6B6B66] mt-0.5">{project.subtitle}</div>
                     )}
                   </div>
-                  {project.link && (
+                  {project.link ? (
                     <a
                       href={project.link}
                       target="_blank"
@@ -129,6 +150,14 @@ const projects = getProjectsByFolder(folder.slug);
                     >
                       Открыть ↗
                     </a>
+                  ) : (
+                    <button
+                      type="button"
+                      data-lb-trigger={String(idx)}
+                      class="btn-outline px-3.5 py-2 text-[11px] border-[#0A0A0C] shrink-0"
+                    >
+                      Смотреть
+                    </button>
                   )}
                 </div>
               </article>
@@ -169,4 +198,107 @@ const projects = getProjectsByFolder(folder.slug);
   </main>
 
   <Footer />
+
+  <!-- Fullscreen Lightbox for Graphic Works -->
+  <div
+    data-vp-lightbox
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#0A0A0C]/95 p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Просмотр работы"
+  >
+    <div class="relative w-full max-w-4xl flex flex-col items-center gap-4">
+      <div class="w-full flex items-center justify-between text-[#F4F1EA]">
+        <div>
+          <div data-lb-title class="font-display font-bold text-base sm:text-lg uppercase"></div>
+          <div data-lb-sub class="font-code text-xs text-[#F4F1EA]/65"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span data-lb-count class="font-code text-xs text-[#F4F1EA]/70 mr-2"></span>
+          <button type="button" data-lb-prev class="px-3 py-2 border border-white/25 text-xs font-code hover:border-klein hover:bg-klein transition-colors" aria-label="Предыдущая">←</button>
+          <button type="button" data-lb-next class="px-3 py-2 border border-white/25 text-xs font-code hover:border-klein hover:bg-klein transition-colors" aria-label="Следующая">→</button>
+          <button type="button" data-lb-close class="px-3.5 py-2 bg-klein text-white text-xs font-code uppercase tracking-wider hover:bg-[#0022D6] transition-colors" aria-label="Закрыть">✕</button>
+        </div>
+      </div>
+
+      <div class="w-full max-h-[78vh] flex items-center justify-center border-2 border-white/20 bg-[#141517] overflow-hidden">
+        <img
+          data-lb-img
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt="Просмотр работы"
+          class="max-h-[76vh] w-auto max-w-full object-contain"
+        />
+      </div>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ lightboxItemsJson }}>
+    function initCategoryLightbox() {
+      const modal = document.querySelector('[data-vp-lightbox]');
+      if (!modal || modal.dataset.bound === 'true') return;
+      modal.dataset.bound = 'true';
+
+      const items = JSON.parse(lightboxItemsJson);
+      if (!items.length) return;
+
+      const imgEl = modal.querySelector('[data-lb-img]');
+      const titleEl = modal.querySelector('[data-lb-title]');
+      const subEl = modal.querySelector('[data-lb-sub]');
+      const countEl = modal.querySelector('[data-lb-count]');
+      const prevBtn = modal.querySelector('[data-lb-prev]');
+      const nextBtn = modal.querySelector('[data-lb-next]');
+      const closeBtn = modal.querySelector('[data-lb-close]');
+      let activeIdx = 0;
+
+      function render(idx) {
+        activeIdx = (idx + items.length) % items.length;
+        const item = items[activeIdx];
+        if (imgEl) {
+          imgEl.src = item.src;
+          imgEl.alt = item.title;
+        }
+        if (titleEl) titleEl.textContent = item.title;
+        if (subEl) subEl.textContent = item.subtitle;
+        if (countEl) countEl.textContent = `${activeIdx + 1} / ${items.length}`;
+      }
+
+      function openAt(idx) {
+        render(idx);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function close() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-lb-trigger]').forEach((el) => {
+        el.addEventListener('click', () => openAt(Number(el.getAttribute('data-lb-trigger'))));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openAt(Number(el.getAttribute('data-lb-trigger')));
+          }
+        });
+      });
+
+      prevBtn?.addEventListener('click', () => render(activeIdx - 1));
+      nextBtn?.addEventListener('click', () => render(activeIdx + 1));
+      closeBtn?.addEventListener('click', close);
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+
+      window.addEventListener('keydown', (e) => {
+        if (modal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') render(activeIdx - 1);
+        if (e.key === 'ArrowRight') render(activeIdx + 1);
+      });
+    }
+
+    initCategoryLightbox();
+    document.addEventListener('astro:page-load', initCategoryLightbox);
+  </script>
 </BaseLayout>
