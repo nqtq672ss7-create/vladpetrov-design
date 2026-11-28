@@ -26,5 +26,41 @@
     "image": "/portfolio/web/cocosbeauty.webp",
     "link": "https://cocosbeauty.shop",
     "alt": "Интернет-магазин косметики COCOS BEAUTY"
+  },
+  {
+    "id": "web-planeta-b",
+    "category": "web",
+    "title": "ПЛАНЕТА Б**",
+    "subtitle": "Кошачий приют и мерч · planeta-b.com",
+    "image": "/portfolio/web/planeta-b.webp",
+    "link": "https://planeta-b.com",
+    "alt": "Сайт кошачьего приюта Планета Б"
+  },
+  {
+    "id": "web-nozik",
+    "category": "web",
+    "title": "ТАЙГАР",
+    "subtitle": "Кузница ножей ручной работы · nozik.ru",
+    "image": "/portfolio/web/nozik.webp",
+    "link": "https://nozik.ru",
+    "alt": "Интернет-магазин кузницы ножей Тайгар"
+  },
+  {
+    "id": "web-konfi",
+    "category": "web",
+    "title": "КОНФИ · СПИКЕР",
+    "subtitle": "Персональный сайт спикера · konfi.pro/spiker",
+    "image": "/portfolio/web/konfi-spiker.webp",
+    "link": "https://konfi.pro/spiker",
+    "alt": "Сайт спикера Богдана Непряхина Конфи"
+  },
+  {
+    "id": "web-ava-digital",
+    "category": "web",
+    "title": "AVA DIGITAL",
+    "subtitle": "Диджитал-продакшн · ava-digital.site",
+    "image": "/portfolio/web/ava-digital.webp",
+    "link": "https://ava-digital.site",
+    "alt": "Сайт агентства Ava Digital"
   }
 ]
