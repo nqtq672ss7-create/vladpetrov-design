@@ -62,5 +62,23 @@
     "image": "/portfolio/web/ava-digital.webp",
     "link": "https://ava-digital.site",
     "alt": "Сайт агентства Ava Digital"
+  },
+  {
+    "id": "web-tkbtr",
+    "category": "web",
+    "title": "БОРТТЕНТРЕФ",
+    "subtitle": "Грузоперевозки по РФ · tkbtr.ru",
+    "image": "/portfolio/web/tkbtr.webp",
+    "link": "https://tkbtr.ru",
+    "alt": "Сайт транспортной компании БортТентРеф"
+  },
+  {
+    "id": "web-duplex",
+    "category": "web",
+    "title": "DUPLEX",
+    "subtitle": "Архитектура и дизайн интерьеров · duplexapartment.ru",
+    "image": "/portfolio/web/duplexapartment.webp",
+    "link": "https://duplexapartment.ru",
+    "alt": "Сайт студии архитектуры и дизайна интерьеров Duplex"
   }
 ]
