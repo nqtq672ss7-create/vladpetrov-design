@@ -978,19 +978,18 @@ body {
   width: 64px;
 }
 
-.vp-decor--rev-hand {
+.vp-decor--rev-bulb {
   display: none;
   bottom: 5rem;
   left: max(4rem, calc(50% - 28rem));
-  width: 84px;
+  width: 96px;
 }
 
-.vp-decor--cnt-bulb {
+.vp-decor--cnt-hand {
   display: none;
-  top: 2.2rem;
+  top: 1.8rem;
   right: max(3rem, calc(50% - 39rem));
-  width: 96px;
-  opacity: 0.88;
+  width: 86px;
 }
 
 .vp-decor--invert img {
@@ -1017,8 +1016,8 @@ body {
   .vp-decor--srv-zen,
   .vp-decor--fld-eyes,
   .vp-decor--rev-excl,
-  .vp-decor--rev-hand,
-  .vp-decor--cnt-bulb,
+  .vp-decor--rev-bulb,
+  .vp-decor--cnt-hand,
   .vp-decor--cat-stars,
   .vp-decor--cat-orbit {
     display: block;
