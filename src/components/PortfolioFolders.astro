@@ -37,17 +37,36 @@ import Icon from './Icon.astro';
             <div class="vp-folder-fan">
               {slots.map((slot, sIdx) =>
                 slot.type === 'img' ? (
-                  <img
-                    data-folder-sheet
-                    src={slot.item.image}
-                    alt={slot.item.title || folder.title}
-                    loading="lazy"
-                    class:list={[
-                      'vp-folder-sheet',
-                      sIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper',
-                    ]}
-                    style="padding: 0; object-fit: cover;"
-                  />
+                  slot.item.video ? (
+                    <video
+                      data-folder-sheet
+                      src={slot.item.video}
+                      poster={slot.item.image}
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                      preload="metadata"
+                      aria-label={slot.item.title || folder.title}
+                      class:list={[
+                        'vp-folder-sheet',
+                        sIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper',
+                      ]}
+                      style="padding: 0; object-fit: cover;"
+                    />
+                  ) : (
+                    <img
+                      data-folder-sheet
+                      src={slot.item.image}
+                      alt={slot.item.title || folder.title}
+                      loading="lazy"
+                      class:list={[
+                        'vp-folder-sheet',
+                        sIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper',
+                      ]}
+                      style="padding: 0; object-fit: cover;"
+                    />
+                  )
                 ) : (
                   <div
                     data-folder-sheet

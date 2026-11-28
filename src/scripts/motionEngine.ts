@@ -7,7 +7,20 @@ const isCoarsePointer = () =>
   window.matchMedia('(pointer: coarse)').matches;
 
 export function initMotionEngine() {
-  if (prefersReducedMotion()) return;
+  // Ensure muted autoplay preview videos play cleanly across View Transitions
+  const reducedMotion = prefersReducedMotion();
+  document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((video) => {
+    if (reducedMotion) {
+      video.pause();
+      return;
+    }
+    video.muted = true;
+    if (video.paused) {
+      video.play().catch(() => {});
+    }
+  });
+
+  if (reducedMotion) return;
 
   // 1. Top Scroll Progress Bar (GPU scaleX)
   const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');

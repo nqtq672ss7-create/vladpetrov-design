@@ -81,12 +81,26 @@ const projects = getProjectsByFolder(folder.slug);
             {projects.map((project, idx) => (
               <article class="border-2 border-[#0A0A0C] bg-[#F4F1EA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group">
                 <div class="relative aspect-[4/3] bg-black/5 overflow-hidden border-b-2 border-[#0A0A0C]">
-                  <img
-                    src={project.image}
-                    alt={project.alt || project.title || folder.title}
-                    loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
+                  {project.video ? (
+                    <video
+                      src={project.video}
+                      poster={project.image}
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                      preload="metadata"
+                      aria-label={project.alt || project.title || folder.title}
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <img
+                      src={project.image}
+                      alt={project.alt || project.title || folder.title}
+                      loading="lazy"
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                  )}
                 </div>
                 <div class="p-5 flex items-center justify-between gap-3">
                   <div>

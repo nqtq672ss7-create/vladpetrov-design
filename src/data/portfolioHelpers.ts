@@ -8,6 +8,7 @@ export interface ProjectItem {
   title?: string;
   subtitle?: string;
   image: string;
+  video?: string;
   link?: string;
   alt?: string;
   caption?: string;
