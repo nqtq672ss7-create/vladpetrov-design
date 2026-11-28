@@ -8,5 +8,14 @@
     "video": "/portfolio/web/focus-photocompany.mp4",
     "link": "https://focus-photocompany.ru",
     "alt": "Сайт фотокомпании ФОКУС — интерьерная фотосъёмка в Анапе"
+  },
+  {
+    "id": "web-sofiya",
+    "category": "web",
+    "title": "СОФИЯ",
+    "subtitle": "Цветочный салон с доставкой · цветы-софия.рф",
+    "image": "/portfolio/web/tsvety-sofiya.webp",
+    "link": "https://цветы-софия.рф",
+    "alt": "Сайт цветочного салона София с доставкой в Нижнекамске"
   }
 ]
