@@ -950,42 +950,39 @@ body {
   user-select: none;
 }
 
-.vp-decor--srv-stars {
+.vp-decor--srv-pencil {
   display: none;
-  top: 15.8rem;
-  left: 48%;
-  width: 64px;
+  top: 19.2rem;
+  left: 51%;
+  width: 92px;
 }
 
-.vp-decor--srv-loop {
+.vp-decor--srv-zen {
   display: none;
-  bottom: -2rem;
-  left: -2.5rem;
-  width: 240px;
-  opacity: 0.6;
+  bottom: 1.5rem;
+  right: max(1.5rem, calc(50% - 41.5rem));
+  width: 98px;
 }
 
-.vp-decor--fld-comet {
-  display: none;
-  top: 3.4rem;
-  left: 33%;
-  width: 150px;
-}
-
-.vp-decor--fld-orbit {
-  display: none;
-  bottom: -2rem;
-  right: max(1rem, calc(50% - 42rem));
-  width: 230px;
-  opacity: 0.85;
-}
-
-.vp-decor--rev-burst {
+.vp-decor--fld-eyes {
   display: none;
   top: 2.8rem;
-  left: 47%;
-  width: 92px;
-  opacity: 0.9;
+  left: 33%;
+  width: 88px;
+}
+
+.vp-decor--fld-hand {
+  display: none;
+  bottom: 0.75rem;
+  right: max(0.5rem, calc(50% - 45rem));
+  width: 78px;
+}
+
+.vp-decor--rev-excl {
+  display: none;
+  top: 2.6rem;
+  left: 46.5%;
+  width: 72px;
 }
 
 .vp-decor--rev-loop {
@@ -996,20 +993,12 @@ body {
   opacity: 0.3;
 }
 
-.vp-decor--cnt-orbit {
+.vp-decor--cnt-bulb {
   display: none;
-  top: -2.5rem;
-  right: -2.5rem;
-  width: 280px;
-  opacity: 0.25;
-}
-
-.vp-decor--cnt-burst {
-  display: none;
-  bottom: -1.5rem;
-  left: -1rem;
-  width: 120px;
-  opacity: 0.28;
+  top: 1.5rem;
+  right: max(1.5rem, calc(50% - 42rem));
+  width: 112px;
+  opacity: 0.88;
 }
 
 .vp-decor--invert img {
@@ -1032,14 +1021,13 @@ body {
 }
 
 @media (min-width: 1024px) {
-  .vp-decor--srv-stars,
-  .vp-decor--srv-loop,
-  .vp-decor--fld-comet,
-  .vp-decor--fld-orbit,
-  .vp-decor--rev-burst,
+  .vp-decor--srv-pencil,
+  .vp-decor--srv-zen,
+  .vp-decor--fld-eyes,
+  .vp-decor--fld-hand,
+  .vp-decor--rev-excl,
   .vp-decor--rev-loop,
-  .vp-decor--cnt-orbit,
-  .vp-decor--cnt-burst,
+  .vp-decor--cnt-bulb,
   .vp-decor--cat-stars,
   .vp-decor--cat-orbit {
     display: block;
