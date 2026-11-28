@@ -135,6 +135,19 @@ export function initMotionEngine() {
     }
   }
 
+  // 2b. Site-Wide Section Decor Scroll Parallax
+  document.querySelectorAll<HTMLElement>('[data-motion-decor]').forEach((el) => {
+    const target = el.parentElement;
+    if (!target) return;
+    const dx = Number(el.dataset.motionX || 0);
+    const dy = Number(el.dataset.motionY || -24);
+    const rot = Number(el.dataset.motionRot || 8);
+    scroll(
+      animate(el, { x: [0, dx], y: [0, dy], rotate: [0, rot] }, { ease: 'linear' }),
+      { target, offset: ['start end', 'end start'] }
+    );
+  });
+
   if (isCoarsePointer()) return;
 
   // 3. Magnetic Spring Buttons

@@ -255,6 +255,8 @@ body {
 
 /* Semantic Brutalist Poster Components (Anti-Utility-Bloat & Varied Editorial Rhythm) */
 .vp-section-folders {
+  position: relative;
+  overflow-x: clip;
   padding-top: 4.5rem;
   padding-bottom: 6.5rem;
   scroll-margin-top: 5.5rem;
@@ -263,6 +265,8 @@ body {
 }
 
 .vp-section-services {
+  position: relative;
+  overflow-x: clip;
   padding-top: 6.25rem;
   padding-bottom: 4.25rem;
   scroll-margin-top: 5.5rem;
@@ -271,6 +275,8 @@ body {
 }
 
 .vp-section-reviews {
+  position: relative;
+  overflow-x: clip;
   padding-top: 4.25rem;
   padding-bottom: 7.5rem;
   scroll-margin-top: 5.5rem;
@@ -279,6 +285,8 @@ body {
 }
 
 .vp-container {
+  position: relative;
+  z-index: 2;
   max-width: 80rem;
   margin-inline: auto;
   padding-inline: 1rem;
@@ -926,3 +934,134 @@ body {
 }
 
 .vp-t3-track.is-off .vp-t3-knob { transform: translateX(0); }
+
+/* Site-Wide Hero-Matched Graphic Decor (Cosmic Orbits, Burst Stars, Speed Comets, Loop Lines) */
+.vp-decor {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.vp-decor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.vp-decor--srv-stars {
+  display: none;
+  top: 15.8rem;
+  left: 48%;
+  width: 64px;
+}
+
+.vp-decor--srv-loop {
+  display: none;
+  bottom: -2rem;
+  left: -2.5rem;
+  width: 240px;
+  opacity: 0.6;
+}
+
+.vp-decor--fld-comet {
+  display: none;
+  top: 3.4rem;
+  left: 33%;
+  width: 150px;
+}
+
+.vp-decor--fld-orbit {
+  display: none;
+  bottom: -2rem;
+  right: max(1rem, calc(50% - 42rem));
+  width: 230px;
+  opacity: 0.85;
+}
+
+.vp-decor--rev-burst {
+  display: none;
+  top: 2.8rem;
+  left: 47%;
+  width: 92px;
+  opacity: 0.9;
+}
+
+.vp-decor--rev-loop {
+  display: none;
+  bottom: -1.5rem;
+  left: -2rem;
+  width: 230px;
+  opacity: 0.3;
+}
+
+.vp-decor--cnt-orbit {
+  display: none;
+  top: -2.5rem;
+  right: -2.5rem;
+  width: 280px;
+  opacity: 0.25;
+}
+
+.vp-decor--cnt-burst {
+  display: none;
+  bottom: -1.5rem;
+  left: -1rem;
+  width: 120px;
+  opacity: 0.28;
+}
+
+.vp-decor--invert img {
+  filter: brightness(0) invert(1);
+}
+
+.vp-decor--cat-stars {
+  display: none;
+  top: 7.5rem;
+  right: max(1.5rem, calc(50% - 41rem));
+  width: 68px;
+}
+
+.vp-decor--cat-orbit {
+  display: none;
+  bottom: -2.5rem;
+  right: max(1rem, calc(50% - 42rem));
+  width: 250px;
+  opacity: 0.85;
+}
+
+@media (min-width: 1024px) {
+  .vp-decor--srv-stars,
+  .vp-decor--srv-loop,
+  .vp-decor--fld-comet,
+  .vp-decor--fld-orbit,
+  .vp-decor--rev-burst,
+  .vp-decor--rev-loop,
+  .vp-decor--cnt-orbit,
+  .vp-decor--cnt-burst,
+  .vp-decor--cat-stars,
+  .vp-decor--cat-orbit {
+    display: block;
+  }
+}
+
+@keyframes vpDecorFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(2.5deg); }
+}
+
+@keyframes vpDecorTwinkle {
+  0%, 100% { transform: scale(0.95) rotate(-3deg); opacity: 0.85; }
+  50% { transform: scale(1.06) rotate(4deg); opacity: 1; }
+}
+
+.vp-decor-float { animation: vpDecorFloat 5.4s ease-in-out infinite; }
+.vp-decor-twinkle { animation: vpDecorTwinkle 3.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-decor-float,
+  .vp-decor-twinkle {
+    animation: none !important;
+  }
+}
