@@ -1,24 +1,67 @@
 ---
 import { contacts } from '../data/contacts';
+import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers';
+import Icon from './Icon.astro';
 
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="vp-footer">
-  <div class="vp-footer-inner">
-    <div class="vp-foot-id">
-      <img src="/logo.png" alt="VP-Design" class="vp-foot-logo" />
-      <span class="vp-foot-txt">{contacts.legalStatus}</span>
+<footer class="vp-mega-footer">
+  <div class="vp-container">
+    <div class="vp-mf-grid">
+      <div class="vp-mf-brand">
+        <div class="vp-mf-slogan">ТРИ ИЗ ТРЁХ: КРАСИВО, БЫСТРО, ПРОДАЖНО.</div>
+        <p class="vp-mf-bio">
+          Владислав Петров · {contacts.legalStatus}. Дизайн в Figma, чистый код, логотипы и упаковка в одних руках.
+        </p>
+        <a
+          href={contacts.telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic
+          data-magnetic-strength="5"
+          class="btn-klein vp-mf-cta"
+        >
+          <span>Написать {contacts.telegramUsername}</span>
+          <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
+        </a>
+      </div>
+
+      <div>
+        <div class="vp-mf-head">Навигация</div>
+        <a class="vp-mf-link" href="/#folders">Портфолио</a>
+        <a class="vp-mf-link" href="/#constructor">Услуги и чек</a>
+        <a class="vp-mf-link" href="/#avito">Отзывы с Авито</a>
+        <a class="vp-mf-link" href="/#telegram">Контакты</a>
+      </div>
+
+      <div>
+        <div class="vp-mf-head">Папки работ</div>
+        {portfolioFolders.map((f) => {
+          const count = getProjectsByFolder(f.slug).length;
+          return (
+            <a class="vp-mf-link" href={`/portfolio/${f.slug}`}>
+              {f.title}{count > 0 ? ` (${count})` : ''}
+            </a>
+          );
+        })}
+      </div>
+
+      <div>
+        <div class="vp-mf-head">Документы</div>
+        <a class="vp-mf-link" href="/offer.html">Договор оферты</a>
+        <a class="vp-mf-link" href="/privacy.html">Политика конфиденциальности</a>
+        <a class="vp-mf-link" href="/terms.html">Пользовательское соглашение</a>
+      </div>
     </div>
 
-    <div class="vp-foot-links">
-      <a href="/offer.html">Договор оферты</a>
-      <a href="/privacy.html">Политика конфиденциальности</a>
-      <a href="/terms.html">Пользовательское соглашение</a>
+    <div class="vp-mf-wordmark" aria-hidden="true">
+      <div class="vp-mf-giant">PETROV<span>.</span></div>
     </div>
 
-    <div class="vp-foot-txt">
-      © {currentYear} {contacts.brand}
+    <div class="vp-mf-bottom">
+      <span>© {currentYear} {contacts.brand} · {contacts.legalStatus}</span>
+      <span>Сделано на чистом коде</span>
     </div>
   </div>
 </footer>

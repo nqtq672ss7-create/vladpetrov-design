@@ -1,6 +1,7 @@
 ---
 import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers';
 import Icon from './Icon.astro';
+import FeaturedShowcase from './FeaturedShowcase.astro';
 ---
 
 <section id="folders" class="vp-section-folders">
@@ -19,6 +20,8 @@ import Icon from './Icon.astro';
         Наведи на папку или кликай сразу: откроется страница раздела.
       </p>
     </div>
+
+    <FeaturedShowcase />
 
     <div class="vp-folders-grid">
       {portfolioFolders.map((folder) => {
@@ -40,7 +43,7 @@ import Icon from './Icon.astro';
         });
 
         return (
-          <a href={`/portfolio/${folder.slug}`} data-folder-card class="vp-folder-card">
+          <a href={`/portfolio/${folder.slug}`} data-folder-card data-cursor="ОТКРЫТЬ ПАПКУ" class="vp-folder-card">
             <div class="vp-folder-fan">
               {slots.map((slot, sIdx) =>
                 slot.type === 'img' ? (

@@ -96,6 +96,55 @@ function initPreviewVideos(reducedMotion: boolean) {
   }
 }
 
+let cursorLoopStarted = false;
+let cursorMx = -200;
+let cursorMy = -200;
+let cursorCx = -200;
+let cursorCy = -200;
+
+function initCustomCursor() {
+  const cur = document.querySelector<HTMLElement>('[data-vp-cursor]');
+  const curLbl = document.querySelector<HTMLElement>('[data-vp-cursor-lbl]');
+  if (!cur) return;
+
+  cur.classList.remove('is-visible');
+
+  if (!cursorLoopStarted) {
+    cursorLoopStarted = true;
+    window.addEventListener('pointermove', (e) => {
+      cursorMx = e.clientX;
+      cursorMy = e.clientY;
+    }, { passive: true });
+
+    const tick = () => {
+      const activeCur = document.querySelector<HTMLElement>('[data-vp-cursor]');
+      if (activeCur) {
+        cursorCx += (cursorMx - cursorCx) * 0.22;
+        cursorCy += (cursorMy - cursorCy) * 0.22;
+        activeCur.style.transform = `translate3d(${cursorCx}px, ${cursorCy}px, 0) translate(-50%, -50%) scale(${activeCur.classList.contains('is-visible') ? 1 : 0.72})`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-cursor]').forEach((el) => {
+    if (el.dataset.cursorBound === 'true') return;
+    el.dataset.cursorBound = 'true';
+
+    el.addEventListener('pointerenter', () => {
+      const activeCur = document.querySelector<HTMLElement>('[data-vp-cursor]');
+      const activeLbl = document.querySelector<HTMLElement>('[data-vp-cursor-lbl]');
+      if (activeLbl) activeLbl.textContent = el.dataset.cursor || 'ОТКРЫТЬ';
+      activeCur?.classList.add('is-visible');
+    });
+
+    el.addEventListener('pointerleave', () => {
+      document.querySelector<HTMLElement>('[data-vp-cursor]')?.classList.remove('is-visible');
+    });
+  });
+}
+
 export function initMotionEngine() {
   const reducedMotion = prefersReducedMotion();
   initPreviewVideos(reducedMotion);
@@ -149,6 +198,9 @@ export function initMotionEngine() {
   });
 
   if (isCoarsePointer()) return;
+
+  // 2c. Custom Spring Cursor Badge on [data-cursor] elements
+  initCustomCursor();
 
   // 3. Magnetic Spring Buttons
   document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {

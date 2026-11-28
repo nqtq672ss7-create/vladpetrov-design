@@ -48,6 +48,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://vladpetr
     <slot />
   </div>
 
+  <!-- Custom Spring Cursor Badge for Desktop Hover Targets -->
+  <div data-vp-cursor class="vp-cursor" aria-hidden="true">
+    <span data-vp-cursor-lbl>ОТКРЫТЬ</span>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M7 17L17 7M17 7H8M17 7V16" />
+    </svg>
+  </div>
+
   <script>
     import { initMotionEngine } from '../scripts/motionEngine';
 

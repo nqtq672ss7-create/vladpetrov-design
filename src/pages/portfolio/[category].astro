@@ -85,7 +85,7 @@ const projects = getProjectsByFolder(folder.slug);
         {projects.length > 0 ? (
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project, idx) => (
-              <article class="border-2 border-[#0A0A0C] bg-[#F4F1EA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group">
+              <article data-cursor="ОТКРЫТЬ" class="border-2 border-[#0A0A0C] bg-[#F4F1EA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group">
                 <div class="relative aspect-[4/3] bg-black/5 overflow-hidden border-b-2 border-[#0A0A0C]">
                   {project.video ? (
                     <video
