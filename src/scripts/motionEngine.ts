@@ -6,19 +6,99 @@ const prefersReducedMotion = () =>
 const isCoarsePointer = () =>
   window.matchMedia('(pointer: coarse)').matches;
 
-export function initMotionEngine() {
-  // Ensure muted autoplay preview videos play cleanly across View Transitions
-  const reducedMotion = prefersReducedMotion();
-  document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((video) => {
-    if (reducedMotion) {
-      video.pause();
-      return;
-    }
+let videoObserver: IntersectionObserver | null = null;
+let visibilityBound = false;
+
+function tryPlayVideo(video: HTMLVideoElement) {
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.loop = true;
+  if (video.readyState === 0 && video.networkState !== HTMLMediaElement.NETWORK_LOADING) {
+    video.load();
+  }
+  const p = video.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(() => {});
+  }
+}
+
+function initPreviewVideos(reducedMotion: boolean) {
+  if (videoObserver) {
+    videoObserver.disconnect();
+    videoObserver = null;
+  }
+
+  const videos = Array.from(document.querySelectorAll<HTMLVideoElement>('video[data-preview-video]'));
+  if (!videos.length) return;
+
+  if (reducedMotion) {
+    videos.forEach((v) => v.pause());
+    return;
+  }
+
+  videos.forEach((video) => {
     video.muted = true;
-    if (video.paused) {
-      video.play().catch(() => {});
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+
+    if (video.dataset.videoBound !== 'true') {
+      video.dataset.videoBound = 'true';
+
+      const ensurePlaying = () => {
+        if (!document.hidden && video.dataset.inView !== 'false' && video.paused) {
+          tryPlayVideo(video);
+        }
+      };
+
+      video.addEventListener('loadeddata', ensurePlaying);
+      video.addEventListener('canplay', ensurePlaying);
+      video.addEventListener('stalled', ensurePlaying);
+      video.addEventListener('ended', () => {
+        video.currentTime = 0;
+        tryPlayVideo(video);
+      });
     }
   });
+
+  if ('IntersectionObserver' in window) {
+    videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            video.dataset.inView = 'true';
+            tryPlayVideo(video);
+          } else {
+            video.dataset.inView = 'false';
+            if (!video.paused) video.pause();
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    videos.forEach((v) => videoObserver?.observe(v));
+  } else {
+    videos.forEach((v) => tryPlayVideo(v));
+  }
+
+  if (!visibilityBound) {
+    visibilityBound = true;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden || prefersReducedMotion()) return;
+      document.querySelectorAll<HTMLVideoElement>('video[data-preview-video]').forEach((v) => {
+        if (v.dataset.inView !== 'false' && v.paused) {
+          tryPlayVideo(v);
+        }
+      });
+    });
+  }
+}
+
+export function initMotionEngine() {
+  const reducedMotion = prefersReducedMotion();
+  initPreviewVideos(reducedMotion);
 
   if (reducedMotion) return;
 
