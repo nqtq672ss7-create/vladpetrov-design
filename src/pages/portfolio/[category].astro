@@ -18,6 +18,7 @@ interface Props {
 
 const { folder } = Astro.props;
 const projects = getProjectsByFolder(folder.slug);
+const isVisualOnly = folder.slug === 'info';
 const mediaAspectClass =
   folder.slug === 'logo'
     ? 'aspect-square'
@@ -108,7 +109,8 @@ const lightboxItemsJson = JSON.stringify(
                   role={!project.link ? 'button' : undefined}
                   tabindex={!project.link ? '0' : undefined}
                   class:list={[
-                    'relative bg-black/5 overflow-hidden border-b-2 border-[#0A0A0C]',
+                    'relative bg-black/5 overflow-hidden',
+                    !isVisualOnly && 'border-b-2 border-[#0A0A0C]',
                     mediaAspectClass,
                     !project.link && 'cursor-pointer',
                   ]}
@@ -137,34 +139,36 @@ const lightboxItemsJson = JSON.stringify(
                     />
                   )}
                 </div>
-                <div class="p-5 flex items-center justify-between gap-3">
-                  <div>
-                    <h2 class="font-display font-bold text-base uppercase text-[#0A0A0C]">
-                      {project.title || `${folder.shortTitle} #${idx + 1}`}
-                    </h2>
-                    {project.subtitle && (
-                      <div class="font-code text-xs text-[#6B6B66] mt-0.5">{project.subtitle}</div>
+                {!isVisualOnly && (
+                  <div class="p-5 flex items-center justify-between gap-3">
+                    <div>
+                      <h2 class="font-display font-bold text-base uppercase text-[#0A0A0C]">
+                        {project.title || `${folder.shortTitle} #${idx + 1}`}
+                      </h2>
+                      {project.subtitle && (
+                        <div class="font-code text-xs text-[#6B6B66] mt-0.5">{project.subtitle}</div>
+                      )}
+                    </div>
+                    {project.link ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-klein px-4 py-2.5 text-xs shrink-0"
+                      >
+                        Открыть ↗
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        data-lb-trigger={String(idx)}
+                        class="btn-outline px-3.5 py-2 text-[11px] border-[#0A0A0C] shrink-0"
+                      >
+                        Смотреть
+                      </button>
                     )}
                   </div>
-                  {project.link ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-klein px-4 py-2.5 text-xs shrink-0"
-                    >
-                      Открыть ↗
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      data-lb-trigger={String(idx)}
-                      class="btn-outline px-3.5 py-2 text-[11px] border-[#0A0A0C] shrink-0"
-                    >
-                      Смотреть
-                    </button>
-                  )}
-                </div>
+                )}
               </article>
             ))}
           </div>
