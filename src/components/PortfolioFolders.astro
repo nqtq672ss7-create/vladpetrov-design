@@ -16,25 +16,39 @@ import Icon from './Icon.astro';
     <div class="vp-folders-grid">
       {portfolioFolders.map((folder) => {
         const items = getProjectsByFolder(folder.slug);
-        const previews = items.slice(0, 3);
-        const hasRealPreviews = previews.length > 0;
+        // Build 3 fan slots: if 1-2 items exist, put the hero item in the front center slot (index 1)
+        const slots = [0, 1, 2].map((slotIdx) => {
+          if (items.length >= 3) {
+            return { type: 'img' as const, item: items[slotIdx] };
+          }
+          if (items.length === 2) {
+            if (slotIdx === 1) return { type: 'img' as const, item: items[0] };
+            if (slotIdx === 2) return { type: 'img' as const, item: items[1] };
+            return { type: 'label' as const, label: folder.sheets[slotIdx] };
+          }
+          if (items.length === 1 && slotIdx === 1) {
+            return { type: 'img' as const, item: items[0] };
+          }
+          return { type: 'label' as const, label: folder.sheets[slotIdx] };
+        });
 
         return (
           <a href={`/portfolio/${folder.slug}`} data-folder-card class="vp-folder-card">
             <div class="vp-folder-fan">
-              {hasRealPreviews ? (
-                previews.map((item, pIdx) => (
+              {slots.map((slot, sIdx) =>
+                slot.type === 'img' ? (
                   <img
                     data-folder-sheet
-                    src={item.image}
-                    alt={item.title || folder.title}
+                    src={slot.item.image}
+                    alt={slot.item.title || folder.title}
                     loading="lazy"
-                    class:list={['vp-folder-sheet', pIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper']}
+                    class:list={[
+                      'vp-folder-sheet',
+                      sIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper',
+                    ]}
                     style="padding: 0; object-fit: cover;"
                   />
-                ))
-              ) : (
-                folder.sheets.map((label, sIdx) => (
+                ) : (
                   <div
                     data-folder-sheet
                     class:list={[
@@ -47,9 +61,9 @@ import Icon from './Icon.astro';
                     <div class="vp-folder-sheet-head">
                       <Icon name="arrow-up-right" class="w-2.5 h-2.5" />
                     </div>
-                    <div class="vp-folder-sheet-lbl">{label}</div>
+                    <div class="vp-folder-sheet-lbl">{slot.label}</div>
                   </div>
-                ))
+                )
               )}
             </div>
 
