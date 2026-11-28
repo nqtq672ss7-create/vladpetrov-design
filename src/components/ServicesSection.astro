@@ -10,20 +10,24 @@ const telegramBase = contacts.telegram;
 <div id="constructor" role="region" aria-label="Конструктор задач" class="vp-section-services">
   <div class="vp-container">
 
-    <div class="vp-banner-dark vp-banner-inner">
-      <div class="vp-banner-copy">
-        <h2 class="vp-banner-title">ТРИ ИЗ ТРЁХ</h2>
-        <p data-srv-quip class="vp-banner-quip">
+    <!-- Hybrid Three-of-Three Strip (Swiss Minimalism + Klein Blue Split) -->
+    <div class="vp-t3-strip">
+      <div class="vp-t3-left">
+        <h2 class="vp-t3-title">ТРИ ИЗ ТРЁХ</h2>
+        <p data-srv-quip class="vp-t3-quip">
           Обычно на рынке говорят «выбери любые два», ага... Тут работают все три сразу. Попробуй выключить)
         </p>
       </div>
 
-      <div class="vp-switches">
+      <div class="vp-t3-right">
         {['КРАСИВО', 'БЫСТРО', 'ПРОДАЖНО'].map((label, idx) => (
-          <button type="button" data-srv-switch={idx} aria-pressed="true" class="vp-switch-btn">
-            <span class="vp-switch-lbl">{label}</span>
-            <span data-srv-track class="vp-switch-track">
-              <span data-srv-knob class="vp-switch-knob"></span>
+          <button type="button" data-srv-switch={idx} aria-pressed="true" class="vp-t3-row">
+            <span class="vp-t3-name">{label}</span>
+            <span class="vp-t3-ctrl">
+              <span data-srv-state class="vp-t3-state">ВКЛ</span>
+              <span data-srv-track class="vp-t3-track">
+                <span class="vp-t3-knob"></span>
+              </span>
             </span>
           </button>
         ))}
@@ -184,10 +188,15 @@ const telegramBase = contacts.telegram;
     switches.forEach((sw, i) => {
       sw.addEventListener('click', () => {
         const track = sw.querySelector('[data-srv-track]');
+        const state = sw.querySelector('[data-srv-state]');
         if (!track) return;
         track.classList.add('is-off');
+        if (state) state.textContent = 'ВЫКЛ';
         if (quip) quip.textContent = quips[i] || 'Работают все три сразу.';
-        setTimeout(() => track.classList.remove('is-off'), 550);
+        setTimeout(() => {
+          track.classList.remove('is-off');
+          if (state) state.textContent = 'ВКЛ';
+        }, 550);
       });
     });
 
