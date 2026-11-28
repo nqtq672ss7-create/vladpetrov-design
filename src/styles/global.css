@@ -986,13 +986,6 @@ body {
   opacity: 0.88;
 }
 
-.vp-decor--cnt-hand {
-  display: none;
-  top: 3.6rem;
-  left: 44.5%;
-  width: 82px;
-}
-
 .vp-decor--invert img {
   filter: brightness(0) invert(1);
 }
@@ -1018,7 +1011,6 @@ body {
   .vp-decor--fld-eyes,
   .vp-decor--rev-excl,
   .vp-decor--cnt-bulb,
-  .vp-decor--cnt-hand,
   .vp-decor--cat-stars,
   .vp-decor--cat-orbit {
     display: block;
