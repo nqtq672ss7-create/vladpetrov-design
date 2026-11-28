@@ -192,5 +192,109 @@
     "subtitle": "Спортивный знак · Иллюстрация",
     "image": "/portfolio/logo/logo-boxing.webp",
     "alt": "Спортивный логотип боксёра"
+  },
+  {
+    "id": "info-mics",
+    "category": "info",
+    "title": "ПЕТЛИЧНЫЕ МИКРОФОНЫ",
+    "subtitle": "WB / Ozon · Электроника",
+    "image": "/portfolio/info/info-mics.webp",
+    "alt": "Инфографика для петличных микрофонов"
+  },
+  {
+    "id": "info-graver",
+    "category": "info",
+    "title": "ГРАВЕР GRAVTOOL",
+    "subtitle": "WB / Ozon · Инструменты",
+    "image": "/portfolio/info/info-graver.webp",
+    "alt": "Инфографика для беспроводного гравера Gravtool"
+  },
+  {
+    "id": "info-perfume",
+    "category": "info",
+    "title": "ДУХИ FLEUR DU DÉSERT",
+    "subtitle": "WB / Ozon · Парфюмерия",
+    "image": "/portfolio/info/info-perfume.webp",
+    "alt": "Карточка товара для духов Fleur du Désert"
+  },
+  {
+    "id": "info-radio",
+    "category": "info",
+    "title": "РЕТРО-РАДИОПРИЁМНИК",
+    "subtitle": "WB / Ozon · Электроника",
+    "image": "/portfolio/info/info-radio.webp",
+    "alt": "Инфографика для ретро-радиоприёмника с часами"
+  },
+  {
+    "id": "info-panda",
+    "category": "info",
+    "title": "ЗАЩИТА НА УГЛЫ",
+    "subtitle": "WB / Ozon · Caring Panda",
+    "image": "/portfolio/info/info-panda.webp",
+    "alt": "Карточка товара защита на углы Caring Panda"
+  },
+  {
+    "id": "info-drill",
+    "category": "info",
+    "title": "ШУРУПОВЁРТ HOLDY",
+    "subtitle": "WB / Ozon · Электроинструмент",
+    "image": "/portfolio/info/info-drill.webp",
+    "alt": "Инфографика для аккумуляторного шуруповёрта Holdy"
+  },
+  {
+    "id": "info-bottle-cutter",
+    "category": "info",
+    "title": "БУТЫЛКОРЕЗ DIY",
+    "subtitle": "WB / Ozon · Инструменты",
+    "image": "/portfolio/info/info-bottle-cutter.webp",
+    "alt": "Инфографика для профессионального бутылкореза"
+  },
+  {
+    "id": "info-reel",
+    "category": "info",
+    "title": "КАТУШКА MAGESTIC",
+    "subtitle": "WB / Ozon · Рыбалка",
+    "image": "/portfolio/info/info-reel.webp",
+    "alt": "Инфографика для фидерной катушки Magestic 6000"
+  },
+  {
+    "id": "info-spinning",
+    "category": "info",
+    "title": "СПИННИНГ ZORRO 2.1",
+    "subtitle": "WB / Ozon · Рыбалка",
+    "image": "/portfolio/info/info-spinning.webp",
+    "alt": "Инфографика для набора спиннинга Zorro"
+  },
+  {
+    "id": "info-organizer",
+    "category": "info",
+    "title": "ОРГАНАЙЗЕР БЬЮТИ",
+    "subtitle": "WB / Ozon · Декор и косметика",
+    "image": "/portfolio/info/info-organizer.webp",
+    "alt": "Карточка товара декоративный органайзер для косметики"
+  },
+  {
+    "id": "info-fur-coat",
+    "category": "info",
+    "title": "НОРКОВАЯ ШУБА",
+    "subtitle": "WB / Ozon · WildSpace",
+    "image": "/portfolio/info/info-fur-coat.webp",
+    "alt": "Карточка товара норковая шуба WildSpace"
+  },
+  {
+    "id": "info-porsche",
+    "category": "info",
+    "title": "PORSCHE 911 TURBO S",
+    "subtitle": "Концепт-инфографика · Авто",
+    "image": "/portfolio/info/info-porsche.webp",
+    "alt": "Инфографика Porsche 911 Turbo S"
+  },
+  {
+    "id": "info-sausage",
+    "category": "info",
+    "title": "СОСИСКА С ГОРЧИЧКОЙ",
+    "subtitle": "Креативная инфографика · Фуд",
+    "image": "/portfolio/info/info-sausage.webp",
+    "alt": "Креативная карточка Сосиска с горчичкой"
   }
 ]

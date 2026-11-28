@@ -18,7 +18,12 @@ interface Props {
 
 const { folder } = Astro.props;
 const projects = getProjectsByFolder(folder.slug);
-const isSquareMedia = folder.slug === 'logo';
+const mediaAspectClass =
+  folder.slug === 'logo'
+    ? 'aspect-square'
+    : folder.slug === 'info'
+      ? 'aspect-[3/4]'
+      : 'aspect-[4/3]';
 const lightboxItemsJson = JSON.stringify(
   projects.map((p, i) => ({
     src: p.image,
@@ -104,7 +109,7 @@ const lightboxItemsJson = JSON.stringify(
                   tabindex={!project.link ? '0' : undefined}
                   class:list={[
                     'relative bg-black/5 overflow-hidden border-b-2 border-[#0A0A0C]',
-                    isSquareMedia ? 'aspect-square' : 'aspect-[4/3]',
+                    mediaAspectClass,
                     !project.link && 'cursor-pointer',
                   ]}
                 >
