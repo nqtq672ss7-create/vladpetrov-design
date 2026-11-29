@@ -1,4 +1,5 @@
 import { animate, scroll } from 'motion';
+import { initI18n } from './i18n';
 
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -211,6 +212,7 @@ function initCustomCursor() {
 }
 
 export function initMotionEngine() {
+  initI18n();
   const reducedMotion = prefersReducedMotion();
   initPreviewVideos(reducedMotion);
   initScrollReveals(reducedMotion);
