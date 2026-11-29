@@ -1,181 +1,93 @@
 ---
 import Icon from './Icon.astro';
 
-const featuredCases = [
-  {
-    title: 'ФОКУС',
-    domain: 'focus-photocompany.ru',
-    tag: 'LIVE ВИДЕО · САЙТ',
-    desc: 'Сайт фотокомпании интерьерной съёмки в Анапе для отелей, вилл и дизайнеров. Фоновое видео, чистый код и высокая скорость загрузки.',
-    url: 'https://focus-photocompany.ru',
-    video: '/portfolio/web/focus-photocompany.mp4',
-    img: '/portfolio/web/focus-photocompany.webp',
-  },
-  {
-    title: 'СОФИЯ',
-    domain: 'цветы-софия.рф',
-    tag: 'E-COMMERCE · КАТАЛОГ',
-    desc: 'Интернет-магазин цветочного салона с доставкой от 30 минут, фильтрами букетов, корзиной и быстрой связью с шеф-флористом.',
-    url: 'https://цветы-софия.рф',
-    video: null,
-    img: '/portfolio/web/tsvety-sofiya.webp',
-  },
-  {
-    title: 'БОРТТЕНТРЕФ',
-    domain: 'tkbtr.ru',
-    tag: 'B2B · ЛОГИСТИКА',
-    desc: 'Корпоративный сайт транспортной компании по грузоперевозкам по РФ с расчётом маршрута и подачей машин от 20 минут.',
-    url: 'https://tkbtr.ru',
-    video: null,
-    img: '/portfolio/web/tkbtr.webp',
-  },
-  {
-    title: 'DUPLEX',
-    domain: 'duplexapartment.ru',
-    tag: 'АРХИТЕКТУРА · ПРЕМИУМ',
-    desc: 'Имиджевый сайт студии архитектуры и дизайна интерьеров под ключ в Казани с кинематографичной подачей проектов.',
-    url: 'https://duplexapartment.ru',
-    video: null,
-    img: '/portfolio/web/duplexapartment.webp',
-  },
+const marqueeLogos = [
+  { name: 'ТАКТ', src: '/portfolio/logo/logo-takt.webp' },
+  { name: 'КУПЕР МОЖЕТ', src: '/portfolio/logo/logo-kuper-mozhet.webp' },
+  { name: 'ИМПУЛЬС', src: '/portfolio/logo/logo-impuls.webp' },
+  { name: 'ORBYTA', src: '/portfolio/logo/logo-orbyta.webp' },
+  { name: 'МАЙСКИЙ ЦВЕТ', src: '/portfolio/logo/logo-mayskiy-tsvet.webp' },
+  { name: 'НАСЛЕДИЕ', src: '/portfolio/logo/logo-nasledie.webp' },
+  { name: 'DIAMOND', src: '/portfolio/logo/logo-diamond.webp' },
+  { name: 'БОЙЦОВСКИЙ КЛУБ', src: '/portfolio/logo/logo-boxing.webp' },
 ];
-
-const casesJson = JSON.stringify(featuredCases);
-const first = featuredCases[0];
 ---
 
-<div class="vp-showcase" data-showcase>
-  <div class="vp-showcase-box">
+<div class="vp-ed-showcase">
+  <div class="vp-ed-links">
+    <a href="/portfolio/web" class="vp-ed-link vp-ed-link--blue">
+      <span>Смотреть все сайты</span>
+      <Icon name="arrow-up-right" class="w-3 h-3" />
+    </a>
+    <a href="/portfolio/logo" class="vp-ed-link">
+      <span>Смотреть все логотипы</span>
+      <Icon name="arrow-up-right" class="w-3 h-3" />
+    </a>
+  </div>
+
+  <!-- Clean Borderless 2-Up Flagship Sites -->
+  <div class="vp-ed-sites">
     <a
-      data-sh-link
-      href={first.url}
+      href="https://focus-photocompany.ru"
       target="_blank"
       rel="noopener noreferrer"
-      data-cursor="ОТКРЫТЬ САЙТ"
-      class="vp-showcase-stage"
+      class="vp-ed-site"
+      data-cursor="ОТКРЫТЬ ФОКУС"
     >
-      <video
-        data-sh-video
-        data-preview-video
-        src={first.video}
-        poster={first.img}
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="auto"
-        disablepictureinpicture
-        disableremoteplayback
-        aria-label={first.title}
-      />
-      <img
-        data-sh-img
-        src={featuredCases[1].img}
-        alt={featuredCases[1].title}
-        style="display: none;"
-      />
+      <div class="vp-ed-frame">
+        <video
+          data-preview-video
+          src="/portfolio/web/focus-photocompany.mp4"
+          poster="/portfolio/web/focus-photocompany.webp"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          disableremoteplayback
+          aria-label="ФОКУС"
+        />
+      </div>
+      <div class="vp-ed-cap">
+        <span class="vp-ed-title">ФОКУС</span>
+        <span class="vp-ed-dom">focus-photocompany.ru</span>
+      </div>
     </a>
 
-    <div class="vp-showcase-info">
-      <div>
-        <div class="vp-showcase-meta">
-          <span data-sh-tag class="vp-showcase-tag">{first.tag}</span>
-          <span data-sh-domain class="vp-showcase-domain">{first.domain}</span>
-        </div>
-        <h3 data-sh-title class="vp-showcase-title">{first.title}</h3>
-        <p data-sh-desc class="vp-showcase-desc">{first.desc}</p>
+    <a
+      href="https://duplexapartment.ru"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="vp-ed-site"
+      data-cursor="ОТКРЫТЬ DUPLEX"
+    >
+      <div class="vp-ed-frame">
+        <img src="/portfolio/web/duplexapartment.webp" alt="DUPLEX" loading="lazy" />
       </div>
+      <div class="vp-ed-cap">
+        <span class="vp-ed-title">DUPLEX</span>
+        <span class="vp-ed-dom">duplexapartment.ru</span>
+      </div>
+    </a>
+  </div>
 
-      <div class="vp-showcase-actions">
-        <a
-          data-sh-cta
-          href={first.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-magnetic
-          data-magnetic-strength="5"
-          class="btn-klein vp-showcase-btn"
-        >
-          <span>Открыть сайт</span>
-          <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
+  <!-- Smooth Infinite Logo Marquee -->
+  <div class="vp-ed-mq-head">
+    <span class="vp-ed-mq-lbl">Логотипы и айдентика</span>
+    <a href="/portfolio/logo" class="vp-ed-link vp-ed-link--blue">
+      <span>Открыть галерею</span>
+      <Icon name="arrow-up-right" class="w-3 h-3" />
+    </a>
+  </div>
+
+  <div class="vp-ed-mq-wrap">
+    <div class="vp-ed-mq-track">
+      {[...marqueeLogos, ...marqueeLogos].map((logo) => (
+        <a href="/portfolio/logo" class="vp-ed-mq-tile" data-cursor="ЛОГОТИПЫ">
+          <img src={logo.src} alt={logo.name} loading="lazy" />
         </a>
-        <a href="/portfolio/web" class="vp-showcase-all">
-          <span>Все 9 сайтов</span>
-          <Icon name="arrow-up-right" class="w-3 h-3" />
-        </a>
-      </div>
+      ))}
     </div>
   </div>
-
-  <div class="vp-showcase-tabs" role="tablist" aria-label="Избранные проекты">
-    {featuredCases.map((c, idx) => (
-      <button
-        type="button"
-        role="tab"
-        aria-selected={idx === 0 ? 'true' : 'false'}
-        data-sh-tab={idx}
-        class:list={['vp-sh-tab', idx === 0 && 'is-active']}
-      >
-        <span class="vp-sh-tab-name">{c.title}</span>
-        <span class="vp-sh-tab-dom">{c.domain}</span>
-      </button>
-    ))}
-  </div>
 </div>
-
-<script is:inline define:vars={{ casesJson }}>
-  function initShowcase() {
-    const root = document.querySelector('[data-showcase]');
-    if (!root || root.dataset.bound === 'true') return;
-    root.dataset.bound = 'true';
-
-    const cases = JSON.parse(casesJson);
-    const vEl = root.querySelector('[data-sh-video]');
-    const iEl = root.querySelector('[data-sh-img]');
-    const tEl = root.querySelector('[data-sh-title]');
-    const dEl = root.querySelector('[data-sh-desc]');
-    const dmEl = root.querySelector('[data-sh-domain]');
-    const tgEl = root.querySelector('[data-sh-tag]');
-    const lEl = root.querySelector('[data-sh-link]');
-    const ctaEl = root.querySelector('[data-sh-cta]');
-    const tabs = root.querySelectorAll('[data-sh-tab]');
-
-    tabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.getAttribute('data-sh-tab'));
-        const c = cases[idx];
-        if (!c) return;
-
-        tabs.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('is-active', active);
-          b.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-
-        if (tEl) tEl.textContent = c.title;
-        if (dEl) dEl.textContent = c.desc;
-        if (dmEl) dmEl.textContent = c.domain;
-        if (tgEl) tgEl.textContent = c.tag;
-        if (lEl) lEl.setAttribute('href', c.url);
-        if (ctaEl) ctaEl.setAttribute('href', c.url);
-
-        if (c.video && vEl && iEl) {
-          vEl.style.display = 'block';
-          iEl.style.display = 'none';
-          vEl.muted = true;
-          if (vEl.readyState === 0) vEl.load();
-          vEl.play().catch(() => {});
-        } else if (vEl && iEl) {
-          vEl.pause();
-          vEl.style.display = 'none';
-          iEl.setAttribute('src', c.img);
-          iEl.setAttribute('alt', c.title);
-          iEl.style.display = 'block';
-        }
-      });
-    });
-  }
-
-  initShowcase();
-  document.addEventListener('astro:page-load', initShowcase);
-</script>

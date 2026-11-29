@@ -37,14 +37,11 @@ const currentYear = new Date().getFullYear();
 
       <div>
         <div class="vp-mf-head">Папки работ</div>
-        {portfolioFolders.map((f) => {
-          const count = getProjectsByFolder(f.slug).length;
-          return (
-            <a class="vp-mf-link" href={`/portfolio/${f.slug}`}>
-              {f.title}{count > 0 ? ` (${count})` : ''}
-            </a>
-          );
-        })}
+        {portfolioFolders.map((f) => (
+          <a class="vp-mf-link" href={`/portfolio/${f.slug}`}>
+            {f.title}
+          </a>
+        ))}
       </div>
 
       <div>
