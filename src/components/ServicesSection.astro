@@ -17,7 +17,7 @@ const telegramBase = contacts.telegram;
   <div class="vp-container">
 
     <!-- Hybrid Three-of-Three Strip (Swiss Minimalism + Klein Blue Split) -->
-    <div class="vp-t3-strip">
+    <div class="vp-t3-strip" data-reveal="strip">
       <div class="vp-t3-left">
         <h2 class="vp-t3-title">ТРИ ИЗ ТРЁХ</h2>
         <p data-srv-quip class="vp-t3-quip">
@@ -40,24 +40,34 @@ const telegramBase = contacts.telegram;
       </div>
     </div>
 
-    <div class="vp-head-row">
-      <h3 class="vp-h2" style="max-width: 42rem; font-size: clamp(1.6rem, 3.2vw, 2.5rem);">
-        СОБЕРИ ЗАДАЧУ, А Я ПОСЧИТАЮ СРОКИ
-      </h3>
-      <p class="vp-lead-bubble">
-        <svg class="vp-lead-tail" viewBox="0 0 18 16" fill="none" aria-hidden="true">
-          <path d="M18 2L3 8.5L18 14" fill="#FFFDF9" />
-          <path d="M17 2.5C12 4.8 7 6.8 2.5 8.5C7 10.2 12 12 17 13.8" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        Отметь нужные пункты: внутри сразу видно состав работ, а чек сам соберёт текст для Telegram.
-      </p>
+    <div class="vp-ed-head" data-reveal="heading">
+      <div class="vp-ed-bar">
+        <span class="vp-ed-bar-left">
+          <span class="vp-ed-sq" aria-hidden="true"></span>
+          <span>КОНСТРУКТОР ЗАДАЧИ</span>
+        </span>
+        <span class="vp-ed-bar-right">ESTIMATOR</span>
+      </div>
+      <div class="vp-ed-head-row">
+        <h3 class="vp-ed-h2">
+          <span class="vp-line-mask"><span class="vp-line-inner">СОБЕРИ ЗАДАЧУ,</span></span>
+          <span class="vp-line-mask"><span class="vp-line-inner"><span class="vp-ed-light">А Я ПОСЧИТАЮ</span> <span class="vp-ed-pill">СРОКИ</span></span></span>
+        </h3>
+        <p class="vp-lead-bubble">
+          <svg class="vp-lead-tail" viewBox="0 0 18 16" fill="none" aria-hidden="true">
+            <path d="M18 2L3 8.5L18 14" fill="#FFFDF9" />
+            <path d="M17 2.5C12 4.8 7 6.8 2.5 8.5C7 10.2 12 12 17 13.8" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Отметь нужные пункты: внутри сразу видно состав работ, а чек сам соберёт текст для Telegram.
+        </p>
+      </div>
     </div>
 
     <div class="vp-split">
 
       <div class="vp-col-7 vp-spec-list">
         {servicesV2.map((srv, idx) => (
-          <div data-srv-card={srv.id} class:list={['vp-spec-card', idx === 0 && 'is-selected']}>
+          <div data-srv-card={srv.id} data-reveal="card" data-reveal-delay={idx * 55} class:list={['vp-spec-card', idx === 0 && 'is-selected']}>
             <button
               type="button"
               data-srv-toggle={srv.id}

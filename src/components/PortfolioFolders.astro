@@ -10,21 +10,32 @@ import FeaturedShowcase from './FeaturedShowcase.astro';
   </div>
   <div class="vp-container">
 
-    <div class="vp-head-row">
-      <h2 class="vp-h2">РАБОТЫ</h2>
-      <p class="vp-lead-bubble">
-        <svg class="vp-lead-tail" viewBox="0 0 18 16" fill="none" aria-hidden="true">
-          <path d="M18 2L3 8.5L18 14" fill="#FFFDF9" />
-          <path d="M17 2.5C12 4.8 7 6.8 2.5 8.5C7 10.2 12 12 17 13.8" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-        Наведи на папку или кликай сразу: откроется страница раздела.
-      </p>
+    <div class="vp-ed-head" data-reveal="heading">
+      <div class="vp-ed-bar">
+        <span class="vp-ed-bar-left">
+          <span class="vp-ed-sq" aria-hidden="true"></span>
+          <span>ИЗБРАННЫЕ КЕЙСЫ И ПАПКИ</span>
+        </span>
+        <span class="vp-ed-bar-right">PORTFOLIO</span>
+      </div>
+      <div class="vp-ed-head-row">
+        <h2 class="vp-ed-h2 vp-ed-h2--xl">
+          <span class="vp-line-mask"><span class="vp-line-inner">РАБОТЫ<span class="vp-ed-dot">.</span></span></span>
+        </h2>
+        <p class="vp-lead-bubble">
+          <svg class="vp-lead-tail" viewBox="0 0 18 16" fill="none" aria-hidden="true">
+            <path d="M18 2L3 8.5L18 14" fill="#FFFDF9" />
+            <path d="M17 2.5C12 4.8 7 6.8 2.5 8.5C7 10.2 12 12 17 13.8" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Наведи на папку или кликай сразу: откроется страница раздела.
+        </p>
+      </div>
     </div>
 
     <FeaturedShowcase />
 
     <div class="vp-folders-grid">
-      {portfolioFolders.map((folder) => {
+      {portfolioFolders.map((folder, fIdx) => {
         const items = getProjectsByFolder(folder.slug);
         // Build 3 fan slots: if 1-2 items exist, put the hero item in the front center slot (index 1)
         const slots = [0, 1, 2].map((slotIdx) => {
@@ -43,7 +54,7 @@ import FeaturedShowcase from './FeaturedShowcase.astro';
         });
 
         return (
-          <a href={`/portfolio/${folder.slug}`} data-folder-card data-cursor="ОТКРЫТЬ ПАПКУ" class="vp-folder-card">
+          <a href={`/portfolio/${folder.slug}`} data-folder-card data-cursor="ОТКРЫТЬ ПАПКУ" data-reveal="card" data-reveal-delay={fIdx * 65} class="vp-folder-card">
             <div class="vp-folder-fan">
               {slots.map((slot, sIdx) =>
                 slot.type === 'img' ? (

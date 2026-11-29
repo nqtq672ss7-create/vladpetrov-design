@@ -7,7 +7,72 @@ const isCoarsePointer = () =>
   window.matchMedia('(pointer: coarse)').matches;
 
 let videoObserver: IntersectionObserver | null = null;
+let revealObserver: IntersectionObserver | null = null;
 let visibilityBound = false;
+
+function initScrollReveals(reducedMotion: boolean) {
+  if (revealObserver) {
+    revealObserver.disconnect();
+    revealObserver = null;
+  }
+
+  const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+  if (!targets.length) return;
+
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    document.documentElement.classList.remove('vp-motion-ready');
+    targets.forEach((el) => {
+      el.classList.add('is-in');
+      el.classList.remove('is-out-top');
+    });
+    return;
+  }
+
+  document.documentElement.classList.add('vp-motion-ready');
+
+  targets.forEach((el) => {
+    const delay = el.dataset.revealDelay;
+    if (delay) {
+      el.style.setProperty('--rv-delay', `${delay}ms`);
+    }
+    const rect = el.getBoundingClientRect();
+    const inInitialView = rect.top < window.innerHeight * 0.94 && rect.bottom > window.innerHeight * 0.04;
+    if (inInitialView) {
+      el.classList.add('is-in');
+      el.classList.remove('is-out-top');
+    } else if (rect.bottom <= window.innerHeight * 0.04) {
+      el.classList.remove('is-in');
+      el.classList.add('is-out-top');
+    } else {
+      el.classList.remove('is-in', 'is-out-top');
+    }
+  });
+
+  revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const el = entry.target as HTMLElement;
+        if (entry.isIntersecting) {
+          el.classList.add('is-in');
+          el.classList.remove('is-out-top');
+        } else {
+          el.classList.remove('is-in');
+          if (entry.boundingClientRect.top < 0) {
+            el.classList.add('is-out-top');
+          } else {
+            el.classList.remove('is-out-top');
+          }
+        }
+      });
+    },
+    {
+      threshold: 0.06,
+      rootMargin: '-2% 0px -6% 0px',
+    }
+  );
+
+  targets.forEach((el) => revealObserver?.observe(el));
+}
 
 function tryPlayVideo(video: HTMLVideoElement) {
   video.muted = true;
@@ -148,6 +213,7 @@ function initCustomCursor() {
 export function initMotionEngine() {
   const reducedMotion = prefersReducedMotion();
   initPreviewVideos(reducedMotion);
+  initScrollReveals(reducedMotion);
 
   if (reducedMotion) return;
 
