@@ -296,5 +296,173 @@
     "subtitle": "Креативная инфографика · Фуд",
     "image": "/portfolio/info/info-sausage.webp",
     "alt": "Креативная карточка Сосиска с горчичкой"
+  },
+  {
+    "id": "rich-01",
+    "category": "rich",
+    "image": "/portfolio/rich/rich-01.webp",
+    "alt": "Rich-контент для маркетплейсов #1"
+  },
+  {
+    "id": "rich-02",
+    "category": "rich",
+    "image": "/portfolio/rich/rich-02.webp",
+    "alt": "Rich-контент для маркетплейсов #2"
+  },
+  {
+    "id": "rich-03",
+    "category": "rich",
+    "image": "/portfolio/rich/rich-03.webp",
+    "alt": "Rich-контент для маркетплейсов #3"
+  },
+  {
+    "id": "rich-04",
+    "category": "rich",
+    "image": "/portfolio/rich/rich-04.webp",
+    "alt": "Rich-контент для маркетплейсов #4"
+  },
+  {
+    "id": "rich-05",
+    "category": "rich",
+    "image": "/portfolio/rich/rich-05.webp",
+    "alt": "Rich-контент для маркетплейсов #5"
+  },
+  {
+    "id": "rich-06",
+    "category": "rich",
+    "image": "/portfolio/rich/rich-06.webp",
+    "alt": "Rich-контент для маркетплейсов #6"
+  },
+  {
+    "id": "rich-07",
+    "category": "rich",
+    "image": "/portfolio/rich/rich-07.webp",
+    "alt": "Rich-контент для маркетплейсов #7"
+  },
+  {
+    "id": "rich-08",
+    "category": "rich",
+    "image": "/portfolio/rich/rich-08.webp",
+    "alt": "Rich-контент для маркетплейсов #8"
+  },
+  {
+    "id": "ads-01",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-01.webp",
+    "alt": "Рекламный креатив #1"
+  },
+  {
+    "id": "ads-02",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-02.webp",
+    "alt": "Рекламный креатив #2"
+  },
+  {
+    "id": "ads-03",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-03.webp",
+    "alt": "Рекламный креатив #3"
+  },
+  {
+    "id": "ads-04",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-04.webp",
+    "alt": "Рекламный креатив #4"
+  },
+  {
+    "id": "ads-05",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-05.webp",
+    "alt": "Рекламный креатив #5"
+  },
+  {
+    "id": "ads-06",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-06.webp",
+    "alt": "Рекламный креатив #6"
+  },
+  {
+    "id": "ads-07",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-07.webp",
+    "alt": "Рекламный креатив #7"
+  },
+  {
+    "id": "ads-08",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-08.webp",
+    "alt": "Рекламный креатив #8"
+  },
+  {
+    "id": "ads-09",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-09.webp",
+    "alt": "Рекламный креатив #9"
+  },
+  {
+    "id": "ads-10",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-10.webp",
+    "alt": "Рекламный креатив #10"
+  },
+  {
+    "id": "ads-11",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-11.webp",
+    "alt": "SMM и оформление соцсетей #11"
+  },
+  {
+    "id": "ads-12",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-12.webp",
+    "alt": "SMM и оформление соцсетей #12"
+  },
+  {
+    "id": "ads-13",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-13.webp",
+    "alt": "SMM и оформление соцсетей #13"
+  },
+  {
+    "id": "ads-14",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-14.webp",
+    "alt": "SMM и оформление соцсетей #14"
+  },
+  {
+    "id": "ads-15",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-15.webp",
+    "alt": "SMM и оформление соцсетей #15"
+  },
+  {
+    "id": "ads-16",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-16.webp",
+    "alt": "SMM и оформление соцсетей #16"
+  },
+  {
+    "id": "ads-17",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-17.webp",
+    "alt": "SMM и оформление соцсетей #17"
+  },
+  {
+    "id": "ads-18",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-18.webp",
+    "alt": "SMM и оформление соцсетей #18"
+  },
+  {
+    "id": "ads-19",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-19.webp",
+    "alt": "SMM и оформление соцсетей #19"
+  },
+  {
+    "id": "ads-20",
+    "category": "ads",
+    "image": "/portfolio/ads/ads-20.webp",
+    "alt": "SMM и оформление соцсетей #20"
   }
 ]

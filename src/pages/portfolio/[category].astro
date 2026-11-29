@@ -18,9 +18,11 @@ interface Props {
 
 const { folder } = Astro.props;
 const projects = getProjectsByFolder(folder.slug);
-const isVisualOnly = folder.slug === 'info';
-const mediaAspectClass =
-  folder.slug === 'logo'
+const isVisualOnly = folder.slug === 'info' || folder.slug === 'rich' || folder.slug === 'ads';
+const isMasonry = folder.slug === 'rich' || folder.slug === 'ads';
+const mediaAspectClass = isMasonry
+  ? ''
+  : folder.slug === 'logo'
     ? 'aspect-square'
     : folder.slug === 'info'
       ? 'aspect-[3/4]'
@@ -98,11 +100,14 @@ const lightboxItemsJson = JSON.stringify(
 
         <!-- Projects Grid OR Empty State Ready for New Works -->
         {projects.length > 0 ? (
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class:list={[isMasonry ? 'columns-1 sm:columns-2 lg:columns-3 gap-6' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6']}>
             {projects.map((project, idx) => (
               <article
                 data-cursor={project.link ? 'ОТКРЫТЬ' : 'УВЕЛИЧИТЬ'}
-                class="border-2 border-[#0A0A0C] bg-[#F4F1EA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group"
+                class:list={[
+                  'border-2 border-[#0A0A0C] bg-[#F4F1EA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group',
+                  isMasonry && 'break-inside-avoid mb-6',
+                ]}
               >
                 <div
                   data-lb-trigger={!project.link ? String(idx) : undefined}
@@ -135,7 +140,10 @@ const lightboxItemsJson = JSON.stringify(
                       src={project.image}
                       alt={project.alt || project.title || folder.title}
                       loading="lazy"
-                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      class:list={[
+                        'w-full transition-transform duration-300 group-hover:scale-105',
+                        isMasonry ? 'h-auto block' : 'h-full object-cover',
+                      ]}
                     />
                   )}
                 </div>
