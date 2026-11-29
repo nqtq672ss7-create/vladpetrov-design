@@ -953,9 +953,9 @@ body {
 
 .vp-decor--srv-pencil {
   display: none;
-  top: 22rem;
-  left: 53%;
-  width: 78px;
+  top: 20.6rem;
+  left: 56%;
+  width: 74px;
 }
 
 .vp-decor--srv-zen {
@@ -967,15 +967,15 @@ body {
 
 .vp-decor--fld-eyes {
   display: none;
-  top: 3.4rem;
-  left: 38%;
+  top: 2.6rem;
+  left: 46%;
   width: 82px;
 }
 
 .vp-decor--rev-excl {
   display: none;
-  top: 3.4rem;
-  left: 52%;
+  top: 3.2rem;
+  left: 55.5%;
   width: 64px;
 }
 
