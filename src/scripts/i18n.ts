@@ -144,6 +144,76 @@ const RU_TO_EN: Record<string, string> = {
   'Сделка состоялась · 5.0': 'Verified deal · 5.0',
   'ТОП': 'TOP',
 
+  // Review Categories
+  'Инфографика для маркетплейсов · дизайн соцсетей': 'Marketplace infographics · social design',
+  'Дизайн · инфографика · логотипы': 'Design · infographics · logos',
+  'Графический дизайн · инфографика · логотипы': 'Graphic design · infographics · logos',
+  'Графический дизайн · креативы · инфографика': 'Graphic design · creatives · infographics',
+
+  // Review Authors
+  'Артур Альфизович': 'Artur Alfizovich',
+  'Юрий Клюев': 'Yury Klyuev',
+  'Никита': 'Nikita',
+  'Юлия': 'Julia',
+  'Галина Кондратьева': 'Galina Kondratyeva',
+  'Владимир': 'Vladimir',
+  'Грузоперевозки по всей России 24': 'Russia Freight 24',
+  'Анна Вадимовна': 'Anna Vadimovna',
+  'Светлана': 'Svetlana',
+  'Патрик': 'Patrick',
+  'Артур Янг': 'Arthur Young',
+  'Анастасия Фролова': 'Anastasia Frolova',
+  'Евгений Клюшкин': 'Evgeny Klyushkin',
+  'Женя Ивченко': 'Zhenya Ivchenko',
+  'Сергей Лапин': 'Sergey Lapin',
+  'Оксана Ильючик': 'Oksana Ilyuchik',
+  'Пётр Нестеров': 'Pyotr Nesterov',
+  'Данил Пилипенко': 'Danil Pilipenko',
+  'Владислав Житов': 'Vladislav Zhitov',
+  'Матвей Гуськов': 'Matvey Guskov',
+
+  // Review Quotes (all 20 verified Avito reviews)
+  '«Попросил сделать инфографику для своих услуг — репетитор по информатике, результат превзошёл мои ожидания. Все правки выполнялись сразу. Также Влад помогал мне с идеями, придумал мне даже один слайд, приложу в фото) Советую»':
+    '"Ordered infographics for my CS tutoring services and the result exceeded expectations. Every revision was handled right away. Vlad also helped with concepts and even came up with a whole slide on his own. Highly recommend!"',
+  '«Какой же ты гений визуала, это просто пушка, это просто бомба. Спасибо за упаковку ВК, Рутуба, постов. Всё сочно, стильно, в тему, рвём конкурентов. Продолжаем работу. Круто, что тебя встретил, спасибо, что всё сделал без гемора и понял меня, что я хотел 🙂👊🤝💪 Рекомендую всем!»':
+    '"Absolute visual genius, pure fire! Thanks for packaging our VK, Rutube, and social posts. Everything looks punchy, stylish, and right on point. We are crushing competitors and keeping the work going. Glad I found you, zero hassle and nailed my vision on the first try! Recommend to everyone."',
+  '«Парень может в дизайне 👍🏽 Всё быстро и профессионально.»':
+    '"This guy really knows design. Fast and professional."',
+  '«Прекрасная работа, терпелив, вежлив, выполняет всё в срок. Работа прекрасная, сделал именно то, что и хотели. Однозначно профессионал своего дела 👌 Сразу всё рассчитал, скинул свои работы, сроки — рекомендую.»':
+    '"Great work: patient, polite, and always on time. Delivered exactly what we wanted. A true pro who immediately gave an estimate, shared his portfolio and timeline. Highly recommend."',
+  '«Владислав отличный специалист, профессионал своего дела. Мы с ним согласовали все мои пожелания по оформлению и дизайну визиток. Он всё понял с первого раза и внёс свои предложения, за что я ему благодарна. Владислав сделал всё быстро и отлично. Мне всё очень понравилось. Спасибо, Владислав, Вам за скорость, креативность, профессионализм. Рекомендую Владислава всем как специалиста своего дела. Владислав, Вы супер!!!»':
+    '"Vladislav is a top specialist and a true pro. We aligned on all my requirements for business card design, he understood everything on the first try and offered great ideas of his own. Fast, creative, and super clean result. Highly recommend!"',
+  '«Отличная работа! Из всех, кому я писал, данный специалист ответил более дружелюбно и понятно)»':
+    '"Great job! Out of everyone I messaged, he replied in the most friendly and clear way."',
+  '«Очень понравился подход к делу, видно руку профессионала сразу, буду обращаться ещё и рекомендовать!»':
+    '"Loved his approach to the project, you can spot a professional immediately. Will definitely order again and recommend!"',
+  '«Всё быстро, ясно и по делу. Прислушался к пожеланиям и крайне корректно дошёл до нужного результата. Я в восторге. Обращалась к огромному количеству исполнителей, было отказано. Владислав, Вы мастер своего дела) Желаю больших успехов!»':
+    '"Fast, clear, and straight to the point. Listened carefully to my requests and nailed the exact result. I am thrilled, especially after so many other designers turned the task down. A real master of his craft!"',
+  '«Отличный дизайнер! Учёл все мои пожелания, сделал заказ очень быстро 👌 Понял меня с первого раза 👍🤩 Всегда на связи! Недорого, качественно, советую однозначно‼️ Спасибо, Влад 🔥 Вы мастер своего дела! Буду сотрудничать с вами ещё 👌»':
+    '"Awesome designer! Took every detail into account and delivered super fast. Understood me on the first try and stayed responsive throughout. Great value and top quality, will definitely work together again!"',
+  '«Я заказал афишу для вечеринки в ночном клубе. Всё было сделано быстро и именно так, как я хотел. Влад общался со мной и был вежлив. Просто лучший в своём деле. Он также быстро отвечает. Я полностью рекомендую его.»':
+    '"Ordered a poster for a nightclub party. Done fast and exactly how I pictured it. Polite communication, super quick replies, simply the best at what he does. Fully recommend."',
+  '«Заказывал оформление для ВК и Ютуба, итоговая работа очень порадовала. Из преимуществ и того, что мне понравилось, хочу выделить: вежливость админа, быстрые сроки выполнения работы, возможность вносить корректировки и правки в работу. От себя рекомендую 💚»':
+    '"Ordered channel branding for VK and YouTube and loved the final result. Standout points: polite communication, fast turnaround, and smooth revisions. Definitely recommend."',
+  '«Влад, спасибо тебе большое за работу! Знаю, что со мной работать непросто. Но ты справился 😅 каждый раз переделывая и идя мне навстречу! Спасибо ещё раз 🙏»':
+    '"Vlad, thank you so much for your work! I know I can be a demanding client, yet you handled every revision with patience and always met me halfway. Thanks again!"',
+  '«10/10, сделал всё быстро, качественно!!! Надёжный человек 👍»':
+    '"10/10, fast and high quality! Super reliable person."',
+  '«Всё круто!!! Мастер своего дела!!! Работой довольны на 100%.»':
+    '"Everything is awesome! True master of his craft, 100% happy with the result."',
+  '«Сделали всё достаточно быстро, очень понравилась работа, всем советую)»':
+    '"Delivered really quickly, loved the result, recommend to everyone!"',
+  '«Благодарю Владислава, в короткие сроки сделал классный баннер для моей странички) Осталась очень довольна, большое спасибо, успехов 👍»':
+    '"Big thanks to Vladislav for making a great banner for my page on a tight deadline. Very happy with the result!"',
+  '«Купил уже второй раз оформление для группы, всё сделал быстро и качественно. Советую этого дизайнера!»':
+    '"Ordered community branding for the second time now. Fast and clean work as always. Recommend this designer!"',
+  '«Заказываю работу уже не в первый раз, и что же могу сказать? Работу сделал быстро. Я думал, что будет подольше, но всё же он молодец, ведь справился буквально за сутки. Что же насчёт работы? Она вышла просто идеальная, цена низкая, качество на высоте. За это ему респект. Мы быстро разобрали все мои пожелания, а после он приступил к работе. Мои идеи дополнил своими, после чего работа вышла в разы лучше. Качество, скорость, отзывчивость — всё на высоте, рекомендую.»':
+    '"Not my first order with Vlad. Delivered in literally 24 hours, way faster than I expected. The result came out spotless: great price, top quality, and he elevated my initial ideas with his own. Quality, speed, and responsiveness are all top-notch."',
+  '«Сделал работу качественно, учитывая каждую погрешность)»':
+    '"High-quality work with attention to every tiny detail."',
+  '«Сделал пушку и довольно быстро, за такие деньги это лучший дизайн! Если есть деньги, то советую заказать, очень топовый дизайнер.»':
+    '"Delivered pure fire and fast, best design you can get for the budget. Truly top-tier designer, recommend ordering!"',
+
   // Contact Section
   'Кликни по синему фону, чтобы поставить штамп': 'Click anywhere on the blue backdrop to drop a stamp',
   'ЕСТЬ ЗАДАЧА?': 'GOT A PROJECT?',
@@ -200,8 +270,30 @@ function normalizeText(raw: string): string {
   return raw.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+const MONTHS_RU_TO_EN: Record<string, string> = {
+  'января': 'Jan',
+  'февраля': 'Feb',
+  'марта': 'Mar',
+  'апреля': 'Apr',
+  'мая': 'May',
+  'июня': 'Jun',
+  'июля': 'Jul',
+  'августа': 'Aug',
+  'сентября': 'Sep',
+  'октября': 'Oct',
+  'ноября': 'Nov',
+  'декабря': 'Dec',
+};
+
 function translateDynamicString(norm: string): string | null {
   if (RU_TO_EN[norm]) return RU_TO_EN[norm];
+
+  // Review date + source like "2 июня 2025 · Авито"
+  const dateMatch = norm.match(/^(\d{1,2})\s+([а-яё]+)\s+(\d{4})\s*·\s*Авито$/i);
+  if (dateMatch) {
+    const mon = MONTHS_RU_TO_EN[dateMatch[2].toLowerCase()];
+    if (mon) return `${dateMatch[1]} ${mon} ${dateMatch[3]} · Avito`;
+  }
 
   // Dynamic day ranges like "7-12 дней", "3-5 дня", "от 7 дней"
   const rangeMatch = norm.match(/^(\d+(?:-\d+)?)\s*(дн(?:я|ей)|день)$/i);
@@ -363,6 +455,15 @@ export function initI18n() {
       isApplying = true;
       try {
         for (const m of mutations) {
+          if (m.type === 'characterData' && m.target.nodeType === Node.TEXT_NODE) {
+            const textNode = m.target as Text;
+            const norm = normalizeText(textNode.nodeValue || '');
+            const translated = translateDynamicString(norm);
+            if (translated) {
+              originalTextMap.set(textNode, textNode.nodeValue || '');
+              textNode.nodeValue = translated;
+            }
+          }
           m.addedNodes.forEach((node) => {
             if (node.nodeType === Node.ELEMENT_NODE || node.nodeType === Node.TEXT_NODE) {
               applyToSubtree(node, 'en');
@@ -373,7 +474,7 @@ export function initI18n() {
         isApplying = false;
       }
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   setLanguage(saved, false);

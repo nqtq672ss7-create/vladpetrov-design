@@ -1593,11 +1593,11 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-mf-giant {
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  height: 34px;
-  min-width: 56px;
+  height: 28px;
+  min-width: 48px;
   padding: 2px;
   background-color: #FFFDF9;
-  border: 1.75px solid #0A0A0C;
+  border: 1.5px solid #0A0A0C;
   border-radius: 3px;
   box-shadow: 2px 2px 0 #0A0A0C;
   cursor: pointer;
@@ -1608,8 +1608,8 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-mf-giant {
 
 @media (min-width: 640px) {
   .vp-lang-toggle {
-    height: 40px;
-    min-width: 74px;
+    height: 32px;
+    min-width: 58px;
   }
 }
 
@@ -1645,9 +1645,9 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-mf-giant {
   position: relative;
   z-index: 1;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-align: center;
   color: #0A0A0C;
   transition: color 180ms ease;
