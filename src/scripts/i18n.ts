@@ -216,6 +216,54 @@ const RU_TO_EN: Record<string, string> = {
 
   // Contact Section
   'Кликни по синему фону, чтобы поставить штамп': 'Click anywhere on the blue backdrop to drop a stamp',
+
+  // Process Section
+  'КАК ВСЁ ПРОИСХОДИТ': 'HOW IT WORKS',
+  'БЕЗ ЛИШНИХ': 'ZERO POINTLESS',
+  'СОЗВОНОВ': 'CALLS',
+  'Наведи или кликни на любой этап: весь процесс прозрачный, без пропаж на две недели.':
+    'Hover or click any stage: the whole workflow is transparent, no disappearing for two weeks.',
+  'ШАГ 1': 'STEP 01',
+  'ШАГ 2': 'STEP 02',
+  'ШАГ 3': 'STEP 03',
+  'ШАГ 4': 'STEP 04',
+  'Скидываешь задачу': 'Send your brief',
+  'Пишешь в Telegram пару строк или голосовое. Через 15 минут уже знаешь точный срок и цену. Никаких «давайте созвонимся на час, чтобы обсудить созвон».':
+    'Drop a few lines or a voice note in Telegram. Within 15 minutes you get an exact quote and timeline. No "let us hop on a 1-hour call to schedule a call."',
+  'СОЗВОНЫ: 0 МИН': 'CALLS: 0 MIN',
+  'Дизайн в Figma': 'Figma Design',
+  'Показываю не «сырой набросок на салфетке», а готовый экран, который уже хочется кликать. Спокойно правим детали, пока не скажешь «вот это огонь».':
+    'No rough napkin sketches. You get a real, clickable screen right away, and we refine every detail until you say "that is fire."',
+  'ШАБЛОНЫ: 0%': 'TEMPLATES: 0%',
+  'Чистый код и анимации': 'Clean Code & Motion',
+  'Никакой тяжёлой Тильды с костылями. Быстрая загрузка, адаптив под каждый телефон и живые анимации, от которых сайт ощущается как дорогой бренд.':
+    'Zero bloated site builders. Fast load speed, pixel-sharp mobile responsiveness, and smooth motion that makes your brand feel expensive.',
+  'ТИЛЬДА: 0 ШТ.': 'SITE BUILDERS: 0',
+  'Запуск и ключи': 'Launch & Handover',
+  'Привязываю домен, настраиваю заявки в Telegram, выдаю официальный чек самозанятого и отдаю все файлы. Сайт твой на 100%, без «аренды у студии».':
+    'I connect your domain, wire up Telegram leads, issue an official invoice, and hand over every source file. 100% yours, zero agency lock-in.',
+  'КЛЮЧИ: 100% ТВОИ': 'OWNERSHIP: 100% YOURS',
+
+  // FAQ Section
+  'ЧАСТЫЕ': 'COMMON',
+  'ВОПРОСЫ': 'QUESTIONS',
+  'Короткие честные ответы, чтобы не тратить время на базовую переписку.':
+    'Short, honest answers so you do not have to ask the basics in chat.',
+  'Сколько стоит и как проходит оплата?': 'How much does it cost and how does payment work?',
+  'Точную цену называю в Telegram за 15 минут после пары вопросов. Работаю официально как самозанятый (НПД), выдаю чек. Обычно делим оплату 50/50: старт и сдача готового результата.':
+    'I give an exact quote in Telegram within 15 minutes after a couple of questions. Official invoice included. Typically split 50/50: upfront to start and 50% on final delivery.',
+  'А если мне что-то не понравится? Сколько правок?': 'What if I want changes? How many revisions are included?',
+  'Правки по делу в рамках задачи уже включены. Я показываю дизайн по этапам, а не пропадаю на две недели с «сюрпризом», поэтому мы всегда попадаем в цель без нервов.':
+    'Reasonable revisions within scope are included. I share progress stage by stage instead of vanishing for two weeks with a surprise reveal.',
+  'Вы делаете только дизайн или сразу рабочий сайт?': 'Do you only do design or build the live website too?',
+  'Делаю всё в одних руках: и дизайн в Figma, и быструю разработку на чистом коде с привязкой домена и заявками в Telegram. Не нужно искать отдельно верстальщика.':
+    'Both in one pair of hands: custom Figma design plus fast production code, domain connection, and Telegram lead routing. No need to hire a separate developer.',
+  'Что нужно от меня на старте? У меня нет ТЗ.': 'What do you need from me to start? I have no spec.',
+  'Готовое ТЗ и не нужно. Достаточно рассказать в Telegram своими словами, чем занимаетесь, и скинуть пару сайтов, которые нравятся. Структуру и тексты помогу собрать сам.':
+    'No formal spec required. Just tell me about your business in plain words in Telegram and share 1-2 sites you like. I help shape the structure and copy myself.',
+  'Исходники (Figma, лого в векторе, код) отдаёте?': 'Do I get all source files (Figma, vector logos, code)?',
+  'Да, полностью и без доплат: макет в Figma, логотипы в SVG/PDF/PNG и весь исходный код сайта. Вы не привязаны ко мне и полностью владеете проектом.':
+    'Yes, 100% included with zero hidden fees: Figma files, vector SVG/PDF/PNG logos, and full source code. You own everything outright.',
   'ЕСТЬ ЗАДАЧА?': 'GOT A PROJECT?',
   'ПИШИ В TELEGRAM': 'MESSAGE ON TELEGRAM',
   'Отвечаю лично, без менеджеров, созвонов ради созвонов и анкет на 40 вопросов... Просто скинь пару строк справа или скопируй ник.':

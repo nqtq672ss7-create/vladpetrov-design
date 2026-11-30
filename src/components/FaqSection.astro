@@ -1,0 +1,101 @@
+---
+const faqItems = [
+  {
+    q: 'Сколько стоит и как проходит оплата?',
+    a: 'Точную цену называю в Telegram за 15 минут после пары вопросов. Работаю официально как самозанятый (НПД), выдаю чек. Обычно делим оплату 50/50: старт и сдача готового результата.',
+  },
+  {
+    q: 'А если мне что-то не понравится? Сколько правок?',
+    a: 'Правки по делу в рамках задачи уже включены. Я показываю дизайн по этапам, а не пропадаю на две недели с «сюрпризом», поэтому мы всегда попадаем в цель без нервов.',
+  },
+  {
+    q: 'Вы делаете только дизайн или сразу рабочий сайт?',
+    a: 'Делаю всё в одних руках: и дизайн в Figma, и быструю разработку на чистом коде с привязкой домена и заявками в Telegram. Не нужно искать отдельно верстальщика.',
+  },
+  {
+    q: 'Что нужно от меня на старте? У меня нет ТЗ.',
+    a: 'Готовое ТЗ и не нужно. Достаточно рассказать в Telegram своими словами, чем занимаетесь, и скинуть пару сайтов, которые нравятся. Структуру и тексты помогу собрать сам.',
+  },
+  {
+    q: 'Исходники (Figma, лого в векторе, код) отдаёте?',
+    a: 'Да, полностью и без доплат: макет в Figma, логотипы в SVG/PDF/PNG и весь исходный код сайта. Вы не привязаны ко мне и полностью владеете проектом.',
+  },
+];
+---
+
+<section id="faq" class="vp-section-faq">
+  <div class="vp-container">
+    <div class="vp-ed-head" data-reveal="heading">
+      <div class="vp-ed-head-row">
+        <h2 class="vp-ed-h2">
+          <span class="vp-line-mask"><span class="vp-line-inner">ЧАСТЫЕ <span class="vp-ed-pill">ВОПРОСЫ</span></span></span>
+        </h2>
+        <p class="vp-lead-bubble">
+          <svg class="vp-lead-tail" viewBox="0 0 18 16" fill="none" aria-hidden="true">
+            <path d="M18 2L3 8.5L18 14" fill="#FFFDF9" />
+            <path d="M17 2.5C12 4.8 7 6.8 2.5 8.5C7 10.2 12 12 17 13.8" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Короткие честные ответы, чтобы не тратить время на базовую переписку.
+        </p>
+      </div>
+    </div>
+
+    <div class="vp-faq-list" data-faq-list>
+      {faqItems.map((item, idx) => (
+        <div
+          data-faq-item
+          data-reveal="card"
+          data-reveal-delay={idx * 45}
+          class:list={['vp-faq-item', idx === 0 && 'is-open']}
+        >
+          <button
+            type="button"
+            data-faq-btn
+            aria-expanded={idx === 0 ? 'true' : 'false'}
+            class="vp-faq-btn"
+          >
+            <span class="vp-faq-q">{item.q}</span>
+            <span class="vp-faq-plus" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+          </button>
+          <div class="vp-faq-ans-wrap">
+            <div class="vp-faq-ans">
+              <p class="vp-faq-a">{item.a}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  function initFaqAccordion() {
+    const list = document.querySelector('[data-faq-list]');
+    if (!list || list.dataset.bound === 'true') return;
+    list.dataset.bound = 'true';
+
+    const items = Array.from(list.querySelectorAll('[data-faq-item]'));
+    items.forEach((item) => {
+      const btn = item.querySelector('[data-faq-btn]');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const wasOpen = item.classList.contains('is-open');
+        items.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('[data-faq-btn]')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  initFaqAccordion();
+  document.addEventListener('astro:page-load', initFaqAccordion);
+</script>
