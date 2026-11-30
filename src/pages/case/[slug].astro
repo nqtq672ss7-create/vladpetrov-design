@@ -1,0 +1,535 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { contacts } from '../../data/contacts';
+import { caseStudies, getCaseStudyBySlug, type CaseStudy } from '../../data/caseStudies';
+
+export function getStaticPaths() {
+  return caseStudies.map((cs) => ({
+    params: { slug: cs.slug },
+    props: { cs },
+  }));
+}
+
+interface Props {
+  cs: CaseStudy;
+}
+
+const { cs } = Astro.props;
+const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
+---
+
+<BaseLayout
+  title={`${cs.title} / Case Study · bypetrov®`}
+  description={cs.summary.ru}
+>
+  <Header />
+
+  <main class="w-full flex-1 bg-[#F4F1EA] text-[#0A0A0C]">
+    <!-- Top Case Utility Strip -->
+    <div class="border-b border-[#0A0A0C]/15 bg-[#F4F1EA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <a
+          href="/#portfolio"
+          class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider px-3.5 py-2 border border-[#0A0A0C] text-[#0A0A0C] hover:bg-[#0A0A0C] hover:text-[#F4F1EA] transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          <span data-en="All work">Все работы</span>
+        </a>
+
+        <div class="flex items-center gap-2" aria-label="Case studies">
+          {caseStudies.map((item) => {
+            const isCurrent = item.slug === cs.slug;
+            return (
+              <a
+                href={`/case/${item.slug}`}
+                class:list={[
+                  'font-code text-xs uppercase tracking-wider px-3 py-1.5 border transition-colors',
+                  isCurrent
+                    ? 'bg-[#0A0A0C] text-[#F4F1EA] border-[#0A0A0C]'
+                    : 'border-[#0A0A0C]/25 text-[#0A0A0C] hover:border-klein hover:text-klein',
+                ]}
+              >
+                {item.index} / {item.title}
+              </a>
+            );
+          })}
+        </div>
+
+        <a
+          href={cs.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-wider px-4 py-2 bg-klein text-white hover:bg-[#0A0A0C] transition-colors"
+          data-cursor="LIVE"
+        >
+          <span data-en="Live site">Живой сайт</span>
+          <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Editorial Case Hero -->
+    <section class="pt-12 md:pt-20 pb-14 md:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6" data-reveal="strip">
+          <div class="inline-flex items-center gap-3 font-code text-xs uppercase tracking-widest text-[#0A0A0C]/70">
+            <span class="px-2 py-0.5 bg-klein text-white font-bold">CASE {cs.index}</span>
+            <span data-en={cs.category.en}>{cs.category.ru}</span>
+          </div>
+          <span class="font-code text-xs uppercase tracking-widest text-[#0A0A0C]/60">{cs.year} / {cs.domain}</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12 md:mb-16">
+          <div class="lg:col-span-7">
+            <h1
+              transition:name={`case-title-${cs.slug}`}
+              class="font-display-black text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[0.94] tracking-[-0.04em] text-[#0A0A0C] uppercase"
+            >
+              {cs.title}<span class="text-klein">.</span>
+            </h1>
+            <p
+              class="mt-5 font-display text-lg sm:text-xl lg:text-2xl font-light text-[#0A0A0C]/80 leading-snug max-w-2xl"
+              data-en={cs.tagline.en}
+            >
+              {cs.tagline.ru}
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <p
+              class="text-base sm:text-lg text-[#141517]/85 leading-relaxed font-medium"
+              data-en={cs.summary.en}
+            >
+              {cs.summary.ru}
+            </p>
+          </div>
+        </div>
+
+        <!-- 4-Column Swiss Spec Bar -->
+        <div
+          class="grid grid-cols-2 lg:grid-cols-4 border-y border-[#0A0A0C]/20 mb-12 md:mb-16"
+          data-reveal="strip"
+        >
+          <div class="py-5 pr-4 border-b lg:border-b-0 border-r border-[#0A0A0C]/15">
+            <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/50 mb-1.5" data-en="Role">Роль</div>
+            <div class="text-sm font-semibold text-[#0A0A0C]" data-en={cs.meta.role.en}>{cs.meta.role.ru}</div>
+          </div>
+          <div class="py-5 px-4 border-b lg:border-b-0 lg:border-r border-[#0A0A0C]/15">
+            <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/50 mb-1.5" data-en="Client">Клиент</div>
+            <div class="text-sm font-semibold text-[#0A0A0C]" data-en={cs.meta.client.en}>{cs.meta.client.ru}</div>
+          </div>
+          <div class="py-5 pr-4 lg:px-4 border-r border-[#0A0A0C]/15">
+            <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/50 mb-1.5" data-en="Stack">Стек</div>
+            <div class="text-sm font-semibold text-[#0A0A0C]" data-en={cs.meta.stack.en}>{cs.meta.stack.ru}</div>
+          </div>
+          <div class="py-5 pl-4">
+            <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/50 mb-1.5" data-en="Languages">Языки</div>
+            <div class="text-sm font-semibold text-[#0A0A0C]" data-en={cs.meta.languages.en}>{cs.meta.languages.ru}</div>
+          </div>
+        </div>
+
+        <!-- Architectural Framed Hero Media -->
+        <div
+          class="border-2 border-[#0A0A0C] bg-[#0A0A0C] overflow-hidden shadow-[8px_8px_0px_#0A0A0C]"
+          data-reveal="media"
+        >
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/15 bg-[#0A0A0C] text-[#F4F1EA]">
+            <div class="flex items-center gap-2 font-code text-[11px] uppercase tracking-wider text-white/70">
+              <span class="w-2 h-2 bg-klein inline-block"></span>
+              <span>{cs.domain}</span>
+            </div>
+            <a
+              href={cs.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-code text-[11px] uppercase tracking-wider text-white/75 hover:text-white transition-colors"
+            >
+              <span data-en="Open live">Открыть сайт</span>
+              <Icon name="arrow-up-right" class="w-3 h-3" />
+            </a>
+          </div>
+          <div class="aspect-[16/10] w-full bg-[#0A0A0C] overflow-hidden">
+            {cs.heroVideo ? (
+              <video
+                data-preview-video
+                src={cs.heroVideo}
+                poster={cs.heroPoster}
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="auto"
+                disablepictureinpicture
+                disableremoteplayback
+                class="w-full h-full object-cover block"
+                aria-label={cs.title}
+              />
+            ) : (
+              <img
+                src={cs.heroPoster}
+                alt={cs.title}
+                loading="eager"
+                fetchpriority="high"
+                class="w-full h-full object-cover object-top block"
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 1: The Challenge -->
+    <section class="py-16 md:py-24 border-t border-[#0A0A0C]/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+          <div class="lg:col-span-4">
+            <div class="lg:sticky lg:top-28" data-reveal="strip">
+              <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
+                <span class="w-5 h-[2px] bg-klein inline-block"></span>
+                <span data-en="01 / The Challenge">01 / Задача</span>
+              </div>
+              <p class="font-code text-xs uppercase tracking-wider text-[#0A0A0C]/55" data-en="Context & Business Problem">
+                Контекст и точка входа
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8">
+            <h2
+              class="font-display-black text-2xl sm:text-3xl lg:text-4xl leading-[1.08] tracking-[-0.03em] text-[#0A0A0C] mb-6"
+              data-reveal="strip"
+              data-en={cs.challenge.heading.en}
+            >
+              {cs.challenge.heading.ru}
+            </h2>
+            <p
+              class="text-base sm:text-lg text-[#141517]/85 leading-relaxed mb-10"
+              data-reveal="strip"
+              data-en={cs.challenge.body.en}
+            >
+              {cs.challenge.body.ru}
+            </p>
+
+            <div class="border-t border-[#0A0A0C]/20">
+              {cs.challenge.painPoints.map((point, idx) => (
+                <div
+                  class="py-5 border-b border-[#0A0A0C]/15 grid grid-cols-12 gap-4 items-baseline"
+                  data-reveal="card"
+                  data-reveal-delay={String(idx * 70)}
+                >
+                  <span class="col-span-2 sm:col-span-1 font-code text-xs font-bold text-klein">
+                    0{idx + 1}
+                  </span>
+                  <p class="col-span-10 sm:col-span-11 text-sm sm:text-base font-medium text-[#0A0A0C] leading-relaxed" data-en={point.en}>
+                    {point.ru}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Obsidian Design System Specimen -->
+    <section class="py-16 md:py-24 bg-[#0A0A0C] text-[#F4F1EA]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6 pb-8 mb-12 border-b border-white/15" data-reveal="strip">
+          <div>
+            <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
+              <span class="w-5 h-[2px] bg-klein inline-block"></span>
+              <span data-en="02 / Visual Language">02 / Визуальная система</span>
+            </div>
+            <h2 class="font-display-black text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] uppercase">
+              <span data-en="Type & Palette">Типографика и палитра</span>
+            </h2>
+          </div>
+          <span class="font-code text-xs uppercase tracking-widest text-white/50" data-en="Extracted from live production">
+            Реальные токены продакшна
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          <!-- Type Specimen -->
+          <div class="lg:col-span-7 border border-white/15 p-6 sm:p-8 flex flex-col justify-between bg-[#111215]" data-reveal="card">
+            <div>
+              <div class="flex items-center justify-between gap-4 mb-6">
+                <span class="font-code text-xs uppercase tracking-widest text-white/50" data-en="Primary Typeface">Основной шрифт</span>
+                <span class="font-code text-xs px-2.5 py-1 bg-klein text-white font-bold uppercase">{cs.designSystem.fontName}</span>
+              </div>
+              <div class="font-display-black text-2xl sm:text-3xl lg:text-4xl leading-[1.08] tracking-[-0.03em] text-[#F4F1EA] mb-6" data-en={cs.designSystem.fontSample.en}>
+                {cs.designSystem.fontSample.ru}
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-white/70 leading-relaxed pt-6 border-t border-white/10" data-en={cs.designSystem.fontNote.en}>
+              {cs.designSystem.fontNote.ru}
+            </p>
+          </div>
+
+          <!-- Palette Swatches (Click to Copy Hex) -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3" data-reveal="card" data-reveal-delay="90">
+            {cs.designSystem.palette.map((swatch) => (
+              <button
+                type="button"
+                data-copy-hex={swatch.hex}
+                class:list={[
+                  'p-5 min-h-[140px] flex flex-col justify-between text-left border border-white/15 transition-transform duration-200 hover:-translate-y-1 cursor-pointer',
+                  swatch.lightText ? 'text-[#F4F1EA]' : 'text-[#0A0A0C]',
+                ]}
+                style={`background-color: ${swatch.hex};`}
+              >
+                <span class="font-code text-xs font-bold uppercase tracking-wider">{swatch.hex}</span>
+                <div>
+                  <div class="text-xs font-semibold leading-snug" data-en={swatch.name.en}>{swatch.name.ru}</div>
+                  <div class="font-code text-[10px] uppercase tracking-wider opacity-65 mt-1" data-copy-hint data-en="Click to copy">
+                    Скопировать
+                  </div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapters 3 & 4: Key Design & UX Moves -->
+    {cs.chapters.map((ch, idx) => (
+      <section class="py-16 md:py-24 border-b border-[#0A0A0C]/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10 md:mb-14">
+            <div class="lg:col-span-5" data-reveal="strip">
+              <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
+                <span class="w-5 h-[2px] bg-klein inline-block"></span>
+                <span data-en={ch.tag.en}>{ch.tag.ru}</span>
+              </div>
+              <h2
+                class="font-display-black text-2xl sm:text-3xl lg:text-4xl leading-[1.06] tracking-[-0.03em] text-[#0A0A0C]"
+                data-en={ch.heading.en}
+              >
+                {ch.heading.ru}
+              </h2>
+            </div>
+
+            <div class="lg:col-span-7" data-reveal="strip" data-reveal-delay="80">
+              <p class="text-base sm:text-lg text-[#141517]/85 leading-relaxed mb-6" data-en={ch.lead.en}>
+                {ch.lead.ru}
+              </p>
+              <ul class="space-y-3 border-t border-[#0A0A0C]/15 pt-5">
+                {ch.bullets.map((b) => (
+                  <li class="flex items-start gap-3 text-sm sm:text-base text-[#0A0A0C] font-medium">
+                    <span class="w-2 h-2 bg-klein mt-2 shrink-0"></span>
+                    <span data-en={b.en}>{b.ru}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {ch.image && (
+            <figure
+              class="border-2 border-[#0A0A0C] bg-[#0A0A0C] overflow-hidden shadow-[6px_6px_0px_#0A0A0C]"
+              data-reveal="media"
+              data-reveal-delay={String(idx * 40)}
+            >
+              <img
+                src={ch.image}
+                alt={ch.imageAlt ? ch.imageAlt.ru : ch.heading.ru}
+                loading="lazy"
+                class="w-full h-auto block"
+              />
+              {ch.imageCaption && (
+                <figcaption
+                  class="px-4 sm:px-6 py-3 bg-[#0A0A0C] text-[#F4F1EA]/80 font-code text-xs border-t border-white/10"
+                  data-en={ch.imageCaption.en}
+                >
+                  {ch.imageCaption.ru}
+                </figcaption>
+              )}
+            </figure>
+          )}
+        </div>
+      </section>
+    ))}
+
+    <!-- Chapter 5: Mobile Experience (390px Real Captures) -->
+    <section class="py-16 md:py-24 border-b border-[#0A0A0C]/15 bg-[#FFFDF9]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-4 lg:sticky lg:top-28" data-reveal="strip">
+            <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
+              <span class="w-5 h-[2px] bg-klein inline-block"></span>
+              <span data-en="Responsive / 390px">Адаптив / 390px</span>
+            </div>
+            <h2
+              class="font-display-black text-2xl sm:text-3xl leading-[1.08] tracking-[-0.03em] text-[#0A0A0C] mb-5"
+              data-en={cs.mobileShowcase.heading.en}
+            >
+              {cs.mobileShowcase.heading.ru}
+            </h2>
+            <p class="text-sm sm:text-base text-[#141517]/80 leading-relaxed" data-en={cs.mobileShowcase.note.en}>
+              {cs.mobileShowcase.note.ru}
+            </p>
+          </div>
+
+          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
+            {cs.mobileShowcase.screens.map((screen, idx) => (
+              <figure
+                class:list={[
+                  'flex flex-col',
+                  idx === 1 && 'sm:mt-12',
+                ]}
+                data-reveal="media"
+                data-reveal-delay={String(idx * 100)}
+              >
+                <div class="border-[5px] border-[#0A0A0C] bg-[#0A0A0C] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden">
+                  <img
+                    src={screen.src}
+                    alt={screen.caption.ru}
+                    loading="lazy"
+                    class="w-full h-auto block"
+                  />
+                </div>
+                <figcaption
+                  class="mt-3 font-code text-xs text-[#0A0A0C]/70 leading-relaxed"
+                  data-en={screen.caption.en}
+                >
+                  {screen.caption.ru}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Outcome & Shipped Facts -->
+    <section class="py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12" data-reveal="strip">
+          <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
+            <span class="w-5 h-[2px] bg-klein inline-block"></span>
+            <span data-en="Outcome">Результат</span>
+          </div>
+          <h2
+            class="font-display-black text-3xl sm:text-4xl lg:text-5xl leading-[1.04] tracking-[-0.03em] text-[#0A0A0C] mb-5"
+            data-en={cs.outcome.heading.en}
+          >
+            {cs.outcome.heading.ru}
+          </h2>
+          <p class="text-base sm:text-lg text-[#141517]/85 leading-relaxed" data-en={cs.outcome.summary.en}>
+            {cs.outcome.summary.ru}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 border-2 border-[#0A0A0C] bg-[#FFFDF9] mb-12" data-reveal="card">
+          {cs.outcome.facts.map((fact, idx) => (
+            <div
+              class:list={[
+                'p-6 border-[#0A0A0C]',
+                idx % 2 === 0 && 'border-r',
+                idx < 2 && 'border-b lg:border-b-0',
+                idx === 1 && 'lg:border-r',
+              ]}
+            >
+              <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/55 mb-2" data-en={fact.label.en}>
+                {fact.label.ru}
+              </div>
+              <div class="font-display-black text-lg sm:text-xl text-[#0A0A0C]" data-en={fact.value.en}>
+                {fact.value.ru}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4" data-reveal="strip">
+          <a
+            href={contacts.telegram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 bg-klein text-white font-display-black text-xs sm:text-sm uppercase tracking-wider px-7 py-4 hover:bg-[#0A0A0C] transition-colors"
+          >
+            <span data-en="Build a project like this">Сделать проект такого уровня</span>
+            <Icon name="arrow-up-right" class="w-4 h-4" />
+          </a>
+          <a
+            href={cs.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 border-2 border-[#0A0A0C] text-[#0A0A0C] font-code text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 hover:bg-[#0A0A0C] hover:text-[#F4F1EA] transition-colors"
+          >
+            <span data-en={`Visit ${cs.domain}`}>Открыть {cs.domain}</span>
+            <Icon name="arrow-up-right" class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next Case Study Curtain Banner -->
+    <a
+      href={`/case/${nextCase.slug}`}
+      class="group block bg-[#0A0A0C] hover:bg-klein text-[#F4F1EA] transition-colors duration-300 border-t-2 border-[#0A0A0C]"
+      data-cursor="СЛЕДУЮЩИЙ КЕЙС"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7">
+          <div class="font-code text-xs uppercase tracking-widest text-white/60 mb-3" data-en={`Next Case Study / ${nextCase.index}`}>
+            Следующий кейс / {nextCase.index}
+          </div>
+          <div class="font-display-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-[-0.03em] leading-none flex items-center gap-4">
+            <span>{nextCase.title}</span>
+            <Icon name="arrow-up-right" class="w-8 h-8 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5" />
+          </div>
+          <p class="mt-4 text-sm sm:text-base text-white/75 max-w-xl" data-en={nextCase.tagline.en}>
+            {nextCase.tagline.ru}
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="aspect-[16/10] border border-white/20 overflow-hidden bg-black">
+            <img
+              src={nextCase.heroPoster}
+              alt={nextCase.title}
+              loading="lazy"
+              class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+        </div>
+      </div>
+    </a>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  function initCaseHexCopy() {
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-hex]').forEach((btn) => {
+      if (btn.dataset.copyBound === 'true') return;
+      btn.dataset.copyBound = 'true';
+      btn.addEventListener('click', async () => {
+        const hex = btn.dataset.copyHex || '';
+        const hint = btn.querySelector<HTMLElement>('[data-copy-hint]');
+        try {
+          await navigator.clipboard.writeText(hex);
+          if (hint) {
+            const isEn = document.documentElement.lang === 'en';
+            const prev = hint.textContent;
+            hint.textContent = isEn ? 'Copied!' : 'Скопировано!';
+            window.setTimeout(() => {
+              if (hint) hint.textContent = prev;
+            }, 1400);
+          }
+        } catch {
+          // ignore clipboard errors
+        }
+      });
+    });
+  }
+
+  initCaseHexCopy();
+  document.addEventListener('astro:page-load', initCaseHexCopy);
+</script>

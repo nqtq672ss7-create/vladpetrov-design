@@ -1,0 +1,439 @@
+export interface BiText {
+  ru: string;
+  en: string;
+}
+
+export interface CaseMetric {
+  label: BiText;
+  value: BiText;
+}
+
+export interface CasePaletteSwatch {
+  hex: string;
+  name: BiText;
+  lightText?: boolean;
+}
+
+export interface CaseChapter {
+  id: string;
+  tag: BiText;
+  heading: BiText;
+  lead: BiText;
+  bullets: BiText[];
+  image?: string;
+  imageAlt?: BiText;
+  imageCaption?: BiText;
+}
+
+export interface CaseStudy {
+  slug: string;
+  index: string;
+  title: string;
+  domain: string;
+  liveUrl: string;
+  year: string;
+  category: BiText;
+  tagline: BiText;
+  summary: BiText;
+  heroVideo?: string;
+  heroPoster: string;
+  meta: {
+    role: BiText;
+    client: BiText;
+    stack: BiText;
+    languages: BiText;
+  };
+  challenge: {
+    heading: BiText;
+    body: BiText;
+    painPoints: BiText[];
+  };
+  designSystem: {
+    fontName: string;
+    fontSample: BiText;
+    fontNote: BiText;
+    palette: CasePaletteSwatch[];
+  };
+  chapters: CaseChapter[];
+  mobileShowcase: {
+    heading: BiText;
+    note: BiText;
+    screens: { src: string; caption: BiText }[];
+  };
+  outcome: {
+    heading: BiText;
+    summary: BiText;
+    facts: CaseMetric[];
+  };
+  nextSlug: string;
+}
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'focus',
+    index: '01',
+    title: 'ФОКУС',
+    domain: 'focus-photocompany.ru',
+    liveUrl: 'https://focus-photocompany.ru',
+    year: '2026',
+    category: {
+      ru: 'Сайт под ключ / Продакшн',
+      en: 'Turnkey Website / Production',
+    },
+    tagline: {
+      ru: 'Интерьерная фотокомпания для отелей, вилл и коммерческих пространств',
+      en: 'Interior & architectural photography studio for hotels, villas, and commercial spaces',
+    },
+    summary: {
+      ru: 'Собрал тёмную кинематографичную витрину с контрастным белым мудбордом для NDA-проектов и интерактивным калькулятором сметы, который сразу переводит клиента в расчёт и Telegram.',
+      en: 'Built a dark cinematic showcase paired with a high-contrast white NDA moodboard and an interactive shoot estimator that routes leads directly into Telegram.',
+    },
+    heroVideo: '/portfolio/web/focus-photocompany.mp4',
+    heroPoster: '/cases/focus/desktop-01-hero.webp',
+    meta: {
+      role: {
+        ru: 'Дизайн, UX-архитектура, код',
+        en: 'Art Direction, UX, Frontend',
+      },
+      client: {
+        ru: 'Фотокомпания «ФОКУС» (Анапа / РФ)',
+        en: 'FOCUS Photo Company (Hospitality / RU)',
+      },
+      stack: {
+        ru: 'Кастомный код, видео-превью, калькулятор сметы',
+        en: 'Custom Code, Video Hero, Live Estimator',
+      },
+      languages: {
+        ru: 'RU / EN',
+        en: 'RU / EN',
+      },
+    },
+    challenge: {
+      heading: {
+        ru: 'Показать уровень съёмки для отелей, когда часть портфолио под NDA',
+        en: 'Prove luxury hospitality craft when real client shoots are under NDA',
+      },
+      body: {
+        ru: 'Команда снимает отели, виллы, рестораны и клиники на Черноморском побережье и по РФ. Главная проблема: в премиальном сегменте многие объекты закрыты NDA, а клиенты приходят с вопросом «сколько стоит и чем вы лучше частного фотографа?». Сайт должен был продавать уровень продакшна с первой секунды и снимать ценовой барьер до созвона.',
+        en: 'The studio shoots hotels, villas, restaurants, and commercial venues. In hospitality, many flagship properties sit under strict NDA while decision-makers immediately ask for scope and pricing. The site had to prove production scale on frame one and answer pricing before a single call.',
+      },
+      painPoints: [
+        {
+          ru: 'Отделить большую команду со студийным светом Profoto от одиночных фотографов с авито.',
+          en: 'Separate a full production crew with Profoto studio lighting from solo freelancers.',
+        },
+        {
+          ru: 'Показать вкус, свет и колористику без нарушения NDA по закрытым объектам.',
+          en: 'Demonstrate lighting, framing, and color taste without breaching client NDAs.',
+        },
+        {
+          ru: 'Заменить бесконечную переписку «а сколько стоит 40 кадров в Геленджике?» на прозрачный расчёт.',
+          en: 'Replace repetitive pricing back-and-forth with an instant, structured estimator.',
+        },
+      ],
+    },
+    designSystem: {
+      fontName: 'Manrope',
+      fontSample: {
+        ru: 'ВЫДЕЛЯЕМ ГЛАВНОЕ. СОЗДАЁМ ТО, ЧТО ХОЧЕТСЯ РАССМАТРИВАТЬ.',
+        en: 'HIGHLIGHTING WHAT MATTERS. CRAFTING FRAMES WORTH EXPLORING.',
+      },
+      fontNote: {
+        ru: 'Плотный геометрический гротеск: монументальные заголовки в верхнем регистре держат контраст с воздухом фотографий, а чистые начертания делают калькулятор и тарифы мгновенно читаемыми.',
+        en: 'Tight geometric sans-serif: bold uppercase display headlines frame photography while clean UI weights keep the estimator and packages effortlessly scannable.',
+      },
+      palette: [
+        { hex: '#000000', name: { ru: 'Обсидиан фона', en: 'Obsidian Canvas' }, lightText: true },
+        { hex: '#FFFFFF', name: { ru: 'Галерейный белый', en: 'Gallery White' }, lightText: false },
+        { hex: '#C8FF00', name: { ru: 'Фокус-лайм', en: 'Focus Acid Lime' }, lightText: false },
+        { hex: '#F4F1E9', name: { ru: 'Тёплый текст', en: 'Warm Ivory' }, lightText: false },
+      ],
+    },
+    chapters: [
+      {
+        id: 'architecture',
+        tag: { ru: 'ХОД 01 / КОНТРАСТ', en: 'MOVE 01 / CONTRAST' },
+        heading: {
+          ru: 'Тёмный кинозал для продакшна, белый лист для мудборда',
+          en: 'Dark cinema for production, white gallery sheet for the moodboard',
+        },
+        lead: {
+          ru: 'Вместо однотонной ленты сайт резко меняет температуру поверхности: тёмные экраны фокусируют взгляд на видео и услугах, а раздел «Примеры стиля & Референсы» раскрывается белым галерейным листом с фильтрами по категориям.',
+          en: 'Instead of a flat dark scroll, the layout shifts surface temperature deliberately: dark obsidian frames video and services, then opens into a crisp white gallery sheet for categorized style references.',
+        },
+        bullets: [
+          {
+            ru: 'Фильтры по 4 направлениям (Интерьеры, Отели & Lifestyle, Видео & Reels, Мероприятия) без перезагрузки.',
+            en: 'Instant category filters across Interiors, Hotels & Lifestyle, Video & Reels, and Events.',
+          },
+          {
+            ru: 'Прямое объяснение политики NDA и кнопка запроса закрытого портфолио под конкретный тип объекта.',
+            en: 'Transparent NDA framing paired with a tailored private-portfolio request card.',
+          },
+        ],
+        image: '/cases/focus/desktop-02-section.webp',
+        imageAlt: {
+          ru: 'Секция услуг и белый галерейный мудборд сайта ФОКУС',
+          en: 'Services and white gallery moodboard section of FOCUS website',
+        },
+        imageCaption: {
+          ru: 'Переход от тёмной витрины форматов съёмки к белому разделу мудборда с живыми фильтрами.',
+          en: 'Transition from dark service cards into the bright gallery moodboard with instant filters.',
+        },
+      },
+      {
+        id: 'calculator',
+        tag: { ru: 'ХОД 02 / КОНВЕРСИЯ', en: 'MOVE 02 / CONVERSION' },
+        heading: {
+          ru: 'Интерактивный калькулятор сметы вместо пустой формы «Оставьте номер»',
+          en: 'Interactive shoot estimator instead of a generic contact form',
+        },
+        lead: {
+          ru: 'Клиент сам собирает параметры съёмки за 30 секунд: тип объекта, объём кадров, пакет освещения (Базовый или Премиум с Profoto) и город выезда. Справа сразу формируется понятная смета и кнопка отправки в Telegram.',
+          en: 'Clients configure their shoot in 30 seconds: property type, frame count, lighting tier (Base vs Premium Profoto), and city logistics. The live summary compiles an estimate ready to send straight to Telegram.',
+        },
+        bullets: [
+          {
+            ru: 'Прозрачное сравнение пакетов объясняет ценность Премиум-съёмки без давления менеджера.',
+            en: 'Side-by-side package breakdown justifies the Premium studio tier without sales pressure.',
+          },
+          {
+            ru: 'Встроенная логистика по городам (Анапа, Новороссийск, Геленджик, выезд по РФ) и согласие по 152-ФЗ.',
+            en: 'Built-in regional travel pricing and 152-FZ privacy compliance right inside the checkout flow.',
+          },
+        ],
+        image: '/cases/focus/desktop-03-section.webp',
+        imageAlt: {
+          ru: 'Интерактивный калькулятор расчёта сметы на сайте ФОКУС',
+          en: 'Interactive shoot estimator on the FOCUS website',
+        },
+        imageCaption: {
+          ru: 'Выбор пакета съёмки, локации и мгновенная отправка готового расчёта менеджеру.',
+          en: 'Package tier selection, location logistics, and direct Telegram handoff.',
+        },
+      },
+    ],
+    mobileShowcase: {
+      heading: {
+        ru: 'Мобильная версия как основной канал отельеров',
+        en: 'Mobile-first flow for busy hospitality owners',
+      },
+      note: {
+        ru: 'Владельцы отелей и дизайнеры открывают ссылку прямо из Telegram или Instagram. На 390px сохранена вся иерархия: быстрый вход в расчёт, читаемые карточки и плавающая кнопка связи.',
+        en: 'Hotel owners and interior designers open links straight from Telegram. At 390px, the full hierarchy stays intact: immediate CTA access, scannable cards, and thumb-friendly controls.',
+      },
+      screens: [
+        {
+          src: '/cases/focus/mobile-01-hero.webp',
+          caption: { ru: 'Первый экран 390px: логотип, оффер и два целевых действия', en: '390px Hero: mark, positioning, and dual CTAs' },
+        },
+        {
+          src: '/cases/focus/mobile-02-mid.webp',
+          caption: { ru: 'Карточки услуг и переход в расчёт на мобильном', en: 'Service cards and estimator entry on mobile' },
+        },
+      ],
+    },
+    outcome: {
+      heading: {
+        ru: 'Что получил проект в продакшне',
+        en: 'What shipped to production',
+      },
+      summary: {
+        ru: 'Живой двуязычный сайт на чистом коде, который сразу позиционирует ФОКУС как серьёзный интерьерный продакшн и автоматизирует первичный расчёт сметы.',
+        en: 'A live bilingual custom-coded site that positions FOCUS as an editorial hospitality production house and automates initial shoot scoping.',
+      },
+      facts: [
+        { label: { ru: 'Формат', en: 'Format' }, value: { ru: 'Чистый код', en: 'Custom Code' } },
+        { label: { ru: 'Локализация', en: 'Languages' }, value: { ru: 'RU + EN', en: 'RU + EN' } },
+        { label: { ru: 'Ключевой модуль', en: 'Core Feature' }, value: { ru: 'Калькулятор сметы', en: 'Live Estimator' } },
+        { label: { ru: 'Статус', en: 'Status' }, value: { ru: 'В продакшне', en: 'Live in Prod' } },
+      ],
+    },
+    nextSlug: 'duplex',
+  },
+  {
+    slug: 'duplex',
+    index: '02',
+    title: 'DЮПЛЕКС',
+    domain: 'duplexapartment.ru',
+    liveUrl: 'https://duplexapartment.ru',
+    year: '2026',
+    category: {
+      ru: 'Архитектура & Интерьеры / Веб',
+      en: 'Architecture & Interiors / Web',
+    },
+    tagline: {
+      ru: 'Комплексный подход к созданию архитектуры и интерьеров под ключ в Казани',
+      en: 'Turnkey architecture and interior design studio based in Kazan',
+    },
+    summary: {
+      ru: 'Швейцарская архитектурная подача без лишнего декора: полноэкранная витрина объектов, скролл-маска с фирменным знаком сердца команды и строгие редакционные разделы наград и публикаций.',
+      en: 'Swiss architectural restraint with zero visual clutter: full-bleed project showcase, a scroll-driven brand heart mask revealing the team, and editorial awards and press indices.',
+    },
+    heroPoster: '/cases/duplex/desktop-01-hero.webp',
+    meta: {
+      role: {
+        ru: 'Веб-дизайн, моушн-режиссура, код',
+        en: 'Web Design, Motion Direction, Code',
+      },
+      client: {
+        ru: 'Архитектурное бюро «Дюплекс» (Казань)',
+        en: 'Duplex Architecture Studio (Kazan)',
+      },
+      stack: {
+        ru: 'Кастомный код, скролл-маски, швейцарская сетка',
+        en: 'Custom Code, Scroll Masks, Swiss Grid',
+      },
+      languages: {
+        ru: 'RU / EN',
+        en: 'RU / EN',
+      },
+    },
+    challenge: {
+      heading: {
+        ru: 'Упаковать большое архитектурное бюро так, чтобы интерфейс не спорил с архитектурой',
+        en: 'Frame a full-scale architecture studio without UI competing with the spaces',
+      },
+      body: {
+        ru: 'У бюро Дюплекс масштабные общественные и частные проекты (от гастрокомплекса на набережной Казанки до частных резиденций), большая команда, профильные награды и публикации. Задача: сделать сайт-галерею, где архитектура дышит, а масштаб студии чувствуется через ритм сетки и живые микровзаимодействия.',
+        en: 'Duplex delivers large public venues and turnkey private interiors with a sizeable multidisciplinary team, industry awards, and press features. The goal was a gallery-grade site where architecture breathes and studio scale comes through grid discipline and tactile motion.',
+      },
+      painPoints: [
+        {
+          ru: 'Убрать визуальный шум и шаблонные «дизайнерские» украшательства, которые удешевляют архитектуру.',
+          en: 'Eliminate decorative UI clutter that cheapens architectural photography.',
+        },
+        {
+          ru: 'Органично вплести живую команду в строгий минималистичный сайт, чтобы за бетоном чувствовались люди.',
+          en: 'Weave the real team into a strict minimalist aesthetic so clients feel the people behind the work.',
+        },
+        {
+          ru: 'Структурировать награды, публикации и проекты в быструю, сканируемую систему для девелоперов и частных заказчиков.',
+          en: 'Organize projects, awards, and press into a fast, scannable index for developers and private clients.',
+        },
+      ],
+    },
+    designSystem: {
+      fontName: 'RF Dewi',
+      fontSample: {
+        ru: 'МЫ СОЗДАЁМ ПРОСТРАНСТВА, КОТОРЫЕ НАДЁЖНО СЛУЖАТ И НЕСУТ СМЫСЛ',
+        en: 'WE CRAFT SPACES THAT ENDURE, CARRY MEANING, AND MOVE PEOPLE',
+      },
+      fontNote: {
+        ru: 'Чистый современный гротеск с широкими пропорциями и строгой геометрией: поддерживает характер архитектурных чертежей и безупречно читается в верхнем регистре.',
+        en: 'Crisp contemporary grotesque with wide proportions and blueprint-grade geometry that commands uppercase display headers and tight captions alike.',
+      },
+      palette: [
+        { hex: '#FFFFFF', name: { ru: 'Архитектурный белый', en: 'Architectural White' }, lightText: false },
+        { hex: '#111111', name: { ru: 'Чёрная тушь', en: 'Drafting Ink' }, lightText: true },
+        { hex: '#161616', name: { ru: 'Графит текста', en: 'Graphite Copy' }, lightText: true },
+        { hex: '#E5E5E5', name: { ru: 'Линия сетки', en: 'Grid Hairline' }, lightText: false },
+      ],
+    },
+    chapters: [
+      {
+        id: 'heart-reveal',
+        tag: { ru: 'ХОД 01 / РЕЖИССУРА', en: 'MOVE 01 / DIRECTION' },
+        heading: {
+          ru: 'Фирменный знак как живое окно в команду',
+          en: 'The brand mark as a scroll-driven window into the team',
+        },
+        lead: {
+          ru: 'После полноэкранной витрины объектов сайт переключается в глубокий чёрный зал: манифест «Наше сердце в Казани» сопровождается скролл-маской в форме фирменного знака, которая плавно раскрывается в панорамный портрет всей команды на набережной.',
+          en: 'After the full-bleed project slider, the page drops into a pitch-black manifesto chamber: the studio heart emblem acts as a scroll-linked mask that expands smoothly into a panoramic portrait of the entire team.',
+        },
+        bullets: [
+          {
+            ru: 'Синхронизация раскрытия маски со скроллом создаёт запоминающийся момент без тяжёлых 3D-сцен.',
+            en: 'Scroll-linked mask expansion delivers a memorable editorial beat without heavy 3D overhead.',
+          },
+          {
+            ru: 'Работает на эмоцию доверия: сразу видно реальный масштаб команды, а не «студию из одного человека».',
+            en: 'Instantly builds client trust by showcasing the real headcount and energy of the studio.',
+          },
+        ],
+        image: '/cases/duplex/desktop-02-section.webp',
+        imageAlt: {
+          ru: 'Тёмная глава с маской в форме сердца на сайте DЮПЛЕКС',
+          en: 'Dark chapter with brand heart mask reveal on DUPLEX website',
+        },
+        imageCaption: {
+          ru: 'Скролл-глава «Наше сердце в Казани»: фирменный знак раскрывает фотографию команды.',
+          en: 'Scroll chapter: the studio emblem frames and reveals the team portrait.',
+        },
+      },
+      {
+        id: 'authority',
+        tag: { ru: 'ХОД 02 / ДОВЕРИЕ', en: 'MOVE 02 / AUTHORITY' },
+        heading: {
+          ru: 'Редакционный индекс наград и публикаций',
+          en: 'Editorial index of awards and press features',
+        },
+        lead: {
+          ru: 'Вместо пестрых логотипов-картинок регалии студии оформлены как чистая швейцарская таблица с годами, объектами и прямой навигацией. Такой формат считывается как музейный каталог и сразу поднимает воспринимаемый статус бюро.',
+          en: 'Rather than noisy badge walls, studio credentials are typeset as a clean Swiss table with years, projects, and razor-sharp hierarchy, reading like an architectural monograph.',
+        },
+        bullets: [
+          {
+            ru: 'Жёсткая модульная сетка с тонкими разделителями и предсказуемым ритмом отступов.',
+            en: 'Strict modular grid with hairline dividers and disciplined typographic rhythm.',
+          },
+          {
+            ru: 'Прямой выход на Telegram и форму брифа с любого экрана через фиксированную шапку.',
+            en: 'Direct Telegram and project inquiry access anchored cleanly in the minimal header.',
+          },
+        ],
+        image: '/cases/duplex/desktop-03-section.webp',
+        imageAlt: {
+          ru: 'Раздел наград и публикаций на сайте DЮПЛЕКС',
+          en: 'Awards and publications index on the DUPLEX website',
+        },
+        imageCaption: {
+          ru: 'Строгая типографическая таблица наград и публикаций без визуального шума.',
+          en: 'Swiss typographic awards and press table with zero visual noise.',
+        },
+      },
+    ],
+    mobileShowcase: {
+      heading: {
+        ru: 'Чистый журнальный ритм на экране смартфона',
+        en: 'Clean editorial rhythm on mobile screens',
+      },
+      note: {
+        ru: 'Полноэкранная архитектура на 390px не теряет масштаба: лаконичная шапка «DЮПЛЕКС + МЕНЮ», крупный заголовок объекта поверх фото и аккуратная адаптация всех таблиц.',
+        en: 'Full-bleed architecture keeps its presence at 390px: minimal header, confident project title over imagery, and clean responsive stacking across every index.',
+      },
+      screens: [
+        {
+          src: '/cases/duplex/mobile-01-hero.webp',
+          caption: { ru: 'Первый экран 390px: полноэкранная витрина объекта', en: '390px Hero: full-bleed project showcase' },
+        },
+        {
+          src: '/cases/duplex/mobile-02-mid.webp',
+          caption: { ru: 'Адаптивная сетка разделов и контактов', en: 'Responsive sections and contact cadence' },
+        },
+      ],
+    },
+    outcome: {
+      heading: {
+        ru: 'Что получил проект в продакшне',
+        en: 'What shipped to production',
+      },
+      summary: {
+        ru: 'Цельный двуязычный сайт-монография для архитектурного бюро: сильное первое впечатление, живая подача команды и безупречная чистота интерфейса.',
+        en: 'A cohesive bilingual monograph website for an architecture studio: commanding first impression, memorable team storytelling, and disciplined Swiss UI.',
+      },
+      facts: [
+        { label: { ru: 'Стиль', en: 'Direction' }, value: { ru: 'Швейцарская сетка', en: 'Swiss Editorial' } },
+        { label: { ru: 'Локализация', en: 'Languages' }, value: { ru: 'RU + EN', en: 'RU + EN' } },
+        { label: { ru: 'Фишка', en: 'Signature' }, value: { ru: 'Скролл-маска знака', en: 'Scroll Mask Reveal' } },
+        { label: { ru: 'Статус', en: 'Status' }, value: { ru: 'В продакшне', en: 'Live in Prod' } },
+      ],
+    },
+    nextSlug: 'focus',
+  },
+];
+
+export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
+  return caseStudies.find((c) => c.slug === slug);
+}

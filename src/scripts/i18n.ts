@@ -296,6 +296,9 @@ const RU_TO_EN: Record<string, string> = {
 const CURSOR_RU_TO_EN: Record<string, string> = {
   'ОТКРЫТЬ ФОКУС': 'OPEN FOCUS',
   'ОТКРЫТЬ DUPLEX': 'OPEN DUPLEX',
+  'ОТКРЫТЬ КЕЙС': 'READ CASE',
+  'СЛЕДУЮЩИЙ КЕЙС': 'NEXT CASE',
+  'КЕЙС': 'CASE STUDY',
   'ЛОГОТИПЫ': 'LOGOS',
   'ОТКРЫТЬ ПАПКУ': 'OPEN FOLDER',
   'ОТКРЫТЬ': 'OPEN',
@@ -413,6 +416,16 @@ function applyToSubtree(root: Node, lang: Lang) {
   if (root instanceof Element || root instanceof Document) {
     const scope = root instanceof Document ? root.body : root;
     if (!scope) return;
+
+    scope.querySelectorAll<HTMLElement>('[data-en]').forEach((el) => {
+      if (el.dataset.ruOrig === undefined) {
+        el.dataset.ruOrig = el.textContent || '';
+      }
+      const nextText = lang === 'en' ? (el.dataset.en || el.dataset.ruOrig) : el.dataset.ruOrig;
+      if (el.textContent !== nextText) {
+        el.textContent = nextText;
+      }
+    });
 
     scope.querySelectorAll<HTMLElement>('[placeholder], [data-cursor]').forEach((el) => {
       let saved = originalAttrMap.get(el);

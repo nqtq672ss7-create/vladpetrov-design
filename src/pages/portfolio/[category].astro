@@ -158,14 +158,25 @@ const lightboxItemsJson = JSON.stringify(
                       )}
                     </div>
                     {project.link ? (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn-klein px-4 py-2.5 text-xs shrink-0"
-                      >
-                        Открыть ↗
-                      </a>
+                      <div class="flex items-center gap-2 shrink-0">
+                        {(project.id === 'web-focus' || project.id === 'web-duplex') && (
+                          <a
+                            href={project.id === 'web-focus' ? '/case/focus' : '/case/duplex'}
+                            class="btn-outline px-3 py-2.5 text-xs border-[#0A0A0C] shrink-0"
+                            data-en="Case"
+                          >
+                            Кейс
+                          </a>
+                        )}
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="btn-klein px-4 py-2.5 text-xs shrink-0"
+                        >
+                          Открыть ↗
+                        </a>
+                      </div>
                     ) : (
                       <button
                         type="button"
