@@ -836,7 +836,7 @@ body {
   grid-template-columns: 1fr;
   border-top: 2px solid #0A0A0C;
   border-bottom: 2px solid #0A0A0C;
-  margin-bottom: 3.5rem;
+  margin-bottom: 6.25rem;
 }
 
 @media (min-width: 1024px) {
@@ -971,7 +971,7 @@ body {
 
 .vp-decor--srv-pencil {
   display: none;
-  top: 20.6rem;
+  top: 23.4rem;
   left: 56%;
   width: 74px;
 }
@@ -1416,7 +1416,7 @@ body {
    Awwwards Editorial Section Headings (Variant 1 Pro)
    ============================================================ */
 .vp-ed-head {
-  margin-bottom: 2.25rem;
+  margin-bottom: 2.85rem;
 }
 
 .vp-ed-head-row {
