@@ -2,6 +2,14 @@
 import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers';
 import Icon from './Icon.astro';
 import FeaturedShowcase from './FeaturedShowcase.astro';
+
+const folderTags: Record<string, string> = {
+  web: 'WEB',
+  logo: 'LOGO',
+  info: 'WB / OZON',
+  rich: 'RICH',
+  ads: 'ADS & SMM',
+};
 ---
 
 <section id="folders" class="vp-section-folders">
@@ -81,7 +89,7 @@ import FeaturedShowcase from './FeaturedShowcase.astro';
                         'vp-folder-sheet',
                         sIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper',
                       ]}
-                      style="padding: 0; object-fit: cover;"
+                      style={`padding: 0; object-fit: cover; object-position: ${folder.slug === 'info' || folder.slug === 'rich' || folder.slug === 'ads' ? 'top center' : 'center'};`}
                     />
                   )
                 ) : (
@@ -104,12 +112,11 @@ import FeaturedShowcase from './FeaturedShowcase.astro';
             </div>
 
             <div data-folder-body class="vp-folder-body">
-              <div class="vp-folder-tab"></div>
+              <div class="vp-folder-tab">{folderTags[folder.slug] || folder.shortTitle}</div>
 
               <div class="vp-folder-top">
-                <span class="vp-folder-badge">
-                  <span>Открыть</span>
-                  <Icon name="arrow-up-right" class="w-2.5 h-2.5" />
+                <span class="vp-folder-arr" aria-hidden="true">
+                  <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
                 </span>
               </div>
 

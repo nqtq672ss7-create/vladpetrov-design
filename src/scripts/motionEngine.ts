@@ -307,15 +307,15 @@ export function initMotionEngine() {
     if (!sheets.length) return;
 
     const restStates = [
-      { rotate: -5, x: 0, y: 12 },
-      { rotate: 0, x: 0, y: 6 },
-      { rotate: 5, x: 0, y: 12 },
+      { rotate: -6, x: -4, y: 14 },
+      { rotate: 0, x: 0, y: 2 },
+      { rotate: 6, x: 4, y: 14 },
     ];
 
     const openStates = [
-      { rotate: -17, x: -18, y: -22 },
-      { rotate: 0, x: 0, y: -32 },
-      { rotate: 17, x: 18, y: -22 },
+      { rotate: -15, x: -20, y: -36 },
+      { rotate: 0, x: 0, y: -54 },
+      { rotate: 15, x: 20, y: -36 },
     ];
 
     // Set initial rest transforms cleanly
