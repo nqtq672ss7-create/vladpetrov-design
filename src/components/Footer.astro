@@ -1,7 +1,8 @@
 ---
 import { contacts } from '../data/contacts';
-import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers';
+import { portfolioFolders } from '../data/portfolioHelpers';
 import Icon from './Icon.astro';
+import FooterWordmark from './FooterWordmark.astro';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -52,15 +53,8 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="vp-mf-wordmark" data-reveal="wordmark" aria-hidden="true">
-      <img
-        src="/logo-footer.png"
-        alt=""
-        width="1600"
-        height="356"
-        loading="lazy"
-        class="vp-mf-giant w-full h-auto block select-none"
-      />
+    <div class="vp-mf-wordmark" data-reveal="wordmark">
+      <FooterWordmark />
     </div>
 
     <div class="vp-mf-bottom">
