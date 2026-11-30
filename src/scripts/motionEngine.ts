@@ -318,42 +318,51 @@ export function initMotionEngine() {
       { rotate: 15, x: 20, y: -36 },
     ];
 
-    // Set initial rest transforms cleanly
+    // Register initial rest transforms directly in Motion's state tracker (prevents first-hover jump)
     sheets.forEach((sheet, i) => {
       const r = restStates[i] || restStates[1];
-      sheet.style.transform = `translate3d(${r.x}px, ${r.y}px, 0) rotate(${r.rotate}deg)`;
+      animate(sheet, { x: r.x, y: r.y, rotate: r.rotate }, { duration: 0 });
     });
+    if (body) {
+      animate(body, { y: 0 }, { duration: 0 });
+    }
+
+    let enteredAt = 0;
 
     card.addEventListener('pointerenter', () => {
+      enteredAt = performance.now();
       sheets.forEach((sheet, i) => {
         const target = openStates[i] || openStates[1];
         animate(
           sheet,
           { x: target.x, y: target.y, rotate: target.rotate },
-          { type: 'spring', stiffness: 420, damping: 22, delay: i * 0.035 }
+          { type: 'spring', stiffness: 380, damping: 24, delay: i * 0.03 }
         );
       });
       if (body) {
-        animate(body, { y: -5 }, { type: 'spring', stiffness: 450, damping: 24 });
+        animate(body, { y: -5 }, { type: 'spring', stiffness: 420, damping: 24 });
       }
     });
 
     card.addEventListener('pointermove', (e) => {
+      // Let the initial open spring finish smoothly before pointer tilt kicks in
+      if (performance.now() - enteredAt < 220) return;
+
       const rect = card.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5; // -0.5 .. 0.5
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
 
       sheets.forEach((sheet, i) => {
         const base = openStates[i] || openStates[1];
-        const factor = i === 1 ? 1.3 : 0.9;
+        const factor = i === 1 ? 1.15 : 0.8;
         animate(
           sheet,
           {
-            x: base.x + nx * 16 * factor,
-            y: base.y + ny * 8 * factor,
-            rotate: base.rotate + nx * 10 * factor,
+            x: base.x + nx * 12 * factor,
+            y: base.y + ny * 6 * factor,
+            rotate: base.rotate + nx * 7 * factor,
           },
-          { type: 'spring', stiffness: 280, damping: 22, mass: 0.4 }
+          { type: 'spring', stiffness: 260, damping: 24, mass: 0.45 }
         );
       });
     });
