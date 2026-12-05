@@ -128,8 +128,7 @@ body {
 }
 
 .btn-klein:hover {
-  transform: translate3d(-2px, -2px, 0);
-  box-shadow: 4px 4px 0 #0029FF;
+  box-shadow: 0 6px 20px -4px rgba(0, 41, 255, 0.35);
 }
 
 .btn-klein:hover::before {
@@ -141,37 +140,35 @@ body {
 }
 
 .btn-klein:active {
-  transform: translate3d(2px, 2px, 0) scale(0.97);
-  box-shadow: 0 0 0 #0029FF;
+  transform: scale(0.98);
+  box-shadow: 0 2px 8px -2px rgba(0, 41, 255, 0.25);
 }
 
-/* Tactile Press & Shadow-Lift for Interactive Editorial Pills & Cards */
+/* Tactile Press & Clean Fill for Interactive Editorial Pills (no position jump on hover) */
 .vp-ed-link,
 .vp-cnt-copy {
   position: relative;
   overflow: hidden;
   transition:
-    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 200ms ease,
-    color 200ms ease,
-    border-color 200ms ease,
-    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
 }
 
 .vp-ed-link:hover,
 .vp-cnt-copy:hover {
-  transform: translate3d(-2px, -2px, 0);
-  box-shadow: 4px 4px 0 #0A0A0C;
+  box-shadow: inset 0 0 0 1px #0A0A0C;
 }
 
 .vp-ed-link--blue:hover {
-  box-shadow: 4px 4px 0 #0029FF;
+  box-shadow: inset 0 0 0 1px #0029FF;
 }
 
 .vp-ed-link:active,
 .vp-cnt-copy:active {
-  transform: translate3d(2px, 2px, 0) scale(0.975);
-  box-shadow: 0 0 0 transparent;
+  transform: scale(0.98);
 }
 
 .vp-ed-link svg {
@@ -205,21 +202,21 @@ body {
   }
 }
 
-/* Elevated Hover & Press for FAQ / Process / Service Interactive Blocks */
+/* Elevated Hover & Press for FAQ Interactive Blocks (no position shift on hover) */
 .vp-faq-item {
   transition:
-    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
     background-color 240ms ease,
     color 240ms ease,
-    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    border-color 240ms ease;
 }
 
 .vp-faq-item:hover:not(.is-open) {
-  transform: translate3d(4px, 0, 0);
+  background-color: #FFFDF9;
 }
 
 .vp-faq-item:active {
-  transform: scale(0.992);
+  transform: scale(0.994);
 }
 
 .vp-ed-site {
@@ -1604,8 +1601,10 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
 .vp-line-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
+  padding-top: 0.16em;
+  margin-top: -0.16em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 .vp-line-inner {
