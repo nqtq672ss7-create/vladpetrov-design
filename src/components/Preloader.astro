@@ -1,0 +1,211 @@
+---
+---
+
+<div
+  id="vp-preloader"
+  class="vp-preloader"
+  aria-hidden="true"
+>
+  <div class="vp-pre-inner">
+    <div class="vp-pre-top">
+      <span class="vp-pre-brand">bypetrov<span class="text-klein">/</span></span>
+      <span class="vp-pre-meta">DESIGN &amp; CODE</span>
+    </div>
+
+    <div class="vp-pre-center">
+      <div class="vp-pre-slash" id="vp-pre-slash"></div>
+      <div class="vp-pre-num" id="vp-pre-num">00</div>
+    </div>
+
+    <div class="vp-pre-bottom">
+      <div class="vp-pre-track">
+        <div class="vp-pre-fill" id="vp-pre-fill"></div>
+      </div>
+      <div class="vp-pre-foot">
+        <span>КРАСИВО / #PSDATO / ПРОДАЖНО</span>
+        <span id="vp-pre-pct">00%</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .vp-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #0A0A0C;
+    color: #F4F1EA;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.62s cubic-bezier(0.76, 0, 0.24, 1);
+    will-change: transform;
+  }
+
+  .vp-preloader.is-hidden {
+    display: none !important;
+  }
+
+  .vp-preloader.is-leaving {
+    transform: translate3d(0, -102%, 0);
+    pointer-events: none;
+  }
+
+  .vp-pre-inner {
+    width: 100%;
+    max-width: 1440px;
+    padding: 28px clamp(20px, 4vw, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .vp-pre-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .vp-pre-brand {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: -0.03em;
+    text-transform: lowercase;
+  }
+
+  .vp-pre-meta {
+    color: rgba(244, 241, 234, 0.55);
+  }
+
+  .vp-pre-center {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .vp-pre-slash {
+    position: absolute;
+    width: clamp(18px, 2.2vw, 34px);
+    height: 150%;
+    background-color: #0029FF;
+    transform: rotate(22deg) scaleY(0);
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .vp-pre-num {
+    position: relative;
+    z-index: 2;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(5.5rem, 18vw, 15rem);
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    color: #F4F1EA;
+    user-select: none;
+  }
+
+  .vp-pre-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vp-pre-track {
+    width: 100%;
+    height: 2px;
+    background-color: rgba(244, 241, 234, 0.14);
+    overflow: hidden;
+  }
+
+  .vp-pre-fill {
+    width: 100%;
+    height: 100%;
+    background-color: #0029FF;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  .vp-pre-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(244, 241, 234, 0.55);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var root = document.getElementById('vp-preloader');
+    if (!root) return;
+
+    var forceIntro = new URLSearchParams(window.location.search).get('intro') === '1';
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isHome = window.location.pathname === '/' || window.location.pathname === '/index.html';
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem('vp_intro_seen') === '1';
+    } catch (_) {}
+
+    if (reduced || (!forceIntro && (seen || !isHome))) {
+      root.classList.add('is-hidden');
+      return;
+    }
+
+    try {
+      sessionStorage.setItem('vp_intro_seen', '1');
+    } catch (_) {}
+
+    var numEl = document.getElementById('vp-pre-num');
+    var pctEl = document.getElementById('vp-pre-pct');
+    var fillEl = document.getElementById('vp-pre-fill');
+    var slashEl = document.getElementById('vp-pre-slash');
+
+    var start = performance.now();
+    var duration = 820;
+
+    function easeOutExpo(t) {
+      return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    }
+
+    function frame(now) {
+      var raw = Math.min(1, (now - start) / duration);
+      var p = easeOutExpo(raw);
+      var val = Math.round(p * 100);
+      var str = val < 10 ? '0' + val : String(val);
+
+      if (numEl) numEl.textContent = str;
+      if (pctEl) pctEl.textContent = str + '%';
+      if (fillEl) fillEl.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      if (slashEl) slashEl.style.transform = 'rotate(22deg) scaleY(' + p.toFixed(4) + ')';
+
+      if (raw < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        setTimeout(function () {
+          root.classList.add('is-leaving');
+          setTimeout(function () {
+            root.classList.add('is-hidden');
+          }, 650);
+        }, 140);
+      }
+    }
+
+    requestAnimationFrame(frame);
+  })();
+</script>

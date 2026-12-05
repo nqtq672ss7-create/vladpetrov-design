@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 
-const marqueeLogos = [
+const marqueeLogosRow1 = [
   { name: 'ТАКТ', src: '/portfolio/logo/logo-takt.webp' },
   { name: 'КУПЕР МОЖЕТ', src: '/portfolio/logo/logo-kuper-mozhet.webp' },
   { name: 'ИМПУЛЬС', src: '/portfolio/logo/logo-impuls.webp' },
@@ -10,6 +10,17 @@ const marqueeLogos = [
   { name: 'НАСЛЕДИЕ', src: '/portfolio/logo/logo-nasledie.webp' },
   { name: 'DIAMOND', src: '/portfolio/logo/logo-diamond.webp' },
   { name: 'БОЙЦОВСКИЙ КЛУБ', src: '/portfolio/logo/logo-boxing.webp' },
+];
+
+const marqueeLogosRow2 = [
+  { name: 'ДЕЛО В ЧАЕ', src: '/portfolio/logo/logo-delo-v-chae.webp' },
+  { name: 'БЕРЁЗКА', src: '/portfolio/logo/logo-berezka.webp' },
+  { name: 'CLOVER', src: '/portfolio/logo/logo-clover.webp' },
+  { name: 'КОФЕ', src: '/portfolio/logo/logo-kofe.webp' },
+  { name: 'РАЙОНКА', src: '/portfolio/logo/logo-rayonka.webp' },
+  { name: 'САМИ С УСАМИ', src: '/portfolio/logo/logo-sami-s-usami.webp' },
+  { name: 'ORBYTA', src: '/portfolio/logo/logo-orbyta.webp' },
+  { name: 'ТАКТ', src: '/portfolio/logo/logo-takt.webp' },
 ];
 ---
 
@@ -25,11 +36,22 @@ const marqueeLogos = [
     </a>
   </div>
 
+  <!-- Kinetic SVG Displacement Filter (Red Collar style liquid hover impulse) -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <filter id="vp-kinetic-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.038" numOctaves="2" result="noise" />
+        <feDisplacementMap id="vp-kinetic-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- Clean Borderless 2-Up Flagship Case Studies -->
   <div class="vp-ed-sites">
     <a
       href="/case/focus"
       class="vp-ed-site"
+      data-kinetic-site
       data-cursor="ОТКРЫТЬ КЕЙС"
       data-reveal="media"
       data-reveal-delay="0"
@@ -61,6 +83,7 @@ const marqueeLogos = [
     <a
       href="/case/duplex"
       class="vp-ed-site"
+      data-kinetic-site
       data-cursor="ОТКРЫТЬ КЕЙС"
       data-reveal="media"
       data-reveal-delay="120"
@@ -87,9 +110,28 @@ const marqueeLogos = [
     </a>
   </div>
 
-  <div class="vp-ed-mq-wrap" data-reveal="strip" data-reveal-delay="90">
-    <div class="vp-ed-mq-track">
-      {[...marqueeLogos, ...marqueeLogos].map((logo) => (
+  <div class="vp-ed-mq-wrap space-y-3" data-reveal="strip" data-reveal-delay="90">
+    <div
+      class="vp-ed-mq-track"
+      style="animation: none; will-change: transform;"
+      data-velocity-marquee
+      data-velocity-dir="left"
+      data-velocity-speed="2.8"
+    >
+      {[...marqueeLogosRow1, ...marqueeLogosRow1].map((logo) => (
+        <a href="/portfolio/logo" class="vp-ed-mq-tile" data-cursor="ЛОГОТИПЫ">
+          <img src={logo.src} alt={logo.name} loading="lazy" />
+        </a>
+      ))}
+    </div>
+    <div
+      class="vp-ed-mq-track"
+      style="animation: none; will-change: transform;"
+      data-velocity-marquee
+      data-velocity-dir="right"
+      data-velocity-speed="2.3"
+    >
+      {[...marqueeLogosRow2, ...marqueeLogosRow2].map((logo) => (
         <a href="/portfolio/logo" class="vp-ed-mq-tile" data-cursor="ЛОГОТИПЫ">
           <img src={logo.src} alt={logo.name} loading="lazy" />
         </a>

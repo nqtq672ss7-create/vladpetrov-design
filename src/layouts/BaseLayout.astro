@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { contacts } from '../data/contacts';
+import Preloader from '../components/Preloader.astro';
 
 interface Props {
   title?: string;
@@ -61,6 +62,7 @@ const ogImageURL = new URL("/og-cover.jpg", Astro.site || "https://bypetrov.com"
   </script>
 </head>
 <body class="selection:bg-klein selection:text-white bg-[#F4F1EA] text-[#141517] overflow-x-clip">
+  <Preloader />
   <noscript><div><img src="https://mc.yandex.ru/watch/107053423" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
   <!-- GPU Scroll Progress Line -->
   <div

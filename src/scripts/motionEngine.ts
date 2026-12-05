@@ -1,4 +1,5 @@
 import { animate, scroll } from 'motion';
+import Lenis from 'lenis';
 import { initI18n } from './i18n';
 
 const prefersReducedMotion = () =>
@@ -10,6 +11,140 @@ const isCoarsePointer = () =>
 let videoObserver: IntersectionObserver | null = null;
 let revealObserver: IntersectionObserver | null = null;
 let visibilityBound = false;
+let lenisInstance: Lenis | null = null;
+let lenisRafId = 0;
+let scrollVelocity = 0;
+let velocityLoopRunning = false;
+
+function initLenisSmoothScroll(reducedMotion: boolean) {
+  if (reducedMotion || isCoarsePointer()) {
+    if (lenisInstance) {
+      lenisInstance.destroy();
+      lenisInstance = null;
+    }
+    if (lenisRafId) {
+      cancelAnimationFrame(lenisRafId);
+      lenisRafId = 0;
+    }
+    return;
+  }
+
+  if (!lenisInstance) {
+    lenisInstance = new Lenis({
+      duration: 1.15,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+    });
+
+    lenisInstance.on('scroll', (e: { velocity?: number }) => {
+      const v = typeof e.velocity === 'number' ? e.velocity : 0;
+      scrollVelocity = Math.max(-45, Math.min(45, v));
+    });
+
+    const raf = (time: number) => {
+      lenisInstance?.raf(time);
+      scrollVelocity *= 0.9;
+      lenisRafId = requestAnimationFrame(raf);
+    };
+    lenisRafId = requestAnimationFrame(raf);
+  } else {
+    lenisInstance.resize();
+  }
+
+  // Smooth anchor scrolling via Lenis
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]').forEach((link) => {
+    if (link.dataset.lenisBound === 'true') return;
+    link.dataset.lenisBound = 'true';
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href') || '';
+      const hash = href.startsWith('/#') ? href.slice(1) : href;
+      if (!hash || hash === '#') return;
+      if (href.startsWith('/#') && window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
+        return;
+      }
+      const target = document.querySelector<HTMLElement>(hash);
+      if (target && lenisInstance) {
+        e.preventDefault();
+        lenisInstance.scrollTo(target, { offset: -72, duration: 1.25 });
+      }
+    });
+  });
+}
+
+function initVelocityMarquees(reducedMotion: boolean) {
+  const tracks = Array.from(document.querySelectorAll<HTMLElement>('[data-velocity-marquee]'));
+  if (!tracks.length || reducedMotion) return;
+
+  tracks.forEach((track) => {
+    if (track.dataset.vmInit === 'true') return;
+    track.dataset.vmInit = 'true';
+    track.dataset.vmOffset = track.dataset.velocityDir === 'right' ? '-50' : '0';
+  });
+
+  if (velocityLoopRunning) return;
+  velocityLoopRunning = true;
+
+  let lastTs = performance.now();
+  const tick = (now: number) => {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+
+    const activeTracks = document.querySelectorAll<HTMLElement>('[data-velocity-marquee]');
+    activeTracks.forEach((track) => {
+      const dir = track.dataset.velocityDir === 'right' ? 1 : -1;
+      const baseSpeed = Number(track.dataset.velocitySpeed || '3.8'); // % per second
+      const hovered = track.matches(':hover');
+      const speedMult = hovered ? 0.25 : 1;
+      const boost = Math.abs(scrollVelocity) * 0.24;
+      let offset = Number(track.dataset.vmOffset || '0');
+      offset += dir * (baseSpeed * speedMult + boost) * dt;
+      if (offset <= -50) offset += 50;
+      if (offset > 0) offset -= 50;
+      track.dataset.vmOffset = String(offset);
+      track.style.transform = `translate3d(${offset.toFixed(3)}%, 0, 0)`;
+    });
+
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function initKineticShowcase(reducedMotion: boolean) {
+  if (reducedMotion || isCoarsePointer()) return;
+  const disp = document.querySelector<SVGFEDisplacementMapElement>('#vp-kinetic-disp');
+  const cards = document.querySelectorAll<HTMLElement>('[data-kinetic-site]');
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    if (card.dataset.kineticBound === 'true') return;
+    card.dataset.kineticBound = 'true';
+
+    const media = card.querySelector<HTMLElement>('.vp-ed-frame');
+    let pulseRaf = 0;
+
+    card.addEventListener('pointerenter', () => {
+      if (!disp || !media) return;
+      media.style.filter = 'url(#vp-kinetic-filter)';
+      const start = performance.now();
+      const duration = 380;
+      if (pulseRaf) cancelAnimationFrame(pulseRaf);
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const wave = Math.sin(t * Math.PI) * 14;
+        disp.setAttribute('scale', wave.toFixed(2));
+        if (t < 1) {
+          pulseRaf = requestAnimationFrame(step);
+        } else {
+          disp.setAttribute('scale', '0');
+          media.style.filter = '';
+          pulseRaf = 0;
+        }
+      };
+      pulseRaf = requestAnimationFrame(step);
+    });
+  });
+}
 
 function initScrollReveals(reducedMotion: boolean) {
   if (revealObserver) {
@@ -214,8 +349,11 @@ function initCustomCursor() {
 export function initMotionEngine() {
   initI18n();
   const reducedMotion = prefersReducedMotion();
+  initLenisSmoothScroll(reducedMotion);
   initPreviewVideos(reducedMotion);
   initScrollReveals(reducedMotion);
+  initVelocityMarquees(reducedMotion);
+  initKineticShowcase(reducedMotion);
 
   if (reducedMotion) return;
 
