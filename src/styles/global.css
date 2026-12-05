@@ -88,8 +88,11 @@ body {
   border-color: var(--border-strong);
 }
 
-/* Klein Blue Accent Buttons & Interaction Physics (Emil Kowalski style) */
+/* Klein Blue Accent Buttons & Interaction Physics (Emil Kowalski / Teenage Engineering style) */
 .btn-klein {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   background-color: var(--accent-klein);
   color: #FFFFFF;
   font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
@@ -101,19 +104,142 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease, box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
   cursor: pointer;
 }
 
+.btn-klein::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #0A0A0C;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.btn-klein svg {
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .btn-klein:hover {
-  background-color: var(--accent-klein-hover);
-  box-shadow: 0 4px 14px -2px rgba(0, 41, 255, 0.35);
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 4px 4px 0 #0029FF;
+}
+
+.btn-klein:hover::before {
+  transform: scaleY(1);
+}
+
+.btn-klein:hover svg {
+  transform: translate3d(2px, -2px, 0);
 }
 
 .btn-klein:active {
-  transform: scale(0.97);
-  box-shadow: 0 2px 6px -1px rgba(0, 41, 255, 0.25);
+  transform: translate3d(2px, 2px, 0) scale(0.97);
+  box-shadow: 0 0 0 #0029FF;
+}
+
+/* Tactile Press & Shadow-Lift for Interactive Editorial Pills & Cards */
+.vp-ed-link,
+.vp-cnt-copy {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vp-ed-link:hover,
+.vp-cnt-copy:hover {
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 4px 4px 0 #0A0A0C;
+}
+
+.vp-ed-link--blue:hover {
+  box-shadow: 4px 4px 0 #0029FF;
+}
+
+.vp-ed-link:active,
+.vp-cnt-copy:active {
+  transform: translate3d(2px, 2px, 0) scale(0.975);
+  box-shadow: 0 0 0 transparent;
+}
+
+.vp-ed-link svg {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vp-ed-link:hover svg {
+  transform: translate3d(2px, -2px, 0);
+}
+
+/* Tactile Architectural Ink Pulse on Click */
+.vp-ink-pulse {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background-color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: vpInkPulse 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 5;
+}
+
+@keyframes vpInkPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(16);
+    opacity: 0;
+  }
+}
+
+/* Elevated Hover & Press for FAQ / Process / Service Interactive Blocks */
+.vp-faq-item {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 240ms ease,
+    color 240ms ease,
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vp-faq-item:hover:not(.is-open) {
+  transform: translate3d(4px, 0, 0);
+}
+
+.vp-faq-item:active {
+  transform: scale(0.992);
+}
+
+.vp-ed-site {
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vp-ed-frame img,
+.vp-ed-frame video {
+  transition: transform 880ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame img,
+html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
+  transform: scale(1.09);
+}
+
+.vp-ed-site:hover .vp-ed-frame img,
+.vp-ed-site:hover .vp-ed-frame video {
+  transform: scale(1.035);
 }
 
 .btn-outline {
@@ -1539,53 +1665,54 @@ html.vp-motion-ready [data-reveal="heading"].is-out-top .vp-lead-bubble {
   transform: translate3d(0, -14px, 0) scale(0.96);
 }
 
-/* Media Curtain Reveal (Showcase sites) */
+/* Media Curtain Reveal (Showcase sites - cinematic aperture & zoom) */
 [data-reveal="media"] {
   transition:
-    opacity 620ms ease var(--rv-delay, 0ms),
-    transform 780ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms),
-    clip-path 820ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms);
+    opacity 680ms ease var(--rv-delay, 0ms),
+    transform 920ms cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms),
+    clip-path 960ms cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms);
 }
 
 html.vp-motion-ready [data-reveal="media"]:not(.is-in) {
   opacity: 0;
-  transform: translate3d(0, 32px, 0) scale(0.975);
-  clip-path: inset(10% 0 0 0);
+  transform: translate3d(0, 44px, 0) scale(0.96);
+  clip-path: inset(18% 3% 0 3%);
 }
 
 html.vp-motion-ready [data-reveal="media"].is-out-top {
   opacity: 0.2;
-  transform: translate3d(0, -24px, 0) scale(0.985);
-  clip-path: inset(0 0 6% 0);
+  transform: translate3d(0, -28px, 0) scale(0.985);
+  clip-path: inset(0 0 8% 0);
 }
 
-/* Cards & Folders Stagger Reveal */
+/* Cards & Folders Stagger Reveal (3D Editorial Sheet Unfold) */
 [data-reveal="card"] {
   transition:
-    opacity 560ms ease var(--rv-delay, 0ms),
-    transform 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms);
+    opacity 620ms ease var(--rv-delay, 0ms),
+    transform 860ms cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms);
+  transform-origin: center top;
 }
 
 html.vp-motion-ready [data-reveal="card"]:not(.is-in) {
   opacity: 0;
-  transform: translate3d(0, 34px, 0) scale(0.965);
+  transform: perspective(1100px) translate3d(0, 46px, 0) rotateX(6deg) scale(0.96);
 }
 
 html.vp-motion-ready [data-reveal="card"].is-out-top {
-  opacity: 0.15;
-  transform: translate3d(0, -22px, 0) scale(0.98);
+  opacity: 0.16;
+  transform: perspective(1100px) translate3d(0, -26px, 0) rotateX(-3deg) scale(0.98);
 }
 
 /* Strip / Panel Reveal (Three-of-Three, Contact, Marquee, Dispenser) */
 [data-reveal="strip"] {
   transition:
-    opacity 600ms ease var(--rv-delay, 0ms),
-    transform 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms);
+    opacity 660ms ease var(--rv-delay, 0ms),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0ms);
 }
 
 html.vp-motion-ready [data-reveal="strip"]:not(.is-in) {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 36px, 0) scale(0.99);
 }
 
 html.vp-motion-ready [data-reveal="strip"].is-out-top {

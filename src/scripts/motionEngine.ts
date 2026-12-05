@@ -143,6 +143,37 @@ function initKineticShowcase(reducedMotion: boolean) {
       };
       pulseRaf = requestAnimationFrame(step);
     });
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      const rx = (-ny * 4.5).toFixed(2);
+      const ry = (nx * 4.5).toFixed(2);
+      card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(0, -4px, 0)`;
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+function initTactileClickPulse(reducedMotion: boolean) {
+  if (reducedMotion) return;
+  document.querySelectorAll<HTMLElement>('.btn-klein, .vp-ed-link, .vp-cnt-copy').forEach((el) => {
+    if (el.dataset.pulseBound === 'true') return;
+    el.dataset.pulseBound = 'true';
+
+    el.addEventListener('pointerdown', (e) => {
+      const rect = el.getBoundingClientRect();
+      const pulse = document.createElement('span');
+      pulse.className = 'vp-ink-pulse';
+      pulse.style.left = `${e.clientX - rect.left}px`;
+      pulse.style.top = `${e.clientY - rect.top}px`;
+      el.appendChild(pulse);
+      window.setTimeout(() => pulse.remove(), 480);
+    });
   });
 }
 
@@ -354,6 +385,7 @@ export function initMotionEngine() {
   initScrollReveals(reducedMotion);
   initVelocityMarquees(reducedMotion);
   initKineticShowcase(reducedMotion);
+  initTactileClickPulse(reducedMotion);
 
   if (reducedMotion) return;
 
