@@ -3,9 +3,9 @@ import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://vladpetrov-design.ru',
+  site: 'https://bypetrov.com',
   build: {
-    format: 'file',
+    format: 'directory',
   },
   integrations: [tailwind({
     applyBaseStyles: false,

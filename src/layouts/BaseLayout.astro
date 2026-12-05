@@ -9,12 +9,12 @@ interface Props {
 }
 
 const {
-  title = "Владислав Петров — Веб-дизайн, сайты на коде и Figma, графика",
+  title = "bypetrov® · Владислав Петров: веб-дизайн, сайты на коде и графика",
   description = "Проектирую сайты на коде и в Figma, дизайн интерфейсов, брендинг, логотипы, упаковку и конверсионную графику."
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://vladpetrov-design.ru");
-const ogImageURL = new URL("/og-cover.jpg", Astro.site || "https://vladpetrov-design.ru");
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://bypetrov.com");
+const ogImageURL = new URL("/og-cover.jpg", Astro.site || "https://bypetrov.com");
 ---
 
 <!DOCTYPE html>
@@ -37,15 +37,31 @@ const ogImageURL = new URL("/og-cover.jpg", Astro.site || "https://vladpetrov-de
   <meta property="og:image" content={ogImageURL} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Владислав Петров: Красиво, #PSDATO, продажно. Три из трёх." />
+  <meta property="og:image:alt" content="bypetrov®: Красиво, #PSDATO, продажно. Три из трёх." />
   <meta property="og:locale" content="ru_RU" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImageURL} />
   <ClientRouter />
+  <script is:inline>
+    if (
+      /^https?:$/.test(window.location.protocol) &&
+      window.location.hostname !== 'localhost' &&
+      window.location.hostname !== '127.0.0.1'
+    ) {
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=107053423','ym');
+      window.ym(107053423,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+      document.addEventListener('astro:page-load', function() {
+        if (typeof window.ym === 'function') {
+          window.ym(107053423, 'hit', window.location.href);
+        }
+      });
+    }
+  </script>
 </head>
 <body class="selection:bg-klein selection:text-white bg-[#F4F1EA] text-[#141517] overflow-x-clip">
+  <noscript><div><img src="https://mc.yandex.ru/watch/107053423" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
   <!-- GPU Scroll Progress Line -->
   <div
     data-scroll-progress

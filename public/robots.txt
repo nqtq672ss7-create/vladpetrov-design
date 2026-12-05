@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bypetrov.com/sitemap.xml
+Host: https://bypetrov.com
