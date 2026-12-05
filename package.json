@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "prebuild": "node -e \"const fs=require('fs'),p1='node_modules/@rollup/wasm-node/dist',p2='node_modules/.pnpm/rollup@4.67.5/node_modules/rollup/dist'; if(fs.existsSync(p1)&&fs.existsSync(p2)){fs.cpSync(p1,p2,{recursive:true});}\"",
-    "predev": "node -e \"const fs=require('fs'),p1='node_modules/@rollup/wasm-node/dist',p2='node_modules/.pnpm/rollup@4.67.5/node_modules/rollup/dist'; if(fs.existsSync(p1)&&fs.existsSync(p2)){fs.cpSync(p1,p2,{recursive:true});}\"",
+    "prebuild": "node -e \"const fs=require('fs'),p1='node_modules/@rollup/wasm-node/dist',p2='node_modules/.pnpm/rollup@4.67.5/node_modules/rollup/dist'; if(fs.existsSync(p1)&&fs.existsSync(p2)){fs.rmSync(p2,{recursive:true,force:true});fs.cpSync(p1,p2,{recursive:true,force:true});}\"",
+    "predev": "node -e \"const fs=require('fs'),p1='node_modules/@rollup/wasm-node/dist',p2='node_modules/.pnpm/rollup@4.67.5/node_modules/rollup/dist'; if(fs.existsSync(p1)&&fs.existsSync(p2)){fs.rmSync(p2,{recursive:true,force:true});fs.cpSync(p1,p2,{recursive:true,force:true});}\"",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
