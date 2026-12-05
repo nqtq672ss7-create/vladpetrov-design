@@ -31,10 +31,10 @@ const processSteps = [
 ];
 ---
 
-<section id="process" class="vp-proc-pin-section" data-proc-scroll>
-  <div class="vp-proc-sticky">
-    <div class="vp-container vp-proc-head-wrap">
-      <div class="vp-ed-head" data-reveal="heading" style="margin-bottom: 2.25rem;">
+<section id="process" class="vp-section-process vp-proc-sticky-section" data-proc-sticky-section>
+  <div class="vp-proc-sticky-inner">
+    <div class="vp-container" style="width: 100%;">
+      <div class="vp-ed-head" data-reveal="heading">
         <div class="vp-ed-head-row">
           <h2 class="vp-ed-h2">
             <span class="vp-line-mask"><span class="vp-line-inner">КАК ВСЁ ПРОИСХОДИТ</span></span>
@@ -45,38 +45,36 @@ const processSteps = [
               <path d="M18 2L3 8.5L18 14" fill="#FFFDF9" />
               <path d="M17 2.5C12 4.8 7 6.8 2.5 8.5C7 10.2 12 12 17 13.8" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            Листай вниз: все 4 этапа плавно проедут перед глазами, без пропаж на две недели.
+            Листай вниз или кликни на любой этап: весь процесс прозрачный, без пропаж на две недели.
           </p>
         </div>
       </div>
-    </div>
 
-    <div class="vp-proc-viewport" data-proc-viewport>
-      <div class="vp-proc-track" data-proc-track>
+      <div class="vp-proc-acc" data-proc-acc data-reveal="strip">
         {processSteps.map((step, idx) => (
-          <article class:list={['vp-proc-card', idx === 0 && 'is-active']} data-proc-card={String(idx)}>
-            <div class="vp-proc-card-top">
-              <span class="vp-proc-card-code">{step.code}</span>
-              <span class="vp-proc-card-num">{step.num}</span>
+          <button
+            type="button"
+            data-proc-item
+            aria-expanded={idx === 0 ? 'true' : 'false'}
+            class:list={['vp-proc-item', idx === 0 && 'is-open']}
+          >
+            <span class="vp-proc-k">{step.code}</span>
+            <div class="vp-proc-content">
+              <h3 class="vp-proc-h">{step.short}</h3>
+              <div class="vp-proc-body">
+                <p class="vp-proc-desc">{step.desc}</p>
+                <span class="vp-proc-chip">{step.chip}</span>
+              </div>
             </div>
-            <div class="vp-proc-card-mid">
-              <h3 class="vp-proc-card-title">{step.short}</h3>
-              <p class="vp-proc-card-desc">{step.desc}</p>
-            </div>
-            <div class="vp-proc-card-foot">
-              <span class="vp-proc-card-chip">{step.chip}</span>
-            </div>
-          </article>
+          </button>
         ))}
       </div>
-    </div>
 
-    <div class="vp-container vp-proc-rail-wrap">
-      <div class="vp-proc-rail">
-        <div class="vp-proc-rail-track">
-          <div class="vp-proc-rail-fill" data-proc-progress></div>
+      <div class="vp-proc-scroll-rail">
+        <div class="vp-proc-scroll-track">
+          <div class="vp-proc-scroll-fill" data-proc-progress></div>
         </div>
-        <div class="vp-proc-rail-meta">
+        <div class="vp-proc-scroll-meta">
           <span data-proc-label>ШАГ 1 / Скидываешь задачу</span>
           <span data-proc-counter>01 / 04</span>
         </div>
@@ -86,174 +84,41 @@ const processSteps = [
 </section>
 
 <style>
-  .vp-proc-pin-section {
-    position: relative;
-    padding: 5.5rem 0;
-  }
-
-  .vp-proc-sticky {
-    width: 100%;
-  }
-
-  .vp-proc-viewport {
-    width: 100%;
-    overflow: hidden;
-    padding: 0.5rem 0 1.25rem;
-  }
-
-  .vp-proc-track {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    padding: 0 1.25rem;
-    will-change: transform;
-  }
-
-  .vp-proc-card {
-    background-color: #0A0A0C;
-    color: #F4F1EA;
-    border: 1px solid rgba(244, 241, 234, 0.14);
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 290px;
-    transition: border-color 280ms ease, background-color 280ms ease;
-  }
-
-  .vp-proc-card.is-active {
-    border-color: #0029FF;
-  }
-
-  .vp-proc-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 1.15rem;
-    border-bottom: 1px solid rgba(244, 241, 234, 0.12);
-    margin-bottom: 1.4rem;
-  }
-
-  .vp-proc-card-code {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #0029FF;
-  }
-
-  .vp-proc-card-num {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 900;
-    font-size: 1.85rem;
-    line-height: 1;
-    color: rgba(244, 241, 234, 0.22);
-    transition: color 280ms ease;
-  }
-
-  .vp-proc-card.is-active .vp-proc-card-num {
-    color: #F4F1EA;
-  }
-
-  .vp-proc-card-title {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: #F4F1EA;
-    margin-bottom: 0.85rem;
-  }
-
-  .vp-proc-card-desc {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: rgba(244, 241, 234, 0.74);
-  }
-
-  .vp-proc-card-foot {
-    padding-top: 1.4rem;
-    margin-top: 1.4rem;
-    border-top: 1px solid rgba(244, 241, 234, 0.1);
-  }
-
-  .vp-proc-card-chip {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.42rem 0.75rem;
-    background-color: rgba(244, 241, 234, 0.08);
-    color: #F4F1EA;
-    transition: background-color 280ms ease, color 280ms ease;
-  }
-
-  .vp-proc-card.is-active .vp-proc-card-chip {
-    background-color: #0029FF;
-    color: #FFFFFF;
-  }
-
-  .vp-proc-rail-wrap {
+  .vp-proc-scroll-rail {
     display: none;
   }
 
-  /* Desktop Sticky Horizontal Scroll Showcase */
   @media (min-width: 1024px) {
-    .vp-proc-pin-section {
-      padding: 0;
-      height: 290vh;
+    .vp-proc-sticky-section {
+      padding: 0 !important;
+      height: 270vh;
+      position: relative;
     }
 
-    .vp-proc-sticky {
+    .vp-proc-sticky-inner {
       position: sticky;
       top: 0;
       height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      overflow: hidden;
-      padding-top: 3.25rem;
+      padding-top: 3rem;
     }
 
-    .vp-proc-track {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      gap: 1.75rem;
-      padding-left: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
-      padding-right: max(6rem, 12vw);
-      width: max-content;
-    }
-
-    .vp-proc-card {
-      width: clamp(390px, 37vw, 520px);
-      min-height: clamp(320px, 38vh, 390px);
-      flex: 0 0 auto;
-      padding: 2.25rem;
-    }
-
-    .vp-proc-head-wrap,
-    .vp-proc-rail-wrap {
-      width: 100%;
-    }
-
-    .vp-proc-rail-wrap {
+    .vp-proc-scroll-rail {
       display: block;
       margin-top: 1.5rem;
     }
 
-    .vp-proc-rail-track {
+    .vp-proc-scroll-track {
       width: 100%;
       height: 2px;
       background-color: rgba(10, 10, 12, 0.14);
       overflow: hidden;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
 
-    .vp-proc-rail-fill {
+    .vp-proc-scroll-fill {
       width: 100%;
       height: 100%;
       background-color: #0029FF;
@@ -262,7 +127,7 @@ const processSteps = [
       will-change: transform;
     }
 
-    .vp-proc-rail-meta {
+    .vp-proc-scroll-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -271,112 +136,101 @@ const processSteps = [
       font-size: 0.72rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(10, 10, 12, 0.6);
+      color: rgba(10, 10, 12, 0.58);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .vp-proc-pin-section {
-      height: auto;
-      padding: 5.5rem 0;
+    .vp-proc-sticky-section {
+      height: auto !important;
+      padding: 5.5rem 0 !important;
     }
-    .vp-proc-sticky {
+    .vp-proc-sticky-inner {
       position: static;
       height: auto;
       padding-top: 0;
     }
-    .vp-proc-track {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      width: 100%;
-      padding: 0 2rem;
-      transform: none !important;
-    }
-    .vp-proc-card {
-      width: auto;
-    }
-    .vp-proc-rail-wrap {
+    .vp-proc-scroll-rail {
       display: none;
     }
   }
 </style>
 
 <script is:inline define:vars={{ processSteps }}>
-  function initProcessHorizontalScroll() {
-    const section = document.querySelector('[data-proc-scroll]');
-    const track = document.querySelector('[data-proc-track]');
-    const viewport = document.querySelector('[data-proc-viewport]');
-    const fill = document.querySelector('[data-proc-progress]');
-    const counter = document.querySelector('[data-proc-counter]');
-    const label = document.querySelector('[data-proc-label]');
-    const cards = Array.from(document.querySelectorAll('[data-proc-card]'));
+  function initProcessAccordion() {
+    const section = document.querySelector('[data-proc-sticky-section]');
+    const acc = document.querySelector('[data-proc-acc]');
+    if (!section || !acc || acc.dataset.bound === 'true') return;
+    acc.dataset.bound = 'true';
 
-    if (!section || !track || !viewport || section.dataset.scrollBound === 'true') return;
-    section.dataset.scrollBound = 'true';
+    const items = Array.from(acc.querySelectorAll('[data-proc-item]'));
+    const fill = section.querySelector('[data-proc-progress]');
+    const counter = section.querySelector('[data-proc-counter]');
+    const label = section.querySelector('[data-proc-label]');
+    let currentIdx = 0;
+    let userLockedUntil = 0;
+
+    const setOpen = (targetIdx, fromUser = false) => {
+      if (fromUser) {
+        userLockedUntil = performance.now() + 900;
+      }
+      if (targetIdx === currentIdx && !fromUser) return;
+      currentIdx = targetIdx;
+      items.forEach((el, idx) => {
+        const active = idx === targetIdx;
+        el.classList.toggle('is-open', active);
+        el.setAttribute('aria-expanded', active ? 'true' : 'false');
+      });
+      const step = processSteps[targetIdx];
+      if (step) {
+        if (counter) counter.textContent = `${step.num} / 0${processSteps.length}`;
+        if (label) label.textContent = `${step.code} / ${step.short}`;
+      }
+    };
+
+    items.forEach((item, idx) => {
+      item.addEventListener('click', () => setOpen(idx, true));
+      item.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse' && window.innerWidth >= 1024) {
+          setOpen(idx, true);
+        }
+      });
+    });
 
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
-    let currentP = 0;
-    let targetP = 0;
-    let maxShift = 0;
-    let activeIdx = 0;
+    let smoothP = 0;
     let rafId = 0;
 
-    function measure() {
-      if (window.innerWidth < 1024) {
-        maxShift = 0;
-        track.style.transform = '';
-        return;
-      }
-      maxShift = Math.max(0, track.scrollWidth - viewport.clientWidth);
-    }
-
-    function updateTarget() {
-      if (window.innerWidth < 1024) {
-        targetP = 0;
-        return;
-      }
-      const rect = section.getBoundingClientRect();
-      const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-      const scrolled = Math.min(scrollable, Math.max(0, -rect.top));
-      targetP = scrolled / scrollable;
-    }
-
-    function tick() {
-      updateTarget();
-      if (window.innerWidth >= 1024 && maxShift > 0) {
-        currentP += (targetP - currentP) * 0.085;
-        if (Math.abs(targetP - currentP) < 0.0004) currentP = targetP;
-
-        const x = -(currentP * maxShift);
-        track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+    const tick = () => {
+      if (window.innerWidth >= 1024) {
+        const rect = section.getBoundingClientRect();
+        const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+        const rawP = Math.min(1, Math.max(0, -rect.top / scrollable));
+        smoothP += (rawP - smoothP) * 0.1;
 
         if (fill) {
-          const bar = 0.25 + currentP * 0.75;
+          const bar = 0.25 + smoothP * 0.75;
           fill.style.transform = `scaleX(${bar.toFixed(4)})`;
         }
 
-        const idx = Math.min(processSteps.length - 1, Math.floor(currentP * processSteps.length * 0.999));
-        if (idx !== activeIdx) {
-          activeIdx = idx;
-          cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
-          if (counter) counter.textContent = `${processSteps[idx].num} / 0${processSteps.length}`;
-          if (label) label.textContent = `${processSteps[idx].code} / ${processSteps[idx].short}`;
+        if (rect.top <= 40 && rect.bottom >= window.innerHeight - 40 && performance.now() > userLockedUntil) {
+          const nextIdx = Math.min(processSteps.length - 1, Math.floor(smoothP * processSteps.length * 0.999));
+          if (nextIdx !== currentIdx) {
+            setOpen(nextIdx, false);
+          }
         }
       }
       rafId = requestAnimationFrame(tick);
-    }
+    };
 
-    measure();
-    window.addEventListener('resize', measure, { passive: true });
     rafId = requestAnimationFrame(tick);
-
     document.addEventListener('astro:before-swap', () => {
       if (rafId) cancelAnimationFrame(rafId);
     }, { once: true });
   }
 
-  initProcessHorizontalScroll();
-  document.addEventListener('astro:page-load', initProcessHorizontalScroll);
+  initProcessAccordion();
+  document.addEventListener('astro:page-load', initProcessAccordion);
 </script>
