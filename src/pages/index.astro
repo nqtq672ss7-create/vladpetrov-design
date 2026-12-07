@@ -9,9 +9,23 @@ import ReviewsSection from '../components/ReviewsSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import Footer from '../components/Footer.astro';
+import faqItems from '../data/faq.json';
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqItems.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer.replace(/\s+/g, " ").trim(),
+    },
+  })),
+};
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={faqSchema}>
   <Header />
   <main class="w-full">
     <Hero />

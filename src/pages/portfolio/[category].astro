@@ -43,11 +43,31 @@ const lightboxGroupsJson = JSON.stringify({
     link: p.link || '',
   })),
 });
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://bypetrov.com/",
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": folder.title,
+      "item": `https://bypetrov.com/portfolio/${folder.slug}`,
+    },
+  ],
+};
 ---
 
 <BaseLayout
-  title={`${folder.title} · Портфолио Владислава Петрова`}
+  title={`${folder.title} | Портфолио Владислава Петрова`}
   description={folder.description}
+  jsonLd={breadcrumbSchema}
 >
   <Header />
 

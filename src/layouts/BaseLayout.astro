@@ -2,21 +2,73 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { contacts } from '../data/contacts';
+import { servicesV2 } from '../data/servicesV2';
 import CookieBanner from '../components/CookieBanner.astro';
 import MercuryCursor from '../components/MercuryCursor.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
-  title = "bypetrov® · Владислав Петров: веб-дизайн, сайты на коде и графика",
-  description = "Проектирую сайты на коде и в Figma, дизайн интерфейсов, брендинг, логотипы, упаковку и конверсионную графику."
+  title = "Заказать сайт под ключ, логотип и инфографику WB/Ozon | bypetrov®",
+  description = "Владислав Петров (bypetrov): разработка сайтов под ключ в Figma и на коде от 7 дней, дизайн логотипов, карточки WB и Ozon, rich-контент и креативы.",
+  jsonLd,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://bypetrov.com");
-const ogImageURL = new URL("/og-cover.jpg", Astro.site || "https://bypetrov.com");
+const siteOrigin = (Astro.site || "https://bypetrov.com").toString().replace(/\/$/, "");
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
+const ogImageURL = new URL("/og-cover.jpg", siteOrigin);
+
+const baseSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteOrigin}/#website`,
+      "url": siteOrigin,
+      "name": "bypetrov®",
+      "description": description,
+      "inLanguage": "ru-RU"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteOrigin}/#service`,
+      "name": "bypetrov® · Владислав Петров",
+      "url": siteOrigin,
+      "image": ogImageURL.toString(),
+      "email": contacts.email,
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "sameAs": [contacts.telegram],
+      "founder": {
+        "@type": "Person",
+        "name": contacts.author,
+        "jobTitle": "Веб-дизайнер и разработчик",
+        "url": siteOrigin,
+        "sameAs": [contacts.telegram]
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Услуги дизайна и разработки",
+        "itemListElement": servicesV2.map((s) => ({
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": s.title,
+            "description": s.tagline
+          }
+        }))
+      }
+    }
+  ]
+};
+
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!DOCTYPE html>
@@ -26,7 +78,9 @@ const ogImageURL = new URL("/og-cover.jpg", Astro.site || "https://bypetrov.com"
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href={canonicalURL} />
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <meta name="theme-color" content="#EAEAEC" />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
@@ -45,6 +99,10 @@ const ogImageURL = new URL("/og-cover.jpg", Astro.site || "https://bypetrov.com"
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImageURL} />
+  <script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
+  {extraSchemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
   <ClientRouter />
   <script is:inline>
     (function() {
