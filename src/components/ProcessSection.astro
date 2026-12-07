@@ -5,28 +5,24 @@ const processSteps = [
     code: 'ШАГ 1',
     short: 'Скидываешь задачу',
     desc: 'Пишешь в Telegram пару строк или голосовое. Через 15 минут уже знаешь точный срок и цену. Никаких «давайте созвонимся на час, чтобы обсудить созвон».',
-    chip: 'СОЗВОНЫ: 0 МИН',
   },
   {
     num: '02',
     code: 'ШАГ 2',
     short: 'Дизайн в Figma',
     desc: 'Показываю не «сырой набросок на салфетке», а готовый экран, который уже хочется кликать. Спокойно правим детали, пока не скажешь «вот это огонь».',
-    chip: 'ШАБЛОНЫ: 0%',
   },
   {
     num: '03',
     code: 'ШАГ 3',
     short: 'Чистый код и анимации',
     desc: 'Никакой тяжёлой Тильды с костылями. Быстрая загрузка, адаптив под каждый телефон и живые анимации, от которых сайт ощущается как дорогой бренд.',
-    chip: 'ТИЛЬДА: 0 ШТ.',
   },
   {
     num: '04',
     code: 'ШАГ 4',
     short: 'Запуск и ключи',
     desc: 'Привязываю домен, настраиваю заявки в Telegram, выдаю официальный чек самозанятого и отдаю все файлы. Сайт твой на 100%, без «аренды у студии».',
-    chip: 'КЛЮЧИ: 100% ТВОИ',
   },
 ];
 ---
@@ -41,7 +37,7 @@ const processSteps = [
             <span class="vp-line-mask"><span class="vp-line-inner"><span class="vp-ed-light">БЕЗ ЛИШНИХ</span> <span class="vp-ed-pill">СОЗВОНОВ</span></span></span>
           </h2>
           <p class="vp-lead-bubble">
-            Листай вниз или кликни на любой этап: весь процесс прозрачный, без пропаж на две недели.
+            Листай вниз: весь процесс прозрачный, без пропаж на две недели.
           </p>
         </div>
       </div>
@@ -59,7 +55,6 @@ const processSteps = [
               <h3 class="vp-proc-h">{step.short}</h3>
               <div class="vp-proc-body">
                 <p class="vp-proc-desc">{step.desc}</p>
-                <span class="vp-proc-chip">{step.chip}</span>
               </div>
             </div>
           </button>
@@ -95,6 +90,10 @@ const processSteps = [
       flex-direction: column;
       justify-content: center;
       padding-top: 3rem;
+    }
+
+    .vp-proc-item {
+      cursor: default;
     }
 
     .vp-proc-scroll-rail {
@@ -181,9 +180,8 @@ const processSteps = [
     };
 
     items.forEach((item, idx) => {
-      item.addEventListener('click', () => setOpen(idx, true));
-      item.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'mouse' && window.innerWidth >= 1024) {
+      item.addEventListener('click', () => {
+        if (window.innerWidth < 1024) {
           setOpen(idx, true);
         }
       });

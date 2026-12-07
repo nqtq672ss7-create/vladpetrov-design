@@ -3,6 +3,7 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { contacts } from '../data/contacts';
 import CookieBanner from '../components/CookieBanner.astro';
+import MercuryCursor from '../components/MercuryCursor.astro';
 
 interface Props {
   title?: string;
@@ -84,6 +85,7 @@ const ogImageURL = new URL("/og-cover.jpg", Astro.site || "https://bypetrov.com"
   </div>
 
   <CookieBanner />
+  <MercuryCursor />
 
   <!-- Custom Spring Cursor Badge for Desktop Hover Targets -->
   <div data-vp-cursor class="vp-cursor" aria-hidden="true">

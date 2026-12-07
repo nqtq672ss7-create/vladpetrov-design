@@ -136,20 +136,27 @@ import FooterWordmark from './FooterWordmark.astro';
           const b = data[i + 2];
           const isBlue = b > 150 && r < 95 ? 1 : 0;
 
-          // Core letter sand grain
-          tempX.push(x + (Math.random() - 0.5) * 2.2);
-          tempY.push(y + (Math.random() - 0.5) * 2.2);
+          // Dense velvety logo sand grains (2x core density)
+          tempX.push(x + (Math.random() - 0.5) * 2.0);
+          tempY.push(y + (Math.random() - 0.5) * 2.0);
           tempBlue.push(isBlue);
-          tempScatter.push(0.8 + Math.random() * 1.5);
+          tempScatter.push(0.7 + Math.random() * 1.4);
+
+          if (width >= 640 && Math.random() < 0.75) {
+            tempX.push(x + (Math.random() - 0.5) * 2.6);
+            tempY.push(y + (Math.random() - 0.5) * 2.6);
+            tempBlue.push(isBlue);
+            tempScatter.push(0.9 + Math.random() * 1.6);
+          }
 
           // Organic wispy nebula halo around logo (Salt & Pepper misty dispersion)
-          if (Math.random() < 0.45) {
+          if (Math.random() < 0.72) {
             const angle = Math.random() * Math.PI * 2;
-            const spread = 4 + Math.pow(Math.random(), 2) * (width < 640 ? 40 : 95);
+            const spread = 4 + Math.pow(Math.random(), 2) * (width < 640 ? 46 : 115);
             tempX.push(x + Math.cos(angle) * spread);
             tempY.push(y + Math.sin(angle) * spread * 0.65);
             tempBlue.push(isBlue);
-            tempScatter.push(2.4 + Math.random() * 4.2);
+            tempScatter.push(2.4 + Math.random() * 4.6);
           }
         }
       }
@@ -177,8 +184,8 @@ import FooterWordmark from './FooterWordmark.astro';
         lSize[i] = tempScatter[i] > 2.2 ? 1.05 : (tempBlue[i] ? 1.45 : 1.25);
       }
 
-      // High-density film-grain cosmic noise field across the entire footer
-      dustCount = width < 640 ? 1800 : 5200;
+      // 3x Ultra-high-density film-grain cosmic noise field across pure black footer
+      dustCount = width < 640 ? 4800 : 14500;
       dX = new Float32Array(dustCount);
       dY = new Float32Array(dustCount);
       dVx = new Float32Array(dustCount);
@@ -216,19 +223,21 @@ import FooterWordmark from './FooterWordmark.astro';
       ctx.clearRect(0, 0, width, height);
 
       const t = now * 0.0012;
-      const radius = width < 640 ? 85 : 155;
+      const radius = width < 640 ? 95 : 165;
       const radiusSq = radius * radius;
-      const dustRadiusSq = (radius * 0.85) * (radius * 0.85);
+      const dustRadiusSq = (radius * 0.9) * (radius * 0.9);
 
-      pointer.vx *= 0.82;
-      pointer.vy *= 0.82;
+      pointer.vx *= 0.86;
+      pointer.vy *= 0.86;
+      const pSpeed = Math.hypot(pointer.vx, pointer.vy);
+      const hasWake = pointer.active && pSpeed > 0.25;
 
       // 1. Update & batch-render high-density noise field by opacity tier (only 4 fillStyle switches!)
       const tierColors = [
         'rgba(234, 234, 236, 0.14)',
         'rgba(234, 234, 236, 0.28)',
         'rgba(234, 234, 236, 0.46)',
-        'rgba(31, 75, 255, 0.52)',
+        'rgba(31, 75, 255, 0.56)',
       ];
 
       for (let k = 0; k < dustCount; k++) {
@@ -238,18 +247,19 @@ import FooterWordmark from './FooterWordmark.astro';
 
         // Continuous turbulent flow-field drift (never static!)
         const flowAngle = Math.sin(py * 0.007 + t * 0.9 + ph * 0.15) + Math.cos(px * 0.006 - t * 0.7);
-        dVx[k] = dVx[k] * 0.92 + Math.cos(flowAngle) * 0.065;
-        dVy[k] = dVy[k] * 0.92 + Math.sin(flowAngle) * 0.055;
+        dVx[k] = dVx[k] * 0.93 + Math.cos(flowAngle) * 0.065;
+        dVy[k] = dVy[k] * 0.93 + Math.sin(flowAngle) * 0.055;
 
-        if (pointer.active) {
+        // Salt & Pepper style directional velocity wake (no circular bubble!)
+        if (hasWake) {
           const dx = px - pointer.x;
           const dy = py - pointer.y;
           const distSq = dx * dx + dy * dy;
           if (distSq < dustRadiusSq && distSq > 1) {
-            const dist = Math.sqrt(distSq);
-            const f = (1 - dist / (radius * 0.85)) * 1.4;
-            dVx[k] += (dx / dist) * f + pointer.vx * 0.03;
-            dVy[k] += (dy / dist) * f + pointer.vy * 0.03;
+            const falloff = 1 - Math.sqrt(distSq) / (radius * 0.9);
+            const swirl = falloff * falloff * 0.22;
+            dVx[k] += pointer.vx * swirl + (-dy * 0.008) * falloff * Math.min(1, pSpeed * 0.12);
+            dVy[k] += pointer.vy * swirl + (dx * 0.008) * falloff * Math.min(1, pSpeed * 0.12);
           }
         }
 
@@ -272,7 +282,7 @@ import FooterWordmark from './FooterWordmark.astro';
         }
       }
 
-      // 2. Update logo particles (continuous organic alive tremor + cursor swirl + spring return)
+      // 2. Update logo particles (Salt & Pepper fluid velocity-wake dispersion, no static bubble!)
       for (let i = 0; i < logoCount; i++) {
         let x = lX[i];
         let y = lY[i];
@@ -281,26 +291,31 @@ import FooterWordmark from './FooterWordmark.astro';
         const ph = lPhase[i];
         const sc = lScatter[i];
 
-        if (pointer.active) {
+        if (hasWake) {
           const dx = x - pointer.x;
           const dy = y - pointer.y;
           const distSq = dx * dx + dy * dy;
           if (distSq < radiusSq && distSq > 0.5) {
             const dist = Math.sqrt(distSq);
-            const force = (1 - dist / radius) * 9.2;
-            vx += (dx / dist) * force + pointer.vx * 0.08;
-            vy += (dy / dist) * force + pointer.vy * 0.08;
+            const falloff = 1 - dist / radius;
+            const energy = falloff * falloff;
+            // Fluid drag along cursor velocity + organic curl dispersion (smoky sand trail)
+            const curlDir = (ph > Math.PI ? 1 : -1) * Math.min(1.6, pSpeed * 0.14);
+            const tx = -dy / dist;
+            const ty = dx / dist;
+            vx += pointer.vx * energy * 0.42 + tx * energy * 2.2 * curlDir + Math.cos(ph + t * 4) * energy * 1.1;
+            vy += pointer.vy * energy * 0.42 + ty * energy * 2.2 * curlDir + Math.sin(ph + t * 4) * energy * 1.1;
           }
         }
 
         const driftX = Math.cos(t * 2.1 + ph) * sc + Math.sin(t * 1.1 + lOy[i] * 0.02) * (sc * 0.5);
         const driftY = Math.sin(t * 2.3 + ph) * sc + Math.cos(t * 1.2 + lOx[i] * 0.02) * (sc * 0.5);
 
-        const spring = sc > 2.2 ? 0.038 : 0.072;
+        const spring = sc > 2.2 ? 0.028 : 0.052;
         vx += (lOx[i] + driftX - x) * spring;
         vy += (lOy[i] + driftY - y) * spring;
-        vx *= 0.84;
-        vy *= 0.84;
+        vx *= 0.88;
+        vy *= 0.88;
 
         lX[i] = x + vx;
         lY[i] = y + vy;

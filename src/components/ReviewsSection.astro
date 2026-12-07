@@ -27,8 +27,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
     <div class="vp-split">
 
       <div class="vp-col-5 vp-sticky-col vp-dispenser-box vp-disp-pad" data-reveal="strip">
-        <div class="vp-disp-top">
-          <span class="vp-disp-rating">АВИТО · РЕЙТИНГ 5.0 / 5</span>
+        <div class="vp-disp-top" style="justify-content: flex-end;">
           <span data-rev-counter class="vp-disp-count">2 / {reviewsData.length}</span>
         </div>
 
@@ -55,19 +54,18 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
                 <h4 class="vp-rev-author">{r.author}</h4>
                 <div class="vp-rev-meta">{r.date} · {r.source}</div>
               </div>
-              <span class="vp-rev-badge">{r.deal} · 5.0</span>
+              <span class="vp-rev-badge">{r.deal}</span>
             </div>
 
             <p class="vp-rev-text">{r.text}</p>
 
             <div class="vp-rev-foot">
-              <div class="vp-rev-actions">
-                <button type="button" data-rev-react class="vp-react-btn">
-                  +1 · <span data-rev-rcount>{idx === 0 ? 11 : 7}</span>
-                </button>
-                <button type="button" data-rev-react class="vp-react-btn">
-                  ТОП · <span data-rev-rcount>{idx === 0 ? 6 : 4}</span>
-                </button>
+              <div class="vp-rev-stars" aria-label="Оценка 5 из 5">
+                {[0, 1, 2, 3, 4].map(() => (
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#0029FF" aria-hidden="true">
+                    <path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
+                  </svg>
+                ))}
               </div>
             </div>
           </article>
@@ -154,13 +152,12 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
                 <h4 class="vp-rev-author" style="${isDark ? 'color:#EAEAEC' : ''}">${next.author}</h4>
                 <div class="vp-rev-meta" style="${isDark ? 'color:rgba(255,255,255,0.55)' : ''}">${next.date} · ${next.source}</div>
               </div>
-              <span class="vp-rev-badge" style="background:#0029FF">${next.deal} · 5.0</span>
+              <span class="vp-rev-badge" style="background:#0029FF">${next.deal}</span>
             </div>
             <p class="vp-rev-text" style="${isDark ? 'color:#EAEAEC' : ''}">${next.text}</p>
             <div class="vp-rev-foot">
-              <div class="vp-rev-actions">
-                <button type="button" data-rev-react class="vp-react-btn">+1 · <span data-rev-rcount>${3 + (nextIdx % 7)}</span></button>
-                <button type="button" data-rev-react class="vp-react-btn">ТОП · <span data-rev-rcount>${2 + (nextIdx % 4)}</span></button>
+              <div class="vp-rev-stars" aria-label="Оценка 5 из 5">
+                ${'<svg width="16" height="16" viewBox="0 0 24 24" fill="#0029FF" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" /></svg>'.repeat(5)}
               </div>
             </div>
           `;

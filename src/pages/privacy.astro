@@ -2,66 +2,92 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { contacts } from "../data/contacts";
 ---
 
-<BaseLayout title="Политика конфиденциальности — VP-Design">
+<BaseLayout
+  title="Политика конфиденциальности | bypetrov®"
+  description="Политика обработки персональных данных и использования файлов cookie на сайте bypetrov.com в соответствии с 152-ФЗ."
+>
   <Header />
   <main class="w-full py-16 md:py-24">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="border-b swiss-border pb-8 mb-10">
-        <div class="flex items-center gap-3 font-code text-xs text-[#6B6B66]  tracking-widest uppercase mb-3">
-          <span class="text-klein dark:text-klein-dark font-semibold">[ ДОКУМЕНТ ]</span>
+        <div class="flex items-center gap-3 font-code text-xs text-[#6B6B66] tracking-widest uppercase mb-3">
+          <span class="text-klein font-semibold">[ ДОКУМЕНТ ]</span>
           <span>//</span>
-          <span>LEGAL</span>
+          <span>152-ФЗ</span>
         </div>
-        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-[#141517]  tracking-tight">
+        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-[#141517] tracking-tight">
           Политика конфиденциальности
         </h1>
+        <p class="font-swiss text-xs text-[#6B6B66] mt-3">
+          Редакция от 07.12.2026 · Действует для сайта bypetrov.com
+        </p>
       </div>
 
       <div class="legal-prose">
-        <h2 class="font-display text-2xl text-[#141517]  font-normal mt-8 mb-3 pt-4 border-t swiss-border">1. Общие положения</h2>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">1.1. Настоящая Политика конфиденциальности определяет порядок обработки и меры по обеспечению безопасности персональных данных пользователей сайта <strong class="text-[#141517]  font-semibold">bypetrov.com</strong>.</p>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">1.2. Оператором персональных данных является <strong class="text-[#141517]  font-semibold">Петров Владислав Владимирович</strong> (физическое лицо, г. Анапа).</p>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">1.3. Использование сервисов сайта означает безоговорочное согласие Пользователя с настоящей Политикой и указанными в ней условиями обработки его персональной информации.</p>
+        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">1. Общие положения</h2>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          1.1. Настоящая Политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки и меры по обеспечению безопасности персональных данных пользователей сайта <strong class="text-[#141517] font-semibold">bypetrov.com</strong>.
+        </p>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          1.2. Оператором персональных данных является <strong class="text-[#141517] font-semibold">Петров Владислав Владимирович</strong> (физическое лицо, плательщик налога на профессиональный доход / самозанятый, г. Анапа, Российская Федерация).
+        </p>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          1.3. На сайте отсутствуют формы прямого сбора и хранения персональных данных на сервере Оператора. Обращение за услугами происходит по инициативе Пользователя через мессенджер Telegram или электронную почту.
+        </p>
 
-            <h2 class="font-display text-2xl text-[#141517]  font-normal mt-8 mb-3 pt-4 border-t swiss-border">2. Данные, которые мы собираем</h2>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">2.1. Мы уважаем вашу приватность и собираем только минимально необходимый объем данных, который вы предоставляете добровольно при обращении:</p>
-            <ul class="list-disc list-inside font-swiss text-sm text-[#6B6B66]  space-y-2 mb-4 pl-2">
-                <li>Имя или никнейм.</li>
-                <li>Контактные данные (логин Telegram, номер телефона, адрес электронной почты).</li>
-                <li>Информация, предоставленная вами в брифах, технических заданиях и переписке по проекту.</li>
-            </ul>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">2.2. Сайт может использовать технологию cookies для работы систем веб-аналитики (Яндекс.Метрика). Эти данные носят обезличенный характер, собираются автоматически и помогают улучшить юзабилити и производительность сайта.</p>
+        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">2. Состав обрабатываемых данных и файлы cookie</h2>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          2.1. При добровольном обращении Пользователя к Оператору могут обрабатываться: имя или никнейм, контактные данные (логин Telegram, номер телефона, адрес электронной почты) и сведения, переданные в брифах и переписке по проекту.
+        </p>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          2.2. На сайте используется российский сервис веб-аналитики <strong class="text-[#141517] font-semibold">Яндекс.Метрика</strong> (ООО «ЯНДЕКС», Россия; идентификатор счётчика <code class="font-code text-xs text-[#141517]">107053423</code>). С его помощью автоматически собираются технические данные: файлы cookie, IP-адрес, сведения о браузере и устройстве, источник перехода и обезличенные действия на страницах сайта.
+        </p>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          2.3. Пользователь вправе отказаться от сбора аналитических файлов cookie, нажав кнопку закрытия («×») в уведомлении о cookie на сайте, а также в любой момент отключить или удалить файлы cookie в настройках своего браузера.
+        </p>
 
-            <h2 class="font-display text-2xl text-[#141517]  font-normal mt-8 mb-3 pt-4 border-t swiss-border">3. Цели сбора данных</h2>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">Ваши персональные данные собираются и используются исключительно в следующих целях:</p>
-            <ul class="list-disc list-inside font-swiss text-sm text-[#6B6B66]  space-y-2 mb-4 pl-2">
-                <li>Установление обратной связи с Пользователем, включая направление уведомлений, запросов, касающихся оказания услуг.</li>
-                <li>Обсуждение деталей проекта, согласование макетов и правок.</li>
-                <li>Оказание услуг дизайна и веб-разработки по вашему запросу.</li>
-                <li>Оформление электронных расписок (чеков) по итогам получения оплаты.</li>
-            </ul>
+        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">3. Цели, сроки и локализация обработки</h2>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-3">
+          3.1. Персональные данные обрабатываются исключительно в следующих целях:
+        </p>
+        <ul class="list-disc list-inside font-swiss text-sm text-[#3F4147] space-y-2 mb-4 pl-2">
+          <li>Установление обратной связи с Пользователем и расчёт стоимости и сроков проекта.</li>
+          <li>Оказание услуг веб-дизайна, разработки и графического дизайна, согласование макетов.</li>
+          <li>Формирование и передача электронных чеков самозанятого (НПД) после оплаты.</li>
+          <li>Анализ посещаемости и улучшение качества работы сайта с помощью Яндекс.Метрики.</li>
+        </ul>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          3.2. Запись, систематизация, накопление и хранение персональных данных граждан РФ осуществляются на территории Российской Федерации. Данные хранятся не дольше, чем этого требуют цели обработки, либо до момента отзыва согласия Пользователем.
+        </p>
 
-            <h2 class="font-display text-2xl text-[#141517]  font-normal mt-8 mb-3 pt-4 border-t swiss-border">4. Защита и передача данных</h2>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">4.1. Оператор обязуется не передавать ваши персональные данные третьим лицам без вашего прямого согласия, за исключением случаев, прямо предусмотренных законодательством РФ (по мотивированному запросу государственных органов).</p>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">4.2. Для защиты ваших данных от неправомерного доступа, изменения, раскрытия или уничтожения мы используем современные стандарты защиты и безопасные каналы связи.</p>
+        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">4. Передача данных третьим лицам и защита</h2>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          4.1. Оператор не передаёт персональные данные третьим лицам, за исключением обработки обезличенной статистики сервисом ООО «ЯНДЕКС» (Яндекс.Метрика) и случаев, прямо предусмотренных законодательством Российской Федерации.
+        </p>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          4.2. Зарубежные сервисы веб-аналитики и рекламные трекеры на сайте не используются; шрифты и графические ресурсы загружаются локально.
+        </p>
 
-            <h2 class="font-display text-2xl text-[#141517]  font-normal mt-8 mb-3 pt-4 border-t swiss-border">5. Права пользователя</h2>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">5.1. Пользователь имеет право в любой момент запросить информацию о том, какие его персональные данные хранятся у Оператора.</p>
-            <p class="font-swiss text-sm text-[#6B6B66]  leading-relaxed mb-4">5.2. Пользователь вправе требовать уточнения своих персональных данных, их блокирования или уничтожения (отзыв согласия на обработку). Для этого необходимо направить соответствующий запрос Оператору по контактам, указанным ниже.</p>
+        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">5. Права пользователя</h2>
+        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
+          5.1. Пользователь имеет право получить сведения об обработке своих персональных данных, потребовать их уточнения, блокирования или уничтожения, а также отозвать согласие на обработку, направив обращение на электронную почту Оператора, указанную в разделе 6.
+        </p>
 
-            <h2 class="font-display text-2xl text-[#141517]  font-normal mt-8 mb-3 pt-4 border-t swiss-border">6. Реквизиты владельцв</h2>
-            <div class="bg-white/5 border border-white/10 rounded-3xl p-8 mt-8 shadow-inner">
-                <p class="mb-2"><strong class="text-white">Владелец:</strong> Петров Владислав Владимирович (физическое лицо)</p>
-                <p class="mb-2"><strong class="text-white">Город:</strong> г. Анапа</p>
-                <p class="mb-2"><strong class="text-white">Email:</strong> <a href="mailto:vladislavpetroov723@gmail.com" class="link-klein">vladislavpetroov723@gmail.com</a></p>
-                <p class="mb-0"><strong class="text-white">Связь по вопросам:</strong> <a href="https://t.me/vladpetroov" target="_blank" class="link-klein">@vladpetroov</a></p>
+        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">6. Реквизиты оператора</h2>
+        <div class="bg-[#F8F8FA] border border-[#0A0A0C]/15 rounded-[10px] p-6 sm:p-8 mt-4 text-sm text-[#3F4147] space-y-2">
+          <p class="m-0"><strong class="text-[#0A0A0C] font-semibold">Оператор:</strong> Петров Владислав Владимирович (физическое лицо, самозанятый / НПД)</p>
+          <p class="m-0"><strong class="text-[#0A0A0C] font-semibold">Город:</strong> г. Анапа, Российская Федерация</p>
+          <p class="m-0"><strong class="text-[#0A0A0C] font-semibold">Email для обращений по ПДн:</strong> <a href={`mailto:${contacts.email}`} class="text-klein underline">{contacts.email}</a></p>
+          <p class="m-0"><strong class="text-[#0A0A0C] font-semibold">Telegram:</strong> <a href={contacts.telegram} target="_blank" rel="noopener noreferrer" class="text-klein underline">{contacts.telegramUsername}</a></p>
+        </div>
       </div>
 
       <div class="mt-12 pt-8 border-t swiss-border">
         <a href="/" class="btn-outline px-6 py-3 text-xs uppercase tracking-wider font-code">
-          ← Вернуться на главную
+          Вернуться на главную
         </a>
       </div>
     </div>
