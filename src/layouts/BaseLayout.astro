@@ -9,12 +9,14 @@ import MercuryCursor from '../components/MercuryCursor.astro';
 interface Props {
   title?: string;
   description?: string;
+  robots?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title = "Заказать сайт под ключ, логотип и инфографику WB/Ozon | bypetrov®",
   description = "Владислав Петров (bypetrov): разработка сайтов под ключ в Figma и на коде от 7 дней, дизайн логотипов, карточки WB и Ozon, rich-контент и креативы.",
+  robots = "index, follow, max-image-preview:large",
   jsonLd,
 } = Astro.props;
 
@@ -104,7 +106,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="author" content={contacts.author} />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="robots" content={robots} />
   <link rel="canonical" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <meta name="theme-color" content="#EAEAEC" />

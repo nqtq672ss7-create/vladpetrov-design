@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { portfolioFolders } from '../data/portfolioHelpers';
+import { contacts } from '../data/contacts';
+---
+
+<BaseLayout
+  title="404 · Страница не найдена | bypetrov®"
+  description="Такой страницы на сайте нет. Вернитесь на главную или выберите раздел портфолио."
+  robots="noindex, follow"
+>
+  <Header />
+
+  <main class="w-full flex-1 bg-[#EAEAEC] flex items-center py-16 md:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="border-2 border-[#0A0A0C] bg-[#F8F8FA] shadow-[8px_8px_0px_#0A0A0C] p-8 sm:p-12 lg:p-16">
+        <div class="inline-block font-code text-xs uppercase tracking-widest px-3 py-1 bg-klein text-white mb-6">
+          ОШИБКА 404
+        </div>
+
+        <h1 class="font-display-black text-5xl sm:text-7xl lg:text-8xl text-[#0A0A0C] leading-[0.95] tracking-tight mb-6">
+          СТРАНИЦА НЕ НАЙДЕНА
+        </h1>
+
+        <p class="font-medium text-base sm:text-lg text-[#141517]/80 max-w-xl leading-relaxed mb-10">
+          Возможно, ссылка устарела или адрес введён с опечаткой. Все актуальные работы и услуги доступны ниже.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 mb-10">
+          <a href="/" class="btn-klein px-7 py-3.5 text-xs tracking-wider">
+            На главную
+          </a>
+          <a
+            href={contacts.telegram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline px-6 py-3.5 text-xs tracking-wider border-[#0A0A0C]"
+          >
+            Написать в Telegram ↗
+          </a>
+        </div>
+
+        <div class="pt-8 border-t-2 border-[#0A0A0C]/15">
+          <div class="font-code text-[11px] uppercase tracking-widest text-[#6B6B66] mb-4">
+            Разделы портфолио
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            {portfolioFolders.map((f) => (
+              <a
+                href={`/portfolio/${f.slug}`}
+                class="font-code text-xs uppercase tracking-wider px-4 py-2 border-2 border-[#0A0A0C] bg-[#EAEAEC] text-[#0A0A0C] hover:bg-klein hover:text-white hover:border-klein transition-colors"
+              >
+                {f.title}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
