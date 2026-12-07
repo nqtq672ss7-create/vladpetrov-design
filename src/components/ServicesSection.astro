@@ -16,25 +16,26 @@ const telegramBase = contacts.telegram;
   </div>
   <div class="vp-container">
 
-    <!-- Hybrid Three-of-Three Strip (Swiss Minimalism + Klein Blue Split) -->
-    <div class="vp-t3-strip" data-reveal="strip">
-      <div class="vp-t3-left">
-        <h2 class="vp-t3-title">ТРИ ИЗ ТРЁХ</h2>
-        <p data-srv-quip class="vp-t3-quip">
-          Обычно на рынке говорят «выбери любые два», ага... Тут работают все три сразу. Попробуй выключить)
+    <!-- Editorial Kinetic Strike: Three-of-Three (Variant 3) -->
+    <div class="vp-t3-ed" data-t3-ed data-reveal="strip">
+      <div class="vp-t3-ed-meta">
+        <p data-srv-quip class="vp-t3-ed-quip">
+          Обычно на рынке говорят «выбери любые два», ага... Попробуй вычеркнуть хотя бы один пункт из списка.
         </p>
       </div>
 
-      <div class="vp-t3-right">
-        {['КРАСИВО', 'БЫСТРО', 'ПРОДАЖНО'].map((label, idx) => (
-          <button type="button" data-srv-switch={idx} aria-pressed="true" class="vp-t3-row">
-            <span class="vp-t3-name">{label}</span>
-            <span class="vp-t3-ctrl">
-              <span data-srv-state class="vp-t3-state">ВКЛ</span>
-              <span data-srv-track class="vp-t3-track">
-                <span class="vp-t3-knob"></span>
-              </span>
+      <div class="vp-t3-ed-list">
+        {[
+          { word: 'КРАСИВО' },
+          { word: 'БЫСТРО' },
+          { word: 'ПРОДАЖНО' },
+        ].map((item, idx) => (
+          <button type="button" data-srv-switch={idx} aria-pressed="true" class="vp-t3-ed-row">
+            <span class="vp-t3-ed-word-wrap">
+              <span class="vp-t3-ed-word">{item.word}</span>
+              <span class="vp-t3-ed-strike" aria-hidden="true"></span>
             </span>
+            <span data-srv-state class="vp-t3-ed-pill">ВКЛ</span>
           </button>
         ))}
       </div>
@@ -47,10 +48,6 @@ const telegramBase = contacts.telegram;
           <span class="vp-line-mask"><span class="vp-line-inner"><span class="vp-ed-light">А Я ПОСЧИТАЮ</span> <span class="vp-ed-pill">СРОКИ</span></span></span>
         </h3>
         <p class="vp-lead-bubble">
-          <svg class="vp-lead-tail" viewBox="0 0 18 16" fill="none" aria-hidden="true">
-            <path d="M18 2L3 8.5L18 14" fill="#FFFDF9" />
-            <path d="M17 2.5C12 4.8 7 6.8 2.5 8.5C7 10.2 12 12 17 13.8" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
           Отметь нужные пункты: внутри сразу видно состав работ, а чек сам соберёт текст для Telegram.
         </p>
       </div>
@@ -176,7 +173,7 @@ const telegramBase = contacts.telegram;
         </div>
 
         <svg class="vp-receipt-zig" viewBox="0 0 280 12" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,0 L7,12 L14,0 L21,12 L28,0 L35,12 L42,0 L49,12 L56,0 L63,12 L70,0 L77,12 L84,0 L91,12 L98,0 L105,12 L112,0 L119,12 L126,0 L133,12 L140,0 L147,12 L154,0 L161,12 L168,0 L175,12 L182,0 L189,12 L196,0 L203,12 L210,0 L217,12 L224,0 L231,12 L238,0 L245,12 L252,0 L259,12 L266,0 L273,12 L280,0 Z" fill="#FFFDF9" />
+          <path d="M0,0 L7,12 L14,0 L21,12 L28,0 L35,12 L42,0 L49,12 L56,0 L63,12 L70,0 L77,12 L84,0 L91,12 L98,0 L105,12 L112,0 L119,12 L126,0 L133,12 L140,0 L147,12 L154,0 L161,12 L168,0 L175,12 L182,0 L189,12 L196,0 L203,12 L210,0 L217,12 L224,0 L231,12 L238,0 L245,12 L252,0 L259,12 L266,0 L273,12 L280,0 Z" fill="#F8F8FA" />
         </svg>
       </div>
 
@@ -193,23 +190,33 @@ const telegramBase = contacts.telegram;
     const switches = root.querySelectorAll('[data-srv-switch]');
     const quip = root.querySelector('[data-srv-quip]');
     const quips = [
-      'Некрасиво делать не умею. Включаю обратно.',
-      'Тянуть месяцами не в моих правилах. Возвращаю скорость.',
+      'Некрасиво делать не умею. Возвращаю на место.',
+      'Тянуть месяцами не в моих правилах. Скорость остаётся.',
       'Картинка ради картинки без заявок никому не нужна. Включаю обратно.',
     ];
+    let tries = 0;
 
     switches.forEach((sw, i) => {
       sw.addEventListener('click', () => {
-        const track = sw.querySelector('[data-srv-track]');
+        if (sw.dataset.rebounding === 'true') return;
+        sw.dataset.rebounding = 'true';
+        tries++;
+
         const state = sw.querySelector('[data-srv-state]');
-        if (!track) return;
-        track.classList.add('is-off');
-        if (state) state.textContent = 'ВЫКЛ';
-        if (quip) quip.textContent = quips[i] || 'Работают все три сразу.';
+        sw.classList.add('is-struck');
+        if (state) state.textContent = 'НЕЛЬЗЯ';
+
+        if (quip) {
+          quip.textContent = tries >= 4
+            ? 'Бесполезно) Ни один пункт не вычеркнуть.'
+            : (quips[i] || 'Работают все три сразу.');
+        }
+
         setTimeout(() => {
-          track.classList.remove('is-off');
+          sw.classList.remove('is-struck');
           if (state) state.textContent = 'ВКЛ';
-        }, 550);
+          sw.dataset.rebounding = 'false';
+        }, 480);
       });
     });
 

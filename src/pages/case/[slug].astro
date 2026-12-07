@@ -27,13 +27,13 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
 >
   <Header />
 
-  <main class="w-full flex-1 bg-[#F4F1EA] text-[#0A0A0C]">
+  <main class="w-full flex-1 bg-[#EAEAEC] text-[#0A0A0C]">
     <!-- Top Case Utility Strip -->
-    <div class="border-b border-[#0A0A0C]/15 bg-[#F4F1EA]">
+    <div class="border-b border-[#0A0A0C]/15 bg-[#EAEAEC]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
         <a
           href="/#portfolio"
-          class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider px-3.5 py-2 border border-[#0A0A0C] text-[#0A0A0C] hover:bg-[#0A0A0C] hover:text-[#F4F1EA] transition-colors"
+          class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider px-3.5 py-2 border border-[#0A0A0C] text-[#0A0A0C] hover:bg-[#0A0A0C] hover:text-[#EAEAEC] transition-colors"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
             <path d="M19 12H5M11 6l-6 6 6 6" />
@@ -50,7 +50,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
                 class:list={[
                   'font-code text-xs uppercase tracking-wider px-3 py-1.5 border transition-colors',
                   isCurrent
-                    ? 'bg-[#0A0A0C] text-[#F4F1EA] border-[#0A0A0C]'
+                    ? 'bg-[#0A0A0C] text-[#EAEAEC] border-[#0A0A0C]'
                     : 'border-[#0A0A0C]/25 text-[#0A0A0C] hover:border-klein hover:text-klein',
                 ]}
               >
@@ -137,7 +137,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
           class="border-2 border-[#0A0A0C] bg-[#0A0A0C] overflow-hidden shadow-[8px_8px_0px_#0A0A0C]"
           data-reveal="media"
         >
-          <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/15 bg-[#0A0A0C] text-[#F4F1EA]">
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/15 bg-[#0A0A0C] text-[#EAEAEC]">
             <div class="flex items-center gap-2 font-code text-[11px] uppercase tracking-wider text-white/70">
               <span class="w-2 h-2 bg-klein inline-block"></span>
               <span>{cs.domain}</span>
@@ -236,7 +236,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
     </section>
 
     <!-- Chapter 2: Obsidian Design System Specimen -->
-    <section class="py-16 md:py-24 bg-[#0A0A0C] text-[#F4F1EA]">
+    <section class="py-16 md:py-24 bg-[#0A0A0C] text-[#EAEAEC]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-6 pb-8 mb-12 border-b border-white/15" data-reveal="strip">
           <div>
@@ -261,7 +261,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
                 <span class="font-code text-xs uppercase tracking-widest text-white/50" data-en="Primary Typeface">Основной шрифт</span>
                 <span class="font-code text-xs px-2.5 py-1 bg-klein text-white font-bold uppercase">{cs.designSystem.fontName}</span>
               </div>
-              <div class="font-display-black text-2xl sm:text-3xl lg:text-4xl leading-[1.08] tracking-[-0.03em] text-[#F4F1EA] mb-6" data-en={cs.designSystem.fontSample.en}>
+              <div class="font-display-black text-2xl sm:text-3xl lg:text-4xl leading-[1.08] tracking-[-0.03em] text-[#EAEAEC] mb-6" data-en={cs.designSystem.fontSample.en}>
                 {cs.designSystem.fontSample.ru}
               </div>
             </div>
@@ -278,7 +278,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
                 data-copy-hex={swatch.hex}
                 class:list={[
                   'p-5 min-h-[140px] flex flex-col justify-between text-left border border-white/15 transition-transform duration-200 hover:-translate-y-1 cursor-pointer',
-                  swatch.lightText ? 'text-[#F4F1EA]' : 'text-[#0A0A0C]',
+                  swatch.lightText ? 'text-[#EAEAEC]' : 'text-[#0A0A0C]',
                 ]}
                 style={`background-color: ${swatch.hex};`}
               >
@@ -343,7 +343,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
               />
               {ch.imageCaption && (
                 <figcaption
-                  class="px-4 sm:px-6 py-3 bg-[#0A0A0C] text-[#F4F1EA]/80 font-code text-xs border-t border-white/10"
+                  class="px-4 sm:px-6 py-3 bg-[#0A0A0C] text-[#EAEAEC]/80 font-code text-xs border-t border-white/10"
                   data-en={ch.imageCaption.en}
                 >
                   {ch.imageCaption.ru}
@@ -356,7 +356,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
     ))}
 
     <!-- Chapter 5: Mobile Experience (390px Real Captures) -->
-    <section class="py-16 md:py-24 border-b border-[#0A0A0C]/15 bg-[#FFFDF9]">
+    <section class="py-16 md:py-24 border-b border-[#0A0A0C]/15 bg-[#F8F8FA]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div class="lg:col-span-4 lg:sticky lg:top-28" data-reveal="strip">
@@ -425,7 +425,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
           </p>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 border-2 border-[#0A0A0C] bg-[#FFFDF9] mb-12" data-reveal="card">
+        <div class="grid grid-cols-2 lg:grid-cols-4 border-2 border-[#0A0A0C] bg-[#F8F8FA] mb-12" data-reveal="card">
           {cs.outcome.facts.map((fact, idx) => (
             <div
               class:list={[
@@ -459,7 +459,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
             href={cs.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 border-2 border-[#0A0A0C] text-[#0A0A0C] font-code text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 hover:bg-[#0A0A0C] hover:text-[#F4F1EA] transition-colors"
+            class="inline-flex items-center gap-2 border-2 border-[#0A0A0C] text-[#0A0A0C] font-code text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 hover:bg-[#0A0A0C] hover:text-[#EAEAEC] transition-colors"
           >
             <span data-en={`Visit ${cs.domain}`}>Открыть {cs.domain}</span>
             <Icon name="arrow-up-right" class="w-4 h-4" />
@@ -471,7 +471,7 @@ const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
     <!-- Next Case Study Curtain Banner -->
     <a
       href={`/case/${nextCase.slug}`}
-      class="group block bg-[#0A0A0C] hover:bg-klein text-[#F4F1EA] transition-colors duration-300 border-t-2 border-[#0A0A0C]"
+      class="group block bg-[#0A0A0C] hover:bg-klein text-[#EAEAEC] transition-colors duration-300 border-t-2 border-[#0A0A0C]"
       data-cursor="СЛЕДУЮЩИЙ КЕЙС"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

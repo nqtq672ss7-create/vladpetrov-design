@@ -19,10 +19,6 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
           <span class="vp-line-mask"><span class="vp-line-inner"><span class="vp-ed-light">КОТОРЫЕ УЖЕ</span> <span class="vp-ed-pill">ЗАКАЗАЛИ</span></span></span>
         </h2>
         <p class="vp-lead-bubble">
-          <svg class="vp-lead-tail" viewBox="0 0 18 16" fill="none" aria-hidden="true">
-            <path d="M18 2L3 8.5L18 14" fill="#FFFDF9" />
-            <path d="M17 2.5C12 4.8 7 6.8 2.5 8.5C7 10.2 12 12 17 13.8" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
           Все 20 штук живые, с Авито (статус «Сделка состоялась», без накрутки и прочей ерунды). Дёргай рычаг слева: в ленту вылетит новый отзыв!
         </p>
       </div>
@@ -39,7 +35,6 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
         <div class="vp-disp-screen">
           <div class="vp-disp-label">КЛИЕНТ НА ТАБЛО</div>
           <div data-rev-reel class="vp-disp-name">{initialReviews[0]?.author}</div>
-          <div data-rev-reel-cat class="vp-disp-cat">{initialReviews[0]?.category}</div>
         </div>
 
         <button type="button" data-rev-pull class="btn-klein vp-lever-btn">
@@ -74,7 +69,6 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
                   ТОП · <span data-rev-rcount>{idx === 0 ? 6 : 4}</span>
                 </button>
               </div>
-              <span class="vp-rev-cat">{r.category}</span>
             </div>
           </article>
         ))}
@@ -149,7 +143,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
           card.className = 'vp-review-card';
           if (isDark) {
             card.style.background = '#0A0A0C';
-            card.style.color = '#F4F1EA';
+            card.style.color = '#EAEAEC';
             card.style.boxShadow = '6px 6px 0 #0029FF';
           } else {
             card.style.boxShadow = '6px 6px 0 #0029FF';
@@ -157,18 +151,17 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
           card.innerHTML = `
             <div class="vp-rev-head">
               <div>
-                <h4 class="vp-rev-author" style="${isDark ? 'color:#F4F1EA' : ''}">${next.author}</h4>
+                <h4 class="vp-rev-author" style="${isDark ? 'color:#EAEAEC' : ''}">${next.author}</h4>
                 <div class="vp-rev-meta" style="${isDark ? 'color:rgba(255,255,255,0.55)' : ''}">${next.date} · ${next.source}</div>
               </div>
               <span class="vp-rev-badge" style="background:#0029FF">${next.deal} · 5.0</span>
             </div>
-            <p class="vp-rev-text" style="${isDark ? 'color:#F4F1EA' : ''}">${next.text}</p>
+            <p class="vp-rev-text" style="${isDark ? 'color:#EAEAEC' : ''}">${next.text}</p>
             <div class="vp-rev-foot">
               <div class="vp-rev-actions">
                 <button type="button" data-rev-react class="vp-react-btn">+1 · <span data-rev-rcount>${3 + (nextIdx % 7)}</span></button>
                 <button type="button" data-rev-react class="vp-react-btn">ТОП · <span data-rev-rcount>${2 + (nextIdx % 4)}</span></button>
               </div>
-              <span class="vp-rev-cat" style="${isDark ? 'color:rgba(255,255,255,0.55)' : ''}">${next.category}</span>
             </div>
           `;
 

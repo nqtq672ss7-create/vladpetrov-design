@@ -1,65 +1,292 @@
 ---
 import { contacts } from '../data/contacts';
-import { portfolioFolders } from '../data/portfolioHelpers';
-import Icon from './Icon.astro';
 import ParticleWordmark from './ParticleWordmark.astro';
 
-const currentYear = new Date().getFullYear();
+const navRow1 = [
+  { label: 'Портфолио', sup: 'РАБОТЫ', href: '/#folders' },
+  { label: 'Кейсы', sup: 'ФОКУС / DЮПЛЕКС', href: '/case/focus' },
+  { label: 'Услуги', sup: 'И ЧЕК', href: '/#constructor' },
+  { label: 'Отзывы', sup: 'АВИТО', href: '/#avito' },
+];
+
+const navRow2 = [
+  { label: 'Процесс', sup: 'КАК ИДЁМ', href: '/#process' },
+  { label: 'Telegram', sup: '@VLADPETROOV', href: contacts.telegram, external: true },
+];
 ---
 
-<footer class="vp-mega-footer">
-  <div class="vp-container">
-    <div class="vp-mf-grid" data-reveal="strip">
-      <div class="vp-mf-brand">
-        <div class="vp-mf-slogan">ТРИ ИЗ ТРЁХ: КРАСИВО, БЫСТРО, ПРОДАЖНО.</div>
-        <p class="vp-mf-bio">
-          Владислав Петров · {contacts.legalStatus}. Дизайн в Figma, чистый код, логотипы и упаковка в одних руках.
-        </p>
-        <a
-          href={contacts.telegram}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-magnetic
-          data-magnetic-strength="5"
-          class="btn-klein vp-mf-cta"
-        >
-          <span>Написать {contacts.telegramUsername}</span>
-          <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
-        </a>
+<footer class="vp-snp-footer" data-snp-footer>
+  <ParticleWordmark />
+
+  <div class="vp-snp-inner">
+    <!-- Top Editorial Row (Salt & Pepper rhythm) -->
+    <div class="vp-snp-top" data-reveal="strip">
+      <a href="/" class="vp-snp-mark" aria-label="bypetrov">
+        <span class="vp-snp-mark-b">by</span><span class="vp-snp-mark-s">/</span>
+      </a>
+
+      <div class="vp-snp-cols">
+        <div class="vp-snp-col">
+          <span>ДИЗАЙН, КОД И БРЕНДИНГ</span>
+          <span>СВЯЗАТЬСЯ: <a href={contacts.telegram} target="_blank" rel="noopener noreferrer" class="vp-snp-inline-link">{contacts.telegramUsername}</a></span>
+          <span>В ОДНИХ РУКАХ БЕЗ ПОСРЕДНИКОВ</span>
+        </div>
+        <div class="vp-snp-col">
+          <span>ПОМОГАЮ БИЗНЕСУ ЗАПУСКАТЬ</span>
+          <span>САЙТЫ ПОД КЛЮЧ БЫСТРО И БЕЗ БОЛИ</span>
+          <span>КРАСИВО / #PSDATO / ПРОДАЖНО</span>
+        </div>
       </div>
 
-      <div>
-        <div class="vp-mf-head">Навигация</div>
-        <a class="vp-mf-link" href="/#folders">Портфолио</a>
-        <a class="vp-mf-link" href="/#constructor">Услуги и чек</a>
-        <a class="vp-mf-link" href="/#avito">Отзывы с Авито</a>
-        <a class="vp-mf-link" href="/#telegram">Контакты</a>
-      </div>
-
-      <div>
-        <div class="vp-mf-head">Папки работ</div>
-        {portfolioFolders.map((f) => (
-          <a class="vp-mf-link" href={`/portfolio/${f.slug}`}>
-            {f.title}
-          </a>
-        ))}
-      </div>
-
-      <div>
-        <div class="vp-mf-head">Документы</div>
-        <a class="vp-mf-link" href="/offer">Договор оферты</a>
-        <a class="vp-mf-link" href="/privacy">Политика конфиденциальности</a>
-        <a class="vp-mf-link" href="/terms">Пользовательское соглашение</a>
-      </div>
+      <a href="#top" data-scroll-top class="vp-snp-up" aria-label="Наверх">
+        (↑...)
+      </a>
     </div>
 
-    <div class="vp-mf-wordmark" data-reveal="wordmark">
-      <ParticleWordmark />
-    </div>
+    <!-- Center Open Space for Particle Wordmark -->
+    <div class="vp-snp-spacer" aria-hidden="true"></div>
 
-    <div class="vp-mf-bottom">
-      <span>© {currentYear} {contacts.brand} · {contacts.legalStatus}</span>
-      <span>Сделано на чистом коде</span>
+    <!-- Bottom Big Editorial Nav with Superscript Tags -->
+    <div class="vp-snp-bottom" data-reveal="strip">
+      <nav class="vp-snp-nav" aria-label="Навигация в подвале">
+        <div class="vp-snp-nav-row">
+          {navRow1.map((item) => (
+            <a href={item.href} class="vp-snp-nav-item">
+              <span class="vp-snp-nav-lbl">{item.label}</span>
+              <sup class="vp-snp-nav-sup">{item.sup}</sup>
+            </a>
+          ))}
+        </div>
+        <div class="vp-snp-nav-row">
+          {navRow2.map((item) => (
+            <a
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+              class="vp-snp-nav-item"
+            >
+              <span class="vp-snp-nav-lbl">{item.label}</span>
+              <sup class="vp-snp-nav-sup">{item.sup}</sup>
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <div class="vp-snp-legal">
+        <a href="/offer">Оферта</a>
+        <a href="/privacy">Конфиденциальность</a>
+        <a href="/terms">Соглашение</a>
+      </div>
     </div>
   </div>
 </footer>
+
+<style>
+  .vp-snp-footer {
+    position: relative;
+    background-color: #0A0A0C;
+    color: #EAEAEC;
+    min-height: clamp(560px, 84vh, 840px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .vp-snp-inner {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 48px) clamp(24px, 3.5vw, 38px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .vp-snp-inner a,
+  .vp-snp-inner button {
+    pointer-events: auto;
+  }
+
+  .vp-snp-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .vp-snp-mark {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: -0.05em;
+    color: #EAEAEC;
+    text-decoration: none;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .vp-snp-mark-s {
+    color: #0029FF;
+  }
+
+  .vp-snp-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, auto));
+    gap: clamp(24px, 5vw, 68px);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    line-height: 1.65;
+    letter-spacing: 0.06em;
+    color: rgba(234, 234, 236, 0.56);
+    text-transform: uppercase;
+  }
+
+  .vp-snp-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vp-snp-col:first-child {
+    text-align: right;
+  }
+
+  .vp-snp-inline-link {
+    color: #EAEAEC;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 180ms ease;
+  }
+
+  .vp-snp-inline-link:hover {
+    color: #0029FF;
+  }
+
+  .vp-snp-up {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(234, 234, 236, 0.52);
+    text-decoration: none;
+    transition: color 180ms ease;
+    flex-shrink: 0;
+  }
+
+  .vp-snp-up:hover {
+    color: #0029FF;
+  }
+
+  .vp-snp-spacer {
+    flex: 1;
+    min-height: clamp(190px, 30vh, 320px);
+  }
+
+  .vp-snp-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .vp-snp-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 18px);
+  }
+
+  .vp-snp-nav-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: clamp(18px, 3.2vw, 44px);
+  }
+
+  .vp-snp-nav-item {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 6px;
+    text-decoration: none;
+    color: rgba(234, 234, 236, 0.88);
+    transition: color 200ms ease;
+  }
+
+  .vp-snp-nav-lbl {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.35rem, 2.7vw, 2.35rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .vp-snp-nav-sup {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(234, 234, 236, 0.42);
+    margin-top: 4px;
+    transition: color 200ms ease;
+  }
+
+  .vp-snp-nav-item:hover {
+    color: #0029FF;
+  }
+
+  .vp-snp-nav-item:hover .vp-snp-nav-sup {
+    color: #EAEAEC;
+  }
+
+  .vp-snp-legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .vp-snp-legal a {
+    color: rgba(234, 234, 236, 0.34);
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .vp-snp-legal a:hover {
+    color: #EAEAEC;
+  }
+
+  @media (max-width: 900px) {
+    .vp-snp-cols {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .vp-snp-col:first-child {
+      text-align: left;
+    }
+    .vp-snp-top {
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+<script is:inline>
+  function initFooterScrollTop() {
+    const btn = document.querySelector('[data-scroll-top]');
+    if (!btn || btn.dataset.bound === 'true') return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  initFooterScrollTop();
+  document.addEventListener('astro:page-load', initFooterScrollTop);
+</script>

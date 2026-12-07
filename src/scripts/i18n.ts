@@ -14,10 +14,15 @@ const RU_TO_EN: Record<string, string> = {
 
   // Hero
   'КРАСИВО,': 'SHARP,',
+  'Красиво,': 'Sharp,',
   'ПРОДАЖНО': 'CONVERTS',
+  'продажно': 'converts',
   'ТРИ': 'THREE',
+  'Три': 'Three',
   'ИЗ': 'OF',
+  'из': 'of',
   'ТРЁХ': 'THREE',
+  'трёх': 'three',
   'Один человек вместо трёх подрядчиков.': 'One designer-developer instead of three contractors.',
   'Дизайн, код и лого в одних руках.': 'Design, clean code, and branding in one pair of hands.',
   'Сайт сразу работает на заявки.': 'A site built to convert from day one.',

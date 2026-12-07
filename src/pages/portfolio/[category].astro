@@ -43,7 +43,7 @@ const lightboxItemsJson = JSON.stringify(
 >
   <Header />
 
-  <main class="w-full flex-1 bg-[#F4F1EA]">
+  <main class="w-full flex-1 bg-[#EAEAEC]">
     <section class="relative overflow-x-clip py-12 md:py-20">
       <div class="vp-decor vp-decor--cat-stars" data-motion-decor data-motion-y="-20" data-motion-rot="10" aria-hidden="true">
         <img src="/decor/double-star-blue.png" alt="" class="vp-decor-twinkle" />
@@ -57,7 +57,7 @@ const lightboxItemsJson = JSON.stringify(
         <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b-2 border-[#0A0A0C]">
           <a
             href="/#folders"
-            class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider px-4 py-2 border-2 border-[#0A0A0C] bg-[#F4F1EA] hover:bg-[#0A0A0C] hover:text-[#F4F1EA] transition-colors"
+            class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider px-4 py-2 border-2 border-[#0A0A0C] bg-[#EAEAEC] hover:bg-[#0A0A0C] hover:text-[#EAEAEC] transition-colors"
           >
             <span>←</span>
             <span>Все папки</span>
@@ -105,7 +105,7 @@ const lightboxItemsJson = JSON.stringify(
               <article
                 data-cursor={project.link ? 'ОТКРЫТЬ' : 'УВЕЛИЧИТЬ'}
                 class:list={[
-                  'border-2 border-[#0A0A0C] bg-[#F4F1EA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group',
+                  'border-2 border-[#0A0A0C] bg-[#EAEAEC] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group',
                   isMasonry && 'break-inside-avoid mb-6',
                 ]}
               >
@@ -193,7 +193,7 @@ const lightboxItemsJson = JSON.stringify(
           </div>
         ) : (
           <div class="border-2 border-dashed border-[#0A0A0C]/40 bg-white/40 p-10 sm:p-16 text-center">
-            <div class="inline-block font-code text-xs uppercase tracking-widest px-3 py-1 bg-[#0A0A0C] text-[#F4F1EA] mb-5">
+            <div class="inline-block font-code text-xs uppercase tracking-widest px-3 py-1 bg-[#0A0A0C] text-[#EAEAEC] mb-5">
               АРХИВ ОБНОВЛЯЕТСЯ
             </div>
             <h2 class="font-display font-bold text-2xl sm:text-3xl uppercase text-[#0A0A0C] mb-3">
@@ -236,13 +236,13 @@ const lightboxItemsJson = JSON.stringify(
     aria-label="Просмотр работы"
   >
     <div class="relative w-full max-w-4xl flex flex-col items-center gap-4">
-      <div class="w-full flex items-center justify-between text-[#F4F1EA]">
+      <div class="w-full flex items-center justify-between text-[#EAEAEC]">
         <div>
           <div data-lb-title class="font-display font-bold text-base sm:text-lg uppercase"></div>
-          <div data-lb-sub class="font-code text-xs text-[#F4F1EA]/65"></div>
+          <div data-lb-sub class="font-code text-xs text-[#EAEAEC]/65"></div>
         </div>
         <div class="flex items-center gap-2">
-          <span data-lb-count class="font-code text-xs text-[#F4F1EA]/70 mr-2"></span>
+          <span data-lb-count class="font-code text-xs text-[#EAEAEC]/70 mr-2"></span>
           <button type="button" data-lb-prev class="px-3 py-2 border border-white/25 text-xs font-code hover:border-klein hover:bg-klein transition-colors" aria-label="Предыдущая">←</button>
           <button type="button" data-lb-next class="px-3 py-2 border border-white/25 text-xs font-code hover:border-klein hover:bg-klein transition-colors" aria-label="Следующая">→</button>
           <button type="button" data-lb-close class="px-3.5 py-2 bg-klein text-white text-xs font-code uppercase tracking-wider hover:bg-[#0022D6] transition-colors" aria-label="Закрыть">✕</button>
