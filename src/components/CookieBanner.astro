@@ -1,0 +1,269 @@
+---
+// Architectural Hybrid Cookie Consent Banner (Obys Monolith + Floating Swiss Bar)
+---
+
+<aside
+  class="vp-cookie"
+  data-vp-cookie
+  role="dialog"
+  aria-label="Уведомление об использовании файлов cookie"
+  aria-live="polite"
+  hidden
+>
+  <div class="vp-cookie-bar">
+    <div class="vp-cookie-main">
+      <div class="vp-cookie-brand">COOKIES</div>
+      <span class="vp-cookie-sep" aria-hidden="true"></span>
+      <p class="vp-cookie-txt">
+        Используем файлы cookie и&nbsp;Яндекс.Метрику, чтобы сайт работал быстро и&nbsp;точно. <a href="/privacy">Политика</a>
+      </p>
+    </div>
+
+    <div class="vp-cookie-actions">
+      <button type="button" class="vp-cookie-btn vp-cookie-btn--ok" data-vp-cookie-accept>
+        <span>Принять</span>
+      </button>
+      <button type="button" class="vp-cookie-btn vp-cookie-btn--close" data-vp-cookie-decline aria-label="Оставить только базовые cookies">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M3 3L11 11M11 3L3 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .vp-cookie {
+    position: fixed;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    max-width: 68rem;
+    margin: 0 auto;
+    z-index: 75;
+    transform: translateY(130%);
+    opacity: 0;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  }
+
+  .vp-cookie.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .vp-cookie-bar {
+    background-color: #0A0A0C;
+    color: #F8F8FA;
+    border: 1px solid rgba(234, 234, 236, 0.14);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 64px rgba(10, 10, 12, 0.24);
+  }
+
+  @media (min-width: 820px) {
+    .vp-cookie-bar {
+      flex-direction: row;
+      align-items: stretch;
+    }
+  }
+
+  .vp-cookie-main {
+    flex: 1;
+    padding: 1.15rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 820px) {
+    .vp-cookie-main {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1rem 1.6rem;
+    }
+  }
+
+  .vp-cookie-brand {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 400;
+    font-size: 0.88rem;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .vp-cookie-sep {
+    display: none;
+    width: 1px;
+    height: 22px;
+    background-color: rgba(234, 234, 236, 0.14);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 820px) {
+    .vp-cookie-sep {
+      display: block;
+    }
+  }
+
+  .vp-cookie-txt {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 300;
+    font-size: 0.92rem;
+    line-height: 1.48;
+    color: rgba(234, 234, 236, 0.76);
+    margin: 0;
+  }
+
+  .vp-cookie-txt a {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(255, 255, 255, 0.36);
+    transition: text-decoration-color 150ms ease;
+  }
+
+  .vp-cookie-txt a:hover {
+    text-decoration-color: #0029FF;
+  }
+
+  .vp-cookie-actions {
+    display: grid;
+    grid-template-columns: 1fr 58px;
+    border-top: 1px solid rgba(234, 234, 236, 0.12);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 820px) {
+    .vp-cookie-actions {
+      display: flex;
+      border-top: 0;
+      border-left: 1px solid rgba(234, 234, 236, 0.12);
+    }
+  }
+
+  .vp-cookie-btn {
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+    padding: 0.95rem 1.35rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 200ms ease, background-color 200ms ease;
+  }
+
+  @media (min-width: 820px) {
+    .vp-cookie-btn {
+      padding: 0 1.65rem;
+      min-height: 58px;
+    }
+  }
+
+  .vp-cookie-btn span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .vp-cookie-btn:focus-visible {
+    outline: 2px solid #0029FF;
+    outline-offset: -2px;
+  }
+
+  .vp-cookie-btn--ok {
+    color: #FFFFFF;
+    border-right: 1px solid rgba(234, 234, 236, 0.12);
+  }
+
+  .vp-cookie-btn--ok::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: #0029FF;
+    transform: translateY(100%);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vp-cookie-btn--ok:hover::before {
+    transform: translateY(0);
+  }
+
+  .vp-cookie-btn--close {
+    width: 58px;
+    padding: 0;
+    color: rgba(234, 234, 236, 0.56);
+  }
+
+  .vp-cookie-btn--close:hover {
+    color: #FFFFFF;
+    background-color: #15161B;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vp-cookie,
+    .vp-cookie-btn--ok::before {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function initCookieBanner() {
+    const STORAGE_KEY = 'vp_cookie_consent';
+
+    function setup() {
+      const el = document.querySelector('[data-vp-cookie]');
+      if (!el) return;
+
+      let saved = null;
+      try {
+        saved = window.localStorage.getItem(STORAGE_KEY);
+      } catch (_) {}
+
+      if (saved) {
+        el.hidden = true;
+        el.classList.remove('is-visible');
+        return;
+      }
+
+      if (el.dataset.bound !== 'true') {
+        el.dataset.bound = 'true';
+
+        const dismiss = (val) => {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, val);
+          } catch (_) {}
+          el.classList.remove('is-visible');
+          setTimeout(() => {
+            el.hidden = true;
+          }, 360);
+        };
+
+        el.querySelector('[data-vp-cookie-accept]')?.addEventListener('click', () => dismiss('all'));
+        el.querySelector('[data-vp-cookie-decline]')?.addEventListener('click', () => dismiss('essential'));
+      }
+
+      el.hidden = false;
+      setTimeout(() => {
+        if (!el.hidden) el.classList.add('is-visible');
+      }, 650);
+    }
+
+    setup();
+    if (!window.__vpCookieListener) {
+      window.__vpCookieListener = true;
+      document.addEventListener('astro:page-load', setup);
+    }
+  })();
+</script>

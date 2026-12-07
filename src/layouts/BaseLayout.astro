@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import { contacts } from '../data/contacts';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
   title?: string;
@@ -72,6 +73,8 @@ const ogImageURL = new URL("/og-cover.jpg", Astro.site || "https://bypetrov.com"
   <div class="min-h-screen flex flex-col w-full overflow-x-clip">
     <slot />
   </div>
+
+  <CookieBanner />
 
   <!-- Custom Spring Cursor Badge for Desktop Hover Targets -->
   <div data-vp-cursor class="vp-cursor" aria-hidden="true">
