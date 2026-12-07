@@ -22,6 +22,16 @@ const siteOrigin = (Astro.site || "https://bypetrov.com").toString().replace(/\/
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
 const ogImageURL = new URL("/og-cover.jpg", siteOrigin);
 
+const socialProfiles = [
+  contacts.telegram,
+  "https://t.me/vladpetrovdzn",
+  "https://www.avito.ru/user/6d8f9e5b300ffea22c6f4ead85ee7887/profile",
+  "https://vk.ru/sautdesigner",
+  "https://vk.ru/vladpetrovagency",
+  "https://www.behance.net/cc9e9130",
+  "https://ru.pinterest.com/vladpetroov/",
+];
+
 const baseSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -37,20 +47,35 @@ const baseSchema = {
       "@type": "ProfessionalService",
       "@id": `${siteOrigin}/#service`,
       "name": "bypetrov® · Владислав Петров",
+      "alternateName": "bypetrov",
       "url": siteOrigin,
       "image": ogImageURL.toString(),
       "email": contacts.email,
+      "serviceType": [
+        "Разработка сайтов под ключ",
+        "Веб-дизайн в Figma",
+        "Инфографика для Wildberries и Ozon",
+        "Rich-контент для маркетплейсов",
+        "Дизайн логотипов и айдентики",
+        "Рекламные креативы и оформление соцсетей"
+      ],
       "areaServed": {
         "@type": "Country",
         "name": "Россия"
       },
-      "sameAs": [contacts.telegram],
+      "sameAs": socialProfiles,
       "founder": {
         "@type": "Person",
         "name": contacts.author,
         "jobTitle": "Веб-дизайнер и разработчик",
+        "knowsAbout": [
+          "Веб-дизайн",
+          "Разработка сайтов",
+          "Инфографика маркетплейсов",
+          "Брендинг и логотипы"
+        ],
         "url": siteOrigin,
-        "sameAs": [contacts.telegram]
+        "sameAs": socialProfiles
       },
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -78,6 +103,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <meta name="author" content={contacts.author} />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -87,6 +113,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="bypetrov®" />
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
