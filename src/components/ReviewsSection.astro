@@ -54,7 +54,12 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
                 <h4 class="vp-rev-author">{r.author}</h4>
                 <div class="vp-rev-meta">{r.date} · {r.source}</div>
               </div>
-              <span class="vp-rev-badge">{r.deal}</span>
+              <span
+                class="vp-rev-badge"
+                style={r.deal === 'Постоянный клиент'
+                  ? 'background:#0A0A0C;color:#F8F8FA;'
+                  : 'background:#0029FF;color:#FFFFFF;'}
+              >{r.deal}</span>
             </div>
 
             <p class="vp-rev-text">{r.text}</p>
@@ -152,7 +157,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
                 <h4 class="vp-rev-author" style="${isDark ? 'color:#EAEAEC' : ''}">${next.author}</h4>
                 <div class="vp-rev-meta" style="${isDark ? 'color:rgba(255,255,255,0.55)' : ''}">${next.date} · ${next.source}</div>
               </div>
-              <span class="vp-rev-badge" style="background:#0029FF">${next.deal}</span>
+              <span class="vp-rev-badge" style="${next.deal === 'Постоянный клиент' ? (isDark ? 'background:#0A0A0C;color:#F8F8FA;border:1px solid rgba(234,234,236,0.35)' : 'background:#0A0A0C;color:#F8F8FA') : 'background:#0029FF;color:#FFFFFF'}">${next.deal}</span>
             </div>
             <p class="vp-rev-text" style="${isDark ? 'color:#EAEAEC' : ''}">${next.text}</p>
             <div class="vp-rev-foot">

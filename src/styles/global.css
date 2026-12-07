@@ -667,13 +667,13 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
 
 .vp-folders-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
   padding-top: 0.5rem;
 }
 
 @media (min-width: 640px) {
-  .vp-folders-grid { grid-template-columns: repeat(2, 1fr); }
+  .vp-folders-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 }
 @media (min-width: 1024px) {
   .vp-folders-grid { grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
@@ -1604,8 +1604,8 @@ html.vp-motion-ready [data-reveal="heading"].is-out-top .vp-line-inner {
 }
 
 html.vp-motion-ready [data-reveal="heading"]:not(.is-in) .vp-ed-pill {
-  clip-path: inset(0 100% 0 0);
-  transform: translate3d(-10px, 0, 0);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
 }
 
 html.vp-motion-ready [data-reveal="heading"]:not(.is-in) .vp-ed-dot {
@@ -2024,6 +2024,130 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
   color: rgba(234, 234, 236, 0.84);
   max-width: 50rem;
   margin: 0;
+}
+
+@media (max-width: 767px) {
+  .vp-section-folders,
+  .vp-section-services,
+  .vp-section-reviews,
+  .vp-section-faq,
+  .vp-section-contact {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .vp-ed-head {
+    margin-bottom: 2.25rem;
+  }
+
+  .vp-ed-head-row {
+    gap: 1.15rem;
+  }
+
+  .vp-ed-h2,
+  .vp-cnt-h2 {
+    font-size: clamp(1.55rem, 6.8vw, 2.2rem);
+    line-height: 1.08;
+  }
+
+  .vp-t3-ed {
+    margin-bottom: 5.25rem;
+  }
+
+  .vp-t3-ed-word {
+    font-size: clamp(1.4rem, 7vw, 2.2rem);
+  }
+
+  /* Compact 3-column folder cards on mobile */
+  .vp-folder-card {
+    padding-top: 1.45rem;
+  }
+
+  .vp-folder-tab {
+    top: -17px;
+    height: 18px;
+    font-size: 8px;
+    padding: 0 0.45rem;
+  }
+
+  .vp-folder-body {
+    min-height: 92px;
+    padding: 0.65rem 0.6rem;
+  }
+
+  .vp-folder-sheet {
+    height: 6.75rem;
+  }
+
+  .vp-folder-title {
+    font-size: 0.64rem;
+    line-height: 1.15;
+    margin-bottom: 0;
+  }
+
+  .vp-folder-sub {
+    display: none;
+  }
+
+  .vp-folder-arr {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Keep mobile sections clean without scattered corner doodles */
+  .vp-decor--fld-eyes,
+  .vp-decor--rev-excl,
+  .vp-decor--cnt-bulb {
+    display: none;
+  }
+
+  /* Prevent dispenser screen height jump / screen shake on lever pull */
+  .vp-disp-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vp-disp-status {
+    min-height: 2.6em;
+  }
+
+  /* Smooth 60fps process accordion cards on mobile */
+  .vp-proc-item {
+    padding: 1.05rem 1.2rem;
+    gap: 0.55rem;
+    transition: background-color 200ms ease;
+    box-shadow: none;
+  }
+
+  .vp-proc-item.is-open {
+    box-shadow: none;
+  }
+
+  .vp-proc-body {
+    transition: max-height 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
+
+  .vp-cnt-fhint,
+  .vp-header .btn-klein,
+  .vp-header .vp-lang-toggle {
+    display: none;
+  }
+
+  .vp-spec-card,
+  .vp-review-card,
+  .vp-dispenser-box {
+    box-shadow: 4px 4px 0 #0A0A0C;
+  }
+
+  .vp-review-card {
+    padding: 1.25rem;
+  }
+
+  .vp-rev-text {
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
