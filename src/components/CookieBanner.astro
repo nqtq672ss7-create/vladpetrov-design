@@ -244,6 +244,9 @@
           try {
             window.localStorage.setItem(STORAGE_KEY, val);
           } catch (_) {}
+          if (val === 'essential') {
+            window['disableYaCounter107053423'] = true;
+          }
           el.classList.remove('is-visible');
           setTimeout(() => {
             el.hidden = true;
