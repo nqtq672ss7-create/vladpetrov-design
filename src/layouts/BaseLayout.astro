@@ -140,7 +140,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       var consent = null;
       try { consent = window.localStorage.getItem('vp_cookie_consent'); } catch (_) {}
       if (consent === 'essential') {
-        window['disableYaCounter107053423'] = true;
+        window['disableYaCounter114941525'] = true;
         return;
       }
       if (
@@ -148,12 +148,12 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         window.location.hostname !== 'localhost' &&
         window.location.hostname !== '127.0.0.1'
       ) {
-        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=107053423','ym');
-        window.ym(107053423,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114941525','ym');
+        window.ym(114941525,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
         document.addEventListener('astro:page-load', function() {
-          if (window['disableYaCounter107053423']) return;
+          if (window['disableYaCounter114941525']) return;
           if (typeof window.ym === 'function') {
-            window.ym(107053423, 'hit', window.location.href);
+            window.ym(114941525, 'hit', window.location.href);
           }
         });
       }
@@ -161,7 +161,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </script>
 </head>
 <body class="selection:bg-klein selection:text-white bg-[#EAEAEC] text-[#141517] overflow-x-clip">
-  <noscript><div><img src="https://mc.yandex.ru/watch/107053423" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
+  <noscript><div><img src="https://mc.yandex.ru/watch/114941525" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
   <!-- GPU Scroll Progress Line -->
   <div
     data-scroll-progress
