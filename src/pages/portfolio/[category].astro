@@ -18,6 +18,8 @@ interface Props {
 
 const { folder } = Astro.props;
 const projects = getProjectsByFolder(folder.slug);
+const hasRichTab = folder.slug === 'info';
+const richProjects = hasRichTab ? getProjectsByFolder('rich') : [];
 const isVisualOnly = folder.slug === 'info' || folder.slug === 'rich' || folder.slug === 'ads';
 const isMasonry = folder.slug === 'rich' || folder.slug === 'ads';
 const mediaAspectClass = isMasonry
@@ -27,14 +29,20 @@ const mediaAspectClass = isMasonry
     : folder.slug === 'info'
       ? 'aspect-[3/4]'
       : 'aspect-[4/3]';
-const lightboxItemsJson = JSON.stringify(
-  projects.map((p, i) => ({
+const lightboxGroupsJson = JSON.stringify({
+  main: projects.map((p, i) => ({
     src: p.image,
     title: p.title || `${folder.shortTitle} #${i + 1}`,
     subtitle: p.subtitle || '',
     link: p.link || '',
-  }))
-);
+  })),
+  rich: richProjects.map((p, i) => ({
+    src: p.image,
+    title: p.title || `Rich-контент #${i + 1}`,
+    subtitle: p.subtitle || '',
+    link: p.link || '',
+  })),
+});
 ---
 
 <BaseLayout
@@ -84,7 +92,7 @@ const lightboxItemsJson = JSON.stringify(
         </div>
 
         <!-- Category Hero Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class:list={['flex flex-col md:flex-row md:items-end justify-between gap-6', hasRichTab ? 'mb-8' : 'mb-14']}>
           <div>
             <h1
               transition:name={`folder-title-${folder.slug}`}
@@ -98,9 +106,35 @@ const lightboxItemsJson = JSON.stringify(
           </p>
         </div>
 
+        {hasRichTab && (
+          <div class="flex flex-wrap items-center gap-3 mb-10" role="tablist" aria-label="Подразделы инфографики">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-info-tab="main"
+              class="font-code text-xs uppercase tracking-wider px-5 py-2.5 border-2 border-[#0A0A0C] bg-[#0A0A0C] text-[#EAEAEC] transition-colors cursor-pointer"
+            >
+              Карточки WB / Ozon <span class="opacity-65 ml-1">({projects.length})</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-info-tab="rich"
+              class="font-code text-xs uppercase tracking-wider px-5 py-2.5 border-2 border-[#0A0A0C] bg-[#EAEAEC] text-[#0A0A0C] hover:bg-klein hover:text-white hover:border-klein transition-colors cursor-pointer"
+            >
+              Rich-контент <span class="opacity-65 ml-1">({richProjects.length})</span>
+            </button>
+          </div>
+        )}
+
         <!-- Projects Grid OR Empty State Ready for New Works -->
         {projects.length > 0 ? (
-          <div class:list={[isMasonry ? 'columns-1 sm:columns-2 lg:columns-3 gap-6' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6']}>
+          <div
+            data-info-panel="main"
+            class:list={[isMasonry ? 'columns-1 sm:columns-2 lg:columns-3 gap-6' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6']}
+          >
             {projects.map((project, idx) => (
               <article
                 data-cursor={project.link ? 'ОТКРЫТЬ' : 'УВЕЛИЧИТЬ'}
@@ -111,6 +145,7 @@ const lightboxItemsJson = JSON.stringify(
               >
                 <div
                   data-lb-trigger={!project.link ? String(idx) : undefined}
+                  data-lb-group={!project.link ? 'main' : undefined}
                   role={!project.link ? 'button' : undefined}
                   tabindex={!project.link ? '0' : undefined}
                   class:list={[
@@ -221,6 +256,32 @@ const lightboxItemsJson = JSON.stringify(
           </div>
         )}
 
+        {hasRichTab && richProjects.length > 0 && (
+          <div data-info-panel="rich" class="hidden columns-1 sm:columns-2 lg:columns-3 gap-6">
+            {richProjects.map((project, idx) => (
+              <article
+                data-cursor="УВЕЛИЧИТЬ"
+                class="border-2 border-[#0A0A0C] bg-[#EAEAEC] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col group break-inside-avoid mb-6"
+              >
+                <div
+                  data-lb-trigger={String(idx)}
+                  data-lb-group="rich"
+                  role="button"
+                  tabindex="0"
+                  class="relative bg-black/5 overflow-hidden cursor-pointer"
+                >
+                  <img
+                    src={project.image}
+                    alt={project.alt || project.title || 'Rich-контент'}
+                    loading="lazy"
+                    class="w-full h-auto block transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
       </div>
     </section>
   </main>
@@ -260,14 +321,41 @@ const lightboxItemsJson = JSON.stringify(
     </div>
   </div>
 
-  <script is:inline define:vars={{ lightboxItemsJson }}>
+  <script is:inline define:vars={{ lightboxGroupsJson }}>
     function initCategoryLightbox() {
+      const tabBtns = document.querySelectorAll('[data-info-tab]');
+      const panels = document.querySelectorAll('[data-info-panel]');
+      if (tabBtns.length && panels.length) {
+        function switchTab(target) {
+          tabBtns.forEach((btn) => {
+            const active = btn.getAttribute('data-info-tab') === target;
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            btn.classList.toggle('bg-[#0A0A0C]', active);
+            btn.classList.toggle('text-[#EAEAEC]', active);
+            btn.classList.toggle('bg-[#EAEAEC]', !active);
+            btn.classList.toggle('text-[#0A0A0C]', !active);
+          });
+          panels.forEach((panel) => {
+            const match = panel.getAttribute('data-info-panel') === target;
+            panel.classList.toggle('hidden', !match);
+          });
+        }
+        tabBtns.forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-info-tab') || 'main'));
+        });
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('tab') === 'rich' || window.location.hash === '#rich') {
+          switchTab('rich');
+        }
+      }
+
       const modal = document.querySelector('[data-vp-lightbox]');
       if (!modal || modal.dataset.bound === 'true') return;
       modal.dataset.bound = 'true';
 
-      const items = JSON.parse(lightboxItemsJson);
-      if (!items.length) return;
+      const groups = JSON.parse(lightboxGroupsJson);
+      let activeItems = groups.main || [];
+      if (!activeItems.length) return;
 
       const imgEl = modal.querySelector('[data-lb-img]');
       const titleEl = modal.querySelector('[data-lb-title]');
@@ -279,18 +367,20 @@ const lightboxItemsJson = JSON.stringify(
       let activeIdx = 0;
 
       function render(idx) {
-        activeIdx = (idx + items.length) % items.length;
-        const item = items[activeIdx];
+        if (!activeItems.length) return;
+        activeIdx = (idx + activeItems.length) % activeItems.length;
+        const item = activeItems[activeIdx];
         if (imgEl) {
           imgEl.src = item.src;
           imgEl.alt = item.title;
         }
         if (titleEl) titleEl.textContent = item.title;
         if (subEl) subEl.textContent = item.subtitle;
-        if (countEl) countEl.textContent = `${activeIdx + 1} / ${items.length}`;
+        if (countEl) countEl.textContent = `${activeIdx + 1} / ${activeItems.length}`;
       }
 
-      function openAt(idx) {
+      function openAt(idx, groupKey) {
+        activeItems = groups[groupKey] || groups.main || [];
         render(idx);
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -304,11 +394,15 @@ const lightboxItemsJson = JSON.stringify(
       }
 
       document.querySelectorAll('[data-lb-trigger]').forEach((el) => {
-        el.addEventListener('click', () => openAt(Number(el.getAttribute('data-lb-trigger'))));
+        el.addEventListener('click', () => {
+          const groupKey = el.getAttribute('data-lb-group') || 'main';
+          openAt(Number(el.getAttribute('data-lb-trigger')), groupKey);
+        });
         el.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            openAt(Number(el.getAttribute('data-lb-trigger')));
+            const groupKey = el.getAttribute('data-lb-group') || 'main';
+            openAt(Number(el.getAttribute('data-lb-trigger')), groupKey);
           }
         });
       });

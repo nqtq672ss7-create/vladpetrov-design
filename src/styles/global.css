@@ -667,16 +667,16 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
 
 .vp-folders-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
   padding-top: 0.5rem;
 }
 
 @media (min-width: 640px) {
-  .vp-folders-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .vp-folders-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 }
 @media (min-width: 1024px) {
-  .vp-folders-grid { grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+  .vp-folders-grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 }
 
 .vp-split {
@@ -2058,40 +2058,42 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
     font-size: clamp(1.4rem, 7vw, 2.2rem);
   }
 
-  /* Compact 3-column folder cards on mobile */
+  /* Clean 2x2 folder cards on mobile */
   .vp-folder-card {
-    padding-top: 1.45rem;
+    padding-top: 1.7rem;
   }
 
   .vp-folder-tab {
-    top: -17px;
-    height: 18px;
-    font-size: 8px;
-    padding: 0 0.45rem;
+    top: -19px;
+    height: 20px;
+    font-size: 9px;
+    padding: 0 0.6rem;
   }
 
   .vp-folder-body {
-    min-height: 92px;
-    padding: 0.65rem 0.6rem;
+    min-height: 110px;
+    padding: 0.85rem 0.85rem;
   }
 
   .vp-folder-sheet {
-    height: 6.75rem;
+    height: 7.75rem;
   }
 
   .vp-folder-title {
-    font-size: 0.64rem;
-    line-height: 1.15;
-    margin-bottom: 0;
+    font-size: 0.82rem;
+    line-height: 1.18;
+    margin-bottom: 0.25rem;
   }
 
   .vp-folder-sub {
-    display: none;
+    display: block;
+    font-size: 0.7rem;
+    line-height: 1.3;
   }
 
   .vp-folder-arr {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
 
   /* Keep mobile sections clean without scattered corner doodles */
