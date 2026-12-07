@@ -57,17 +57,30 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       "position": 2,
-      "name": folder.title,
+      "name": folder.pageH1,
       "item": `https://bypetrov.com/portfolio/${folder.slug}`,
     },
   ],
 };
+
+const categoryFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": folder.faq.map((item) => ({
+    "@type": "Question",
+    "name": item.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.a,
+    },
+  })),
+};
 ---
 
 <BaseLayout
-  title={`${folder.title} | Портфолио Владислава Петрова`}
-  description={folder.description}
-  jsonLd={breadcrumbSchema}
+  title={folder.seoTitle}
+  description={folder.seoDescription}
+  jsonLd={[breadcrumbSchema, categoryFaqSchema]}
 >
   <Header />
 
@@ -116,9 +129,9 @@ const breadcrumbSchema = {
           <div>
             <h1
               transition:name={`folder-title-${folder.slug}`}
-              class="font-display-black text-4xl sm:text-5xl lg:text-6xl text-[#0A0A0C] leading-[1.02]"
+              class="font-display-black text-3xl sm:text-5xl lg:text-[3.25rem] text-[#0A0A0C] leading-[1.04]"
             >
-              {folder.title}
+              {folder.pageH1}
             </h1>
           </div>
           <p class="font-medium text-sm sm:text-base text-[#141517]/80 max-w-md leading-relaxed">
@@ -301,6 +314,68 @@ const breadcrumbSchema = {
             ))}
           </div>
         )}
+
+        <!-- Service Details & FAQ Block (Commercial SEO + Conversion) -->
+        <section class="mt-20 pt-14 border-t-2 border-[#0A0A0C] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div class="lg:col-span-7 border-2 border-[#0A0A0C] bg-[#F8F8FA] shadow-[6px_6px_0px_#0A0A0C] p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <h2 class="font-display-black text-2xl sm:text-3xl text-[#0A0A0C] uppercase leading-tight">
+                  Что входит в работу
+                </h2>
+                <span class="font-code text-xs uppercase tracking-wider px-3 py-1 bg-klein text-white">
+                  Срок: {folder.timeline}
+                </span>
+              </div>
+
+              <p class="text-sm sm:text-base text-[#141517]/85 leading-relaxed mb-6">
+                {folder.seoLead}
+              </p>
+
+              <ul class="space-y-2.5 mb-8">
+                {folder.deliverables.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm sm:text-[15px] text-[#0A0A0C]">
+                    <span class="font-code text-klein font-bold shrink-0">→</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-[#0A0A0C]/15">
+              <a
+                href={contacts.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-klein px-6 py-3.5 text-xs tracking-wider"
+              >
+                Обсудить задачу в Telegram ↗
+              </a>
+              <a
+                href="/#constructor"
+                class="btn-outline px-5 py-3.5 text-xs tracking-wider border-[#0A0A0C]"
+              >
+                Собрать расчёт на главной
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <h2 class="font-display-black text-xl sm:text-2xl text-[#0A0A0C] uppercase leading-tight mb-1">
+              Частые вопросы
+            </h2>
+            {folder.faq.map((item) => (
+              <div class="border-2 border-[#0A0A0C] bg-[#F8F8FA] p-5">
+                <h3 class="font-display font-bold text-sm sm:text-base text-[#0A0A0C] mb-2 leading-snug">
+                  {item.q}
+                </h3>
+                <p class="text-sm text-[#141517]/80 leading-relaxed">
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
 
       </div>
     </section>
