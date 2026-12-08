@@ -1,0 +1,392 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ServiceLeadForm from '../../components/ServiceLeadForm.astro';
+import { contacts } from '../../data/contacts';
+import { servicePages, type ServicePageConfig } from '../../data/servicePages';
+import { getProjectsByFolder, type ProjectItem } from '../../data/portfolioHelpers';
+import projectsRaw from '../../data/projects.json';
+
+export function getStaticPaths() {
+  return servicePages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: ServicePageConfig;
+}
+
+const { page } = Astro.props;
+const allProjects = projectsRaw as ProjectItem[];
+
+const featuredProjects: ProjectItem[] = page.projectIds
+  ? page.projectIds
+      .map((id) => allProjects.find((p) => p.id === id))
+      .filter((p): p is ProjectItem => Boolean(p))
+  : getProjectsByFolder(page.projectCategoryFallback || page.portfolioSlug).slice(0, 3);
+
+const pageUrl = `https://bypetrov.com/services/${page.slug}`;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Главная',
+      item: 'https://bypetrov.com/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: page.shortNavTitle,
+      item: pageUrl,
+    },
+  ],
+};
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: page.h1,
+  serviceType: page.serviceTypeSchema,
+  description: page.seoDescription,
+  url: pageUrl,
+  areaServed: {
+    '@type': 'Country',
+    name: 'Россия',
+  },
+  provider: {
+    '@type': 'Person',
+    name: contacts.author,
+    url: 'https://bypetrov.com/',
+  },
+  offers: page.tiers.map((tier) => ({
+    '@type': 'Offer',
+    name: tier.name,
+    description: tier.summary,
+    url: `${pageUrl}#tariffs`,
+    priceSpecification: {
+      '@type': 'PriceSpecification',
+      minPrice: tier.minPriceRub,
+      priceCurrency: 'RUB',
+    },
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: page.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const isSquarePreview = page.slug === 'logo';
+const isVerticalPreview = page.slug === 'wb-ozon';
+---
+
+<BaseLayout
+  title={page.seoTitle}
+  description={page.seoDescription}
+  includeServiceSchema={false}
+  jsonLd={[breadcrumbSchema, serviceSchema, faqSchema]}
+>
+  <Header />
+
+  <main class="w-full flex-1 bg-[#EAEAEC] text-[#0A0A0C]">
+    <!-- Top Service Navigation Strip -->
+    <div class="border-b border-[#0A0A0C]/15 bg-[#EAEAEC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider px-3.5 py-2 border border-[#0A0A0C] text-[#0A0A0C] hover:bg-[#0A0A0C] hover:text-[#EAEAEC] transition-colors"
+        >
+          ← Главная
+        </a>
+
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Разделы услуг">
+          {servicePages.map((item) => {
+            const isCurrent = item.slug === page.slug;
+            return (
+              <a
+                href={`/services/${item.slug}`}
+                aria-current={isCurrent ? 'page' : undefined}
+                class:list={[
+                  'font-code text-xs uppercase tracking-wider px-3 py-1.5 border transition-colors',
+                  isCurrent
+                    ? 'bg-[#0A0A0C] text-[#EAEAEC] border-[#0A0A0C]'
+                    : 'border-[#0A0A0C]/25 text-[#0A0A0C] hover:border-klein hover:text-klein',
+                ]}
+              >
+                {item.shortNavTitle}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </div>
+
+    <!-- 1. Offer Hero -->
+    <section class="py-12 md:py-20 border-b-2 border-[#0A0A0C]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="font-code text-xs uppercase tracking-widest text-klein mb-4">
+          {page.eyebrow}
+        </div>
+
+        <h1 class="font-display-black text-3xl sm:text-5xl lg:text-6xl text-[#0A0A0C] uppercase leading-[1.03] tracking-tight max-w-5xl mb-6">
+          {page.h1}
+        </h1>
+
+        <p class="text-base sm:text-lg lg:text-xl text-[#141517]/85 leading-relaxed max-w-3xl mb-8">
+          {page.subtitle}
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 mb-9 font-code text-xs uppercase">
+          <span class="px-3.5 py-2 border-2 border-[#0A0A0C] bg-white font-bold text-[#0A0A0C]">
+            Стоимость: {page.priceFrom}
+          </span>
+          <span class="px-3.5 py-2 border-2 border-klein bg-klein text-white font-bold">
+            Срок: {page.timeline}
+          </span>
+          <span class="px-3.5 py-2 border border-[#0A0A0C]/30 text-[#6B6B66]">
+            Самозанятый (НПД) · Официальный чек
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a href="#lead-form" class="btn-klein px-7 py-4 text-xs tracking-wider">
+            Оставить заявку
+          </a>
+          <a
+            href="#tariffs"
+            class="border-2 border-[#0A0A0C] bg-transparent hover:bg-[#0A0A0C] hover:text-[#EAEAEC] text-[#0A0A0C] font-display font-bold text-xs uppercase tracking-wider px-6 py-[14px] inline-flex items-center justify-center transition-colors duration-200"
+          >
+            Смотреть тарифы
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Pricing Tiers Grid -->
+    <section id="tariffs" class="py-14 md:py-20 border-b-2 border-[#0A0A0C]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="font-code text-xs uppercase tracking-widest text-klein mb-2">
+              [ ТАРИФЫ И СРОКИ ]
+            </div>
+            <h2 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] uppercase leading-tight">
+              Пакеты и стоимость в рублях
+            </h2>
+          </div>
+          <p class="font-code text-xs text-[#6B6B66] max-w-md">
+            Фиксирую итоговую смету и сроки до старта. Поэтапная оплата 50% / 50%.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {page.tiers.map((tier) => (
+            <article
+              class:list={[
+                'border-2 bg-[#F8F8FA] p-6 sm:p-7 flex flex-col justify-between',
+                tier.featured
+                  ? 'border-klein shadow-[8px_8px_0px_#0029FF]'
+                  : 'border-[#0A0A0C] shadow-[6px_6px_0px_#0A0A0C]',
+              ]}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <h3 class="font-display font-bold text-lg uppercase text-[#0A0A0C]">
+                    {tier.name}
+                  </h3>
+                  {tier.badge && (
+                    <span
+                      class:list={[
+                        'font-code text-[10px] uppercase tracking-wider px-2.5 py-1 shrink-0',
+                        tier.featured ? 'bg-klein text-white' : 'bg-[#0A0A0C] text-[#EAEAEC]',
+                      ]}
+                    >
+                      {tier.badge}
+                    </span>
+                  )}
+                </div>
+
+                <div class="flex items-baseline justify-between gap-3 pb-4 mb-4 border-b border-[#0A0A0C]/15">
+                  <div class="font-display-black text-2xl sm:text-3xl text-[#0A0A0C]">
+                    {tier.price}
+                  </div>
+                  <div class="font-code text-xs uppercase text-klein font-bold shrink-0">
+                    {tier.timeline}
+                  </div>
+                </div>
+
+                <p class="text-sm text-[#141517]/80 leading-relaxed mb-5">
+                  {tier.summary}
+                </p>
+
+                <ul class="space-y-2.5 mb-7">
+                  {tier.features.map((feat) => (
+                    <li class="flex items-start gap-2.5 text-sm text-[#0A0A0C]">
+                      <span class="font-code text-klein font-bold shrink-0">→</span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                data-pick-tariff={`${tier.name} (${tier.price})`}
+                class:list={[
+                  'w-full py-3.5 text-xs tracking-wider font-display font-bold uppercase transition-colors cursor-pointer',
+                  tier.featured
+                    ? 'btn-klein'
+                    : 'border-2 border-[#0A0A0C] bg-transparent hover:bg-[#0A0A0C] hover:text-[#EAEAEC] text-[#0A0A0C]',
+                ]}
+              >
+                Выбрать этот тариф
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Work Stages -->
+    <section class="py-14 md:py-20 border-b-2 border-[#0A0A0C]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="font-code text-xs uppercase tracking-widest text-klein mb-2">
+          [ КАК ИДЁМ ]
+        </div>
+        <h2 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] uppercase leading-tight mb-10">
+          Этапы работы
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          {page.steps.map((step) => (
+            <div class="border-2 border-[#0A0A0C] bg-[#F8F8FA] p-5 flex flex-col justify-between">
+              <div>
+                <div class="font-code text-xs font-bold text-klein mb-3">
+                  ШАГ {step.num}
+                </div>
+                <h3 class="font-display font-bold text-base uppercase text-[#0A0A0C] mb-2.5 leading-snug">
+                  {step.title}
+                </h3>
+                <p class="text-sm text-[#141517]/80 leading-relaxed">
+                  {step.text}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Portfolio Examples + Cross-Link to /portfolio/* -->
+    <section class="py-14 md:py-20 border-b-2 border-[#0A0A0C]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="font-code text-xs uppercase tracking-widest text-klein mb-2">
+              [ ПОРТФОЛИО ]
+            </div>
+            <h2 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] uppercase leading-tight">
+              Примеры выполненных работ
+            </h2>
+          </div>
+
+          <a
+            href={`/portfolio/${page.portfolioSlug}`}
+            class="border-2 border-[#0A0A0C] bg-white hover:bg-[#0A0A0C] hover:text-[#EAEAEC] px-5 py-3 font-code text-xs uppercase font-bold tracking-wider transition-colors"
+          >
+            {page.portfolioLabel} →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredProjects.map((project, idx) => (
+            <article class="border-2 border-[#0A0A0C] bg-[#F8F8FA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col">
+              <div
+                class:list={[
+                  'bg-black/5 overflow-hidden border-b-2 border-[#0A0A0C]',
+                  isSquarePreview ? 'aspect-square' : isVerticalPreview ? 'aspect-[3/4]' : 'aspect-[4/3]',
+                ]}
+              >
+                <img
+                  src={project.image}
+                  alt={project.alt || project.title || `${page.shortNavTitle} #${idx + 1}`}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="p-5 flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-display font-bold text-base uppercase text-[#0A0A0C]">
+                    {project.title || `${page.shortNavTitle} #${idx + 1}`}
+                  </h3>
+                  {project.subtitle && (
+                    <p class="font-code text-xs text-[#6B6B66] mt-0.5">{project.subtitle}</p>
+                  )}
+                </div>
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-code text-xs uppercase font-bold text-klein hover:underline shrink-0"
+                  >
+                    Сайт ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Local FAQ -->
+    <section class="py-14 md:py-20 border-b-2 border-[#0A0A0C]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="font-code text-xs uppercase tracking-widest text-klein mb-2">
+          [ ЧАСТЫЕ ВОПРОСЫ ]
+        </div>
+        <h2 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] uppercase leading-tight mb-10">
+          Ответы по услуге
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {page.faq.map((item) => (
+            <div class="border-2 border-[#0A0A0C] bg-[#F8F8FA] p-6">
+              <h3 class="font-display font-bold text-base text-[#0A0A0C] mb-2.5 leading-snug">
+                {item.q}
+              </h3>
+              <p class="text-sm text-[#141517]/80 leading-relaxed">
+                {item.a}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Lead Form -->
+    <section class="py-14 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ServiceLeadForm serviceTitle={page.h1} tiers={page.tiers} />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

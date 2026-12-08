@@ -1,6 +1,7 @@
 ---
 import { contacts } from '../data/contacts';
 import { portfolioFolders } from '../data/portfolioHelpers';
+import { servicePages } from '../data/servicePages';
 import Icon from './Icon.astro';
 
 const navLinks = [
@@ -107,6 +108,22 @@ const navLinks = [
         </a>
       ))}
     </nav>
+
+    <div class="space-y-3 border-t border-white/20 pt-6">
+      <div class="font-code text-[11px] uppercase text-white/50">Услуги и тарифы</div>
+      <div class="flex flex-wrap gap-2">
+        {servicePages.map((s) => (
+          <a
+            href={`/services/${s.slug}`}
+            data-hdr-drawer-link
+            class="font-code text-xs uppercase px-3 py-1.5 border border-klein/80 text-white hover:bg-klein inline-flex items-center gap-1.5"
+          >
+            <span>{s.shortNavTitle}</span>
+            <Icon name="arrow-up-right" class="w-2.5 h-2.5" />
+          </a>
+        ))}
+      </div>
+    </div>
 
     <div class="space-y-3 border-t border-white/20 pt-6">
       <div class="font-code text-[11px] uppercase text-white/50">Папки портфолио</div>

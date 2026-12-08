@@ -13,6 +13,10 @@ def test_required_production_files_exist() -> None:
         DIST / "llms.txt",
         DIST / "8f4a2c91e7b34d60b5c2198a3f07d14e.txt",
         DIST / "yandex_fb9d484ad3708b34.html",
+        DIST / "services" / "web" / "index.html",
+        DIST / "services" / "ecommerce" / "index.html",
+        DIST / "services" / "wb-ozon" / "index.html",
+        DIST / "services" / "logo" / "index.html",
         DIST / "case" / "focus" / "index.html",
         DIST / "case" / "duplex" / "index.html",
         DIST / "portfolio" / "web" / "index.html",
@@ -44,3 +48,13 @@ def test_cname_and_canonical_domain() -> None:
     case_html = (DIST / "case" / "focus" / "index.html").read_text(encoding="utf-8")
     assert '"@type":"CreativeWork"' in case_html
     assert '"@type":"OfferCatalog"' not in case_html
+    sitemap_xml = (DIST / "sitemap.xml").read_text(encoding="utf-8")
+    for slug in ("web", "ecommerce", "wb-ozon", "logo"):
+        assert f"https://bypetrov.com/services/{slug}" in sitemap_xml
+        svc_html = (DIST / "services" / slug / "index.html").read_text(
+            encoding="utf-8"
+        )
+        assert '"@type":"Service"' in svc_html
+        assert '"@type":"Offer"' in svc_html
+        assert '"@type":"BreadcrumbList"' in svc_html
+        assert 'id="lead-form"' in svc_html

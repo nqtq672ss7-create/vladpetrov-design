@@ -10,6 +10,7 @@ export interface ServiceV2 {
   maxDays: number;
   deliverables: string[];
   accentTag: string;
+  serviceLinks?: { href: string; label: string }[];
 }
 
 export const servicesV2: ServiceV2[] = [
@@ -30,6 +31,10 @@ export const servicesV2: ServiceV2[] = [
       'Онлайн-оплата (ЮKassa, Т-Банк, СБП), заявки в Telegram, домен и SEO',
     ],
     accentTag: 'Figma + Код',
+    serviceLinks: [
+      { href: '/services/web', label: 'Тарифы: лендинги и сайты →' },
+      { href: '/services/ecommerce', label: 'Тарифы: интернет-магазины →' },
+    ],
   },
   {
     id: 'logo',
@@ -48,6 +53,9 @@ export const servicesV2: ServiceV2[] = [
       'Короткий гайд, как всем этим пользоваться',
     ],
     accentTag: 'Брендинг',
+    serviceLinks: [
+      { href: '/services/logo', label: 'Тарифы: логотипы и айдентика →' },
+    ],
   },
   {
     id: 'info',
@@ -66,6 +74,9 @@ export const servicesV2: ServiceV2[] = [
       'Готовые картинки точно под требования WB и Ozon',
     ],
     accentTag: 'Маркетплейсы',
+    serviceLinks: [
+      { href: '/services/wb-ozon', label: 'Тарифы: инфографика WB и Ozon →' },
+    ],
   },
   {
     id: 'rich',
@@ -84,6 +95,9 @@ export const servicesV2: ServiceV2[] = [
       'Нарезка готовых модулей под загрузку',
     ],
     accentTag: 'E-Commerce',
+    serviceLinks: [
+      { href: '/services/wb-ozon', label: 'Тарифы: инфографика WB и Ozon →' },
+    ],
   },
   {
     id: 'ads',

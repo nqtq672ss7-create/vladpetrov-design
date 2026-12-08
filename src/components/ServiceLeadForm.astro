@@ -1,0 +1,283 @@
+---
+import { contacts } from '../data/contacts';
+import type { ServiceTier } from '../data/servicePages';
+
+interface Props {
+  serviceTitle: string;
+  tiers: ServiceTier[];
+}
+
+const { serviceTitle, tiers } = Astro.props;
+const leadEndpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || '';
+const telegramBase = contacts.telegram;
+const fallbackEmail = contacts.email;
+---
+
+<section
+  id="lead-form"
+  class="border-2 border-[#0A0A0C] bg-[#F8F8FA] shadow-[8px_8px_0px_#0A0A0C] p-6 sm:p-8 lg:p-10"
+  aria-labelledby="lead-form-title"
+>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+    <div class="lg:col-span-5">
+      <div class="font-code text-xs uppercase tracking-widest text-klein mb-3">
+        [ ОБСУДИТЬ ЗАДАЧУ ]
+      </div>
+      <h2
+        id="lead-form-title"
+        class="font-display-black text-2xl sm:text-3xl text-[#0A0A0C] uppercase leading-[1.08] mb-4"
+      >
+        Оставить заявку на расчёт
+      </h2>
+      <p class="text-sm sm:text-base text-[#141517]/80 leading-relaxed mb-6">
+        Заполните 3 поля: назову точную стоимость и сроки в течение 15-30 минут в рабочее время. Без навязчивых звонков и менеджеров.
+      </p>
+
+      <div class="space-y-2.5 pt-4 border-t border-[#0A0A0C]/15 font-code text-xs text-[#6B6B66]">
+        <div>САМОЗАНЯТЫЙ (НПД) · ОФИЦИАЛЬНЫЙ ЧЕК</div>
+        <div>ПОЭТАПНАЯ ОПЛАТА 50% / 50%</div>
+        <div>
+          ПРЯМОЙ КОНТАКТ:{' '}
+          <a
+            href={telegramBase}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#0A0A0C] font-bold underline underline-offset-4 hover:text-klein"
+          >
+            {contacts.telegramUsername}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <form
+        data-lead-form
+        novalidate
+        class="space-y-4"
+      >
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="lead-name" class="block font-code text-xs uppercase tracking-wider text-[#0A0A0C] mb-1.5">
+              Ваше имя *
+            </label>
+            <input
+              id="lead-name"
+              name="name"
+              type="text"
+              required
+              minlength="2"
+              autocomplete="name"
+              placeholder="Например, Алексей"
+              class="w-full border-2 border-[#0A0A0C] bg-white px-4 py-3 text-sm text-[#0A0A0C] placeholder:text-[#6B6B66]/70 focus:outline-none focus:border-klein"
+            />
+            <p data-err="name" class="hidden mt-1 font-code text-[11px] text-red-700"></p>
+          </div>
+
+          <div>
+            <label for="lead-contact" class="block font-code text-xs uppercase tracking-wider text-[#0A0A0C] mb-1.5">
+              Telegram или телефон *
+            </label>
+            <input
+              id="lead-contact"
+              name="contact"
+              type="text"
+              required
+              minlength="4"
+              autocomplete="tel"
+              placeholder="@username или +7..."
+              class="w-full border-2 border-[#0A0A0C] bg-white px-4 py-3 text-sm text-[#0A0A0C] placeholder:text-[#6B6B66]/70 focus:outline-none focus:border-klein"
+            />
+            <p data-err="contact" class="hidden mt-1 font-code text-[11px] text-red-700"></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="lead-tariff" class="block font-code text-xs uppercase tracking-wider text-[#0A0A0C] mb-1.5">
+            Ориентировочный тариф
+          </label>
+          <select
+            id="lead-tariff"
+            name="tariff"
+            class="w-full border-2 border-[#0A0A0C] bg-white px-4 py-3 text-sm text-[#0A0A0C] focus:outline-none focus:border-klein"
+          >
+            {tiers.map((t) => (
+              <option value={`${t.name} (${t.price})`}>
+                {t.name} ({t.price})
+              </option>
+            ))}
+            <option value="Нужна помощь с выбором">Пока не определился, нужна подсказка</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="lead-details" class="block font-code text-xs uppercase tracking-wider text-[#0A0A0C] mb-1.5">
+            Кратко о задаче
+          </label>
+          <textarea
+            id="lead-details"
+            name="details"
+            rows="3"
+            placeholder="Ниша, ссылка на текущий сайт или товар, желаемые сроки..."
+            class="w-full border-2 border-[#0A0A0C] bg-white px-4 py-3 text-sm text-[#0A0A0C] placeholder:text-[#6B6B66]/70 focus:outline-none focus:border-klein resize-y"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="submit"
+            data-lead-submit
+            class="btn-klein px-7 py-4 text-xs tracking-wider"
+          >
+            Отправить заявку ↗
+          </button>
+          <span class="font-code text-[11px] text-[#6B6B66]">
+            Нажимая кнопку, вы соглашаетесь с{' '}
+            <a href="/privacy" class="underline hover:text-[#0A0A0C]">политикой конфиденциальности</a>.
+          </span>
+        </div>
+
+        <div
+          data-lead-status
+          role="status"
+          aria-live="polite"
+          class="hidden border-2 border-[#0A0A0C] bg-[#EAEAEC] p-4 text-sm text-[#0A0A0C]"
+        ></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ leadEndpoint, telegramBase, fallbackEmail, serviceTitle }}>
+  function initServiceLeadForm() {
+    const form = document.querySelector('[data-lead-form]');
+    if (!form || form.dataset.bound === 'true') return;
+    form.dataset.bound = 'true';
+
+    const nameInput = form.querySelector('#lead-name');
+    const contactInput = form.querySelector('#lead-contact');
+    const tariffSelect = form.querySelector('#lead-tariff');
+    const detailsInput = form.querySelector('#lead-details');
+    const submitBtn = form.querySelector('[data-lead-submit]');
+    const statusBox = form.querySelector('[data-lead-status]');
+
+    document.querySelectorAll('[data-pick-tariff]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-pick-tariff');
+        if (tariffSelect && val) {
+          tariffSelect.value = val;
+        }
+        document.getElementById('lead-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => nameInput?.focus(), 350);
+      });
+    });
+
+    function setError(field, msg) {
+      const errEl = form.querySelector(`[data-err="${field}"]`);
+      const input = form.querySelector(`[name="${field}"]`);
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.classList.toggle('hidden', !msg);
+      }
+      if (input) {
+        input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      }
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const name = (nameInput?.value || '').trim();
+      const contact = (contactInput?.value || '').trim();
+      const tariff = (tariffSelect?.value || '').trim();
+      const details = (detailsInput?.value || '').trim();
+
+      let valid = true;
+      if (name.length < 2) {
+        setError('name', 'Укажите имя (минимум 2 символа).');
+        valid = false;
+      } else {
+        setError('name', '');
+      }
+
+      if (contact.length < 4) {
+        setError('contact', 'Укажите Telegram (@username) или номер телефона.');
+        valid = false;
+      } else {
+        setError('contact', '');
+      }
+
+      if (!valid) {
+        const firstInvalid = form.querySelector('[aria-invalid="true"]');
+        firstInvalid?.focus();
+        return;
+      }
+
+      if (typeof window.ym === 'function' && !window['disableYaCounter114941525']) {
+        window.ym(114941525, 'reachGoal', 'service_form_submit');
+      }
+
+      const textLines = [
+        `Привет, Влад! Заявка со страницы «${serviceTitle}».`,
+        `Имя: ${name}`,
+        `Контакт: ${contact}`,
+        tariff ? `Тариф: ${tariff}` : '',
+        details ? `Задача: ${details}` : '',
+      ].filter(Boolean);
+      const message = textLines.join('\n');
+      const tgUrl = `${telegramBase}?text=${encodeURIComponent(message)}`;
+      const mailUrl = `mailto:${fallbackEmail}?subject=${encodeURIComponent(`Заявка: ${serviceTitle}`)}&body=${encodeURIComponent(message)}`;
+
+      if (leadEndpoint) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Отправляем...';
+        }
+        try {
+          const resp = await fetch(leadEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              service: serviceTitle,
+              name,
+              contact,
+              tariff,
+              details,
+              pageUrl: window.location.href,
+            }),
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          if (statusBox) {
+            statusBox.classList.remove('hidden');
+            statusBox.innerHTML =
+              '<strong>Заявка отправлена.</strong> Я получил данные и отвечу вам в ближайшее время.';
+          }
+          form.reset();
+        } catch (_) {
+          if (statusBox) {
+            statusBox.classList.remove('hidden');
+            statusBox.innerHTML =
+              `Не удалось отправить напрямую. Продублируйте заявку в <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-klein">Telegram</a> или на <a href="${mailUrl}" class="underline font-bold">почту</a>.`;
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Отправить заявку ↗';
+          }
+        }
+        return;
+      }
+
+      window.open(tgUrl, '_blank', 'noopener,noreferrer');
+      if (statusBox) {
+        statusBox.classList.remove('hidden');
+        statusBox.innerHTML =
+          `Открыл готовое сообщение в Telegram. Если вкладка не открылась, нажмите <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-klein">открыть Telegram</a> или <a href="${mailUrl}" class="underline font-bold">отправить на почту</a>.`;
+      }
+    });
+  }
+
+  initServiceLeadForm();
+  document.addEventListener('astro:page-load', initServiceLeadForm);
+</script>

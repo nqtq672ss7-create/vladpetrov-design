@@ -75,6 +75,17 @@ const categoryFaqSchema = {
     },
   })),
 };
+
+const serviceLinksByFolder: Record<string, { href: string; label: string }[]> = {
+  web: [
+    { href: '/services/web', label: 'Тарифы: лендинги и сайты' },
+    { href: '/services/ecommerce', label: 'Тарифы: интернет-магазины' },
+  ],
+  logo: [{ href: '/services/logo', label: 'Тарифы: логотип и стиль' }],
+  info: [{ href: '/services/wb-ozon', label: 'Тарифы: карточки WB / Ozon' }],
+  ads: [{ href: '/services/web', label: 'Все тарифы на разработку' }],
+};
+const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
 ---
 
 <BaseLayout
@@ -343,19 +354,21 @@ const categoryFaqSchema = {
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-[#0A0A0C]/15">
+              {relatedServiceLinks.map((svc) => (
+                <a
+                  href={svc.href}
+                  class="btn-klein px-6 py-3.5 text-xs tracking-wider"
+                >
+                  {svc.label} →
+                </a>
+              ))}
               <a
                 href={contacts.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-klein px-6 py-3.5 text-xs tracking-wider"
-              >
-                Обсудить задачу в Telegram ↗
-              </a>
-              <a
-                href="/#constructor"
                 class="btn-outline px-5 py-3.5 text-xs tracking-wider border-[#0A0A0C]"
               >
-                Собрать расчёт на главной
+                Обсудить задачу в Telegram ↗
               </a>
             </div>
           </div>

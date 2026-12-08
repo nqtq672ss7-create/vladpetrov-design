@@ -87,6 +87,18 @@ const telegramBase = contacts.telegram;
                   </div>
                 ))}
               </div>
+              {srv.serviceLinks && srv.serviceLinks.length > 0 && (
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 pt-3 border-t border-[#0A0A0C]/15">
+                  {srv.serviceLinks.map((lnk) => (
+                    <a
+                      href={lnk.href}
+                      class="font-code text-xs uppercase font-bold tracking-wider text-klein hover:text-[#0A0A0C] underline underline-offset-4 transition-colors"
+                    >
+                      {lnk.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ))}
