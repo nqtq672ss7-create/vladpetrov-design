@@ -109,6 +109,10 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <meta name="robots" content={robots} />
   <link rel="canonical" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <link rel="dns-prefetch" href="https://mc.yandex.ru" />
+  {Astro.url.pathname === '/' && (
+    <link rel="preload" as="image" type="image/webp" href="/vlad-petrov-v5.webp" fetchpriority="high" />
+  )}
   <meta name="theme-color" content="#EAEAEC" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
@@ -154,6 +158,24 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           if (window['disableYaCounter114941525']) return;
           if (typeof window.ym === 'function') {
             window.ym(114941525, 'hit', window.location.href);
+          }
+        });
+        document.addEventListener('click', function(ev) {
+          if (window['disableYaCounter114941525'] || typeof window.ym !== 'function') return;
+          var target = ev.target && ev.target.closest ? ev.target.closest('a, [data-ym-goal]') : null;
+          if (!target) return;
+          var customGoal = target.getAttribute('data-ym-goal');
+          if (customGoal) {
+            window.ym(114941525, 'reachGoal', customGoal);
+            return;
+          }
+          var href = target.getAttribute('href') || '';
+          if (href.indexOf('t.me/') !== -1) {
+            window.ym(114941525, 'reachGoal', 'telegram_click');
+          } else if (href.indexOf('mailto:') === 0) {
+            window.ym(114941525, 'reachGoal', 'email_click');
+          } else if (href.indexOf('tel:') === 0) {
+            window.ym(114941525, 'reachGoal', 'phone_click');
           }
         });
       }

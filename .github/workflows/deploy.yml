@@ -16,25 +16,35 @@ concurrency:
 
 jobs:
   build:
-    name: Build
+    name: Build & Verify
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - name: Install pnpm
-        run: npm install -g pnpm@12.16.1
+          cache: 'pnpm'
 
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
 
       - name: Build Astro site
         run: pnpm run build
+
+      - name: Smoke test dist output
+        run: |
+          python3 - <<'PY'
+          from tests.test_dist_smoke import test_required_production_files_exist, test_cname_and_canonical_domain
+          test_required_production_files_exist()
+          test_cname_and_canonical_domain()
+          print("Smoke tests passed.")
+          PY
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
@@ -52,3 +62,42 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    name: Ping IndexNow
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wait for CDN propagation
+        run: sleep 10
+
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          from pathlib import Path
+
+          xml = Path("public/sitemap.xml").read_text(encoding="utf-8")
+          urls = re.findall(r"<loc>(https://bypetrov\.com[^<]*)</loc>", xml)
+          key = Path("public/8f4a2c91e7b34d60b5c2198a3f07d14e.txt").read_text(encoding="utf-8").strip()
+          payload = json.dumps({
+              "host": "bypetrov.com",
+              "key": key,
+              "keyLocation": f"https://bypetrov.com/{key}.txt",
+              "urlList": urls,
+          }).encode("utf-8")
+          for endpoint in ("https://yandex.com/indexnow", "https://api.indexnow.org/indexnow"):
+              req = urllib.request.Request(
+                  endpoint,
+                  data=payload,
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print(endpoint, resp.status)
+          PY

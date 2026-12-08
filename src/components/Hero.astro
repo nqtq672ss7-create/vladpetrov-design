@@ -97,14 +97,23 @@ import { contacts } from '../data/contacts';
             <span>Сайт сразу работает на&nbsp;заявки.</span>
           </p>
 
-          <div class="flex items-center justify-center lg:justify-start gap-5">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
             <a
               href="#folders"
               data-magnetic
               data-magnetic-strength="9"
-              class="btn-klein px-8 py-4 text-xs tracking-wider"
+              class="btn-klein px-7 sm:px-8 py-4 text-xs tracking-wider"
             >
               Смотреть работы
+            </a>
+            <a
+              href={contacts.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ym-goal="hero_telegram_click"
+              class="border-2 border-[#0A0A0C] bg-transparent hover:bg-[#0A0A0C] hover:text-[#EAEAEC] text-[#0A0A0C] font-display font-bold text-xs uppercase tracking-wider px-6 py-[14px] inline-flex items-center justify-center transition-colors duration-200"
+            >
+              Обсудить проект
             </a>
           </div>
         </div>

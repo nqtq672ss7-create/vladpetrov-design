@@ -10,16 +10,24 @@ def test_required_production_files_exist() -> None:
         DIST / "CNAME",
         DIST / "robots.txt",
         DIST / "sitemap.xml",
+        DIST / "llms.txt",
+        DIST / "8f4a2c91e7b34d60b5c2198a3f07d14e.txt",
         DIST / "yandex_fb9d484ad3708b34.html",
         DIST / "case" / "focus" / "index.html",
         DIST / "case" / "duplex" / "index.html",
         DIST / "portfolio" / "web" / "index.html",
+        DIST / "portfolio" / "logo" / "index.html",
+        DIST / "portfolio" / "info" / "index.html",
+        DIST / "portfolio" / "ads" / "index.html",
         DIST / "offer" / "index.html",
         DIST / "privacy" / "index.html",
         DIST / "terms" / "index.html",
     ]
     missing = [str(p.relative_to(ROOT)) for p in required if not p.is_file()]
     assert not missing, f"Missing build outputs: {missing}"
+    assert not (DIST / "vlad-petrov-v5.png").exists(), (
+        "Unused 3.8MB PNG should not ship to dist"
+    )
 
 
 def test_cname_and_canonical_domain() -> None:
@@ -27,3 +35,4 @@ def test_cname_and_canonical_domain() -> None:
     index_html = (DIST / "index.html").read_text(encoding="utf-8")
     assert "https://bypetrov.com/" in index_html
     assert "vladpetrov-design.ru" not in index_html
+    assert "vlad-petrov-v5.webp" in index_html

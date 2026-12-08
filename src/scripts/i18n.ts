@@ -27,6 +27,7 @@ const RU_TO_EN: Record<string, string> = {
   'Дизайн, код и лого в одних руках.': 'Design, clean code, and branding in one pair of hands.',
   'Сайт сразу работает на заявки.': 'A site built to convert from day one.',
   'Смотреть работы': 'View work',
+  'Обсудить проект': 'Discuss project',
 
   // Portfolio Section & Showcase
   'РАБОТЫ': 'WORK',
