@@ -65,6 +65,7 @@ const telegramBase = contacts.telegram;
                 <div class="vp-spec-meta">
                   <h4 class="vp-spec-title">{srv.title}</h4>
                   <span class="vp-spec-tag">{srv.accentTag}</span>
+                  <span class="vp-spec-price">{srv.priceFrom}</span>
                   <span class="vp-spec-time">{srv.timeline}</span>
                 </div>
                 <p class="vp-spec-desc">{srv.tagline}</p>
@@ -113,7 +114,7 @@ const telegramBase = contacts.telegram;
           <div data-srv-items class="vp-receipt-items">
             <div class="vp-receipt-row">
               <span style="font-weight:700;text-transform:uppercase;">Сайт под ключ</span>
-              <span style="color:#6B6B66;">от 7 дней</span>
+              <span style="color:#6B6B66;">от 15 000 ₽ · от 7 дней</span>
             </div>
           </div>
 
@@ -124,7 +125,7 @@ const telegramBase = contacts.telegram;
             </div>
             <div class="vp-receipt-row">
               <span style="color:#6B6B66;text-transform:uppercase;">Стоимость:</span>
-              <span style="font-weight:700;text-transform:uppercase;">Индивидуально</span>
+              <span data-srv-price style="font-weight:700;text-transform:uppercase;">от 15 000 ₽</span>
             </div>
             <div class="vp-receipt-note">
               Назову точную сумму в Telegram за 15 минут.
@@ -226,6 +227,7 @@ const telegramBase = contacts.telegram;
     const urgentBox = root.querySelector('[data-srv-urgent-box]');
     const itemsEl = root.querySelector('[data-srv-items]');
     const daysEl = root.querySelector('[data-srv-days]');
+    const priceEl = root.querySelector('[data-srv-price]');
     const sendEl = root.querySelector('[data-srv-send]');
     const receiptEl = root.querySelector('[data-srv-receipt]');
 
@@ -236,13 +238,15 @@ const telegramBase = contacts.telegram;
       if (list.length === 0) {
         itemsEl.innerHTML = '<div style="color:#6B6B66;font-style:italic;">Отметь хотя бы один пункт слева...</div>';
         daysEl.textContent = 'по задаче';
+        if (priceEl) priceEl.textContent = 'по задаче';
       } else {
-        let minD = 0, maxD = 0;
+        let minD = 0, maxD = 0, totalMinRub = 0;
         itemsEl.innerHTML =
           list.map((s) => {
             minD += s.minDays;
             maxD += s.maxDays;
-            return `<div class="vp-receipt-row"><span style="font-weight:700;text-transform:uppercase;">${s.shortTitle}</span><span style="color:#6B6B66;">${s.timeline}</span></div>`;
+            totalMinRub += s.minPriceRub || 0;
+            return `<div class="vp-receipt-row"><span style="font-weight:700;text-transform:uppercase;">${s.shortTitle}</span><span style="color:#6B6B66;">${s.priceFrom} · ${s.timeline}</span></div>`;
           }).join('') +
           (urgent ? '<div class="vp-receipt-row" style="color:#0029FF;"><span style="font-weight:700;text-transform:uppercase;">+ Срочный приоритет</span><span>Ускорение</span></div>' : '');
 
@@ -255,6 +259,11 @@ const telegramBase = contacts.telegram;
           maxD = Math.max(minD + 1, Math.round(maxD * 0.7));
         }
         daysEl.textContent = `${minD}-${maxD} дней`;
+        if (priceEl) {
+          priceEl.textContent = totalMinRub > 0
+            ? `от ${totalMinRub.toLocaleString('ru-RU')} ₽`
+            : 'по задаче';
+        }
       }
 
       const names = list.map((s) => s.shortTitle).join(' + ') || 'Обсудить проект';

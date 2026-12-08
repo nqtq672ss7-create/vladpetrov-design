@@ -19,11 +19,51 @@ interface Props {
 
 const { cs } = Astro.props;
 const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
+const caseUrl = `https://bypetrov.com/case/${cs.slug}`;
+
+const caseBreadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Главная",
+      "item": "https://bypetrov.com/",
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": `Кейс: ${cs.title}`,
+      "item": caseUrl,
+    },
+  ],
+};
+
+const caseCreativeWorkSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": `${cs.title}: ${cs.tagline.ru}`,
+  "headline": `${cs.title}: ${cs.category.ru}`,
+  "description": cs.summary.ru,
+  "url": caseUrl,
+  "image": `https://bypetrov.com${cs.heroPoster}`,
+  "copyrightYear": cs.year,
+  "inLanguage": "ru-RU",
+  "creator": {
+    "@type": "Person",
+    "name": contacts.author,
+    "url": "https://bypetrov.com/",
+  },
+  "mainEntityOfPage": caseUrl,
+};
 ---
 
 <BaseLayout
-  title={`${cs.title} / Case Study · bypetrov`}
+  title={`${cs.title}: кейс разработки | bypetrov`}
   description={cs.summary.ru}
+  includeServiceSchema={false}
+  jsonLd={[caseBreadcrumbSchema, caseCreativeWorkSchema]}
 >
   <Header />
 

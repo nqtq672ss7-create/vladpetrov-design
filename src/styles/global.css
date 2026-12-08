@@ -903,6 +903,7 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
 .vp-spec-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.4rem; }
 .vp-spec-title { font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; color: #0A0A0C; }
 .vp-spec-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; padding: 0.15rem 0.5rem; background: #0A0A0C; color: #EAEAEC; }
+.vp-spec-price { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: #0A0A0C; font-weight: 700; padding: 0.12rem 0.45rem; border: 1px solid rgba(10, 10, 12, 0.28); background: rgba(255, 255, 255, 0.65); }
 .vp-spec-time { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: var(--accent-klein); font-weight: 600; }
 .vp-spec-desc { font-size: 0.88rem; color: rgba(20, 21, 23, 0.8); line-height: 1.55; }
 .vp-spec-panel { padding: 0.25rem 1.5rem 1.25rem; border-top: 1px solid rgba(10, 10, 12, 0.15); }

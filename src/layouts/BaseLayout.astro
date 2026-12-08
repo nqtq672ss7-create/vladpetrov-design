@@ -10,13 +10,15 @@ interface Props {
   title?: string;
   description?: string;
   robots?: string;
+  includeServiceSchema?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
-  title = "Заказать сайт под ключ, логотип и инфографику WB/Ozon | bypetrov",
-  description = "Владислав Петров (bypetrov): разработка сайтов под ключ в Figma и на коде от 7 дней, дизайн логотипов, карточки WB и Ozon, rich-контент и креативы.",
+  title = "Разработка сайтов и интернет-магазинов под ключ | bypetrov",
+  description = "Владислав Петров (bypetrov): разработка сайтов и интернет-магазинов в Figma и на чистом коде от 7 дней, подключение оплаты и админки. От 15 000 ₽.",
   robots = "index, follow, max-image-preview:large",
+  includeServiceSchema = true,
   jsonLd,
 } = Astro.props;
 
@@ -46,60 +48,69 @@ const baseSchema = {
       "description": description,
       "inLanguage": "ru-RU"
     },
-    {
-      "@type": "ProfessionalService",
-      "@id": `${siteOrigin}/#service`,
-      "name": "bypetrov · Владислав Петров",
-      "alternateName": "bypetrov",
-      "url": siteOrigin,
-      "image": ogImageURL.toString(),
-      "email": contacts.email,
-      "serviceType": [
-        "Разработка сайтов под ключ",
-        "Создание интернет-магазинов",
-        "Подключение онлайн-оплаты (ЮKassa, Т-Банк, СБП)",
-        "Разработка админ-панелей и личных кабинетов",
-        "Веб-дизайн в Figma",
-        "Дизайн логотипов и айдентики",
-        "Инфографика и оформление карточек WB/Ozon",
-        "Rich-контент для маркетплейсов"
-      ],
-      "areaServed": {
-        "@type": "Country",
-        "name": "Россия"
-      },
-      "sameAs": socialProfiles,
-      "founder": {
-        "@type": "Person",
-        "name": contacts.author,
-        "jobTitle": "Веб-дизайнер и разработчик",
-        "knowsAbout": [
-          "Веб-дизайн",
-          "Разработка сайтов",
-          "Создание интернет-магазинов",
-          "Онлайн-оплата (ЮKassa, Т-Банк, СБП)",
-          "Админ-панели и личные кабинеты",
-          "Frontend и Backend интеграции",
-          "Интеграция с Telegram",
-          "Брендинг и логотипы",
-          "SEO-оптимизация"
-        ],
-        "url": siteOrigin,
-        "sameAs": socialProfiles
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Услуги дизайна и разработки",
-        "itemListElement": servicesV2.map((s) => ({
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": s.title,
-            "description": s.tagline
+    ...(includeServiceSchema
+      ? [
+          {
+            "@type": "ProfessionalService",
+            "@id": `${siteOrigin}/#service`,
+            "name": "bypetrov · Владислав Петров",
+            "alternateName": "bypetrov",
+            "url": siteOrigin,
+            "image": ogImageURL.toString(),
+            "email": contacts.email,
+            "serviceType": [
+              "Разработка сайтов под ключ",
+              "Создание интернет-магазинов",
+              "Подключение онлайн-оплаты (ЮKassa, Т-Банк, СБП)",
+              "Разработка админ-панелей и личных кабинетов",
+              "Веб-дизайн в Figma",
+              "Дизайн логотипов и айдентики",
+              "Инфографика и оформление карточек WB/Ozon",
+              "Rich-контент для маркетплейсов"
+            ],
+            "areaServed": {
+              "@type": "Country",
+              "name": "Россия"
+            },
+            "sameAs": socialProfiles,
+            "founder": {
+              "@type": "Person",
+              "name": contacts.author,
+              "jobTitle": "Веб-дизайнер и разработчик",
+              "knowsAbout": [
+                "Веб-дизайн",
+                "Разработка сайтов",
+                "Создание интернет-магазинов",
+                "Онлайн-оплата (ЮKassa, Т-Банк, СБП)",
+                "Админ-панели и личные кабинеты",
+                "Frontend и Backend интеграции",
+                "Интеграция с Telegram",
+                "Брендинг и логотипы",
+                "SEO-оптимизация"
+              ],
+              "url": siteOrigin,
+              "sameAs": socialProfiles
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Услуги дизайна и разработки",
+              "itemListElement": servicesV2.map((s) => ({
+                "@type": "Offer",
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "minPrice": s.minPriceRub,
+                  "priceCurrency": "RUB"
+                },
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": s.title,
+                  "description": s.tagline
+                }
+              }))
+            }
           }
-        }))
-      }
-    }
+        ]
+      : [])
   ]
 };
 

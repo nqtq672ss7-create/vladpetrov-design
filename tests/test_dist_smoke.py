@@ -37,3 +37,10 @@ def test_cname_and_canonical_domain() -> None:
     assert "vladpetrov-design.ru" not in index_html
     assert "vlad-petrov-v6.webp" in index_html
     assert (DIST / "vlad-petrov-v6.webp").is_file()
+    robots_txt = (DIST / "robots.txt").read_text(encoding="utf-8")
+    assert "Host:" not in robots_txt
+    offer_html = (DIST / "offer" / "index.html").read_text(encoding="utf-8")
+    assert "noindex" not in offer_html
+    case_html = (DIST / "case" / "focus" / "index.html").read_text(encoding="utf-8")
+    assert '"@type":"CreativeWork"' in case_html
+    assert '"@type":"OfferCatalog"' not in case_html

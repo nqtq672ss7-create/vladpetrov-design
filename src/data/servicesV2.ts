@@ -4,6 +4,8 @@ export interface ServiceV2 {
   shortTitle: string;
   tagline: string;
   timeline: string;
+  priceFrom: string;
+  minPriceRub: number;
   minDays: number;
   maxDays: number;
   deliverables: string[];
@@ -17,6 +19,8 @@ export const servicesV2: ServiceV2[] = [
     shortTitle: 'Сайт под ключ',
     tagline: 'Делаю лендинги, сайты и интернет-магазины под ключ: от макета в Figma до быстрого кода, оплаты и админки. Без тормозных конструкторов.',
     timeline: 'от 7 дней',
+    priceFrom: 'от 15 000 ₽',
+    minPriceRub: 15000,
     minDays: 7,
     maxDays: 12,
     deliverables: [
@@ -33,6 +37,8 @@ export const servicesV2: ServiceV2[] = [
     shortTitle: 'Логотип',
     tagline: 'Нарисую знак, за который не стыдно ни в мелкой аватарке, ни на вывеске. Отдам все исходники в векторе.',
     timeline: '3-5 дней',
+    priceFrom: 'от 4 990 ₽',
+    minPriceRub: 4990,
     minDays: 3,
     maxDays: 5,
     deliverables: [
@@ -49,6 +55,8 @@ export const servicesV2: ServiceV2[] = [
     shortTitle: 'WB / Ozon',
     tagline: 'Соберу карточку так, чтобы на неё реально тыкали в выдаче, а не пролистывали мимо конкурентов.',
     timeline: '2-4 дня',
+    priceFrom: 'от 1 500 ₽ / слайд',
+    minPriceRub: 1500,
     minDays: 2,
     maxDays: 4,
     deliverables: [
@@ -65,6 +73,8 @@ export const servicesV2: ServiceV2[] = [
     shortTitle: 'Rich-контент',
     tagline: 'Длинная визуальная история внутри карточки товара: показываю детали крупно, чтобы дожать сомневающегося покупателя.',
     timeline: '3-5 дней',
+    priceFrom: 'от 600 ₽ / блок',
+    minPriceRub: 600,
     minDays: 3,
     maxDays: 5,
     deliverables: [
@@ -81,6 +91,8 @@ export const servicesV2: ServiceV2[] = [
     shortTitle: 'Креативы & SMM',
     tagline: 'Упакую Telegram, ВК или YouTube, чтобы канал выглядел как живой бренд, а не как паблик из 2015-го.',
     timeline: '2-4 дня',
+    priceFrom: 'от 1 490 ₽',
+    minPriceRub: 1490,
     minDays: 2,
     maxDays: 4,
     deliverables: [
