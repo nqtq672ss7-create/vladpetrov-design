@@ -5,17 +5,6 @@ import { contacts } from '../data/contacts';
 <section data-motion-hero class="relative pt-4 pb-0 md:pt-6 lg:pt-2 lg:min-h-[calc(100svh-76px)] lg:flex lg:flex-col lg:justify-end border-b swiss-border bg-[#EAEAEC] overflow-hidden">
   <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-    <!-- Background Accent: Vector Klein Blue Cosmic Orbit Rings (desktop/tablet only) -->
-    <div data-motion-orbit class="hidden sm:block absolute left-[250px] md:left-[260px] lg:left-[25%] xl:left-[26%] bottom-5 lg:bottom-8 pointer-events-none z-10 select-none">
-      <img
-        src="/decor/orbit-rings-blue.svg"
-        alt=""
-        width="478"
-        height="289"
-        class="decor-orbit-float w-[235px] md:w-[260px] lg:w-[275px] h-auto block select-none"
-      />
-    </div>
-
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-8 lg:gap-4 items-end relative z-10">
       
       <!-- Left Column: Typographic Poster -->
@@ -384,20 +373,6 @@ import { contacts } from '../data/contacts';
     }
   }
 
-  .decor-orbit-float {
-    will-change: transform;
-    animation: decorOrbit 6.5s ease-in-out infinite;
-  }
-
-  @keyframes decorOrbit {
-    0%, 100% {
-      transform: translateY(0) rotate(0deg);
-    }
-    50% {
-      transform: translateY(-6px) rotate(-2deg);
-    }
-  }
-
   /* 8. Accessibility: Reduced Motion */
   @media (prefers-reduced-motion: reduce) {
     .hero-from-left,
@@ -411,8 +386,7 @@ import { contacts } from '../data/contacts';
     .decor-twinkle-alt,
     .decor-subtle,
     .decor-hashtag,
-    .decor-spin-slow,
-    .decor-orbit-float {
+    .decor-spin-slow {
       animation: none !important;
       opacity: 1 !important;
       transform: none !important;
