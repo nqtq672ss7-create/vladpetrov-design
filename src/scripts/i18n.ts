@@ -80,14 +80,17 @@ const RU_TO_EN: Record<string, string> = {
 
   'Сайты под ключ': 'Turnkey Websites',
   'Сайт под ключ': 'Turnkey Website',
-  'Делаю сайт целиком: от первого наброска в Figma до быстрого кода. Без тормозных конструкторов и испорченного телефона.':
-    'End-to-end websites: from first Figma draft to fast production code. No sluggish builders or lost-in-translation handoffs.',
+  'Делаю лендинги, сайты и интернет-магазины под ключ: от макета в Figma до быстрого кода, оплаты и админки. Без тормозных конструкторов.':
+    'End-to-end landing pages, sites, and online stores: Figma design, clean code, payments, and admin panels. No sluggish builders.',
   'от 7 дней': 'from 7 days',
   'Figma + Код': 'Figma + Code',
-  'Продуманная структура и живые тексты без воды': 'Clear structure and sharp, no-fluff copy',
+  'Продуманная структура, каталог, корзина и живые тексты без воды':
+    'Clear structure, product catalog, cart, and sharp copy',
   'Дизайн в Figma с нуля, без чужих шаблонов': 'Custom Figma design from scratch, zero templates',
-  'Чистый код, адаптив под любой экран и анимации': 'Clean code, responsive layout, and smooth motion',
-  'Привязка домена, заявки в Telegram и базовая SEO-настройка': 'Domain setup, Telegram leads, and core SEO',
+  'Чистый код, админ-панель, личный кабинет и адаптив под любой экран':
+    'Clean code, admin panel, user account, and responsive UI',
+  'Онлайн-оплата (ЮKassa, Т-Банк, СБП), заявки в Telegram, домен и SEO':
+    'Online payments, Telegram leads, domain setup, and core SEO',
 
   'Логотип и айдентика': 'Logo & Identity',
   'Логотип': 'Logo',
