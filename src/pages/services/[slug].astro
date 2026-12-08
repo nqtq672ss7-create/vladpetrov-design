@@ -5,8 +5,6 @@ import Footer from '../../components/Footer.astro';
 import ServiceLeadForm from '../../components/ServiceLeadForm.astro';
 import { contacts } from '../../data/contacts';
 import { servicePages, type ServicePageConfig } from '../../data/servicePages';
-import { getProjectsByFolder, type ProjectItem } from '../../data/portfolioHelpers';
-import projectsRaw from '../../data/projects.json';
 
 export function getStaticPaths() {
   return servicePages.map((page) => ({
@@ -20,13 +18,9 @@ interface Props {
 }
 
 const { page } = Astro.props;
-const allProjects = projectsRaw as ProjectItem[];
 
-const featuredProjects: ProjectItem[] = page.projectIds
-  ? page.projectIds
-      .map((id) => allProjects.find((p) => p.id === id))
-      .filter((p): p is ProjectItem => Boolean(p))
-  : getProjectsByFolder(page.projectCategoryFallback || page.portfolioSlug).slice(0, 3);
+const featuredTier = page.tiers.find((t) => t.featured) || page.tiers[1] || page.tiers[0];
+const secondaryTiers = page.tiers.filter((t) => t !== featuredTier);
 
 const pageUrl = `https://bypetrov.com/services/${page.slug}`;
 
@@ -90,9 +84,6 @@ const faqSchema = {
     },
   })),
 };
-
-const isSquarePreview = page.slug === 'logo';
-const isVerticalPreview = page.slug === 'wb-ozon';
 ---
 
 <BaseLayout
@@ -103,290 +94,745 @@ const isVerticalPreview = page.slug === 'wb-ozon';
 >
   <Header />
 
-  <main class="w-full flex-1 bg-[#EAEAEC] text-[#0A0A0C]">
-    <!-- Top Service Navigation Strip -->
-    <div class="border-b border-[#0A0A0C]/15 bg-[#EAEAEC]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
-        <a
-          href="/"
-          class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider px-3.5 py-2 border border-[#0A0A0C] text-[#0A0A0C] hover:bg-[#0A0A0C] hover:text-[#EAEAEC] transition-colors"
-        >
-          ← Главная
-        </a>
+  <main class="w-full flex-1 bg-[#EAEAEC] text-[#000000]">
+    <!-- 1. Pure Black Monolith Hero (Zero Photos, Exact 3-Line H1, Brand #0029FF) -->
+    <section class="srv-hero">
+      <div class="vp-container">
+        <div class="srv-subnav">
+          <a href="/" class="srv-back">← Главная</a>
+          <nav class="srv-nav-links" aria-label="Разделы услуг">
+            {servicePages.map((item) => {
+              const isCurrent = item.slug === page.slug;
+              return (
+                <a
+                  href={`/services/${item.slug}`}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class:list={['srv-nlink', isCurrent && 'is-active']}
+                >
+                  {item.shortNavTitle}
+                </a>
+              );
+            })}
+          </nav>
+        </div>
 
-        <nav class="flex flex-wrap items-center gap-2" aria-label="Разделы услуг">
-          {servicePages.map((item) => {
-            const isCurrent = item.slug === page.slug;
-            return (
-              <a
-                href={`/services/${item.slug}`}
-                aria-current={isCurrent ? 'page' : undefined}
-                class:list={[
-                  'font-code text-xs uppercase tracking-wider px-3 py-1.5 border transition-colors',
-                  isCurrent
-                    ? 'bg-[#0A0A0C] text-[#EAEAEC] border-[#0A0A0C]'
-                    : 'border-[#0A0A0C]/25 text-[#0A0A0C] hover:border-klein hover:text-klein',
-                ]}
-              >
-                {item.shortNavTitle}
+        <div class="srv-hero-grid">
+          <div class="srv-hero-main">
+            <h1 class="srv-h1">
+              <span class="srv-h1-line">{page.h1Lines[0]}</span>
+              <span class="srv-h1-line srv-h1-muted">{page.h1Lines[1]}</span>
+              <span class="srv-h1-line">
+                <span class="srv-h1-pill">{page.h1Lines[2]}</span>
+              </span>
+            </h1>
+
+            <p class="srv-lead">
+              {page.subtitle}
+            </p>
+
+            <div class="srv-hero-links">
+              <a href="#tariffs" class="srv-anchor-link">Пакеты и цены ↓</a>
+              <a href={`/portfolio/${page.portfolioSlug}`} class="srv-anchor-link is-muted">
+                {page.portfolioLabel} →
               </a>
-            );
-          })}
-        </nav>
-      </div>
-    </div>
+            </div>
+          </div>
 
-    <!-- 1. Offer Hero -->
-    <section class="py-12 md:py-20 border-b-2 border-[#0A0A0C]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="font-code text-xs uppercase tracking-widest text-klein mb-4">
-          {page.eyebrow}
-        </div>
-
-        <h1 class="font-display-black text-3xl sm:text-5xl lg:text-6xl text-[#0A0A0C] uppercase leading-[1.03] tracking-tight max-w-5xl mb-6">
-          {page.h1}
-        </h1>
-
-        <p class="text-base sm:text-lg lg:text-xl text-[#141517]/85 leading-relaxed max-w-3xl mb-8">
-          {page.subtitle}
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3 mb-9 font-code text-xs uppercase">
-          <span class="px-3.5 py-2 border-2 border-[#0A0A0C] bg-white font-bold text-[#0A0A0C]">
-            Стоимость: {page.priceFrom}
-          </span>
-          <span class="px-3.5 py-2 border-2 border-klein bg-klein text-white font-bold">
-            Срок: {page.timeline}
-          </span>
-          <span class="px-3.5 py-2 border border-[#0A0A0C]/30 text-[#6B6B66]">
-            Самозанятый (НПД) · Официальный чек
-          </span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-          <a href="#lead-form" class="btn-klein px-7 py-4 text-xs tracking-wider">
-            Оставить заявку
-          </a>
-          <a
-            href="#tariffs"
-            class="border-2 border-[#0A0A0C] bg-transparent hover:bg-[#0A0A0C] hover:text-[#EAEAEC] text-[#0A0A0C] font-display font-bold text-xs uppercase tracking-wider px-6 py-[14px] inline-flex items-center justify-center transition-colors duration-200"
-          >
-            Смотреть тарифы
-          </a>
+          <aside class="srv-hero-aside" aria-label="Ключевые условия">
+            <div class="srv-stat">
+              <div class="srv-stat-val">{page.priceFrom}</div>
+              <div class="srv-stat-lbl">Фиксированная смета до старта</div>
+            </div>
+            <div class="srv-stat">
+              <div class="srv-stat-val">{page.timeline}</div>
+              <div class="srv-stat-lbl">От первого сообщения до запуска</div>
+            </div>
+            <div class="srv-stat">
+              <div class="srv-stat-val">НПД · 50/50</div>
+              <div class="srv-stat-lbl">Официальный чек и передача исходников</div>
+            </div>
+            <a href="#lead-form" class="btn-klein w-full py-4 text-xs tracking-wider">
+              Обсудить задачу
+            </a>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 2. Pricing Tiers Grid -->
-    <section id="tariffs" class="py-14 md:py-20 border-b-2 border-[#0A0A0C]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div>
-            <div class="font-code text-xs uppercase tracking-widest text-klein mb-2">
-              [ ТАРИФЫ И СРОКИ ]
-            </div>
-            <h2 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] uppercase leading-tight">
-              Пакеты и стоимость в рублях
-            </h2>
-          </div>
-          <p class="font-code text-xs text-[#6B6B66] max-w-md">
-            Фиксирую итоговую смету и сроки до старта. Поэтапная оплата 50% / 50%.
-          </p>
+    <!-- 2. Asymmetric Pricing (1 Pure Black Flagship + 2 Clean Light Packages) -->
+    <section id="tariffs" class="srv-section">
+      <div class="vp-container">
+        <div class="srv-sec-head">
+          <h2 class="vp-ed-h2">
+            <span class="vp-ed-light">ТРИ ФОРМАТА</span> ЗАПУСКА
+          </h2>
+          <span class="srv-sec-note">Фиксирую смету до старта · Оплата 50% / 50%</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {page.tiers.map((tier) => (
-            <article
-              class:list={[
-                'border-2 bg-[#F8F8FA] p-6 sm:p-7 flex flex-col justify-between',
-                tier.featured
-                  ? 'border-klein shadow-[8px_8px_0px_#0029FF]'
-                  : 'border-[#0A0A0C] shadow-[6px_6px_0px_#0A0A0C]',
-              ]}
+        <div class="srv-asym-grid">
+          <!-- Featured Main Column in Pure Black #000000 -->
+          <article class="srv-card-hero">
+            <div>
+              {featuredTier.badge && <span class="srv-badge-klein">{featuredTier.badge}</span>}
+              <h3 class="srv-ch-name">{featuredTier.name}</h3>
+              <div class="srv-ch-price">{featuredTier.price}</div>
+              <div class="srv-ch-time">Срок: {featuredTier.timeline}</div>
+              <p class="srv-ch-sum">{featuredTier.summary}</p>
+              <ul class="srv-ch-list">
+                {featuredTier.features.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              data-pick-tariff={`${featuredTier.name} (${featuredTier.price})`}
+              class="btn-klein w-full py-4 text-xs tracking-wider"
             >
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <h3 class="font-display font-bold text-lg uppercase text-[#0A0A0C]">
-                    {tier.name}
-                  </h3>
-                  {tier.badge && (
-                    <span
-                      class:list={[
-                        'font-code text-[10px] uppercase tracking-wider px-2.5 py-1 shrink-0',
-                        tier.featured ? 'bg-klein text-white' : 'bg-[#0A0A0C] text-[#EAEAEC]',
-                      ]}
-                    >
-                      {tier.badge}
-                    </span>
-                  )}
-                </div>
+              Выбрать «{featuredTier.name}»
+            </button>
+          </article>
 
-                <div class="flex items-baseline justify-between gap-3 pb-4 mb-4 border-b border-[#0A0A0C]/15">
-                  <div class="font-display-black text-2xl sm:text-3xl text-[#0A0A0C]">
-                    {tier.price}
+          <!-- Secondary Clean Light Stack -->
+          <div class="srv-stack">
+            {secondaryTiers.map((tier) => (
+              <article class="srv-card-sub">
+                <div class="srv-cs-top">
+                  <div>
+                    <h3 class="srv-cs-name">{tier.name}</h3>
+                    <p class="srv-cs-sum">{tier.summary}</p>
                   </div>
-                  <div class="font-code text-xs uppercase text-klein font-bold shrink-0">
-                    {tier.timeline}
+                  <div class="srv-cs-right">
+                    <div class="srv-cs-price">{tier.price}</div>
+                    <div class="srv-cs-time">{tier.timeline}</div>
                   </div>
                 </div>
 
-                <p class="text-sm text-[#141517]/80 leading-relaxed mb-5">
-                  {tier.summary}
-                </p>
-
-                <ul class="space-y-2.5 mb-7">
+                <ul class="srv-cs-list">
                   {tier.features.map((feat) => (
-                    <li class="flex items-start gap-2.5 text-sm text-[#0A0A0C]">
-                      <span class="font-code text-klein font-bold shrink-0">→</span>
-                      <span>{feat}</span>
-                    </li>
+                    <li>{feat}</li>
                   ))}
                 </ul>
-              </div>
 
-              <button
-                type="button"
-                data-pick-tariff={`${tier.name} (${tier.price})`}
-                class:list={[
-                  'w-full py-3.5 text-xs tracking-wider font-display font-bold uppercase transition-colors cursor-pointer',
-                  tier.featured
-                    ? 'btn-klein'
-                    : 'border-2 border-[#0A0A0C] bg-transparent hover:bg-[#0A0A0C] hover:text-[#EAEAEC] text-[#0A0A0C]',
-                ]}
-              >
-                Выбрать этот тариф
-              </button>
-            </article>
-          ))}
+                <button
+                  type="button"
+                  data-pick-tariff={`${tier.name} (${tier.price})`}
+                  class="srv-cs-btn"
+                >
+                  Выбрать этот формат →
+                </button>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Work Stages -->
-    <section class="py-14 md:py-20 border-b-2 border-[#0A0A0C]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="font-code text-xs uppercase tracking-widest text-klein mb-2">
-          [ КАК ИДЁМ ]
-        </div>
-        <h2 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] uppercase leading-tight mb-10">
-          Этапы работы
-        </h2>
+    <!-- 3. Final Split: Service FAQ (Left) + Lead Form (Right) -->
+    <section class="srv-section srv-section--bordered srv-final-sec">
+      <div class="vp-container">
+        <div class="srv-final-grid">
+          <!-- Left: Compact Service-Specific FAQ + Direct Contact -->
+          <div class="srv-faq-col">
+            <h2 class="srv-faq-h2">Вопросы по услуге</h2>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-          {page.steps.map((step) => (
-            <div class="border-2 border-[#0A0A0C] bg-[#F8F8FA] p-5 flex flex-col justify-between">
-              <div>
-                <div class="font-code text-xs font-bold text-klein mb-3">
-                  ШАГ {step.num}
+            <div class="srv-faq-list" data-srv-faq-list>
+              {page.faq.map((item, idx) => (
+                <div data-srv-faq-item class:list={['srv-faq-item', idx === 0 && 'is-open']}>
+                  <button
+                    type="button"
+                    data-srv-faq-btn
+                    aria-expanded={idx === 0 ? 'true' : 'false'}
+                    class="srv-faq-btn"
+                  >
+                    <span class="srv-faq-q">{item.q}</span>
+                    <span class="srv-faq-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div class="srv-faq-ans-wrap">
+                    <p class="srv-faq-a">{item.a}</p>
+                  </div>
                 </div>
-                <h3 class="font-display font-bold text-base uppercase text-[#0A0A0C] mb-2.5 leading-snug">
-                  {step.title}
-                </h3>
-                <p class="text-sm text-[#141517]/80 leading-relaxed">
-                  {step.text}
-                </p>
-              </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
 
-    <!-- 4. Portfolio Examples + Cross-Link to /portfolio/* -->
-    <section class="py-14 md:py-20 border-b-2 border-[#0A0A0C]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
-          <div>
-            <div class="font-code text-xs uppercase tracking-widest text-klein mb-2">
-              [ ПОРТФОЛИО ]
+            <div class="srv-faq-foot">
+              <a href={`/portfolio/${page.portfolioSlug}`} class="srv-foot-link">
+                {page.portfolioLabel} →
+              </a>
+              <a
+                href={contacts.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="srv-foot-link is-muted"
+              >
+                Написать напрямую в Telegram ({contacts.telegramUsername}) ↗
+              </a>
             </div>
-            <h2 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] uppercase leading-tight">
-              Примеры выполненных работ
-            </h2>
           </div>
 
-          <a
-            href={`/portfolio/${page.portfolioSlug}`}
-            class="border-2 border-[#0A0A0C] bg-white hover:bg-[#0A0A0C] hover:text-[#EAEAEC] px-5 py-3 font-code text-xs uppercase font-bold tracking-wider transition-colors"
-          >
-            {page.portfolioLabel} →
-          </a>
+          <!-- Right: Compact Lead Form -->
+          <div class="srv-form-col">
+            <ServiceLeadForm serviceTitle={page.h1} tiers={page.tiers} compact={true} />
+          </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredProjects.map((project, idx) => (
-            <article class="border-2 border-[#0A0A0C] bg-[#F8F8FA] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden flex flex-col">
-              <div
-                class:list={[
-                  'bg-black/5 overflow-hidden border-b-2 border-[#0A0A0C]',
-                  isSquarePreview ? 'aspect-square' : isVerticalPreview ? 'aspect-[3/4]' : 'aspect-[4/3]',
-                ]}
-              >
-                <img
-                  src={project.image}
-                  alt={project.alt || project.title || `${page.shortNavTitle} #${idx + 1}`}
-                  loading="lazy"
-                  class="w-full h-full object-cover"
-                />
-              </div>
-              <div class="p-5 flex items-center justify-between gap-3">
-                <div>
-                  <h3 class="font-display font-bold text-base uppercase text-[#0A0A0C]">
-                    {project.title || `${page.shortNavTitle} #${idx + 1}`}
-                  </h3>
-                  {project.subtitle && (
-                    <p class="font-code text-xs text-[#6B6B66] mt-0.5">{project.subtitle}</p>
-                  )}
-                </div>
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="font-code text-xs uppercase font-bold text-klein hover:underline shrink-0"
-                  >
-                    Сайт ↗
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Local FAQ -->
-    <section class="py-14 md:py-20 border-b-2 border-[#0A0A0C]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="font-code text-xs uppercase tracking-widest text-klein mb-2">
-          [ ЧАСТЫЕ ВОПРОСЫ ]
-        </div>
-        <h2 class="font-display-black text-2xl sm:text-4xl text-[#0A0A0C] uppercase leading-tight mb-10">
-          Ответы по услуге
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {page.faq.map((item) => (
-            <div class="border-2 border-[#0A0A0C] bg-[#F8F8FA] p-6">
-              <h3 class="font-display font-bold text-base text-[#0A0A0C] mb-2.5 leading-snug">
-                {item.q}
-              </h3>
-              <p class="text-sm text-[#141517]/80 leading-relaxed">
-                {item.a}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Lead Form -->
-    <section class="py-14 md:py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ServiceLeadForm serviceTitle={page.h1} tiers={page.tiers} />
       </div>
     </section>
   </main>
 
   <Footer />
 </BaseLayout>
+
+<style>
+  /* ---- 1. Pure Black #000000 Hero ---- */
+  .srv-hero {
+    background: #000000;
+    color: #FFFFFF;
+    padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  }
+
+  .srv-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    gap: 1rem;
+  }
+
+  .srv-back {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 150ms ease;
+  }
+
+  .srv-back:hover {
+    color: #FFFFFF;
+  }
+
+  .srv-nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.5rem;
+  }
+
+  .srv-nlink {
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: color 150ms ease;
+  }
+
+  .srv-nlink:hover {
+    color: #FFFFFF;
+  }
+
+  .srv-nlink.is-active {
+    color: #FFFFFF;
+    font-weight: 600;
+    position: relative;
+  }
+
+  .srv-nlink.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.3rem;
+    height: 2px;
+    background: var(--accent-klein);
+  }
+
+  .srv-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+    padding-top: clamp(2.75rem, 5vw, 4.5rem);
+    align-items: end;
+  }
+
+  @media (min-width: 1024px) {
+    .srv-hero-grid {
+      grid-template-columns: 8fr 4fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .srv-h1 {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.7rem, 4.1vw, 3.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin: 0 0 1.75rem;
+    color: #FFFFFF;
+  }
+
+  .srv-h1-line {
+    display: block;
+  }
+
+  .srv-h1-muted {
+    font-weight: 200;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .srv-h1-pill {
+    display: inline-block;
+    background-color: var(--accent-klein);
+    color: #FFFFFF;
+    font-weight: 500;
+    padding: 0.06em 0.34em 0.1em;
+    border-radius: 4px;
+    margin-top: 0.12em;
+  }
+
+  .srv-lead {
+    font-size: clamp(1rem, 1.25vw, 1.15rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.74);
+    max-width: 39rem;
+    margin: 0 0 2rem;
+  }
+
+  .srv-hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .srv-anchor-link {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+    padding-bottom: 3px;
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+
+  .srv-anchor-link:hover {
+    border-color: var(--accent-klein);
+    color: #FFFFFF;
+  }
+
+  .srv-anchor-link.is-muted {
+    color: rgba(255, 255, 255, 0.65);
+    border-bottom-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .srv-anchor-link.is-muted:hover {
+    color: #FFFFFF;
+    border-bottom-color: var(--accent-klein);
+  }
+
+  .srv-hero-aside {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .srv-hero-aside {
+      border-top: none;
+      padding-top: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+      padding-left: 2rem;
+    }
+  }
+
+  .srv-stat-val {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .srv-stat-lbl {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.56);
+    margin-top: 0.25rem;
+  }
+
+  /* ---- 2. Light Sections & Asymmetric Tariffs ---- */
+  .srv-section {
+    padding: clamp(3.5rem, 6vw, 5rem) 0;
+  }
+
+  .srv-section--bordered {
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  .srv-sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2.5rem;
+    gap: 1rem;
+  }
+
+  .srv-sec-note {
+    font-size: 0.88rem;
+    color: #6B6B66;
+  }
+
+  .srv-asym-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .srv-asym-grid {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  .srv-card-hero {
+    background: #000000;
+    color: #FFFFFF;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .srv-badge-klein {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background: var(--accent-klein);
+    padding: 0.28rem 0.7rem;
+    border-radius: 3px;
+    margin-bottom: 1.25rem;
+  }
+
+  .srv-ch-name {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin: 0 0 0.75rem;
+    color: #FFFFFF;
+  }
+
+  .srv-ch-price {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.95rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+    color: #FFFFFF;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .srv-ch-time {
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.62);
+    margin-bottom: 1.25rem;
+  }
+
+  .srv-ch-sum {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.75);
+    margin: 0 0 1.5rem;
+  }
+
+  .srv-ch-list {
+    list-style: none;
+    padding: 1.25rem 0 0;
+    margin: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .srv-ch-list li {
+    position: relative;
+    padding-left: 1rem;
+  }
+
+  .srv-ch-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    background: var(--accent-klein);
+  }
+
+  .srv-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .srv-card-sub {
+    background: #F6F6F8;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .srv-cs-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .srv-cs-name {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.12rem;
+    font-weight: 500;
+    margin: 0 0 0.4rem;
+    color: #000000;
+  }
+
+  .srv-cs-sum {
+    font-size: 0.88rem;
+    color: #55565B;
+    margin: 0;
+    max-width: 24rem;
+    line-height: 1.5;
+  }
+
+  .srv-cs-right {
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 640px) {
+    .srv-cs-right {
+      text-align: right;
+    }
+  }
+
+  .srv-cs-price {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #000000;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .srv-cs-time {
+    font-size: 0.8rem;
+    color: #6B6B66;
+    margin-top: 0.15rem;
+  }
+
+  .srv-cs-list {
+    list-style: none;
+    padding: 1rem 0;
+    margin: 0 0 1.15rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+    color: #141517;
+  }
+
+  @media (min-width: 640px) {
+    .srv-cs-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .srv-cs-list li {
+    position: relative;
+    padding-left: 0.9rem;
+  }
+
+  .srv-cs-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 4px;
+    height: 4px;
+    background: var(--accent-klein);
+  }
+
+  .srv-cs-btn {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-klein);
+    cursor: pointer;
+    transition: opacity 150ms ease;
+  }
+
+  .srv-cs-btn:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* ---- 3. Final Split: Compact FAQ + Lead Form ---- */
+  .srv-final-sec {
+    padding-bottom: clamp(4rem, 6vw, 5.5rem);
+  }
+
+  .srv-final-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .srv-final-grid {
+      grid-template-columns: 5fr 7fr;
+      gap: 3.5rem;
+    }
+  }
+
+  .srv-faq-h2 {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.5rem;
+    color: #000000;
+  }
+
+  .srv-faq-list {
+    border-top: 1px solid rgba(0, 0, 0, 0.16);
+  }
+
+  .srv-faq-item {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  }
+
+  .srv-faq-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.15rem 0;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    color: #000000;
+  }
+
+  .srv-faq-q {
+    font-weight: 600;
+    font-size: 0.94rem;
+    line-height: 1.4;
+  }
+
+  .srv-faq-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--accent-klein);
+    flex-shrink: 0;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .srv-faq-item.is-open .srv-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .srv-faq-ans-wrap {
+    display: none;
+    padding-bottom: 1.15rem;
+  }
+
+  .srv-faq-item.is-open .srv-faq-ans-wrap {
+    display: block;
+  }
+
+  .srv-faq-a {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: #4A4B50;
+  }
+
+  .srv-faq-foot {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+
+  .srv-foot-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent-klein);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 41, 255, 0.35);
+    padding-bottom: 2px;
+  }
+
+  .srv-foot-link:hover {
+    border-bottom-color: var(--accent-klein);
+  }
+
+  .srv-foot-link.is-muted {
+    font-weight: 400;
+    color: #55565B;
+    border-bottom-color: rgba(0, 0, 0, 0.22);
+  }
+
+  .srv-foot-link.is-muted:hover {
+    color: #000000;
+    border-bottom-color: #000000;
+  }
+</style>
+
+<script is:inline>
+  function initServiceFaq() {
+    const list = document.querySelector('[data-srv-faq-list]');
+    if (!list || list.dataset.bound === 'true') return;
+    list.dataset.bound = 'true';
+
+    const items = Array.from(list.querySelectorAll('[data-srv-faq-item]'));
+    items.forEach((item) => {
+      const btn = item.querySelector('[data-srv-faq-btn]');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const wasOpen = item.classList.contains('is-open');
+        items.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('[data-srv-faq-btn]')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  initServiceFaq();
+  document.addEventListener('astro:page-load', initServiceFaq);
+</script>
