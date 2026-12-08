@@ -35,4 +35,5 @@ def test_cname_and_canonical_domain() -> None:
     index_html = (DIST / "index.html").read_text(encoding="utf-8")
     assert "https://bypetrov.com/" in index_html
     assert "vladpetrov-design.ru" not in index_html
-    assert "vlad-petrov-v5.webp" in index_html
+    assert "vlad-petrov-v6.webp" in index_html
+    assert (DIST / "vlad-petrov-v6.webp").is_file()
