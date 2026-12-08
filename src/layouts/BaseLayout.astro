@@ -14,7 +14,7 @@ interface Props {
 }
 
 const {
-  title = "Заказать сайт под ключ, логотип и инфографику WB/Ozon | bypetrov®",
+  title = "Заказать сайт под ключ, логотип и инфографику WB/Ozon | bypetrov",
   description = "Владислав Петров (bypetrov): разработка сайтов под ключ в Figma и на коде от 7 дней, дизайн логотипов, карточки WB и Ozon, rich-контент и креативы.",
   robots = "index, follow, max-image-preview:large",
   jsonLd,
@@ -41,14 +41,14 @@ const baseSchema = {
       "@type": "WebSite",
       "@id": `${siteOrigin}/#website`,
       "url": siteOrigin,
-      "name": "bypetrov®",
+      "name": "bypetrov",
       "description": description,
       "inLanguage": "ru-RU"
     },
     {
       "@type": "ProfessionalService",
       "@id": `${siteOrigin}/#service`,
-      "name": "bypetrov® · Владислав Петров",
+      "name": "bypetrov · Владислав Петров",
       "alternateName": "bypetrov",
       "url": siteOrigin,
       "image": ogImageURL.toString(),
@@ -117,14 +117,14 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="bypetrov®" />
+  <meta property="og:site_name" content="bypetrov" />
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImageURL} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="bypetrov®: Красиво, #PSDATO, продажно. Три из трёх." />
+  <meta property="og:image:alt" content="bypetrov: Красиво, #PSDATO, продажно. Три из трёх." />
   <meta property="og:locale" content="ru_RU" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
