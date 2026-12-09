@@ -3,12 +3,12 @@ import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers'
 import Icon from './Icon.astro';
 import FeaturedShowcase from './FeaturedShowcase.astro';
 
-const folderTags: Record<string, string> = {
-  web: 'WEB',
-  logo: 'LOGO',
-  info: 'WB / OZON',
-  rich: 'RICH',
-  ads: 'ADS & SMM',
+const pluralWorks = (n: number) => {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${n} работа`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} работы`;
+  return `${n} работ`;
 };
 ---
 
@@ -108,7 +108,7 @@ const folderTags: Record<string, string> = {
             </div>
 
             <div data-folder-body class="vp-folder-body">
-              <div class="vp-folder-tab">{folderTags[folder.slug] || folder.shortTitle}</div>
+              <div class="vp-folder-tab">{pluralWorks(items.length)}</div>
 
               <div class="vp-folder-top">
                 <span class="vp-folder-arr" aria-hidden="true">

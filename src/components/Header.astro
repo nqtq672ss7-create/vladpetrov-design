@@ -25,12 +25,39 @@ const navLinks = [
     </a>
 
     <!-- Desktop: Floating Brutalist Black Dock -->
-    <nav data-hdr-dock class="vp-dock">
+    <nav data-hdr-dock class="vp-dock vp-dock--has-dd">
       <span data-hdr-pill class="vp-dock-pill"></span>
       {navLinks.map((link) => (
-        <a href={link.href} data-hdr-link class="vp-dock-link">
-          {link.label}
-        </a>
+        link.href === '/#constructor' ? (
+          <div class="vp-dock-dd-wrap">
+            <a href={link.href} data-hdr-link class="vp-dock-link vp-dock-link--dd">
+              <span>{link.label}</span>
+              <svg class="vp-dock-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.25 4.25L6 8L9.75 4.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <div class="vp-dock-dd-bridge">
+              <div class="vp-dock-dd" role="menu" aria-label="Страницы услуг и тарифов">
+                {servicePages.map((s) => (
+                  <a href={`/services/${s.slug}`} class="vp-dock-dd-item" role="menuitem">
+                    <span class="vp-dock-dd-left">
+                      <span class="vp-dock-dd-name">{s.shortNavTitle}</span>
+                      <span class="vp-dock-dd-time">{s.timeline}</span>
+                    </span>
+                    <span class="vp-dock-dd-price">{s.priceFrom} →</span>
+                  </a>
+                ))}
+                <a href="/#constructor" class="vp-dock-dd-foot" role="menuitem">
+                  Калькулятор сроков на главной ↓
+                </a>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a href={link.href} data-hdr-link class="vp-dock-link">
+            {link.label}
+          </a>
+        )
       ))}
     </nav>
 
@@ -171,8 +198,10 @@ const navLinks = [
       dock.dataset.bound = 'true';
       links.forEach((a) => {
         a.addEventListener('mouseenter', () => {
-          pill.style.width = `${a.offsetWidth}px`;
-          pill.style.transform = `translate3d(${a.offsetLeft - 4}px, 0, 0)`;
+          const dockRect = dock.getBoundingClientRect();
+          const aRect = a.getBoundingClientRect();
+          pill.style.width = `${aRect.width}px`;
+          pill.style.transform = `translate3d(${aRect.left - dockRect.left - 4}px, 0, 0)`;
           pill.style.opacity = '1';
         });
       });
@@ -207,3 +236,124 @@ const navLinks = [
   initHeaderNav();
   document.addEventListener('astro:page-load', initHeaderNav);
 </script>
+
+<style>
+  .vp-dock--has-dd {
+    overflow: visible !important;
+  }
+
+  .vp-dock-dd-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .vp-dock-link--dd {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .vp-dock-caret {
+    display: inline-block;
+    flex-shrink: 0;
+    opacity: 0.78;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+  }
+
+  .vp-dock-dd-wrap:hover .vp-dock-caret,
+  .vp-dock-dd-wrap:focus-within .vp-dock-caret {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  .vp-dock-dd-bridge {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    padding-top: 12px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1), visibility 160ms ease;
+    z-index: 80;
+  }
+
+  .vp-dock-dd-wrap:hover .vp-dock-dd-bridge,
+  .vp-dock-dd-wrap:focus-within .vp-dock-dd-bridge {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .vp-dock-dd {
+    width: 340px;
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), 0 3px 0 var(--accent-klein);
+    padding: 0.45rem;
+  }
+
+  .vp-dock-dd-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.72rem 0.85rem;
+    text-decoration: none;
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color 140ms ease;
+  }
+
+  .vp-dock-dd-item:hover,
+  .vp-dock-dd-item:focus-visible {
+    background: var(--accent-klein);
+    outline: none;
+  }
+
+  .vp-dock-dd-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .vp-dock-dd-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .vp-dock-dd-time {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 2px;
+  }
+
+  .vp-dock-dd-item:hover .vp-dock-dd-time {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .vp-dock-dd-price {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.88);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vp-dock-dd-foot {
+    display: block;
+    text-align: center;
+    padding: 0.65rem 0.5rem 0.55rem;
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: color 140ms ease;
+  }
+
+  .vp-dock-dd-foot:hover {
+    color: #FFFFFF;
+  }
+</style>
