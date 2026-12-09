@@ -77,32 +77,27 @@ import { contacts } from '../data/contacts';
         </h1>
 
         <div class="hero-fade text-center lg:text-left">
-          <p
-            style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 300;"
-            class="text-[#0A0A0C] text-[0.9rem] sm:text-xl lg:text-[1.42rem] leading-[1.48] tracking-[-0.01em] max-w-xs sm:max-w-2xl mx-auto lg:mx-0 mb-6 sm:mb-7"
-          >
-            <span>Один человек вместо трёх подрядчиков.</span><br class="hidden sm:inline" />
-            <span>Дизайн, код и&nbsp;лого в&nbsp;одних руках.</span><br class="hidden sm:inline" />
-            <span>Сайт сразу работает на&nbsp;заявки.</span>
+          <p class="hero-v2-copy">
+            Один человек вместо трёх подрядчиков: дизайн в&nbsp;Figma, чистый код и&nbsp;логотип в&nbsp;одних руках.
           </p>
 
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+          <div class="hero-v2-unit">
             <a
               href="#folders"
               data-magnetic
-              data-magnetic-strength="9"
-              class="btn-klein px-7 sm:px-8 py-4 text-xs tracking-wider"
+              data-magnetic-strength="8"
+              class="hero-v2-pri"
             >
-              Смотреть работы
+              Смотреть работы ↓
             </a>
             <a
               href={contacts.telegram}
               target="_blank"
               rel="noopener noreferrer"
               data-ym-goal="hero_telegram_click"
-              class="border-2 border-[#0A0A0C] bg-transparent hover:bg-[#0A0A0C] hover:text-[#EAEAEC] text-[#0A0A0C] font-display font-bold text-xs uppercase tracking-wider px-6 py-[14px] inline-flex items-center justify-center transition-colors duration-200"
+              class="hero-v2-sec"
             >
-              Обсудить проект
+              Обсудить ↗
             </a>
           </div>
         </div>
@@ -141,6 +136,75 @@ import { contacts } from '../data/contacts';
 </section>
 
 <style>
+  .hero-v2-copy {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: clamp(0.95rem, 1.2vw, 1.12rem);
+    line-height: 1.52;
+    color: #141517;
+    max-width: 31rem;
+    margin: 0 auto 1.45rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-v2-copy {
+      margin-inline: 0;
+    }
+  }
+
+  .hero-v2-unit {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .hero-v2-pri,
+  .hero-v2-sec {
+    padding: 0.95rem 1.45rem;
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 160ms ease, transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-v2-pri {
+    background-color: var(--accent-klein);
+    color: #FFFFFF;
+  }
+
+  .hero-v2-pri:hover {
+    background-color: #001ECC;
+  }
+
+  .hero-v2-sec {
+    background-color: #000000;
+    color: #FFFFFF;
+  }
+
+  .hero-v2-sec:hover {
+    background-color: #202126;
+  }
+
+  .hero-v2-pri:active,
+  .hero-v2-sec:active {
+    transform: scale(0.98);
+  }
+
+  @media (max-width: 440px) {
+    .hero-v2-pri,
+    .hero-v2-sec {
+      padding: 0.88rem 1rem;
+      font-size: 0.68rem;
+    }
+  }
+
   /* 1. Slide in from Left (КРАСИВО, and ПРОДАЖНО —) */
   .hero-from-left {
     opacity: 0;

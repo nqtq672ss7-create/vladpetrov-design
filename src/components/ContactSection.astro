@@ -1,127 +1,541 @@
 ---
 import { contacts } from '../data/contacts';
-import Icon from './Icon.astro';
 
 const tgUrl = contacts.telegram;
 const tgHandle = contacts.telegramUsername;
+const fallbackEmail = contacts.email;
+const leadEndpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || '';
+const services = ['Лендинг / сайт', 'Интернет-магазин', 'WB и Ozon', 'Логотип и стиль'];
 ---
 
-<div id="telegram" role="region" aria-label="Связь в Telegram" data-contact-stage class="vp-section-contact">
-  <div class="vp-decor vp-decor--cnt-bulb vp-decor--invert" data-motion-decor data-motion-y="-20" data-motion-rot="-10" aria-hidden="true">
-    <img src="/decor/doodle-lightbulb.webp" alt="" class="vp-decor-twinkle" />
-  </div>
-  <div class="vp-container vp-cnt-wrap">
-    <div class="vp-split" style="align-items: center;">
-
-      <div class="vp-col-6" data-reveal="strip">
-        <h2 class="vp-cnt-h2">ЕСТЬ ЗАДАЧА?<br />ПИШИ В TELEGRAM</h2>
-        <p class="vp-cnt-text">
-          Отвечаю лично, без менеджеров, созвонов ради созвонов и анкет на 40 вопросов... Просто скинь пару строк справа или скопируй ник.
+<section id="telegram" aria-labelledby="contact-title" data-contact-stage class="vp-c1-wrap">
+  <div class="vp-c1-container">
+    <div class="vp-c1-grid">
+      <div class="vp-c1-left" data-reveal="strip">
+        <div class="vp-c1-eyebrow">СВЯЗЬ НАПРЯМУЮ · БЕЗ МЕНЕДЖЕРОВ</div>
+        <h2 id="contact-title" class="vp-c1-h2">Есть задача?<br />Обсудим проект</h2>
+        <p class="vp-c1-sub">
+          Напиши напрямую в Telegram или оставь короткую заявку справа. Отвечаю лично в течение дня, без брифов на 40 вопросов.
         </p>
 
-        <div class="vp-cnt-actions">
-          <button type="button" data-contact-copy class="vp-cnt-copy">
-            <span data-contact-copy-label>Скопировать {tgHandle}</span>
-          </button>
-
-          <a href={tgUrl} target="_blank" rel="noopener noreferrer" class="vp-cnt-direct">
-            <span>Открыть чат напрямую</span>
-            <Icon name="arrow-up-right" class="w-3 h-3" />
-          </a>
+        <div class="vp-c1-tg-box">
+          <div class="vp-c1-tg-meta">
+            <span class="vp-c1-tg-lbl">Telegram напрямую</span>
+            <span class="vp-c1-tg-handle">{tgHandle}</span>
+          </div>
+          <div class="vp-c1-tg-actions">
+            <a
+              href={tgUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ym-goal="telegram_click"
+              class="vp-c1-tg-open"
+            >
+              Открыть чат ↗
+            </a>
+            <button type="button" data-contact-copy class="vp-c1-tg-copy">
+              <span data-contact-copy-label>Скопировать</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <div class="vp-col-6" data-reveal="strip" data-reveal-delay="120">
-        <form data-contact-form class="vp-contact-form">
-          <div class="vp-cnt-fhead">
-            <label for="contact-msg" class="vp-cnt-flabel">Напиши в двух словах для {tgHandle}</label>
-            <span class="vp-cnt-fhint">Enter: в чат</span>
-          </div>
+      <form class="vp-c1-form" data-contact-form novalidate data-reveal="strip" data-reveal-delay="100">
+        <div class="vp-c1-fhead">
+          <span class="vp-c1-ftitle">Оставить заявку</span>
+          <span class="vp-c1-fnote">Отвечу в удобный канал</span>
+        </div>
 
-          <textarea
-            id="contact-msg"
-            data-contact-input
-            rows="3"
-            placeholder="Например: нужен сайт под ключ для студии детейлинга и логотип..."
-            class="vp-contact-textarea"
-          ></textarea>
-
-          <div class="vp-cnt-ffoot">
-            <span class="vp-cnt-fnote">Откроется Telegram с этим текстом</span>
-            <button type="submit" data-magnetic data-magnetic-strength="6" class="btn-klein vp-cnt-submit">
-              <span>Отправить в Telegram</span>
-              <Icon name="arrow-up-right" class="w-3 h-3" />
+        <div class="vp-c1-chips" role="group" aria-label="Направление проекта" data-contact-chips>
+          {services.map((s, i) => (
+            <button
+              type="button"
+              class={`vp-c1-chip ${i === 0 ? 'is-on' : ''}`}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+              data-contact-chip={s}
+            >
+              {s}
             </button>
-          </div>
-        </form>
-      </div>
+          ))}
+        </div>
 
+        <div class="vp-c1-fields">
+          <label class="vp-c1-field">
+            <span>Имя *</span>
+            <input
+              type="text"
+              name="name"
+              autocomplete="name"
+              placeholder="Как к вам обращаться"
+              required
+              minlength="2"
+            />
+          </label>
+          <label class="vp-c1-field">
+            <span>Telegram или телефон *</span>
+            <input
+              type="text"
+              name="contact"
+              autocomplete="tel"
+              placeholder="@username или +7..."
+              required
+              minlength="4"
+            />
+          </label>
+        </div>
+
+        <label class="vp-c1-field">
+          <span>Коротко о задаче</span>
+          <textarea
+            name="task"
+            rows="2"
+            placeholder="Нужен сайт под ключ, ориентир по срокам и бюджету..."
+          ></textarea>
+        </label>
+
+        <div class="vp-c1-ffoot">
+          <span class="vp-c1-legal">
+            Нажимая кнопку, вы соглашаетесь с{' '}
+            <a href="/privacy" class="vp-c1-legal-link">политикой конфиденциальности</a>.
+          </span>
+          <button type="submit" data-contact-submit class="vp-c1-submit">
+            Отправить заявку →
+          </button>
+        </div>
+
+        <div data-contact-status role="status" aria-live="polite" class="vp-c1-status hidden"></div>
+      </form>
     </div>
   </div>
-</div>
+</section>
 
-<script is:inline define:vars={{ tgUrl, tgHandle }}>
+<script is:inline define:vars={{ tgUrl, tgHandle, fallbackEmail, leadEndpoint }}>
   function initContactSection() {
     const stage = document.querySelector('[data-contact-stage]');
     if (!stage || stage.dataset.bound === 'true') return;
     stage.dataset.bound = 'true';
 
+    // Copy handle
     const copyBtn = stage.querySelector('[data-contact-copy]');
     const copyLbl = stage.querySelector('[data-contact-copy-label]');
-    copyBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
+    copyBtn?.addEventListener('click', () => {
       navigator.clipboard?.writeText(tgHandle).catch(() => {});
       if (!copyLbl) return;
       const orig = copyLbl.textContent;
-      copyLbl.textContent = 'СКОПИРОВАНО';
+      copyLbl.textContent = 'Скопировано ✓';
       setTimeout(() => { copyLbl.textContent = orig; }, 1600);
     });
 
+    // Service chips
+    let selectedService = 'Лендинг / сайт';
+    const chips = Array.from(stage.querySelectorAll('[data-contact-chip]'));
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => {
+          c.classList.remove('is-on');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        chip.classList.add('is-on');
+        chip.setAttribute('aria-pressed', 'true');
+        selectedService = chip.dataset.contactChip || selectedService;
+      });
+    });
+
+    // Lead form submit
     const form = stage.querySelector('[data-contact-form]');
-    const input = stage.querySelector('[data-contact-input]');
-    form?.addEventListener('submit', (e) => {
+    const statusEl = stage.querySelector('[data-contact-status]');
+    const submitBtn = stage.querySelector('[data-contact-submit]');
+
+    const showStatus = (text, isError = false) => {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.classList.remove('hidden');
+      statusEl.classList.toggle('is-error', isError);
+    };
+
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const val = (input?.value || '').trim();
-      const text = val || 'Привет, Влад! Есть задача, давай обсудим.';
-      window.open(`${tgUrl}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
-    });
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const contact = String(fd.get('contact') || '').trim();
+      const task = String(fd.get('task') || '').trim();
 
-    input?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        form?.requestSubmit();
+      if (name.length < 2) {
+        showStatus('Укажите ваше имя (минимум 2 символа).', true);
+        form.querySelector('input[name="name"]')?.focus();
+        return;
       }
-    });
-
-    const words = ['В РАБОТУ', 'ТРИ ИЗ ТРЁХ', 'PSDATO', 'СДЕЛАЕМ', 'КРАСИВО'];
-    let stampIdx = 0;
-    stage.addEventListener('click', (e) => {
-      if (e.target.closest('a, button, form, textarea, label')) return;
-      const rect = stage.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const rot = (Math.random() - 0.5) * 24;
-      const stamp = document.createElement('div');
-      stamp.className = 'vp-contact-stamp';
-      stamp.style.cssText = `position:absolute;pointer-events:none;z-index:10;border:2px solid #fff;background:#0A0A0C;color:#fff;font-family:Unbounded,sans-serif;font-weight:900;font-size:13px;text-transform:uppercase;padding:6px 12px;box-shadow:4px 4px 0 #EAEAEC;left:${x}px;top:${y}px;transform:translate(-50%,-50%) rotate(${rot}deg);`;
-      stamp.textContent = words[stampIdx++ % words.length];
-      stage.appendChild(stamp);
-
-      if (stamp.animate) {
-        stamp.animate(
-          [
-            { transform: `translate(-50%, -50%) rotate(${rot}deg) scale(1.6)`, opacity: 0 },
-            { transform: `translate(-50%, -50%) rotate(${rot}deg) scale(1)`, opacity: 1 },
-          ],
-          { duration: 220, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
-        );
+      if (contact.length < 4) {
+        showStatus('Укажите Telegram или номер телефона для связи.', true);
+        form.querySelector('input[name="contact"]')?.focus();
+        return;
       }
 
-      const all = stage.querySelectorAll('.vp-contact-stamp');
-      if (all.length > 14) all[0].remove();
+      if (typeof window.ym === 'function') {
+        try {
+          window.ym(114941525, 'reachGoal', 'service_form_submit', { service: selectedService });
+        } catch {}
+      }
+
+      if (leadEndpoint) {
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const res = await fetch(leadEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              name,
+              contact,
+              service: selectedService,
+              task,
+              source: 'home-contact',
+              page: window.location.href,
+            }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          showStatus('Заявка отправлена. Отвечу вам лично в течение дня.');
+          form.reset();
+        } catch {
+          showStatus(`Не удалось отправить автоматически. Напишите напрямую в ${tgHandle} или на ${fallbackEmail}.`, true);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        return;
+      }
+
+      const lines = [
+        `Заявка с сайта bypetrov.com`,
+        `Направление: ${selectedService}`,
+        `Имя: ${name}`,
+        `Контакт: ${contact}`,
+        task ? `Задача: ${task}` : '',
+      ].filter(Boolean);
+
+      window.open(`${tgUrl}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+      showStatus('Открыли Telegram с вашей заявкой. Если мессенджер не открылся, скопируйте ник слева.');
+      form.reset();
     });
   }
 
   initContactSection();
   document.addEventListener('astro:page-load', initContactSection);
 </script>
+
+<style>
+  .vp-c1-wrap {
+    position: relative;
+    background: var(--accent-klein);
+    color: #FFFFFF;
+    padding: 4.5rem 0;
+    scroll-margin-top: 5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .vp-c1-wrap {
+      padding: 5.5rem 0;
+    }
+  }
+
+  .vp-c1-container {
+    max-width: 86.25rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .vp-c1-container { padding: 0 1.5rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .vp-c1-container { padding: 0 2rem; }
+  }
+
+  .vp-c1-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .vp-c1-grid {
+      grid-template-columns: 1fr 1.06fr;
+      gap: 4.5rem;
+    }
+  }
+
+  .vp-c1-eyebrow {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 1.15rem;
+  }
+
+  .vp-c1-h2 {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 3.8vw, 3.35rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.35rem;
+    color: #FFFFFF;
+  }
+
+  .vp-c1-sub {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.56;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 30rem;
+    margin: 0 0 2.15rem;
+  }
+
+  .vp-c1-tg-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.15rem 1.35rem;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    flex-wrap: wrap;
+  }
+
+  .vp-c1-tg-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .vp-c1-tg-lbl {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .vp-c1-tg-handle {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 0.96rem;
+    font-weight: 400;
+    color: #FFFFFF;
+  }
+
+  .vp-c1-tg-actions {
+    display: inline-flex;
+    align-items: stretch;
+  }
+
+  .vp-c1-tg-open {
+    padding: 0.68rem 1.15rem;
+    background: #FFFFFF;
+    color: #000000;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 0.82rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .vp-c1-tg-open:hover {
+    background: #000000;
+    color: #FFFFFF;
+  }
+
+  .vp-c1-tg-copy {
+    padding: 0.68rem 1rem;
+    background: #000000;
+    color: #EAEAEC;
+    border: none;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 160ms ease;
+  }
+
+  .vp-c1-tg-copy:hover {
+    background: #141517;
+  }
+
+  .vp-c1-form {
+    background: #000000;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  @media (min-width: 640px) {
+    .vp-c1-form {
+      padding: 2.5rem;
+    }
+  }
+
+  .vp-c1-fhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .vp-c1-ftitle {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #FFFFFF;
+  }
+
+  .vp-c1-fnote {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.76rem;
+    color: rgba(234, 234, 236, 0.48);
+  }
+
+  .vp-c1-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .vp-c1-chip {
+    padding: 0.48rem 0.85rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: rgba(234, 234, 236, 0.76);
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .vp-c1-chip:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #FFFFFF;
+  }
+
+  .vp-c1-chip.is-on {
+    background: var(--accent-klein);
+    border-color: var(--accent-klein);
+    color: #FFFFFF;
+  }
+
+  .vp-c1-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .vp-c1-fields {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .vp-c1-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .vp-c1-field span {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.74rem;
+    color: rgba(234, 234, 236, 0.56);
+  }
+
+  .vp-c1-field input,
+  .vp-c1-field textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 0.65rem 0;
+    color: #FFFFFF;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.92rem;
+    outline: none;
+    resize: none;
+    border-radius: 0;
+    transition: border-color 160ms ease;
+  }
+
+  .vp-c1-field input:focus,
+  .vp-c1-field textarea:focus {
+    border-bottom-color: var(--accent-klein);
+  }
+
+  .vp-c1-field input::placeholder,
+  .vp-c1-field textarea::placeholder {
+    color: rgba(234, 234, 236, 0.32);
+  }
+
+  .vp-c1-ffoot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-top: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .vp-c1-legal {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.7rem;
+    color: rgba(234, 234, 236, 0.44);
+    max-width: 16rem;
+    line-height: 1.38;
+  }
+
+  .vp-c1-legal-link {
+    color: rgba(234, 234, 236, 0.72);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .vp-c1-legal-link:hover {
+    color: #FFFFFF;
+  }
+
+  .vp-c1-submit {
+    padding: 0.92rem 1.75rem;
+    background: #FFFFFF;
+    color: #000000;
+    border: none;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .vp-c1-submit:hover {
+    background: var(--accent-klein);
+    color: #FFFFFF;
+  }
+
+  .vp-c1-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .vp-c1-status {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    padding: 0.75rem 0.95rem;
+    background: rgba(0, 41, 255, 0.18);
+    border: 1px solid rgba(0, 41, 255, 0.55);
+    color: #FFFFFF;
+  }
+
+  .vp-c1-status.is-error {
+    background: rgba(255, 68, 68, 0.14);
+    border-color: rgba(255, 92, 92, 0.5);
+    color: #FFD1D1;
+  }
+</style>

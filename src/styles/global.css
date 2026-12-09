@@ -589,7 +589,7 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
 }
 
 @media (min-width: 640px) {
-  .vp-header-inner { padding-inline: 1.5rem; height: 5rem; }
+  .vp-header-inner { padding-inline: 1.5rem; height: 4.75rem; }
 }
 @media (min-width: 1024px) {
   .vp-header-inner { padding-inline: 2rem; }
@@ -599,15 +599,12 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
   display: none;
   position: relative;
   align-items: center;
-  background-color: #0A0A0C;
-  border: 2px solid #0A0A0C;
-  padding: 0.25rem;
-  box-shadow: 5px 5px 0 var(--accent-klein);
-  font-family: 'Unbounded', system-ui, sans-serif;
-  font-weight: 400;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  gap: 2px;
+  background-color: #000000;
+  padding: 4px;
+  font-family: 'Golos Text', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 0.82rem;
 }
 
 @media (min-width: 768px) {
@@ -621,15 +618,16 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
   left: 4px;
   background-color: var(--accent-klein);
   pointer-events: none;
-  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1), width 250ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), width 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
   opacity: 0;
 }
 
 .vp-dock-link {
   position: relative;
   z-index: 10;
-  padding: 0.5rem 1.25rem;
+  padding: 0.52rem 1.15rem;
   color: #EAEAEC;
+  white-space: nowrap;
   transition: color 150ms ease;
 }
 

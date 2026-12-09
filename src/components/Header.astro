@@ -1,8 +1,13 @@
 ---
 import { contacts } from '../data/contacts';
-import { portfolioFolders } from '../data/portfolioHelpers';
+import { portfolioFolders, getProjectsByFolder } from '../data/portfolioHelpers';
 import { servicePages } from '../data/servicePages';
 import Icon from './Icon.astro';
+
+const totalWorksCount = portfolioFolders.reduce(
+  (sum, folder) => sum + getProjectsByFolder(folder.slug).length,
+  0
+);
 
 const navLinks = [
   { href: '/#folders', label: 'Портфолио' },
@@ -61,19 +66,126 @@ const navLinks = [
       ))}
     </nav>
 
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-      <a
-        href={contacts.telegram}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-magnetic
-        data-magnetic-strength="7"
-        class="btn-klein hidden sm:inline-flex px-5 py-2.5 gap-1.5 text-xs"
-      >
-        <span>Написать</span>
-        <Icon name="arrow-up-right" class="w-3 h-3" />
-      </a>
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="vp-hdr-unit">
+        <a
+          href={contacts.telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-magnetic
+          data-magnetic-strength="7"
+          class="vp-hdr-cta hidden sm:inline-flex"
+        >
+          <span>Написать</span>
+          <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
+        </a>
 
+        <button
+          type="button"
+          data-lang-toggle
+          data-lang="ru"
+          aria-label="Переключить язык / Switch language"
+          aria-pressed="false"
+          class="vp-hdr-lang"
+        >
+          <span class="vp-hdr-lang-opt" data-lang-opt="ru">RU</span>
+          <span class="vp-hdr-lang-opt" data-lang-opt="en">EN</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        data-hdr-open
+        aria-label="Открыть меню"
+        class="md:hidden vp-hdr-mob-btn"
+      >
+        <span class="hidden sm:inline">Меню</span>
+        <Icon name="menu" class="w-4 h-4" />
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<!-- Mobile Fullscreen 2-Level Pure Black Menu (Variant 5) -->
+<div
+  data-hdr-drawer
+  class="vp-mob-drawer hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Навигация"
+>
+  <div class="vp-mob-top">
+    <a href="/" data-hdr-drawer-link aria-label="bypetrov — Главная">
+      <img src="/logo-dark.svg" alt="bypetrov" width="142" height="32" class="vp-mob-logo" />
+    </a>
+    <button type="button" data-hdr-close class="vp-mob-close" aria-label="Закрыть меню">
+      Закрыть
+    </button>
+  </div>
+
+  <!-- Level 1: Airy Studio Poster -->
+  <div class="vp-mob-view is-active" data-mob-view="root">
+    <nav class="vp-mob-nav" aria-label="Основные разделы">
+      <button type="button" class="vp-mob-row" data-mob-go="services">
+        <span class="vp-mob-big">Услуги</span>
+        <span class="vp-mob-pill">4 тарифа →</span>
+      </button>
+      <button type="button" class="vp-mob-row" data-mob-go="portfolio">
+        <span class="vp-mob-big">Портфолио</span>
+        <span class="vp-mob-count">{totalWorksCount} работ →</span>
+      </button>
+      <a href="/#constructor" data-hdr-drawer-link class="vp-mob-row">
+        <span class="vp-mob-big is-light">Калькулятор</span>
+      </a>
+      <a href="/#telegram" data-hdr-drawer-link class="vp-mob-row">
+        <span class="vp-mob-big is-light">Контакты</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Level 2: Services & Tariffs -->
+  <div class="vp-mob-view" data-mob-view="services">
+    <button type="button" class="vp-mob-back" data-mob-go="root">← Назад</button>
+    <div class="vp-mob-subhead">Услуги и тарифы</div>
+    <div class="vp-mob-sublist">
+      {servicePages.map((s) => (
+        <a href={`/services/${s.slug}`} data-hdr-drawer-link class="vp-mob-subrow">
+          <div>
+            <div class="vp-mob-sname">{s.shortNavTitle}</div>
+            <div class="vp-mob-stime">{s.timeline}</div>
+          </div>
+          <span class="vp-mob-sprice">{s.priceFrom}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <!-- Level 2: Portfolio Folders -->
+  <div class="vp-mob-view" data-mob-view="portfolio">
+    <button type="button" class="vp-mob-back" data-mob-go="root">← Назад</button>
+    <div class="vp-mob-subhead">Папки портфолио</div>
+    <div class="vp-mob-sublist">
+      {portfolioFolders.map((f) => (
+        <a href={`/portfolio/${f.slug}`} data-hdr-drawer-link class="vp-mob-subrow">
+          <div class="vp-mob-sname">{f.title}</div>
+          <span class="vp-mob-sprice">{getProjectsByFolder(f.slug).length} →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="vp-mob-foot">
+    <a
+      href={contacts.telegram}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-klein w-full py-4 text-xs tracking-wider"
+    >
+      Обсудить проект в Telegram ↗
+    </a>
+
+    <div class="vp-mob-meta">
       <button
         type="button"
         data-lang-toggle
@@ -86,106 +198,8 @@ const navLinks = [
         <span class="vp-lang-opt" data-lang-opt="ru">RU</span>
         <span class="vp-lang-opt" data-lang-opt="en">EN</span>
       </button>
-
-      <button
-        type="button"
-        data-hdr-open
-        aria-label="Открыть меню"
-        class="md:hidden border-2 border-[#0A0A0C] bg-[#EAEAEC] hover:bg-[#0A0A0C] hover:text-[#EAEAEC] w-9 h-9 sm:w-auto sm:px-3.5 font-display font-bold text-[11px] uppercase flex items-center justify-center gap-1.5"
-      >
-        <span class="hidden sm:inline">Меню</span>
-        <Icon name="menu" class="w-4 h-4" />
-      </button>
+      <span class="vp-mob-legal">Самозанятый · НПД</span>
     </div>
-
-  </div>
-</header>
-
-<!-- Mobile Fullscreen Brutalist Drawer -->
-<div
-  data-hdr-drawer
-  class="fixed inset-0 z-[90] bg-[#0A0A0C] text-[#EAEAEC] hidden flex-col justify-between p-6 sm:p-10"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Навигация"
->
-  <div class="w-full flex items-center justify-between">
-    <a href="/" data-hdr-drawer-link>
-      <img src="/logo-dark.svg" alt="bypetrov" width="142" height="32" class="h-7 w-auto object-contain block" />
-    </a>
-    <button
-      type="button"
-      data-hdr-close
-      class="border-2 border-white/40 hover:border-klein hover:bg-klein px-3.5 py-2 font-code text-xs uppercase flex items-center gap-2"
-    >
-      <span>Закрыть</span>
-      <Icon name="close" class="w-3 h-3" />
-    </button>
-  </div>
-
-  <div class="my-auto py-8 space-y-8">
-    <nav class="flex flex-col gap-3">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          data-hdr-drawer-link
-          class="font-display-black text-4xl sm:text-5xl uppercase hover:text-klein leading-none"
-        >
-          {link.label}
-        </a>
-      ))}
-    </nav>
-
-    <div class="space-y-3 border-t border-white/20 pt-6">
-      <div class="font-code text-[11px] uppercase text-white/50">Услуги и тарифы</div>
-      <div class="flex flex-wrap gap-2">
-        {servicePages.map((s) => (
-          <a
-            href={`/services/${s.slug}`}
-            data-hdr-drawer-link
-            class="font-code text-xs uppercase px-3 py-1.5 border border-klein/80 text-white hover:bg-klein inline-flex items-center gap-1.5"
-          >
-            <span>{s.shortNavTitle}</span>
-            <Icon name="arrow-up-right" class="w-2.5 h-2.5" />
-          </a>
-        ))}
-      </div>
-    </div>
-
-    <div class="space-y-3 border-t border-white/20 pt-6">
-      <div class="font-code text-[11px] uppercase text-white/50">Папки портфолио</div>
-      <div class="flex flex-wrap gap-2">
-        {portfolioFolders.map((f) => (
-          <a
-            href={`/portfolio/${f.slug}`}
-            data-hdr-drawer-link
-            class="font-code text-xs uppercase px-3 py-1.5 border border-white/25 hover:border-klein hover:bg-klein inline-flex items-center gap-1.5"
-          >
-            <span>{f.title}</span>
-            <Icon name="arrow-up-right" class="w-2.5 h-2.5" />
-          </a>
-        ))}
-      </div>
-    </div>
-  </div>
-
-  <div class="flex items-center justify-between gap-4 font-code text-xs text-white/50 border-t border-white/15 pt-5">
-    <button
-      type="button"
-      data-lang-toggle
-      data-lang="ru"
-      aria-label="Переключить язык / Switch language"
-      aria-pressed="false"
-      class="vp-lang-toggle"
-    >
-      <span class="vp-lang-thumb" aria-hidden="true"></span>
-      <span class="vp-lang-opt" data-lang-opt="ru">RU</span>
-      <span class="vp-lang-opt" data-lang-opt="en">EN</span>
-    </button>
-    <a href={contacts.telegram} target="_blank" rel="noopener noreferrer" class="text-white hover:text-klein inline-flex items-center gap-1">
-      <span>Telegram</span>
-      <Icon name="arrow-up-right" class="w-3 h-3" />
-    </a>
   </div>
 </div>
 
@@ -215,13 +229,24 @@ const navLinks = [
     const closeBtn = document.querySelector('[data-hdr-close]');
     if (drawer && openBtn && openBtn.dataset.bound !== 'true') {
       openBtn.dataset.bound = 'true';
+      const mobViews = Array.from(drawer.querySelectorAll('[data-mob-view]'));
+      const setMobView = (target) => {
+        mobViews.forEach((v) => v.classList.toggle('is-active', v.dataset.mobView === target));
+      };
+      drawer.querySelectorAll('[data-mob-go]').forEach((btn) => {
+        btn.addEventListener('click', () => setMobView(btn.dataset.mobGo));
+      });
       const closeDrawer = () => {
         drawer.classList.add('hidden');
         drawer.classList.remove('flex');
+        document.body.style.overflow = '';
+        setMobView('root');
       };
       openBtn.addEventListener('click', () => {
+        setMobView('root');
         drawer.classList.remove('hidden');
         drawer.classList.add('flex');
+        document.body.style.overflow = 'hidden';
       });
       closeBtn?.addEventListener('click', closeDrawer);
       drawer.querySelectorAll('[data-hdr-drawer-link]').forEach((l) => {
@@ -238,6 +263,84 @@ const navLinks = [
 </script>
 
 <style>
+  .vp-hdr-unit {
+    display: inline-flex;
+    align-items: stretch;
+  }
+
+  .vp-hdr-cta {
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.62rem 1.25rem;
+    background: var(--accent-klein);
+    color: #FFFFFF;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 0.82rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease;
+  }
+
+  .vp-hdr-cta:hover {
+    background: #0020CC;
+  }
+
+  .vp-hdr-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 0.85rem;
+    min-height: 36px;
+    background: #000000;
+    border: none;
+    cursor: pointer;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: rgba(234, 234, 236, 0.42);
+    transition: background-color 160ms ease;
+  }
+
+  .vp-hdr-lang:hover {
+    background: #141517;
+  }
+
+  .vp-hdr-lang[data-lang="ru"] .vp-hdr-lang-opt[data-lang-opt="ru"],
+  .vp-hdr-lang[data-lang="en"] .vp-hdr-lang-opt[data-lang-opt="en"] {
+    color: #FFFFFF;
+  }
+
+  .vp-hdr-mob-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 36px;
+    min-width: 36px;
+    padding: 0 0.55rem;
+    background: #000000;
+    color: #FFFFFF;
+    border: none;
+    cursor: pointer;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 0.78rem;
+    transition: background-color 160ms ease;
+  }
+
+  .vp-hdr-mob-btn:hover {
+    background: var(--accent-klein);
+  }
+
+  @media (min-width: 640px) {
+    .vp-hdr-mob-btn {
+      height: auto;
+      padding: 0.62rem 0.9rem;
+    }
+  }
+
   .vp-dock--has-dd {
     overflow: visible !important;
   }
@@ -291,8 +394,8 @@ const navLinks = [
   .vp-dock-dd {
     width: 340px;
     background: #000000;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), 0 3px 0 var(--accent-klein);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
     padding: 0.45rem;
   }
 
@@ -355,5 +458,182 @@ const navLinks = [
 
   .vp-dock-dd-foot:hover {
     color: #FFFFFF;
+  }
+
+  /* ---- Mobile 2-Level Pure Black Menu ---- */
+  .vp-mob-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: #000000;
+    color: #FFFFFF;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.75rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .vp-mob-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .vp-mob-logo {
+    height: 1.65rem;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .vp-mob-close {
+    background: none;
+    border: none;
+    padding: 0.4rem 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.68);
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
+
+  .vp-mob-close:hover {
+    color: #FFFFFF;
+  }
+
+  .vp-mob-view {
+    display: none;
+    margin: auto 0;
+    padding: 1.5rem 0;
+  }
+
+  .vp-mob-view.is-active {
+    display: block;
+  }
+
+  .vp-mob-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .vp-mob-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .vp-mob-big {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(1.75rem, 7.5vw, 2.35rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #FFFFFF;
+  }
+
+  .vp-mob-big.is-light {
+    font-weight: 200;
+    color: rgba(255, 255, 255, 0.58);
+  }
+
+  .vp-mob-pill {
+    background: var(--accent-klein);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .vp-mob-count {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .vp-mob-back {
+    background: none;
+    border: none;
+    color: var(--accent-klein);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0 0 1.25rem;
+    cursor: pointer;
+  }
+
+  .vp-mob-subhead {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 1.15rem;
+    color: #FFFFFF;
+  }
+
+  .vp-mob-sublist {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .vp-mob-subrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    text-decoration: none;
+    color: #FFFFFF;
+  }
+
+  .vp-mob-sname {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .vp-mob-stime {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 2px;
+  }
+
+  .vp-mob-sprice {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.84);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vp-mob-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  .vp-mob-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .vp-mob-legal {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.48);
   }
 </style>
