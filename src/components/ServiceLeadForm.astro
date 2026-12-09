@@ -16,29 +16,21 @@ const fallbackEmail = contacts.email;
 
 <section
   id="lead-form"
-  class:list={[
-    'bg-[#F6F6F8] border border-black/15',
-    compact ? 'p-6 sm:p-8' : 'p-6 sm:p-10 lg:p-12',
-  ]}
+  class:list={['slf-box', compact && 'slf-box--compact']}
   aria-labelledby="lead-form-title"
 >
   {compact ? (
     <div>
-      <h2
-        id="lead-form-title"
-        class="font-display font-medium text-xl sm:text-2xl text-black uppercase tracking-tight mb-2"
-      >
+      <h2 id="lead-form-title" class="slf-title">
         Оставить заявку на расчёт
       </h2>
-      <p class="text-sm text-black/70 leading-relaxed mb-6">
+      <p class="slf-desc">
         Назову точную стоимость и сроки за 15-30 минут в Telegram. Без созвонов и менеджеров.
       </p>
-      <form data-lead-form novalidate class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <form data-lead-form novalidate class="slf-form">
+        <div class="slf-row">
           <div>
-            <label for="lead-name" class="block text-xs font-medium text-black/75 mb-1.5">
-              Ваше имя *
-            </label>
+            <label for="lead-name" class="slf-label">Ваше имя *</label>
             <input
               id="lead-name"
               name="name"
@@ -47,15 +39,13 @@ const fallbackEmail = contacts.email;
               minlength="2"
               autocomplete="name"
               placeholder="Например, Алексей"
-              class="w-full border border-black/20 bg-white px-4 py-3 text-sm text-black placeholder:text-[#6B6B66]/70 focus:outline-none focus:border-klein transition-colors"
+              class="slf-input"
             />
-            <p data-err="name" class="hidden mt-1 text-xs text-red-700"></p>
+            <p data-err="name" class="slf-err hidden"></p>
           </div>
 
           <div>
-            <label for="lead-contact" class="block text-xs font-medium text-black/75 mb-1.5">
-              Telegram или телефон *
-            </label>
+            <label for="lead-contact" class="slf-label">Telegram или телефон *</label>
             <input
               id="lead-contact"
               name="contact"
@@ -64,21 +54,15 @@ const fallbackEmail = contacts.email;
               minlength="4"
               autocomplete="tel"
               placeholder="@username или +7..."
-              class="w-full border border-black/20 bg-white px-4 py-3 text-sm text-black placeholder:text-[#6B6B66]/70 focus:outline-none focus:border-klein transition-colors"
+              class="slf-input"
             />
-            <p data-err="contact" class="hidden mt-1 text-xs text-red-700"></p>
+            <p data-err="contact" class="slf-err hidden"></p>
           </div>
         </div>
 
         <div>
-          <label for="lead-tariff" class="block text-xs font-medium text-black/75 mb-1.5">
-            Ориентировочный тариф
-          </label>
-          <select
-            id="lead-tariff"
-            name="tariff"
-            class="w-full border border-black/20 bg-white px-4 py-3 text-sm text-black focus:outline-none focus:border-klein transition-colors"
-          >
+          <label for="lead-tariff" class="slf-label">Ориентировочный тариф</label>
+          <select id="lead-tariff" name="tariff" class="slf-input">
             {tiers.map((t) => (
               <option value={`${t.name} (${t.price})`}>
                 {t.name} ({t.price})
@@ -89,82 +73,57 @@ const fallbackEmail = contacts.email;
         </div>
 
         <div>
-          <label for="lead-details" class="block text-xs font-medium text-black/75 mb-1.5">
-            Кратко о задаче
-          </label>
+          <label for="lead-details" class="slf-label">Кратко о задаче</label>
           <textarea
             id="lead-details"
             name="details"
             rows="3"
             placeholder="Ниша, ссылка на текущий сайт или товар, желаемые сроки..."
-            class="w-full border border-black/20 bg-white px-4 py-3 text-sm text-black placeholder:text-[#6B6B66]/70 focus:outline-none focus:border-klein transition-colors resize-y"
+            class="slf-input slf-textarea"
           ></textarea>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 pt-1">
-          <button
-            type="submit"
-            data-lead-submit
-            class="btn-klein px-8 py-4 text-xs tracking-wider"
-          >
+        <div class="slf-actions">
+          <button type="submit" data-lead-submit class="btn-klein slf-submit">
             Отправить заявку ↗
           </button>
-          <span class="text-xs text-[#6B6B66]">
+          <span class="slf-consent">
             Нажимая кнопку, вы соглашаетесь с{' '}
-            <a href="/privacy" class="underline hover:text-black">политикой конфиденциальности</a>.
+            <a href="/privacy" class="slf-consent-link">политикой конфиденциальности</a>.
           </span>
         </div>
 
-        <div
-          data-lead-status
-          role="status"
-          aria-live="polite"
-          class="hidden border border-black/20 bg-[#EAEAEC] p-4 text-sm text-black"
-        ></div>
+        <div data-lead-status role="status" aria-live="polite" class="slf-status hidden"></div>
       </form>
     </div>
   ) : (
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-    <div class="lg:col-span-5">
-      <h2
-        id="lead-form-title"
-        class="vp-ed-h2 mb-5"
-      >
+  <div class="slf-split">
+    <div class="slf-left">
+      <h2 id="lead-form-title" class="vp-ed-h2 slf-h2">
         <span class="block">ОСТАВИТЬ</span>
         <span class="block"><span class="vp-ed-light">ЗАЯВКУ</span> <span class="vp-ed-pill">НА РАСЧЁТ</span></span>
       </h2>
-      <p class="text-sm sm:text-base text-black/75 leading-relaxed mb-7">
+      <p class="slf-desc">
         Заполните 3 поля: назову точную стоимость и сроки в течение 15-30 минут в рабочее время. Без навязчивых звонков и менеджеров.
       </p>
 
-      <div class="space-y-2.5 pt-5 border-t border-black/12 text-xs text-[#6B6B66]">
+      <div class="slf-meta">
         <div>Самозанятый (НПД) · Официальный чек</div>
         <div>Поэтапная оплата 50% / 50%</div>
         <div>
           Прямой контакт:{' '}
-          <a
-            href={telegramBase}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-black font-semibold underline underline-offset-4 hover:text-klein"
-          >
+          <a href={telegramBase} target="_blank" rel="noopener noreferrer" class="slf-tg-link">
             {contacts.telegramUsername}
           </a>
         </div>
       </div>
     </div>
 
-    <div class="lg:col-span-7">
-      <form
-        data-lead-form
-        novalidate
-        class="space-y-5"
-      >
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="slf-right">
+      <form data-lead-form novalidate class="slf-form">
+        <div class="slf-row">
           <div>
-            <label for="lead-name" class="block text-xs font-medium text-black/75 mb-1.5">
-              Ваше имя *
-            </label>
+            <label for="lead-name" class="slf-label">Ваше имя *</label>
             <input
               id="lead-name"
               name="name"
@@ -173,15 +132,13 @@ const fallbackEmail = contacts.email;
               minlength="2"
               autocomplete="name"
               placeholder="Например, Алексей"
-              class="w-full border border-black/20 bg-white px-4 py-3 text-sm text-black placeholder:text-[#6B6B66]/70 focus:outline-none focus:border-klein transition-colors"
+              class="slf-input"
             />
-            <p data-err="name" class="hidden mt-1 text-xs text-red-700"></p>
+            <p data-err="name" class="slf-err hidden"></p>
           </div>
 
           <div>
-            <label for="lead-contact" class="block text-xs font-medium text-black/75 mb-1.5">
-              Telegram или телефон *
-            </label>
+            <label for="lead-contact" class="slf-label">Telegram или телефон *</label>
             <input
               id="lead-contact"
               name="contact"
@@ -190,21 +147,15 @@ const fallbackEmail = contacts.email;
               minlength="4"
               autocomplete="tel"
               placeholder="@username или +7..."
-              class="w-full border border-black/20 bg-white px-4 py-3 text-sm text-black placeholder:text-[#6B6B66]/70 focus:outline-none focus:border-klein transition-colors"
+              class="slf-input"
             />
-            <p data-err="contact" class="hidden mt-1 text-xs text-red-700"></p>
+            <p data-err="contact" class="slf-err hidden"></p>
           </div>
         </div>
 
         <div>
-          <label for="lead-tariff" class="block text-xs font-medium text-black/75 mb-1.5">
-            Ориентировочный тариф
-          </label>
-          <select
-            id="lead-tariff"
-            name="tariff"
-            class="w-full border border-black/20 bg-white px-4 py-3 text-sm text-black focus:outline-none focus:border-klein transition-colors"
-          >
+          <label for="lead-tariff" class="slf-label">Ориентировочный тариф</label>
+          <select id="lead-tariff" name="tariff" class="slf-input">
             {tiers.map((t) => (
               <option value={`${t.name} (${t.price})`}>
                 {t.name} ({t.price})
@@ -215,43 +166,150 @@ const fallbackEmail = contacts.email;
         </div>
 
         <div>
-          <label for="lead-details" class="block text-xs font-medium text-black/75 mb-1.5">
-            Кратко о задаче
-          </label>
+          <label for="lead-details" class="slf-label">Кратко о задаче</label>
           <textarea
             id="lead-details"
             name="details"
             rows="3"
             placeholder="Ниша, ссылка на текущий сайт или товар, желаемые сроки..."
-            class="w-full border border-black/20 bg-white px-4 py-3 text-sm text-black placeholder:text-[#6B6B66]/70 focus:outline-none focus:border-klein transition-colors resize-y"
+            class="slf-input slf-textarea"
           ></textarea>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 pt-1">
-          <button
-            type="submit"
-            data-lead-submit
-            class="btn-klein px-8 py-4 text-xs tracking-wider"
-          >
+        <div class="slf-actions">
+          <button type="submit" data-lead-submit class="btn-klein slf-submit">
             Отправить заявку ↗
           </button>
-          <span class="text-xs text-[#6B6B66]">
+          <span class="slf-consent">
             Нажимая кнопку, вы соглашаетесь с{' '}
-            <a href="/privacy" class="underline hover:text-black">политикой конфиденциальности</a>.
+            <a href="/privacy" class="slf-consent-link">политикой конфиденциальности</a>.
           </span>
         </div>
 
-        <div
-          data-lead-status
-          role="status"
-          aria-live="polite"
-          class="hidden border border-black/20 bg-[#EAEAEC] p-4 text-sm text-black"
-        ></div>
+        <div data-lead-status role="status" aria-live="polite" class="slf-status hidden"></div>
       </form>
     </div>
   </div>
   )}
 </section>
+
+<style>
+  .slf-box {
+    background: #F6F6F8;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    padding: clamp(1.5rem, 3vw, 3rem);
+  }
+  .slf-box--compact {
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+  }
+  .slf-title {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    color: #000000;
+    margin: 0 0 0.5rem;
+  }
+  .slf-h2 { margin-bottom: 1.25rem; }
+  .slf-desc {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(0, 0, 0, 0.72);
+    margin: 0 0 1.5rem;
+  }
+  .slf-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .slf-split { grid-template-columns: 5fr 7fr; gap: 3rem; }
+  }
+  .slf-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+    font-size: 0.78rem;
+    color: #6B6B66;
+  }
+  .slf-tg-link {
+    color: #000000;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .slf-tg-link:hover { color: var(--accent-klein); }
+  .slf-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+  .slf-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .slf-row { grid-template-columns: 1fr 1fr; }
+  }
+  .slf-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.75);
+    margin-bottom: 0.4rem;
+  }
+  .slf-input {
+    width: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    background: #FFFFFF;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+    color: #000000;
+    outline: none;
+    transition: border-color 150ms ease;
+  }
+  .slf-input::placeholder { color: rgba(107, 107, 102, 0.7); }
+  .slf-input:focus { border-color: var(--accent-klein); }
+  .slf-textarea { resize: vertical; }
+  .slf-err {
+    margin: 0.3rem 0 0;
+    font-size: 0.76rem;
+    color: #B91C1C;
+  }
+  .slf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.25rem;
+  }
+  .slf-submit {
+    padding: 1rem 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+  .slf-consent {
+    font-size: 0.75rem;
+    color: #6B6B66;
+  }
+  .slf-consent-link {
+    text-decoration: underline;
+    color: inherit;
+  }
+  .slf-consent-link:hover { color: #000000; }
+  .slf-status {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    background: #EAEAEC;
+    padding: 1rem;
+    font-size: 0.88rem;
+    color: #000000;
+  }
+</style>
 
 <script is:inline define:vars={{ leadEndpoint, telegramBase, fallbackEmail, serviceTitle }}>
   function initServiceLeadForm() {
