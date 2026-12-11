@@ -18,6 +18,7 @@ import FooterWordmark from './FooterWordmark.astro';
     pointer-events: none;
     z-index: 1;
     overflow: hidden;
+    contain: strict;
   }
 
   .vp-snp-canvas {
@@ -47,6 +48,152 @@ import FooterWordmark from './FooterWordmark.astro';
 </style>
 
 <script>
+  const LUT_BITS = 12;
+  const LUT_SIZE = 1 << LUT_BITS;
+  const LUT_MASK = LUT_SIZE - 1;
+  const LUT_COS_OFFSET = LUT_SIZE >> 2;
+  const LUT_SCALE = LUT_SIZE / (Math.PI * 2);
+
+  const SIN_LUT = new Float32Array(LUT_SIZE);
+  for (let i = 0; i < LUT_SIZE; i++) {
+    SIN_LUT[i] = Math.sin((i * Math.PI * 2) / LUT_SIZE);
+  }
+
+  function fastSin(rad: number): number {
+    return SIN_LUT[((rad * LUT_SCALE) | 0) & LUT_MASK];
+  }
+
+  function fastCos(rad: number): number {
+    return SIN_LUT[(((rad * LUT_SCALE) | 0) + LUT_COS_OFFSET) & LUT_MASK];
+  }
+
+  interface DrawBucket {
+    offset: number;
+    count: number;
+    size: number;
+    cssColor: string;
+    rgba: [number, number, number, number];
+  }
+
+  interface GlRenderer {
+    draw: (posXY: Float32Array, buckets: DrawBucket[], width: number, height: number, dpr: number) => void;
+    resize: (posXY: Float32Array, wPx: number, hPx: number) => void;
+    destroy: () => void;
+  }
+
+  function createWebGLRenderer(canvas: HTMLCanvasElement): GlRenderer | null {
+    const gl = canvas.getContext('webgl', {
+      alpha: true,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      preserveDrawingBuffer: false,
+      powerPreference: 'high-performance',
+    });
+    if (!gl) return null;
+
+    const vsSrc = `
+      attribute vec2 a_pos;
+      uniform vec2 u_res;
+      uniform float u_dpr;
+      uniform float u_size;
+      void main() {
+        vec2 center = a_pos + 0.5 * u_size;
+        vec2 clip = (center / u_res) * 2.0 - 1.0;
+        gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
+        gl_PointSize = max(1.0, u_size * u_dpr);
+      }
+    `;
+    const fsSrc = `
+      precision mediump float;
+      uniform vec4 u_color;
+      void main() {
+        gl_FragColor = vec4(u_color.rgb * u_color.a, u_color.a);
+      }
+    `;
+
+    function compile(type: number, src: string): WebGLShader | null {
+      const sh = gl!.createShader(type);
+      if (!sh) return null;
+      gl!.shaderSource(sh, src);
+      gl!.compileShader(sh);
+      if (!gl!.getShaderParameter(sh, gl!.COMPILE_STATUS)) {
+        gl!.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vsSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return null;
+
+    const prog = gl.createProgram();
+    if (!prog) return null;
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      gl.deleteProgram(prog);
+      return null;
+    }
+
+    const buf = gl.createBuffer();
+    if (!buf) return null;
+
+    const aPos = gl.getAttribLocation(prog, 'a_pos');
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uDpr = gl.getUniformLocation(prog, 'u_dpr');
+    const uSize = gl.getUniformLocation(prog, 'u_size');
+    const uColor = gl.getUniformLocation(prog, 'u_color');
+
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(0, 0, 0, 0);
+
+    let allocatedBytes = 0;
+
+    return {
+      resize(posXY, wPx, hPx) {
+        gl.viewport(0, 0, wPx, hPx);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, posXY, gl.DYNAMIC_DRAW);
+        allocatedBytes = posXY.byteLength;
+      },
+      draw(posXY, buckets, width, height, dpr) {
+        if (gl.isContextLost()) return;
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        if (posXY.byteLength !== allocatedBytes) {
+          gl.bufferData(gl.ARRAY_BUFFER, posXY, gl.DYNAMIC_DRAW);
+          allocatedBytes = posXY.byteLength;
+        } else {
+          gl.bufferSubData(gl.ARRAY_BUFFER, 0, posXY);
+        }
+        gl.uniform2f(uRes, width, height);
+        gl.uniform1f(uDpr, dpr);
+        for (let i = 0; i < buckets.length; i++) {
+          const b = buckets[i];
+          if (b.count <= 0) continue;
+          gl.uniform1f(uSize, b.size);
+          gl.uniform4f(uColor, b.rgba[0], b.rgba[1], b.rgba[2], b.rgba[3]);
+          gl.drawArrays(gl.POINTS, b.offset, b.count);
+        }
+      },
+      destroy() {
+        gl.deleteBuffer(buf);
+        gl.deleteProgram(prog);
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+      },
+    };
+  }
+
   function initSnpParticleFooter() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -56,29 +203,27 @@ import FooterWordmark from './FooterWordmark.astro';
     if (!footer || !stage || !canvas || canvas.dataset.pBound === 'true') return;
     canvas.dataset.pBound = 'true';
 
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
+    // Prefer GPU-accelerated WebGL points; fall back cleanly to 2D Canvas
+    const glRenderer = createWebGLRenderer(canvas);
+    const ctx = glRenderer ? null : canvas.getContext('2d', { alpha: true });
+    if (!glRenderer && !ctx) return;
 
-    // Flat typed arrays for 60fps zero-GC rendering of 5,000+ noise particles
+    // Interleaved particle coordinates [x0, y0, x1, y1, ...] partitioned by draw bucket
+    let posXY = new Float32Array(0);
+    let buckets: DrawBucket[] = [];
+
+    let dustCount = 0;
+    let dVx = new Float32Array(0);
+    let dVy = new Float32Array(0);
+    let dPhase = new Float32Array(0);
+
     let logoCount = 0;
-    let lX = new Float32Array(0);
-    let lY = new Float32Array(0);
     let lOx = new Float32Array(0);
     let lOy = new Float32Array(0);
     let lVx = new Float32Array(0);
     let lVy = new Float32Array(0);
     let lPhase = new Float32Array(0);
-    let lSize = new Float32Array(0);
-    let lBlue = new Uint8Array(0);
     let lScatter = new Float32Array(0);
-
-    let dustCount = 0;
-    let dX = new Float32Array(0);
-    let dY = new Float32Array(0);
-    let dVx = new Float32Array(0);
-    let dVy = new Float32Array(0);
-    let dPhase = new Float32Array(0);
-    let dTier = new Uint8Array(0); // 0=dim, 1=mid, 2=bright, 3=klein blue
 
     let width = 0;
     let height = 0;
@@ -86,12 +231,28 @@ import FooterWordmark from './FooterWordmark.astro';
     let inView = false;
     let rafId = 0;
     let logoImg: HTMLImageElement | null = null;
+    let destroyed = false;
 
     const pointer = { x: -9999, y: -9999, px: -9999, py: -9999, vx: 0, vy: 0, active: false };
+    let rectLeft = 0;
+    let rectTop = 0;
+    let rectDirty = true;
+
+    function syncCanvasRect() {
+      if (!canvas) return;
+      const r = canvas.getBoundingClientRect();
+      rectLeft = r.left;
+      rectTop = r.top;
+      rectDirty = false;
+    }
 
     function buildParticles() {
-      if (!canvas || !logoImg) return;
+      if (!canvas || !logoImg || destroyed) return;
       const rect = canvas.getBoundingClientRect();
+      rectLeft = rect.left;
+      rectTop = rect.top;
+      rectDirty = false;
+
       width = Math.max(320, Math.floor(rect.width));
       height = Math.max(420, Math.floor(rect.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -122,241 +283,288 @@ import FooterWordmark from './FooterWordmark.astro';
       const data = octx.getImageData(0, 0, width, height).data;
       const gap = width < 640 ? 3 : 2;
 
-      const tempX: number[] = [];
-      const tempY: number[] = [];
-      const tempBlue: number[] = [];
-      const tempScatter: number[] = [];
+      // Group logo particles directly by render bucket: 0=halo, 1=ivory, 2=blueCore, 3=blueHalo
+      const grpX: number[][] = [[], [], [], []];
+      const grpY: number[][] = [[], [], [], []];
+      const grpSc: number[][] = [[], [], [], []];
+
+      function pushLogoPt(px: number, py: number, blue: number, sc: number) {
+        const b = blue ? (sc > 2.2 ? 3 : 2) : (sc > 2.2 ? 0 : 1);
+        grpX[b].push(px);
+        grpY[b].push(py);
+        grpSc[b].push(sc);
+      }
 
       for (let y = 0; y < height; y += gap) {
         for (let x = 0; x < width; x += gap) {
           const i = (y * width + x) * 4;
-          const a = data[i + 3];
-          if (a < 95) continue;
+          if (data[i + 3] < 95) continue;
           const r = data[i];
           const b = data[i + 2];
           const isBlue = b > 150 && r < 95 ? 1 : 0;
 
-          // Dense velvety logo sand grains (2x core density)
-          tempX.push(x + (Math.random() - 0.5) * 2.0);
-          tempY.push(y + (Math.random() - 0.5) * 2.0);
-          tempBlue.push(isBlue);
-          tempScatter.push(0.7 + Math.random() * 1.4);
+          pushLogoPt(x + (Math.random() - 0.5) * 2.0, y + (Math.random() - 0.5) * 2.0, isBlue, 0.7 + Math.random() * 1.4);
 
           if (width >= 640 && Math.random() < 0.75) {
-            tempX.push(x + (Math.random() - 0.5) * 2.6);
-            tempY.push(y + (Math.random() - 0.5) * 2.6);
-            tempBlue.push(isBlue);
-            tempScatter.push(0.9 + Math.random() * 1.6);
+            pushLogoPt(x + (Math.random() - 0.5) * 2.6, y + (Math.random() - 0.5) * 2.6, isBlue, 0.9 + Math.random() * 1.6);
           }
 
-          // Organic wispy nebula halo around logo (Salt & Pepper misty dispersion)
           if (Math.random() < 0.72) {
             const angle = Math.random() * Math.PI * 2;
             const spread = 4 + Math.pow(Math.random(), 2) * (width < 640 ? 46 : 115);
-            tempX.push(x + Math.cos(angle) * spread);
-            tempY.push(y + Math.sin(angle) * spread * 0.65);
-            tempBlue.push(isBlue);
-            tempScatter.push(2.4 + Math.random() * 4.6);
+            pushLogoPt(
+              x + Math.cos(angle) * spread,
+              y + Math.sin(angle) * spread * 0.65,
+              isBlue,
+              2.4 + Math.random() * 4.6
+            );
           }
         }
       }
 
-      logoCount = tempX.length;
-      lX = new Float32Array(logoCount);
-      lY = new Float32Array(logoCount);
+      // 4 cosmic dust buckets (0=dim, 1=mid, 2=bright, 3=klein blue)
+      dustCount = width < 640 ? 4800 : 14500;
+      const dGrpX: number[][] = [[], [], [], []];
+      const dGrpY: number[][] = [[], [], [], []];
+      const cx = width * 0.5;
+      const cy = height * 0.46;
+
+      for (let k = 0; k < dustCount; k++) {
+        let kx: number, ky: number;
+        if (k < dustCount * 0.35) {
+          const ang = Math.random() * Math.PI * 2;
+          const rad = Math.pow(Math.random(), 0.7) * Math.min(width * 0.44, 540);
+          kx = cx + Math.cos(ang) * rad;
+          ky = cy + Math.sin(ang) * rad * 0.45;
+        } else {
+          kx = Math.random() * width;
+          ky = Math.random() * height;
+        }
+        const rnd = Math.random();
+        const tier = rnd < 0.08 ? 3 : rnd < 0.28 ? 2 : rnd < 0.65 ? 1 : 0;
+        dGrpX[tier].push(kx);
+        dGrpY[tier].push(ky);
+      }
+
+      logoCount = grpX[0].length + grpX[1].length + grpX[2].length + grpX[3].length;
+      const totalCount = dustCount + logoCount;
+
+      posXY = new Float32Array(totalCount * 2);
+      dVx = new Float32Array(dustCount);
+      dVy = new Float32Array(dustCount);
+      dPhase = new Float32Array(dustCount);
+
       lOx = new Float32Array(logoCount);
       lOy = new Float32Array(logoCount);
       lVx = new Float32Array(logoCount);
       lVy = new Float32Array(logoCount);
       lPhase = new Float32Array(logoCount);
-      lSize = new Float32Array(logoCount);
-      lBlue = new Uint8Array(logoCount);
       lScatter = new Float32Array(logoCount);
 
-      for (let i = 0; i < logoCount; i++) {
-        lOx[i] = tempX[i];
-        lOy[i] = tempY[i];
-        lX[i] = tempX[i] + (Math.random() - 0.5) * 90;
-        lY[i] = tempY[i] + (Math.random() - 0.5) * 90;
-        lPhase[i] = Math.random() * Math.PI * 2;
-        lBlue[i] = tempBlue[i];
-        lScatter[i] = tempScatter[i];
-        lSize[i] = tempScatter[i] > 2.2 ? 1.05 : (tempBlue[i] ? 1.45 : 1.25);
+      const newBuckets: DrawBucket[] = [];
+      let cursor = 0;
+
+      const dustDefs: Array<{ size: number; cssColor: string; rgba: [number, number, number, number] }> = [
+        { size: 1.05, cssColor: 'rgba(234, 234, 236, 0.14)', rgba: [234 / 255, 234 / 255, 236 / 255, 0.14] },
+        { size: 1.05, cssColor: 'rgba(234, 234, 236, 0.28)', rgba: [234 / 255, 234 / 255, 236 / 255, 0.28] },
+        { size: 1.25, cssColor: 'rgba(234, 234, 236, 0.46)', rgba: [234 / 255, 234 / 255, 236 / 255, 0.46] },
+        { size: 1.25, cssColor: 'rgba(31, 75, 255, 0.56)', rgba: [31 / 255, 75 / 255, 255 / 255, 0.56] },
+      ];
+
+      for (let t = 0; t < 4; t++) {
+        const xs = dGrpX[t];
+        const ys = dGrpY[t];
+        const len = xs.length;
+        newBuckets.push({ offset: cursor, count: len, ...dustDefs[t] });
+        for (let i = 0; i < len; i++) {
+          const p2 = cursor * 2;
+          posXY[p2] = xs[i];
+          posXY[p2 + 1] = ys[i];
+          dPhase[cursor] = Math.random() * Math.PI * 2;
+          cursor++;
+        }
       }
 
-      // 3x Ultra-high-density film-grain cosmic noise field across pure black footer
-      dustCount = width < 640 ? 4800 : 14500;
-      dX = new Float32Array(dustCount);
-      dY = new Float32Array(dustCount);
-      dVx = new Float32Array(dustCount);
-      dVy = new Float32Array(dustCount);
-      dPhase = new Float32Array(dustCount);
-      dTier = new Uint8Array(dustCount);
+      const logoDefs: Array<{ size: number; cssColor: string; rgba: [number, number, number, number] }> = [
+        { size: 1.1, cssColor: 'rgba(234, 234, 236, 0.36)', rgba: [234 / 255, 234 / 255, 236 / 255, 0.36] },
+        { size: 1.25, cssColor: 'rgba(234, 234, 236, 0.92)', rgba: [234 / 255, 234 / 255, 236 / 255, 0.92] },
+        { size: 1.45, cssColor: '#2552FF', rgba: [37 / 255, 82 / 255, 255 / 255, 1.0] },
+        { size: 1.05, cssColor: '#2552FF', rgba: [37 / 255, 82 / 255, 255 / 255, 1.0] },
+      ];
 
-      const cx = width * 0.5;
-      const cy = height * 0.46;
-
-      for (let k = 0; k < dustCount; k++) {
-        // 35% clustered gently around the center nebula, 65% uniform noise across the whole canvas
-        if (k < dustCount * 0.35) {
-          const ang = Math.random() * Math.PI * 2;
-          const rad = Math.pow(Math.random(), 0.7) * Math.min(width * 0.44, 540);
-          dX[k] = cx + Math.cos(ang) * rad;
-          dY[k] = cy + Math.sin(ang) * rad * 0.45;
-        } else {
-          dX[k] = Math.random() * width;
-          dY[k] = Math.random() * height;
+      let lIdx = 0;
+      for (let g = 0; g < 4; g++) {
+        const xs = grpX[g];
+        const ys = grpY[g];
+        const scs = grpSc[g];
+        const len = xs.length;
+        newBuckets.push({ offset: cursor, count: len, ...logoDefs[g] });
+        for (let i = 0; i < len; i++) {
+          const ox = xs[i];
+          const oy = ys[i];
+          lOx[lIdx] = ox;
+          lOy[lIdx] = oy;
+          lPhase[lIdx] = Math.random() * Math.PI * 2;
+          lScatter[lIdx] = scs[i];
+          const p2 = cursor * 2;
+          posXY[p2] = ox + (Math.random() - 0.5) * 90;
+          posXY[p2 + 1] = oy + (Math.random() - 0.5) * 90;
+          lIdx++;
+          cursor++;
         }
-        dPhase[k] = Math.random() * Math.PI * 2;
-        const rnd = Math.random();
-        dTier[k] = rnd < 0.08 ? 3 : rnd < 0.28 ? 2 : rnd < 0.65 ? 1 : 0;
+      }
+
+      buckets = newBuckets;
+      if (glRenderer) {
+        glRenderer.resize(posXY, canvas.width, canvas.height);
       }
     }
 
     function render(now: number) {
-      if (!inView || !ctx) {
+      if (!inView || destroyed || document.hidden) {
         rafId = 0;
         return;
       }
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
-
       const t = now * 0.0012;
       const radius = width < 640 ? 95 : 165;
       const radiusSq = radius * radius;
-      const dustRadiusSq = (radius * 0.9) * (radius * 0.9);
+      const invRadius = 1 / radius;
+      const dustRadius = radius * 0.9;
+      const dustRadiusSq = dustRadius * dustRadius;
+      const invDustRadius = 1 / dustRadius;
 
       pointer.vx *= 0.86;
       pointer.vy *= 0.86;
       const pSpeed = Math.hypot(pointer.vx, pointer.vy);
       const hasWake = pointer.active && pSpeed > 0.25;
+      const wakeSwirlFactor = hasWake ? Math.min(1, pSpeed * 0.12) : 0;
+      const wakeCurlScale = hasWake ? Math.min(1.6, pSpeed * 0.14) : 0;
+      const px0 = pointer.x;
+      const py0 = pointer.y;
+      const pvx = pointer.vx;
+      const pvy = pointer.vy;
 
-      // 1. Update & batch-render high-density noise field by opacity tier (only 4 fillStyle switches!)
-      const tierColors = [
-        'rgba(234, 234, 236, 0.14)',
-        'rgba(234, 234, 236, 0.28)',
-        'rgba(234, 234, 236, 0.46)',
-        'rgba(31, 75, 255, 0.56)',
-      ];
+      const t09 = t * 0.9;
+      const t07 = t * 0.7;
+      const t21 = t * 2.1;
+      const t23 = t * 2.3;
+      const t11 = t * 1.1;
+      const t12 = t * 1.2;
+      const t40 = t * 4.0;
 
+      // 1. Update dust field (fast LUT trig, zero Math.sin/cos)
       for (let k = 0; k < dustCount; k++) {
-        const px = dX[k];
-        const py = dY[k];
-        const ph = dPhase[k];
+        const p2 = k * 2;
+        const px = posXY[p2];
+        const py = posXY[p2 + 1];
 
-        // Continuous turbulent flow-field drift (never static!)
-        const flowAngle = Math.sin(py * 0.007 + t * 0.9 + ph * 0.15) + Math.cos(px * 0.006 - t * 0.7);
-        dVx[k] = dVx[k] * 0.93 + Math.cos(flowAngle) * 0.065;
-        dVy[k] = dVy[k] * 0.93 + Math.sin(flowAngle) * 0.055;
+        const flowAngle = fastSin(py * 0.007 + t09 + dPhase[k] * 0.15) + fastCos(px * 0.006 - t07);
+        let vx = dVx[k] * 0.93 + fastCos(flowAngle) * 0.065;
+        let vy = dVy[k] * 0.93 + fastSin(flowAngle) * 0.055;
 
-        // Salt & Pepper style directional velocity wake (no circular bubble!)
         if (hasWake) {
-          const dx = px - pointer.x;
-          const dy = py - pointer.y;
+          const dx = px - px0;
+          const dy = py - py0;
           const distSq = dx * dx + dy * dy;
           if (distSq < dustRadiusSq && distSq > 1) {
-            const falloff = 1 - Math.sqrt(distSq) / (radius * 0.9);
+            const falloff = 1 - Math.sqrt(distSq) * invDustRadius;
             const swirl = falloff * falloff * 0.22;
-            dVx[k] += pointer.vx * swirl + (-dy * 0.008) * falloff * Math.min(1, pSpeed * 0.12);
-            dVy[k] += pointer.vy * swirl + (dx * 0.008) * falloff * Math.min(1, pSpeed * 0.12);
+            const swMul = falloff * wakeSwirlFactor;
+            vx += pvx * swirl + (-dy * 0.008) * swMul;
+            vy += pvy * swirl + (dx * 0.008) * swMul;
           }
         }
 
-        let nx = px + dVx[k];
-        let ny = py + dVy[k];
+        let nx = px + vx;
+        let ny = py + vy;
         if (nx < 0) nx += width;
         else if (nx > width) nx -= width;
         if (ny < 0) ny += height;
         else if (ny > height) ny -= height;
-        dX[k] = nx;
-        dY[k] = ny;
+
+        dVx[k] = vx;
+        dVy[k] = vy;
+        posXY[p2] = nx;
+        posXY[p2 + 1] = ny;
       }
 
-      for (let tier = 0; tier < 4; tier++) {
-        ctx.fillStyle = tierColors[tier];
-        const sz = tier === 2 || tier === 3 ? 1.25 : 1.05;
-        for (let k = 0; k < dustCount; k++) {
-          if (dTier[k] !== tier) continue;
-          ctx.fillRect(dX[k], dY[k], sz, sz);
-        }
-      }
-
-      // 2. Update logo particles (Salt & Pepper fluid velocity-wake dispersion, no static bubble!)
+      // 2. Update logo particles
       for (let i = 0; i < logoCount; i++) {
-        let x = lX[i];
-        let y = lY[i];
+        const p2 = (dustCount + i) * 2;
+        const x = posXY[p2];
+        const y = posXY[p2 + 1];
         let vx = lVx[i];
         let vy = lVy[i];
         const ph = lPhase[i];
         const sc = lScatter[i];
 
         if (hasWake) {
-          const dx = x - pointer.x;
-          const dy = y - pointer.y;
+          const dx = x - px0;
+          const dy = y - py0;
           const distSq = dx * dx + dy * dy;
           if (distSq < radiusSq && distSq > 0.5) {
             const dist = Math.sqrt(distSq);
-            const falloff = 1 - dist / radius;
+            const falloff = 1 - dist * invRadius;
             const energy = falloff * falloff;
-            // Fluid drag along cursor velocity + organic curl dispersion (smoky sand trail)
-            const curlDir = (ph > Math.PI ? 1 : -1) * Math.min(1.6, pSpeed * 0.14);
-            const tx = -dy / dist;
-            const ty = dx / dist;
-            vx += pointer.vx * energy * 0.42 + tx * energy * 2.2 * curlDir + Math.cos(ph + t * 4) * energy * 1.1;
-            vy += pointer.vy * energy * 0.42 + ty * energy * 2.2 * curlDir + Math.sin(ph + t * 4) * energy * 1.1;
+            const curlDir = (ph > Math.PI ? 1 : -1) * wakeCurlScale;
+            const invDist = 1 / dist;
+            const tx = -dy * invDist;
+            const ty = dx * invDist;
+            const wt = ph + t40;
+            vx += pvx * energy * 0.42 + tx * energy * 2.2 * curlDir + fastCos(wt) * energy * 1.1;
+            vy += pvy * energy * 0.42 + ty * energy * 2.2 * curlDir + fastSin(wt) * energy * 1.1;
           }
         }
 
-        const driftX = Math.cos(t * 2.1 + ph) * sc + Math.sin(t * 1.1 + lOy[i] * 0.02) * (sc * 0.5);
-        const driftY = Math.sin(t * 2.3 + ph) * sc + Math.cos(t * 1.2 + lOx[i] * 0.02) * (sc * 0.5);
+        const ox = lOx[i];
+        const oy = lOy[i];
+        const scHalf = sc * 0.5;
+        const driftX = fastCos(t21 + ph) * sc + fastSin(t11 + oy * 0.02) * scHalf;
+        const driftY = fastSin(t23 + ph) * sc + fastCos(t12 + ox * 0.02) * scHalf;
 
         const spring = sc > 2.2 ? 0.028 : 0.052;
-        vx += (lOx[i] + driftX - x) * spring;
-        vy += (lOy[i] + driftY - y) * spring;
-        vx *= 0.88;
-        vy *= 0.88;
+        vx = (vx + (ox + driftX - x) * spring) * 0.88;
+        vy = (vy + (oy + driftY - y) * spring) * 0.88;
 
-        lX[i] = x + vx;
-        lY[i] = y + vy;
         lVx[i] = vx;
         lVy[i] = vy;
+        posXY[p2] = x + vx;
+        posXY[p2 + 1] = y + vy;
       }
 
-      // Batch render logo particles: misty halo -> crisp ivory -> vivid Klein Blue slash
-      ctx.fillStyle = 'rgba(234, 234, 236, 0.36)';
-      for (let i = 0; i < logoCount; i++) {
-        if (lBlue[i] || lScatter[i] <= 2.2) continue;
-        ctx.fillRect(lX[i], lY[i], 1.1, 1.1);
-      }
-
-      ctx.fillStyle = 'rgba(234, 234, 236, 0.92)';
-      for (let i = 0; i < logoCount; i++) {
-        if (lBlue[i] || lScatter[i] > 2.2) continue;
-        const s = lSize[i];
-        ctx.fillRect(lX[i], lY[i], s, s);
-      }
-
-      ctx.fillStyle = '#2552FF';
-      for (let i = 0; i < logoCount; i++) {
-        if (!lBlue[i]) continue;
-        const s = lSize[i];
-        ctx.fillRect(lX[i], lY[i], s, s);
+      // 3. Render via GPU WebGL (0.1ms) or batched Canvas2D fallback
+      if (glRenderer) {
+        glRenderer.draw(posXY, buckets, width, height, dpr);
+      } else if (ctx) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+        for (let b = 0; b < buckets.length; b++) {
+          const bucket = buckets[b];
+          if (bucket.count <= 0) continue;
+          ctx.fillStyle = bucket.cssColor;
+          const s = bucket.size;
+          const end = bucket.offset + bucket.count;
+          for (let k = bucket.offset; k < end; k++) {
+            const p2 = k * 2;
+            ctx.fillRect(posXY[p2], posXY[p2 + 1], s, s);
+          }
+        }
       }
 
       rafId = requestAnimationFrame(render);
     }
 
     function startLoop() {
-      if (!rafId && inView) {
+      if (!rafId && inView && !destroyed && !document.hidden) {
         rafId = requestAnimationFrame(render);
       }
     }
 
-    footer.addEventListener('pointermove', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const nx = e.clientX - rect.left;
-      const ny = e.clientY - rect.top;
+    const onPointerMove = (e: PointerEvent) => {
+      if (rectDirty) syncCanvasRect();
+      const nx = e.clientX - rectLeft;
+      const ny = e.clientY - rectTop;
       if (pointer.active) {
         pointer.vx = Math.max(-30, Math.min(30, nx - pointer.px));
         pointer.vy = Math.max(-30, Math.min(30, ny - pointer.py));
@@ -366,48 +574,104 @@ import FooterWordmark from './FooterWordmark.astro';
       pointer.x = nx;
       pointer.y = ny;
       pointer.active = true;
-    });
+    };
 
-    footer.addEventListener('pointerleave', () => {
+    const onPointerLeave = () => {
       pointer.active = false;
       pointer.x = -9999;
       pointer.y = -9999;
-    });
+    };
 
-    footer.addEventListener('click', (e) => {
+    const onClick = (e: MouseEvent) => {
       if ((e.target as HTMLElement | null)?.closest('a, button')) return;
-      const rect = canvas.getBoundingClientRect();
-      const cx = e.clientX - rect.left;
-      const cy = e.clientY - rect.top;
+      if (rectDirty) syncCanvasRect();
+      const cx = e.clientX - rectLeft;
+      const cy = e.clientY - rectTop;
       for (let i = 0; i < logoCount; i++) {
-        const dx = lX[i] - cx;
-        const dy = lY[i] - cy;
+        const p2 = (dustCount + i) * 2;
+        const dx = posXY[p2] - cx;
+        const dy = posXY[p2 + 1] - cy;
         const dist = Math.max(12, Math.sqrt(dx * dx + dy * dy));
         const power = Math.min(34, 4200 / (dist + 36));
         lVx[i] += (dx / dist) * power + (Math.random() - 0.5) * 5;
         lVy[i] += (dy / dist) * power + (Math.random() - 0.5) * 5;
       }
-    });
+    };
+
+    const markRectDirty = () => {
+      rectDirty = true;
+    };
+
+    let resizeTimer = 0;
+    const onResize = () => {
+      rectDirty = true;
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!canvas || destroyed) return;
+        const r = canvas.getBoundingClientRect();
+        const nw = Math.max(320, Math.floor(r.width));
+        const nh = Math.max(420, Math.floor(r.height));
+        if (Math.abs(nw - width) <= 2 && Math.abs(nh - height) <= 80) return;
+        buildParticles();
+      }, 180);
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        startLoop();
+      }
+    };
+
+    footer.addEventListener('pointermove', onPointerMove, { passive: true });
+    footer.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    footer.addEventListener('click', onClick);
+    window.addEventListener('scroll', markRectDirty, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
 
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           inView = entry.isIntersecting;
-          if (inView) startLoop();
+          if (inView) {
+            rectDirty = true;
+            startLoop();
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
         });
       },
-      { threshold: 0.05 }
+      { threshold: 0.02 }
     );
     io.observe(footer);
 
-    let resizeTimer = 0;
-    window.addEventListener('resize', () => {
+    const cleanup = () => {
+      destroyed = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
       clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(buildParticles, 180);
-    });
+      io.disconnect();
+      footer.removeEventListener('pointermove', onPointerMove);
+      footer.removeEventListener('pointerleave', onPointerLeave);
+      footer.removeEventListener('click', onClick);
+      window.removeEventListener('scroll', markRectDirty);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVisibility);
+      glRenderer?.destroy();
+    };
+    document.addEventListener('astro:before-swap', cleanup, { once: true });
 
     const img = new Image();
     img.onload = () => {
+      if (destroyed) return;
       logoImg = img;
       buildParticles();
       startLoop();
