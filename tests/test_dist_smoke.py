@@ -49,8 +49,11 @@ def test_cname_and_canonical_domain() -> None:
     assert '"@type":"CreativeWork"' in case_html
     assert '"@type":"OfferCatalog"' not in case_html
     sitemap_xml = (DIST / "sitemap.xml").read_text(encoding="utf-8")
+    for loc in sitemap_xml.split("<loc>")[1:]:
+        url = loc.split("</loc>", 1)[0].strip()
+        assert url.endswith("/"), f"Sitemap URL missing trailing slash: {url}"
     for slug in ("web", "ecommerce", "wb-ozon", "logo"):
-        assert f"https://bypetrov.com/services/{slug}" in sitemap_xml
+        assert f"https://bypetrov.com/services/{slug}/" in sitemap_xml
         svc_html = (DIST / "services" / slug / "index.html").read_text(
             encoding="utf-8"
         )

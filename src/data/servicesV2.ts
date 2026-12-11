@@ -32,8 +32,8 @@ export const servicesV2: ServiceV2[] = [
     ],
     accentTag: 'Figma + Код',
     serviceLinks: [
-      { href: '/services/web', label: 'Тарифы: лендинги и сайты →' },
-      { href: '/services/ecommerce', label: 'Тарифы: интернет-магазины →' },
+      { href: '/services/web/', label: 'Тарифы: лендинги и сайты →' },
+      { href: '/services/ecommerce/', label: 'Тарифы: интернет-магазины →' },
     ],
   },
   {
@@ -54,7 +54,7 @@ export const servicesV2: ServiceV2[] = [
     ],
     accentTag: 'Брендинг',
     serviceLinks: [
-      { href: '/services/logo', label: 'Тарифы: логотипы и айдентика →' },
+      { href: '/services/logo/', label: 'Тарифы: логотипы и айдентика →' },
     ],
   },
   {
@@ -75,7 +75,7 @@ export const servicesV2: ServiceV2[] = [
     ],
     accentTag: 'Маркетплейсы',
     serviceLinks: [
-      { href: '/services/wb-ozon', label: 'Тарифы: инфографика WB и Ozon →' },
+      { href: '/services/wb-ozon/', label: 'Тарифы: инфографика WB и Ozon →' },
     ],
   },
   {
@@ -96,7 +96,7 @@ export const servicesV2: ServiceV2[] = [
     ],
     accentTag: 'E-Commerce',
     serviceLinks: [
-      { href: '/services/wb-ozon', label: 'Тарифы: инфографика WB и Ozon →' },
+      { href: '/services/wb-ozon/', label: 'Тарифы: инфографика WB и Ozon →' },
     ],
   },
   {

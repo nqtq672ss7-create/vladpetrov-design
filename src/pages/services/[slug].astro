@@ -22,7 +22,7 @@ const { page } = Astro.props;
 const featuredTier = page.tiers.find((t) => t.featured) || page.tiers[1] || page.tiers[0];
 const secondaryTiers = page.tiers.filter((t) => t !== featuredTier);
 
-const pageUrl = `https://bypetrov.com/services/${page.slug}`;
+const pageUrl = `https://bypetrov.com/services/${page.slug}/`;
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -105,7 +105,7 @@ const faqSchema = {
               const isCurrent = item.slug === page.slug;
               return (
                 <a
-                  href={`/services/${item.slug}`}
+                  href={`/services/${item.slug}/`}
                   aria-current={isCurrent ? 'page' : undefined}
                   class:list={['srv-nlink', isCurrent && 'is-active']}
                 >
@@ -132,7 +132,7 @@ const faqSchema = {
 
             <div class="srv-hero-links">
               <a href="#tariffs" class="srv-anchor-link">Пакеты и цены ↓</a>
-              <a href={`/portfolio/${page.portfolioSlug}`} class="srv-anchor-link is-muted">
+              <a href={`/portfolio/${page.portfolioSlug}/`} class="srv-anchor-link is-muted">
                 {page.portfolioLabel} →
               </a>
             </div>
@@ -258,7 +258,7 @@ const faqSchema = {
             </div>
 
             <div class="srv-faq-foot">
-              <a href={`/portfolio/${page.portfolioSlug}`} class="srv-foot-link">
+              <a href={`/portfolio/${page.portfolioSlug}/`} class="srv-foot-link">
                 {page.portfolioLabel} →
               </a>
               <a

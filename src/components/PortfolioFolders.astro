@@ -51,7 +51,7 @@ const pluralWorks = (n: number) => {
         });
 
         return (
-          <a href={`/portfolio/${folder.slug}`} data-folder-card data-cursor="ОТКРЫТЬ ПАПКУ" data-reveal="card" data-reveal-delay={fIdx * 65} class="vp-folder-card">
+          <a href={`/portfolio/${folder.slug}/`} data-folder-card data-cursor="ОТКРЫТЬ ПАПКУ" data-reveal="card" data-reveal-delay={fIdx * 65} class="vp-folder-card">
             <div class="vp-folder-fan">
               {slots.map((slot, sIdx) =>
                 slot.type === 'img' ? (

@@ -19,7 +19,7 @@ interface Props {
 
 const { cs } = Astro.props;
 const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
-const caseUrl = `https://bypetrov.com/case/${cs.slug}`;
+const caseUrl = `https://bypetrov.com/case/${cs.slug}/`;
 
 const caseBreadcrumbSchema = {
   "@context": "https://schema.org",
@@ -86,7 +86,7 @@ const caseCreativeWorkSchema = {
             const isCurrent = item.slug === cs.slug;
             return (
               <a
-                href={`/case/${item.slug}`}
+                href={`/case/${item.slug}/`}
                 class:list={[
                   'font-code text-xs uppercase tracking-wider px-3 py-1.5 border transition-colors',
                   isCurrent
@@ -510,7 +510,7 @@ const caseCreativeWorkSchema = {
 
     <!-- Next Case Study Curtain Banner -->
     <a
-      href={`/case/${nextCase.slug}`}
+      href={`/case/${nextCase.slug}/`}
       class="group block bg-[#0A0A0C] hover:bg-klein text-[#EAEAEC] transition-colors duration-300 border-t-2 border-[#0A0A0C]"
       data-cursor="СЛЕДУЮЩИЙ КЕЙС"
     >

@@ -44,7 +44,7 @@ const navLinks = [
             <div class="vp-dock-dd-bridge">
               <div class="vp-dock-dd" role="menu" aria-label="Страницы услуг и тарифов">
                 {servicePages.map((s) => (
-                  <a href={`/services/${s.slug}`} class="vp-dock-dd-item" role="menuitem">
+                  <a href={`/services/${s.slug}/`} class="vp-dock-dd-item" role="menuitem">
                     <span class="vp-dock-dd-left">
                       <span class="vp-dock-dd-name">{s.shortNavTitle}</span>
                       <span class="vp-dock-dd-time">{s.timeline}</span>
@@ -150,7 +150,7 @@ const navLinks = [
     <div class="vp-mob-subhead">Услуги и тарифы</div>
     <div class="vp-mob-sublist">
       {servicePages.map((s) => (
-        <a href={`/services/${s.slug}`} data-hdr-drawer-link class="vp-mob-subrow">
+        <a href={`/services/${s.slug}/`} data-hdr-drawer-link class="vp-mob-subrow">
           <div>
             <div class="vp-mob-sname">{s.shortNavTitle}</div>
             <div class="vp-mob-stime">{s.timeline}</div>
@@ -167,7 +167,7 @@ const navLinks = [
     <div class="vp-mob-subhead">Папки портфолио</div>
     <div class="vp-mob-sublist">
       {portfolioFolders.map((f) => (
-        <a href={`/portfolio/${f.slug}`} data-hdr-drawer-link class="vp-mob-subrow">
+        <a href={`/portfolio/${f.slug}/`} data-hdr-drawer-link class="vp-mob-subrow">
           <div class="vp-mob-sname">{f.title}</div>
           <span class="vp-mob-sprice">{getProjectsByFolder(f.slug).length} →</span>
         </a>

@@ -58,7 +58,7 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       "position": 2,
       "name": folder.pageH1,
-      "item": `https://bypetrov.com/portfolio/${folder.slug}`,
+      "item": `https://bypetrov.com/portfolio/${folder.slug}/`,
     },
   ],
 };
@@ -78,12 +78,12 @@ const categoryFaqSchema = {
 
 const serviceLinksByFolder: Record<string, { href: string; label: string }[]> = {
   web: [
-    { href: '/services/web', label: 'Тарифы: лендинги и сайты' },
-    { href: '/services/ecommerce', label: 'Тарифы: интернет-магазины' },
+    { href: '/services/web/', label: 'Тарифы: лендинги и сайты' },
+    { href: '/services/ecommerce/', label: 'Тарифы: интернет-магазины' },
   ],
-  logo: [{ href: '/services/logo', label: 'Тарифы: логотип и стиль' }],
-  info: [{ href: '/services/wb-ozon', label: 'Тарифы: карточки WB / Ozon' }],
-  ads: [{ href: '/services/web', label: 'Все тарифы на разработку' }],
+  logo: [{ href: '/services/logo/', label: 'Тарифы: логотип и стиль' }],
+  info: [{ href: '/services/wb-ozon/', label: 'Тарифы: карточки WB / Ozon' }],
+  ads: [{ href: '/services/web/', label: 'Все тарифы на разработку' }],
 };
 const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
 ---
@@ -120,7 +120,7 @@ const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
               const isCurrent = f.slug === folder.slug;
               return (
                 <a
-                  href={`/portfolio/${f.slug}`}
+                  href={`/portfolio/${f.slug}/`}
                   class:list={[
                     'font-code text-xs uppercase tracking-wider px-3 py-1.5 border transition-colors',
                     isCurrent
@@ -240,7 +240,7 @@ const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
                       <div class="flex items-center gap-2 shrink-0">
                         {(project.id === 'web-focus' || project.id === 'web-duplex') && (
                           <a
-                            href={project.id === 'web-focus' ? '/case/focus' : '/case/duplex'}
+                            href={project.id === 'web-focus' ? '/case/focus/' : '/case/duplex/'}
                             class="btn-outline px-3 py-2.5 text-xs border-[#0A0A0C] shrink-0"
                             data-en="Case"
                           >
