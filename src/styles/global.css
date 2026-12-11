@@ -1229,12 +1229,6 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
   text-decoration: none;
 }
 
-@media (pointer: fine) and (min-width: 1024px) {
-  .vp-ed-site {
-    cursor: none;
-  }
-}
-
 .vp-ed-frame {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -1333,12 +1327,6 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
   }
 }
 
-@media (pointer: fine) and (min-width: 1024px) {
-  .vp-ed-mq-tile {
-    cursor: none;
-  }
-}
-
 .vp-ed-mq-tile img {
   width: 100%;
   height: 100%;
@@ -1362,41 +1350,6 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
   }
   .vp-ed-mq-wrap {
     overflow-x: auto;
-  }
-}
-
-/* Custom Spring Cursor Badge */
-.vp-cursor {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  pointer-events: none;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 0.9rem;
-  background-color: var(--accent-klein);
-  color: #FFFFFF;
-  border: 2px solid #0A0A0C;
-  box-shadow: 4px 4px 0 #0A0A0C;
-  font-family: 'Unbounded', sans-serif;
-  font-weight: 800;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0;
-  transition: opacity 150ms ease;
-  will-change: transform, opacity;
-}
-
-.vp-cursor.is-visible {
-  opacity: 1;
-}
-
-@media (pointer: fine) and (min-width: 1024px) {
-  .vp-cursor {
-    display: inline-flex;
   }
 }
 

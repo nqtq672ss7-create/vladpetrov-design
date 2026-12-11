@@ -8,7 +8,6 @@ import golosCyr400 from '@fontsource/golos-text/files/golos-text-cyrillic-400-no
 import { contacts } from '../data/contacts';
 import { servicesV2 } from '../data/servicesV2';
 import CookieBanner from '../components/CookieBanner.astro';
-import MercuryCursor from '../components/MercuryCursor.astro';
 
 interface Props {
   title?: string;
@@ -243,15 +242,6 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </div>
 
   <CookieBanner />
-  <MercuryCursor />
-
-  <!-- Custom Spring Cursor Badge for Desktop Hover Targets -->
-  <div data-vp-cursor class="vp-cursor" aria-hidden="true">
-    <span data-vp-cursor-lbl>ОТКРЫТЬ</span>
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter">
-      <path d="M7 17L17 7M17 7H8M17 7V16" />
-    </svg>
-  </div>
 
   <script>
     import { initMotionEngine } from '../scripts/motionEngine';
