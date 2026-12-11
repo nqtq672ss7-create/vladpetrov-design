@@ -187,13 +187,15 @@ const processSteps = [
     });
 
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    if (reduced || window.innerWidth < 1024) return;
 
     let sectionTop = 0;
     let scrollable = 1;
     let ticking = false;
+    let measured = false;
 
     const measure = () => {
+      measured = true;
       const rect = section.getBoundingClientRect();
       sectionTop = rect.top + window.scrollY;
       scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
@@ -201,6 +203,7 @@ const processSteps = [
 
     const update = () => {
       ticking = false;
+      if (!measured) measure();
       const scrolled = window.scrollY - sectionTop;
       const p = Math.min(1, Math.max(0, scrolled / scrollable));
 
@@ -224,16 +227,13 @@ const processSteps = [
       }
     };
 
-    requestAnimationFrame(() => {
-      measure();
-      update();
-    });
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', measure, { passive: true });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) measure();
+    }, { passive: true });
 
     document.addEventListener('astro:before-swap', () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', measure);
     }, { once: true });
   }
 

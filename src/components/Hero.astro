@@ -118,17 +118,18 @@ import { contacts } from '../data/contacts';
         </div>
 
         <div class="hero-photo-wrapper relative w-full flex justify-center lg:justify-end z-10 -mb-px lg:-mr-6 xl:-mr-10">
-          <img
-            src="/vlad-petrov-v6.webp"
-            srcset="/vlad-petrov-v6-mob.webp 640w, /vlad-petrov-v6.webp 1400w"
-            sizes="(max-width: 767px) 82vw, 48vw"
-            alt="Владислав Петров (bypetrov): веб-дизайнер, разработка сайтов под ключ, логотипы и инфографика WB и Ozon"
-            width="1400"
-            height="1839"
-            loading="eager"
-            fetchpriority="high"
-            class="hero-photo max-h-[525px] sm:max-h-[550px] md:max-h-[610px] lg:max-h-[85svh] xl:max-h-[88svh] lg:h-[85svh] xl:h-[88svh] w-auto lg:max-w-none object-contain object-bottom block select-none"
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcset="/vlad-petrov-v6-mob.webp" />
+            <img
+              src="/vlad-petrov-v6.webp"
+              alt="Владислав Петров (bypetrov): веб-дизайнер, разработка сайтов под ключ, логотипы и инфографика WB и Ozon"
+              width="1400"
+              height="1839"
+              loading="eager"
+              fetchpriority="high"
+              class="hero-photo max-h-[525px] sm:max-h-[550px] md:max-h-[610px] lg:max-h-[85svh] xl:max-h-[88svh] lg:h-[85svh] xl:h-[88svh] w-auto lg:max-w-none object-contain object-bottom block select-none"
+            />
+          </picture>
         </div>
       </div>
 
