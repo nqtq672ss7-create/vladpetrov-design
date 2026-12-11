@@ -51,7 +51,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
           <article data-reveal="card" data-reveal-delay={idx * 90} class:list={['vp-review-card', idx === 1 && 'vp-review-card--alt']}>
             <div class="vp-rev-head">
               <div>
-                <h4 class="vp-rev-author">{r.author}</h4>
+                <h3 class="vp-rev-author">{r.author}</h3>
                 <div class="vp-rev-meta">{r.date} · {r.source}</div>
               </div>
               <span
@@ -65,7 +65,7 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
             <p class="vp-rev-text">{r.text}</p>
 
             <div class="vp-rev-foot">
-              <div class="vp-rev-stars" aria-label="Оценка 5 из 5">
+              <div class="vp-rev-stars" role="img" aria-label="Оценка 5 из 5">
                 {[0, 1, 2, 3, 4].map(() => (
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="#0029FF" aria-hidden="true">
                     <path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
@@ -154,14 +154,14 @@ const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
           card.innerHTML = `
             <div class="vp-rev-head">
               <div>
-                <h4 class="vp-rev-author" style="${isDark ? 'color:#EAEAEC' : ''}">${next.author}</h4>
+                <h3 class="vp-rev-author" style="${isDark ? 'color:#EAEAEC' : ''}">${next.author}</h3>
                 <div class="vp-rev-meta" style="${isDark ? 'color:rgba(255,255,255,0.55)' : ''}">${next.date} · ${next.source}</div>
               </div>
               <span class="vp-rev-badge" style="${next.deal === 'Постоянный клиент' ? (isDark ? 'background:#0A0A0C;color:#F8F8FA;border:1px solid rgba(234,234,236,0.35)' : 'background:#0A0A0C;color:#F8F8FA') : 'background:#0029FF;color:#FFFFFF'}">${next.deal}</span>
             </div>
             <p class="vp-rev-text" style="${isDark ? 'color:#EAEAEC' : ''}">${next.text}</p>
             <div class="vp-rev-foot">
-              <div class="vp-rev-stars" aria-label="Оценка 5 из 5">
+              <div class="vp-rev-stars" role="img" aria-label="Оценка 5 из 5">
                 ${'<svg width="16" height="16" viewBox="0 0 24 24" fill="#0029FF" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" /></svg>'.repeat(5)}
               </div>
             </div>

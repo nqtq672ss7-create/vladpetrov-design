@@ -224,8 +224,10 @@ const processSteps = [
       }
     };
 
-    measure();
-    update();
+    requestAnimationFrame(() => {
+      measure();
+      update();
+    });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', measure, { passive: true });
 

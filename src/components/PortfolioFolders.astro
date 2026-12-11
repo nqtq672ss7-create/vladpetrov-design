@@ -59,13 +59,13 @@ const pluralWorks = (n: number) => {
                     <video
                       data-folder-sheet
                       data-preview-video
-                      src={slot.item.video}
+                      data-src={slot.item.video}
                       poster={slot.item.image}
                       autoplay
                       loop
                       muted
                       playsinline
-                      preload="auto"
+                      preload="none"
                       disablepictureinpicture
                       disableremoteplayback
                       aria-label={slot.item.title || folder.title}

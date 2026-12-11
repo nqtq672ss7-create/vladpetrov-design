@@ -10,11 +10,13 @@ const isCoarsePointer = () =>
 
 let videoObserver: IntersectionObserver | null = null;
 let revealObserver: IntersectionObserver | null = null;
+let marqueeObserver: IntersectionObserver | null = null;
 let visibilityBound = false;
 let lenisInstance: Lenis | null = null;
 let lenisRafId = 0;
 let scrollVelocity = 0;
-let velocityLoopRunning = false;
+let marqueeRafId = 0;
+let scrollCleanups: Array<() => void> = [];
 
 function initLenisSmoothScroll(reducedMotion: boolean) {
   if (reducedMotion || isCoarsePointer()) {
@@ -73,41 +75,85 @@ function initLenisSmoothScroll(reducedMotion: boolean) {
 }
 
 function initVelocityMarquees(reducedMotion: boolean) {
+  if (marqueeObserver) {
+    marqueeObserver.disconnect();
+    marqueeObserver = null;
+  }
+  if (marqueeRafId) {
+    cancelAnimationFrame(marqueeRafId);
+    marqueeRafId = 0;
+  }
+
   const tracks = Array.from(document.querySelectorAll<HTMLElement>('[data-velocity-marquee]'));
   if (!tracks.length || reducedMotion) return;
 
-  tracks.forEach((track) => {
-    if (track.dataset.vmInit === 'true') return;
-    track.dataset.vmInit = 'true';
-    track.dataset.vmOffset = track.dataset.velocityDir === 'right' ? '-50' : '0';
+  const states = tracks.map((track) => {
+    const dir = track.dataset.velocityDir === 'right' ? 1 : -1;
+    const baseSpeed = Number(track.dataset.velocitySpeed || '3.8');
+    const state = {
+      el: track,
+      dir,
+      baseSpeed,
+      offset: dir === 1 ? -50 : 0,
+      hovered: false,
+    };
+    if (track.dataset.vmBound !== 'true') {
+      track.dataset.vmBound = 'true';
+      track.addEventListener('pointerenter', () => { state.hovered = true; }, { passive: true });
+      track.addEventListener('pointerleave', () => { state.hovered = false; }, { passive: true });
+    }
+    return state;
   });
 
-  if (velocityLoopRunning) return;
-  velocityLoopRunning = true;
-
+  let inView = true;
   let lastTs = performance.now();
+
   const tick = (now: number) => {
+    if (!inView) {
+      marqueeRafId = 0;
+      return;
+    }
     const dt = Math.min(0.05, (now - lastTs) / 1000);
     lastTs = now;
 
-    const activeTracks = document.querySelectorAll<HTMLElement>('[data-velocity-marquee]');
-    activeTracks.forEach((track) => {
-      const dir = track.dataset.velocityDir === 'right' ? 1 : -1;
-      const baseSpeed = Number(track.dataset.velocitySpeed || '3.8'); // % per second
-      const hovered = track.matches(':hover');
-      const speedMult = hovered ? 0.25 : 1;
+    for (let i = 0; i < states.length; i++) {
+      const s = states[i];
+      const speedMult = s.hovered ? 0.25 : 1;
       const boost = Math.abs(scrollVelocity) * 0.24;
-      let offset = Number(track.dataset.vmOffset || '0');
-      offset += dir * (baseSpeed * speedMult + boost) * dt;
-      if (offset <= -50) offset += 50;
-      if (offset > 0) offset -= 50;
-      track.dataset.vmOffset = String(offset);
-      track.style.transform = `translate3d(${offset.toFixed(3)}%, 0, 0)`;
-    });
+      s.offset += s.dir * (s.baseSpeed * speedMult + boost) * dt;
+      if (s.offset <= -50) s.offset += 50;
+      if (s.offset > 0) s.offset -= 50;
+      s.el.style.transform = `translate3d(${s.offset.toFixed(3)}%, 0, 0)`;
+    }
 
-    requestAnimationFrame(tick);
+    marqueeRafId = requestAnimationFrame(tick);
   };
-  requestAnimationFrame(tick);
+
+  const start = () => {
+    if (!marqueeRafId && inView) {
+      lastTs = performance.now();
+      marqueeRafId = requestAnimationFrame(tick);
+    }
+  };
+
+  const wrap = tracks[0].closest<HTMLElement>('.vp-ed-mq-wrap') || tracks[0];
+  if ('IntersectionObserver' in window) {
+    marqueeObserver = new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        if (inView) {
+          start();
+        } else if (marqueeRafId) {
+          cancelAnimationFrame(marqueeRafId);
+          marqueeRafId = 0;
+        }
+      },
+      { rootMargin: '120px 0px' }
+    );
+    marqueeObserver.observe(wrap);
+  } else {
+    start();
+  }
 }
 
 function initKineticShowcase(reducedMotion: boolean) {
@@ -197,19 +243,16 @@ function initScrollReveals(reducedMotion: boolean) {
 
   document.documentElement.classList.add('vp-motion-ready');
 
-  targets.forEach((el) => {
+  const inViewFlags = targets.map((el) => el.getBoundingClientRect().top < window.innerHeight * 0.94);
+
+  targets.forEach((el, i) => {
     const delay = el.dataset.revealDelay;
     if (delay) {
       el.style.setProperty('--rv-delay', `${delay}ms`);
     }
-    const rect = el.getBoundingClientRect();
-    const inInitialView = rect.top < window.innerHeight * 0.94 && rect.bottom > window.innerHeight * 0.04;
-    if (inInitialView) {
+    if (inViewFlags[i]) {
       el.classList.add('is-in');
       el.classList.remove('is-out-top');
-    } else if (rect.bottom <= window.innerHeight * 0.04) {
-      el.classList.remove('is-in');
-      el.classList.add('is-out-top');
     } else {
       el.classList.remove('is-in', 'is-out-top');
     }
@@ -218,30 +261,30 @@ function initScrollReveals(reducedMotion: boolean) {
   revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
         const el = entry.target as HTMLElement;
-        if (entry.isIntersecting) {
-          el.classList.add('is-in');
-          el.classList.remove('is-out-top');
-        } else {
-          el.classList.remove('is-in');
-          if (entry.boundingClientRect.top < 0) {
-            el.classList.add('is-out-top');
-          } else {
-            el.classList.remove('is-out-top');
-          }
-        }
+        el.classList.add('is-in');
+        el.classList.remove('is-out-top');
+        revealObserver?.unobserve(el);
       });
     },
     {
-      threshold: 0.06,
-      rootMargin: '-2% 0px -6% 0px',
+      threshold: 0.05,
+      rootMargin: '0px 0px -4% 0px',
     }
   );
 
-  targets.forEach((el) => revealObserver?.observe(el));
+  targets.forEach((el) => {
+    if (!el.classList.contains('is-in')) {
+      revealObserver?.observe(el);
+    }
+  });
 }
 
 function tryPlayVideo(video: HTMLVideoElement) {
+  if (!video.getAttribute('src') && video.dataset.src) {
+    video.src = video.dataset.src;
+  }
   video.muted = true;
   video.defaultMuted = true;
   video.playsInline = true;
@@ -329,6 +372,11 @@ function initPreviewVideos(reducedMotion: boolean) {
 }
 
 export function initMotionEngine() {
+  scrollCleanups.forEach((stop) => {
+    try { stop(); } catch {}
+  });
+  scrollCleanups = [];
+
   initI18n();
   const reducedMotion = prefersReducedMotion();
   initLenisSmoothScroll(reducedMotion);
@@ -343,7 +391,7 @@ export function initMotionEngine() {
   // 1. Top Scroll Progress Bar (GPU scaleX)
   const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
   if (progressBar) {
-    scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' }));
+    scrollCleanups.push(scroll(animate(progressBar, { scaleX: [0, 1] }, { ease: 'linear' })));
   }
 
   // 2. Hero Scroll-Linked Parallax (120fps Web Animations API)
@@ -360,16 +408,16 @@ export function initMotionEngine() {
     };
 
     if (orbit) {
-      scroll(animate(orbit, { y: [0, -38], rotate: [0, 14] }, { ease: 'linear' }), scrollOpts);
+      scrollCleanups.push(scroll(animate(orbit, { y: [0, -38], rotate: [0, 14] }, { ease: 'linear' }), scrollOpts));
     }
     if (comet) {
-      scroll(animate(comet, { x: [0, 56], y: [0, -28], rotate: [0, 8] }, { ease: 'linear' }), scrollOpts);
+      scrollCleanups.push(scroll(animate(comet, { x: [0, 56], y: [0, -28], rotate: [0, 8] }, { ease: 'linear' }), scrollOpts));
     }
     if (star) {
-      scroll(animate(star, { y: [0, -24], rotate: [0, 32] }, { ease: 'linear' }), scrollOpts);
+      scrollCleanups.push(scroll(animate(star, { y: [0, -24], rotate: [0, 32] }, { ease: 'linear' }), scrollOpts));
     }
     if (calligraphy) {
-      scroll(animate(calligraphy, { y: [0, 48] }, { ease: 'linear' }), scrollOpts);
+      scrollCleanups.push(scroll(animate(calligraphy, { y: [0, 48] }, { ease: 'linear' }), scrollOpts));
     }
   }
 
@@ -380,9 +428,11 @@ export function initMotionEngine() {
     const dx = Number(el.dataset.motionX || 0);
     const dy = Number(el.dataset.motionY || -24);
     const rot = Number(el.dataset.motionRot || 8);
-    scroll(
-      animate(el, { x: [0, dx], y: [0, dy], rotate: [0, rot] }, { ease: 'linear' }),
-      { target, offset: ['start end', 'end start'] }
+    scrollCleanups.push(
+      scroll(
+        animate(el, { x: [0, dx], y: [0, dy], rotate: [0, rot] }, { ease: 'linear' }),
+        { target, offset: ['start end', 'end start'] }
+      )
     );
   });
 

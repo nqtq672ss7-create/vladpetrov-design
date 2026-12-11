@@ -137,7 +137,10 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <link rel="preload" as="font" type="font/woff2" href={unboundedLat400} crossorigin />
   <link rel="preload" as="font" type="font/woff2" href={golosCyr400} crossorigin />
   {Astro.url.pathname === '/' && (
-    <link rel="preload" as="image" type="image/webp" href="/vlad-petrov-v6.webp" fetchpriority="high" />
+    <>
+      <link rel="preload" as="image" type="image/webp" href="/vlad-petrov-v6-mob.webp" media="(max-width: 767px)" fetchpriority="high" />
+      <link rel="preload" as="image" type="image/webp" href="/vlad-petrov-v6.webp" media="(min-width: 768px)" fetchpriority="high" />
+    </>
   )}
   <script is:inline>
     (function() {
@@ -250,7 +253,6 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       requestAnimationFrame(() => initMotionEngine());
     };
 
-    scheduleMotion();
     document.addEventListener('astro:page-load', scheduleMotion);
   </script>
 </body>
