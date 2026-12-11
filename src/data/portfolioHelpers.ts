@@ -8,6 +8,8 @@ export interface ProjectItem {
   title?: string;
   subtitle?: string;
   image: string;
+  width?: number;
+  height?: number;
   video?: string;
   link?: string;
   alt?: string;
@@ -45,8 +47,8 @@ export const portfolioFolders: FolderConfig[] = [
     subtitle: 'Figma + Чистый код',
     description: 'Сайты под ключ от прототипа и дизайна в Figma до быстрой адаптивной вёрстки и запуска.',
     sheets: ['FIGMA', 'ASTRO', 'LIVE ↗'],
-    seoTitle: 'Разработка сайтов и интернет-магазинов под ключ | bypetrov',
-    seoDescription: 'Заказать сайт или интернет-магазин под ключ: дизайн в Figma, каталог и корзина, подключение ЮKassa, Т-Банк и СБП, админ-панель, личный кабинет и заявки в Telegram от 7 дней.',
+    seoTitle: 'Портфолио сайтов и магазинов под ключ | bypetrov',
+    seoDescription: 'Примеры сайтов и интернет-магазинов под ключ: дизайн в Figma, чистый код, каталог, подключение ЮKassa, Т-Банк, СБП и заявок в Telegram.',
     pageH1: 'Сайты под ключ в Figma и на коде',
     timeline: 'от 7 дней',
     deliverables: [
@@ -79,7 +81,7 @@ export const portfolioFolders: FolderConfig[] = [
     subtitle: 'Айдентика & Знаки',
     description: 'Запоминающиеся логотипы, шрифтовые знаки и базовая визуальная айдентика для брендов.',
     sheets: ['MARK', 'TYPE', 'BRAND'],
-    seoTitle: 'Дизайн логотипов и фирменного стиля на заказ | bypetrov',
+    seoTitle: 'Портфолио логотипов и фирменного стиля | bypetrov',
     seoDescription: 'Разработка логотипа и базовой айдентики за 3-5 дней: 2-3 концепции на выбор, векторные исходники SVG/PDF/PNG, шрифтовая пара и цвета бренда.',
     pageH1: 'Дизайн логотипов и айдентика',
     timeline: '3-5 дней',
@@ -109,7 +111,7 @@ export const portfolioFolders: FolderConfig[] = [
     subtitle: 'WB / Ozon & Rich',
     description: 'Продающие карточки товаров и rich-контент для маркетплейсов с акцентом на CTR и конверсию в заказ.',
     sheets: ['CTR+', 'SLIDE', 'RICH'],
-    seoTitle: 'Инфографика и rich-контент для Wildberries и Ozon | bypetrov',
+    seoTitle: 'Примеры инфографики и карточек WB и Ozon | bypetrov',
     seoDescription: 'Заказать дизайн карточек товаров и rich-контента для WB и Ozon: анализ конкурентов, цепляющий главный слайд под CTR и готовые файлы за 2-4 дня.',
     pageH1: 'Инфографика и rich-контент для WB и Ozon',
     timeline: '2-4 дня',
@@ -139,7 +141,7 @@ export const portfolioFolders: FolderConfig[] = [
     subtitle: 'Реклама & Соцсети',
     description: 'Баннеры, обложки YouTube, упаковка Telegram и ВКонтакте для таргета и органики.',
     sheets: ['ADS', 'TG/VK', 'COVER'],
-    seoTitle: 'Рекламные креативы и оформление соцсетей на заказ | bypetrov',
+    seoTitle: 'Рекламные креативы и оформление соцсетей | bypetrov',
     seoDescription: 'Дизайн рекламных баннеров, обложек YouTube и оформление Telegram и ВКонтакте за 2-4 дня. Исходники в Figma для быстрого редактирования.',
     pageH1: 'Рекламные креативы и оформление соцсетей',
     timeline: '2-4 дня',

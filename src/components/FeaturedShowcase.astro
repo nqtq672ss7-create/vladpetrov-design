@@ -2,32 +2,32 @@
 import Icon from './Icon.astro';
 
 const marqueeLogosRow1 = [
-  { name: 'ФОКУС', src: '/portfolio/logo/logo-focus.webp' },
-  { name: 'AMPORA', src: '/portfolio/logo/logo-ampora.webp' },
-  { name: 'AUTO P', src: '/portfolio/logo/logo-auto-p.webp' },
-  { name: 'ТАКТ', src: '/portfolio/logo/logo-takt.webp' },
-  { name: 'КУПЕР МОЖЕТ', src: '/portfolio/logo/logo-kuper-mozhet.webp' },
-  { name: 'ИМПУЛЬС', src: '/portfolio/logo/logo-impuls.webp' },
-  { name: 'ORBYTA', src: '/portfolio/logo/logo-orbyta.webp' },
-  { name: 'МАЙСКИЙ ЦВЕТ', src: '/portfolio/logo/logo-mayskiy-tsvet.webp' },
-  { name: 'НАСЛЕДИЕ', src: '/portfolio/logo/logo-nasledie.webp' },
-  { name: 'DIAMOND', src: '/portfolio/logo/logo-diamond.webp' },
-  { name: 'БОЙЦОВСКИЙ КЛУБ', src: '/portfolio/logo/logo-boxing.webp' },
+  { name: 'ФОКУС', src: '/portfolio/logo-sm/logo-focus.webp' },
+  { name: 'AMPORA', src: '/portfolio/logo-sm/logo-ampora.webp' },
+  { name: 'AUTO P', src: '/portfolio/logo-sm/logo-auto-p.webp' },
+  { name: 'ТАКТ', src: '/portfolio/logo-sm/logo-takt.webp' },
+  { name: 'КУПЕР МОЖЕТ', src: '/portfolio/logo-sm/logo-kuper-mozhet.webp' },
+  { name: 'ИМПУЛЬС', src: '/portfolio/logo-sm/logo-impuls.webp' },
+  { name: 'ORBYTA', src: '/portfolio/logo-sm/logo-orbyta.webp' },
+  { name: 'МАЙСКИЙ ЦВЕТ', src: '/portfolio/logo-sm/logo-mayskiy-tsvet.webp' },
+  { name: 'НАСЛЕДИЕ', src: '/portfolio/logo-sm/logo-nasledie.webp' },
+  { name: 'DIAMOND', src: '/portfolio/logo-sm/logo-diamond.webp' },
+  { name: 'БОЙЦОВСКИЙ КЛУБ', src: '/portfolio/logo-sm/logo-boxing.webp' },
 ];
 
 const marqueeLogosRow2 = [
-  { name: 'ОСНОВА', src: '/portfolio/logo/logo-osnova.webp' },
-  { name: 'ПЕРФОРАЦИЯ', src: '/portfolio/logo/logo-perforatsiya.webp' },
-  { name: 'МУРКА', src: '/portfolio/logo/logo-murka.webp' },
-  { name: 'БРОСКО', src: '/portfolio/logo/logo-brosko.webp' },
-  { name: 'СФЕРА', src: '/portfolio/logo/logo-sfera.webp' },
-  { name: 'Я В ГАРАЖ', src: '/portfolio/logo/logo-yavgarazh.webp' },
-  { name: 'ДЕЛО В ЧАЕ', src: '/portfolio/logo/logo-delo-v-chae.webp' },
-  { name: 'БЕРЁЗКА', src: '/portfolio/logo/logo-berezka.webp' },
-  { name: 'CLOVER', src: '/portfolio/logo/logo-clover.webp' },
-  { name: 'КОФЕ', src: '/portfolio/logo/logo-kofe.webp' },
-  { name: 'РАЙОНКА', src: '/portfolio/logo/logo-rayonka.webp' },
-  { name: 'САМИ С УСАМИ', src: '/portfolio/logo/logo-sami-s-usami.webp' },
+  { name: 'ОСНОВА', src: '/portfolio/logo-sm/logo-osnova.webp' },
+  { name: 'ПЕРФОРАЦИЯ', src: '/portfolio/logo-sm/logo-perforatsiya.webp' },
+  { name: 'МУРКА', src: '/portfolio/logo-sm/logo-murka.webp' },
+  { name: 'БРОСКО', src: '/portfolio/logo-sm/logo-brosko.webp' },
+  { name: 'СФЕРА', src: '/portfolio/logo-sm/logo-sfera.webp' },
+  { name: 'Я В ГАРАЖ', src: '/portfolio/logo-sm/logo-yavgarazh.webp' },
+  { name: 'ДЕЛО В ЧАЕ', src: '/portfolio/logo-sm/logo-delo-v-chae.webp' },
+  { name: 'БЕРЁЗКА', src: '/portfolio/logo-sm/logo-berezka.webp' },
+  { name: 'CLOVER', src: '/portfolio/logo-sm/logo-clover.webp' },
+  { name: 'КОФЕ', src: '/portfolio/logo-sm/logo-kofe.webp' },
+  { name: 'РАЙОНКА', src: '/portfolio/logo-sm/logo-rayonka.webp' },
+  { name: 'САМИ С УСАМИ', src: '/portfolio/logo-sm/logo-sami-s-usami.webp' },
 ];
 ---
 
@@ -82,7 +82,7 @@ const marqueeLogosRow2 = [
       data-reveal-delay="120"
     >
       <div class="vp-ed-frame">
-        <img src="/portfolio/web/duplexapartment.webp" alt="DUPLEX" loading="lazy" />
+        <img src="/portfolio/web/duplexapartment.webp" alt="DUPLEX" width="960" height="720" loading="lazy" decoding="async" />
       </div>
       <div class="vp-ed-cap">
         <span class="vp-ed-title" transition:name="case-title-duplex">DЮПЛЕКС</span>
@@ -102,7 +102,7 @@ const marqueeLogosRow2 = [
     >
       {[...marqueeLogosRow1, ...marqueeLogosRow1].map((logo) => (
         <a href="/portfolio/logo/" class="vp-ed-mq-tile" data-cursor="ЛОГОТИПЫ">
-          <img src={logo.src} alt={logo.name} loading="lazy" />
+          <img src={logo.src} alt={logo.name} width="392" height="392" loading="lazy" decoding="async" />
         </a>
       ))}
     </div>
@@ -115,7 +115,7 @@ const marqueeLogosRow2 = [
     >
       {[...marqueeLogosRow2, ...marqueeLogosRow2].map((logo) => (
         <a href="/portfolio/logo/" class="vp-ed-mq-tile" data-cursor="ЛОГОТИПЫ">
-          <img src={logo.src} alt={logo.name} loading="lazy" />
+          <img src={logo.src} alt={logo.name} width="392" height="392" loading="lazy" decoding="async" />
         </a>
       ))}
     </div>

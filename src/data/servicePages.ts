@@ -49,9 +49,9 @@ export const servicePages: ServicePageConfig[] = [
     slug: 'web',
     shortNavTitle: 'Лендинги и сайты',
     eyebrow: 'УСЛУГА 01 // WEB',
-    seoTitle: 'Лендинги и корпоративные сайты для бизнеса под ключ | bypetrov',
+    seoTitle: 'Лендинги и сайты для бизнеса под ключ | bypetrov',
     seoDescription:
-      'Заказать продающий лендинг или корпоративный сайт на чистом коде без конструкторов. Дизайн в Figma, мобильная версия, заявки в Telegram и SEO. От 15 000 ₽.',
+      'Заказать лендинг или сайт компании на чистом коде без конструкторов. Дизайн в Figma, адаптив, заявки в Telegram и SEO. От 15 000 ₽.',
     h1: 'Лендинги и сайты для бизнеса под ключ',
     h1Lines: ['Лендинги и сайты', 'для бизнеса', 'под ключ'],
     subtitle:
@@ -158,9 +158,9 @@ export const servicePages: ServicePageConfig[] = [
     slug: 'ecommerce',
     shortNavTitle: 'Интернет-магазины',
     eyebrow: 'УСЛУГА 02 // E-COMMERCE',
-    seoTitle: 'Создание интернет-магазина под ключ: каталог и оплата | bypetrov',
+    seoTitle: 'Интернет-магазин под ключ с оплатой и CRM | bypetrov',
     seoDescription:
-      'Разработка интернет-магазина под ключ: каталог с фильтрами, корзина, подключение ЮKassa, Т-Банк и СБП, админ-панель и личный кабинет. От 35 000 ₽.',
+      'Разработка интернет-магазина под ключ: каталог с фильтрами, корзина, оплата ЮKassa, Т-Банк и СБП, админ-панель и кабинет. От 35 000 ₽.',
     h1: 'Разработка интернет-магазинов под ключ',
     h1Lines: ['Разработка', 'интернет-магазинов', 'под ключ'],
     subtitle:
@@ -267,9 +267,9 @@ export const servicePages: ServicePageConfig[] = [
     slug: 'wb-ozon',
     shortNavTitle: 'Карточки WB и Ozon',
     eyebrow: 'УСЛУГА 03 // MARKETPLACES',
-    seoTitle: 'Инфографика и rich-контент для Wildberries и Ozon | bypetrov',
+    seoTitle: 'Инфографика для WB и Ozon: от 1 500 ₽ | bypetrov',
     seoDescription:
-      'Заказать дизайн карточек товаров и rich-контент для Wildberries и Ozon: анализ выдачи, сильный первый слайд для CTR, ретушь и готовые модули. От 1 500 ₽.',
+      'Дизайн карточек товаров и rich-контент для Wildberries и Ozon: анализ выдачи, сильный главный слайд под CTR и готовые модули. От 1 500 ₽.',
     h1: 'Инфографика и rich-контент для Wildberries и Ozon',
     h1Lines: ['Инфографика', 'и rich-контент', 'для Wildberries и Ozon'],
     subtitle:
@@ -371,7 +371,7 @@ export const servicePages: ServicePageConfig[] = [
     slug: 'logo',
     shortNavTitle: 'Логотип и стиль',
     eyebrow: 'УСЛУГА 04 // BRANDING',
-    seoTitle: 'Разработка логотипа и фирменного стиля на заказ | bypetrov',
+    seoTitle: 'Разработка логотипа и айдентики на заказ | bypetrov',
     seoDescription:
       'Создание логотипа и базовой айдентики за 3-5 дней: 2-3 концепции, векторные исходники SVG/PDF/PNG, шрифтовая пара, цвета и гайд. От 4 990 ₽.',
     h1: 'Разработка логотипов и фирменного стиля',

@@ -129,6 +129,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <meta name="description" content={description} />
   <meta name="author" content={contacts.author} />
   <meta name="robots" content={robots} />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <link rel="dns-prefetch" href="https://mc.yandex.ru" />
@@ -201,8 +202,29 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         window.location.hostname !== 'localhost' &&
         window.location.hostname !== '127.0.0.1'
       ) {
-        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114941525','ym');
+        window.ym = window.ym || function() { (window.ym.a = window.ym.a || []).push(arguments); };
+        window.ym.l = 1 * new Date();
         window.ym(114941525,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+
+        var metrikaLoaded = false;
+        function loadMetrika() {
+          if (metrikaLoaded || window['disableYaCounter114941525']) return;
+          metrikaLoaded = true;
+          var r = 'https://mc.yandex.ru/metrika/tag.js?id=114941525';
+          for (var j = 0; j < document.scripts.length; j++) {
+            if (document.scripts[j].src === r) return;
+          }
+          var k = document.createElement('script');
+          var a = document.getElementsByTagName('script')[0];
+          k.async = 1;
+          k.src = r;
+          a.parentNode.insertBefore(k, a);
+        }
+
+        ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function(evt) {
+          window.addEventListener(evt, loadMetrika, { once: true, passive: true });
+        });
+        window.setTimeout(loadMetrika, 2500);
         document.addEventListener('astro:page-load', function() {
           if (window['disableYaCounter114941525']) return;
           if (typeof window.ym === 'function') {

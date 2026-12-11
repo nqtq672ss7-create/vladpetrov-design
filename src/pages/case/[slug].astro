@@ -20,6 +20,9 @@ interface Props {
 const { cs } = Astro.props;
 const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
 const caseUrl = `https://bypetrov.com/case/${cs.slug}/`;
+const caseMetaDesc = cs.summary.ru.length > 150
+  ? `${cs.summary.ru.slice(0, 146).replace(/[\s,.:;-]+$/, '')}...`
+  : cs.summary.ru;
 
 const caseBreadcrumbSchema = {
   "@context": "https://schema.org",
@@ -60,8 +63,8 @@ const caseCreativeWorkSchema = {
 ---
 
 <BaseLayout
-  title={`${cs.title}: кейс разработки | bypetrov`}
-  description={cs.summary.ru}
+  title={`${cs.title}: кейс разработки сайта | bypetrov`}
+  description={caseMetaDesc}
   includeServiceSchema={false}
   jsonLd={[caseBreadcrumbSchema, caseCreativeWorkSchema]}
 >
@@ -212,6 +215,8 @@ const caseCreativeWorkSchema = {
               <img
                 src={cs.heroPoster}
                 alt={cs.title}
+                width="1400"
+                height="875"
                 loading="eager"
                 fetchpriority="high"
                 class="w-full h-full object-cover object-top block"
@@ -378,7 +383,10 @@ const caseCreativeWorkSchema = {
               <img
                 src={ch.image}
                 alt={ch.imageAlt ? ch.imageAlt.ru : ch.heading.ru}
+                width={cs.slug === 'duplex' ? '1800' : '1400'}
+                height={cs.slug === 'duplex' ? '1125' : '875'}
                 loading="lazy"
+                decoding="async"
                 class="w-full h-auto block"
               />
               {ch.imageCaption && (
@@ -429,7 +437,10 @@ const caseCreativeWorkSchema = {
                   <img
                     src={screen.src}
                     alt={screen.caption.ru}
+                    width={screen.src.includes('mobile-01-hero') && cs.slug === 'duplex' ? '647' : '780'}
+                    height={screen.src.includes('mobile-01-hero') && cs.slug === 'duplex' ? '1400' : '1688'}
                     loading="lazy"
+                    decoding="async"
                     class="w-full h-auto block"
                   />
                 </div>
@@ -533,7 +544,10 @@ const caseCreativeWorkSchema = {
             <img
               src={nextCase.heroPoster}
               alt={nextCase.title}
+              width="1400"
+              height="875"
               loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>

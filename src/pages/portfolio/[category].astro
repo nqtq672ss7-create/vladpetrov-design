@@ -98,10 +98,10 @@ const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
   <main class="w-full flex-1 bg-[#EAEAEC]">
     <section class="relative overflow-x-clip py-12 md:py-20">
       <div class="vp-decor vp-decor--cat-stars" data-motion-decor data-motion-y="-20" data-motion-rot="10" aria-hidden="true">
-        <img src="/decor/double-star-blue.png" alt="" class="vp-decor-twinkle" />
+        <img src="/decor/double-star-blue.png" alt="" width="304" height="511" loading="lazy" decoding="async" class="vp-decor-twinkle" />
       </div>
       <div class="vp-decor vp-decor--cat-orbit" data-motion-decor data-motion-y="-24" data-motion-rot="-10" aria-hidden="true">
-        <img src="/decor/orbit-rings-blue.svg" alt="" class="vp-decor-float" />
+        <img src="/decor/orbit-rings-blue.svg" alt="" width="480" height="290" loading="lazy" decoding="async" class="vp-decor-float" />
       </div>
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -218,7 +218,10 @@ const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
                     <img
                       src={project.image}
                       alt={project.alt || project.title || folder.title}
+                      width={project.width}
+                      height={project.height}
                       loading="lazy"
+                      decoding="async"
                       class:list={[
                         'w-full transition-transform duration-300 group-hover:scale-105',
                         isMasonry ? 'h-auto block' : 'h-full object-cover',
@@ -317,7 +320,10 @@ const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
                   <img
                     src={project.image}
                     alt={project.alt || project.title || 'Rich-контент'}
+                    width={project.width}
+                    height={project.height}
                     loading="lazy"
+                    decoding="async"
                     class="w-full h-auto block transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>

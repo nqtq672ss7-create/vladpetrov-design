@@ -14,7 +14,7 @@ const pluralWorks = (n: number) => {
 
 <section id="folders" class="vp-section-folders">
   <div class="vp-decor vp-decor--fld-eyes" data-motion-decor data-motion-y="-16" data-motion-rot="-7" aria-hidden="true">
-    <img src="/decor/doodle-frame-eyes.webp" alt="" loading="lazy" class="vp-decor-float" />
+    <img src="/decor/doodle-frame-eyes.webp" alt="" width="353" height="380" loading="lazy" decoding="async" class="vp-decor-float" />
   </div>
   <div class="vp-container">
 
@@ -80,7 +80,10 @@ const pluralWorks = (n: number) => {
                       data-folder-sheet
                       src={slot.item.image}
                       alt={slot.item.title || folder.title}
+                      width={slot.item.width}
+                      height={slot.item.height}
                       loading="lazy"
+                      decoding="async"
                       class:list={[
                         'vp-folder-sheet',
                         sIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper',

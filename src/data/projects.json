@@ -7,7 +7,9 @@
     "image": "/portfolio/web/focus-photocompany.webp",
     "video": "/portfolio/web/focus-photocompany.mp4",
     "link": "https://focus-photocompany.ru",
-    "alt": "Сайт фотокомпании ФОКУС — интерьерная фотосъёмка в Анапе"
+    "alt": "Сайт фотокомпании ФОКУС — интерьерная фотосъёмка в Анапе",
+    "width": 960,
+    "height": 720
   },
   {
     "id": "web-sofiya",
@@ -16,7 +18,9 @@
     "subtitle": "Цветочный салон с доставкой · цветы-софия.рф",
     "image": "/portfolio/web/tsvety-sofiya.webp",
     "link": "https://цветы-софия.рф",
-    "alt": "Сайт цветочного салона София с доставкой в Нижнекамске"
+    "alt": "Сайт цветочного салона София с доставкой в Нижнекамске",
+    "width": 1200,
+    "height": 900
   },
   {
     "id": "web-cocos",
@@ -25,7 +29,9 @@
     "subtitle": "E-commerce сайт с каталогом и корзиной · cocosbeauty.shop",
     "image": "/portfolio/web/cocosbeauty.webp",
     "link": "https://cocosbeauty.shop",
-    "alt": "Интернет-магазин косметики COCOS BEAUTY"
+    "alt": "Интернет-магазин косметики COCOS BEAUTY",
+    "width": 1280,
+    "height": 680
   },
   {
     "id": "web-planeta-b",
@@ -34,7 +40,9 @@
     "subtitle": "Кошачий приют и мерч · planeta-b.com",
     "image": "/portfolio/web/planeta-b.webp",
     "link": "https://planeta-b.com",
-    "alt": "Сайт кошачьего приюта Планета Б"
+    "alt": "Сайт кошачьего приюта Планета Б",
+    "width": 1200,
+    "height": 900
   },
   {
     "id": "web-nozik",
@@ -43,7 +51,9 @@
     "subtitle": "Кузница ножей ручной работы · nozik.ru",
     "image": "/portfolio/web/nozik.webp",
     "link": "https://nozik.ru",
-    "alt": "Интернет-магазин кузницы ножей Тайгар"
+    "alt": "Интернет-магазин кузницы ножей Тайгар",
+    "width": 960,
+    "height": 720
   },
   {
     "id": "web-konfi",
@@ -52,7 +62,9 @@
     "subtitle": "Персональный сайт спикера · konfi.pro/spiker",
     "image": "/portfolio/web/konfi-spiker.webp",
     "link": "https://konfi.pro/spiker",
-    "alt": "Сайт спикера Богдана Непряхина Конфи"
+    "alt": "Сайт спикера Богдана Непряхина Конфи",
+    "width": 1200,
+    "height": 900
   },
   {
     "id": "web-ava-digital",
@@ -61,7 +73,9 @@
     "subtitle": "Диджитал-продакшн · ava-digital.site",
     "image": "/portfolio/web/ava-digital.webp",
     "link": "https://ava-digital.site",
-    "alt": "Сайт агентства Ava Digital"
+    "alt": "Сайт агентства Ava Digital",
+    "width": 1200,
+    "height": 900
   },
   {
     "id": "web-tkbtr",
@@ -70,7 +84,9 @@
     "subtitle": "Грузоперевозки по РФ · tkbtr.ru",
     "image": "/portfolio/web/tkbtr.webp",
     "link": "https://tkbtr.ru",
-    "alt": "Сайт транспортной компании БортТентРеф"
+    "alt": "Сайт транспортной компании БортТентРеф",
+    "width": 1200,
+    "height": 900
   },
   {
     "id": "web-duplex",
@@ -79,7 +95,9 @@
     "subtitle": "Архитектура и дизайн интерьеров · duplexapartment.ru",
     "image": "/portfolio/web/duplexapartment.webp",
     "link": "https://duplexapartment.ru",
-    "alt": "Сайт студии архитектуры и дизайна интерьеров Duplex"
+    "alt": "Сайт студии архитектуры и дизайна интерьеров Duplex",
+    "width": 960,
+    "height": 720
   },
   {
     "id": "logo-osnova",
@@ -87,7 +105,9 @@
     "title": "ОСНОВА",
     "subtitle": "Салон красоты · Логотип",
     "image": "/portfolio/logo/logo-osnova.webp",
-    "alt": "Логотип салона красоты ОСНОВА"
+    "alt": "Логотип салона красоты ОСНОВА",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-focus",
@@ -95,7 +115,9 @@
     "title": "ФОКУС",
     "subtitle": "Фотокомпания · Знак и леттеринг",
     "image": "/portfolio/logo/logo-focus.webp",
-    "alt": "Логотип фотокомпании ФОКУС"
+    "alt": "Логотип фотокомпании ФОКУС",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-perforatsiya",
@@ -103,7 +125,9 @@
     "title": "ПЕРФОРАЦИЯ",
     "subtitle": "Арт-пространство · Шрифтовой знак",
     "image": "/portfolio/logo/logo-perforatsiya.webp",
-    "alt": "Логотип арт-пространства Перфорация"
+    "alt": "Логотип арт-пространства Перфорация",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-ampora",
@@ -111,7 +135,9 @@
     "title": "AMPORA",
     "subtitle": "Автобренд · Логотип и айдентика",
     "image": "/portfolio/logo/logo-ampora.webp",
-    "alt": "Логотип автобренда Ampora"
+    "alt": "Логотип автобренда Ampora",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-murka",
@@ -119,7 +145,9 @@
     "title": "МУРКА",
     "subtitle": "Студия авторского кино · Маскот",
     "image": "/portfolio/logo/logo-murka.webp",
-    "alt": "Логотип студии авторского кино МУРКА"
+    "alt": "Логотип студии авторского кино МУРКА",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-auto-p",
@@ -127,7 +155,9 @@
     "title": "AUTO P",
     "subtitle": "Автосервис · Графический знак",
     "image": "/portfolio/logo/logo-auto-p.webp",
-    "alt": "Графический автомобильный логотип P"
+    "alt": "Графический автомобильный логотип P",
+    "width": 800,
+    "height": 800
   },
   {
     "id": "logo-brosko",
@@ -135,7 +165,9 @@
     "title": "БРОСКО",
     "subtitle": "Детейлинг-студия · Логотип",
     "image": "/portfolio/logo/logo-brosko.webp",
-    "alt": "Логотип детейлинг-студии БРОСКО"
+    "alt": "Логотип детейлинг-студии БРОСКО",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-sfera",
@@ -143,7 +175,9 @@
     "title": "СФЕРА",
     "subtitle": "Проектная компания · Знак",
     "image": "/portfolio/logo/logo-sfera.webp",
-    "alt": "Логотип проектной компании Сфера"
+    "alt": "Логотип проектной компании Сфера",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-yavgarazh",
@@ -151,7 +185,9 @@
     "title": "Я В ГАРАЖ",
     "subtitle": "Автомагазин · Шрифтовой знак",
     "image": "/portfolio/logo/logo-yavgarazh.webp",
-    "alt": "Логотип автомагазина Я В ГАРАЖ"
+    "alt": "Логотип автомагазина Я В ГАРАЖ",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-takt",
@@ -159,7 +195,9 @@
     "title": "ТАКТ",
     "subtitle": "Шрифтовой логотип · Брендинг",
     "image": "/portfolio/logo/logo-takt.webp",
-    "alt": "Логотип ТАКТ"
+    "alt": "Логотип ТАКТ",
+    "width": 1000,
+    "height": 887
   },
   {
     "id": "logo-diamond",
@@ -167,7 +205,9 @@
     "title": "DIAMOND",
     "subtitle": "Графический знак · Айдентика",
     "image": "/portfolio/logo/logo-diamond.webp",
-    "alt": "Графический знак бриллиант на синем фоне"
+    "alt": "Графический знак бриллиант на синем фоне",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "logo-kuper-mozhet",
@@ -175,7 +215,9 @@
     "title": "КУПЕР МОЖЕТ",
     "subtitle": "Логотип и знак · Сервис",
     "image": "/portfolio/logo/logo-kuper-mozhet.webp",
-    "alt": "Логотип Купер Может"
+    "alt": "Логотип Купер Может",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-delo-v-chae",
@@ -183,7 +225,9 @@
     "title": "ДЕЛО В ЧАЕ",
     "subtitle": "Логотип и персонаж · Чайная",
     "image": "/portfolio/logo/logo-delo-v-chae.webp",
-    "alt": "Логотип и маскот Дело в чае"
+    "alt": "Логотип и маскот Дело в чае",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "logo-impuls",
@@ -191,7 +235,9 @@
     "title": "ИМПУЛЬС",
     "subtitle": "Студия танцев · Логотип",
     "image": "/portfolio/logo/logo-impuls.webp",
-    "alt": "Логотип студии танцев Импульс"
+    "alt": "Логотип студии танцев Импульс",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "logo-orbyta",
@@ -199,7 +245,9 @@
     "title": "ORBYTA DIGITAL",
     "subtitle": "Айдентика · Диджитал-агентство",
     "image": "/portfolio/logo/logo-orbyta.webp",
-    "alt": "Логотип Orbyta Digital"
+    "alt": "Логотип Orbyta Digital",
+    "width": 512,
+    "height": 640
   },
   {
     "id": "logo-nasledie",
@@ -207,7 +255,9 @@
     "title": "НАСЛЕДИЕ",
     "subtitle": "Коттеджный посёлок · Знак",
     "image": "/portfolio/logo/logo-nasledie.webp",
-    "alt": "Логотип коттеджного посёлка Наследие"
+    "alt": "Логотип коттеджного посёлка Наследие",
+    "width": 736,
+    "height": 920
   },
   {
     "id": "logo-berezka",
@@ -215,7 +265,9 @@
     "title": "БЕРЁЗКА",
     "subtitle": "Редизайн логотипа · Лигатура",
     "image": "/portfolio/logo/logo-berezka.webp",
-    "alt": "Логотип Берёзка"
+    "alt": "Логотип Берёзка",
+    "width": 1000,
+    "height": 1000
   },
   {
     "id": "logo-mayskiy-tsvet",
@@ -223,7 +275,9 @@
     "title": "МАЙСКИЙ ЦВЕТ",
     "subtitle": "Флористика · Логотип",
     "image": "/portfolio/logo/logo-mayskiy-tsvet.webp",
-    "alt": "Логотип Майский цвет"
+    "alt": "Логотип Майский цвет",
+    "width": 736,
+    "height": 736
   },
   {
     "id": "logo-clover",
@@ -231,7 +285,9 @@
     "title": "CLOVER",
     "subtitle": "Геометрический знак · Айдентика",
     "image": "/portfolio/logo/logo-clover.webp",
-    "alt": "Геометрический знак на изумрудном фоне"
+    "alt": "Геометрический знак на изумрудном фоне",
+    "width": 736,
+    "height": 736
   },
   {
     "id": "logo-kofe",
@@ -239,7 +295,9 @@
     "title": "КОФЕ",
     "subtitle": "Леттеринг · Кофейня",
     "image": "/portfolio/logo/logo-kofe.webp",
-    "alt": "Леттеринг логотип Кофе"
+    "alt": "Леттеринг логотип Кофе",
+    "width": 736,
+    "height": 736
   },
   {
     "id": "logo-rayonka",
@@ -247,7 +305,9 @@
     "title": "РАЙОНКА",
     "subtitle": "Логотип и иконка · Сервис",
     "image": "/portfolio/logo/logo-rayonka.webp",
-    "alt": "Логотип Районка"
+    "alt": "Логотип Районка",
+    "width": 736,
+    "height": 736
   },
   {
     "id": "logo-sami-s-usami",
@@ -255,7 +315,9 @@
     "title": "САМИ С УСАМИ",
     "subtitle": "Зоомагазин · Иллюстративный знак",
     "image": "/portfolio/logo/logo-sami-s-usami.webp",
-    "alt": "Логотип Сами с усами"
+    "alt": "Логотип Сами с усами",
+    "width": 735,
+    "height": 490
   },
   {
     "id": "logo-boxing",
@@ -263,7 +325,9 @@
     "title": "БОЙЦОВСКИЙ КЛУБ",
     "subtitle": "Спортивный знак · Иллюстрация",
     "image": "/portfolio/logo/logo-boxing.webp",
-    "alt": "Спортивный логотип боксёра"
+    "alt": "Спортивный логотип боксёра",
+    "width": 736,
+    "height": 736
   },
   {
     "id": "info-mics",
@@ -271,7 +335,9 @@
     "title": "ПЕТЛИЧНЫЕ МИКРОФОНЫ",
     "subtitle": "WB / Ozon · Электроника",
     "image": "/portfolio/info/info-mics.webp",
-    "alt": "Инфографика для петличных микрофонов"
+    "alt": "Инфографика для петличных микрофонов",
+    "width": 736,
+    "height": 981
   },
   {
     "id": "info-graver",
@@ -279,7 +345,9 @@
     "title": "ГРАВЕР GRAVTOOL",
     "subtitle": "WB / Ozon · Инструменты",
     "image": "/portfolio/info/info-graver.webp",
-    "alt": "Инфографика для беспроводного гравера Gravtool"
+    "alt": "Инфографика для беспроводного гравера Gravtool",
+    "width": 736,
+    "height": 981
   },
   {
     "id": "info-perfume",
@@ -287,7 +355,9 @@
     "title": "ДУХИ FLEUR DU DÉSERT",
     "subtitle": "WB / Ozon · Парфюмерия",
     "image": "/portfolio/info/info-perfume.webp",
-    "alt": "Карточка товара для духов Fleur du Désert"
+    "alt": "Карточка товара для духов Fleur du Désert",
+    "width": 764,
+    "height": 1024
   },
   {
     "id": "info-radio",
@@ -295,7 +365,9 @@
     "title": "РЕТРО-РАДИОПРИЁМНИК",
     "subtitle": "WB / Ozon · Электроника",
     "image": "/portfolio/info/info-radio.webp",
-    "alt": "Инфографика для ретро-радиоприёмника с часами"
+    "alt": "Инфографика для ретро-радиоприёмника с часами",
+    "width": 768,
+    "height": 1024
   },
   {
     "id": "info-panda",
@@ -303,7 +375,9 @@
     "title": "ЗАЩИТА НА УГЛЫ",
     "subtitle": "WB / Ozon · Caring Panda",
     "image": "/portfolio/info/info-panda.webp",
-    "alt": "Карточка товара защита на углы Caring Panda"
+    "alt": "Карточка товара защита на углы Caring Panda",
+    "width": 736,
+    "height": 981
   },
   {
     "id": "info-drill",
@@ -311,7 +385,9 @@
     "title": "ШУРУПОВЁРТ HOLDY",
     "subtitle": "WB / Ozon · Электроинструмент",
     "image": "/portfolio/info/info-drill.webp",
-    "alt": "Инфографика для аккумуляторного шуруповёрта Holdy"
+    "alt": "Инфографика для аккумуляторного шуруповёрта Holdy",
+    "width": 736,
+    "height": 981
   },
   {
     "id": "info-bottle-cutter",
@@ -319,7 +395,9 @@
     "title": "БУТЫЛКОРЕЗ DIY",
     "subtitle": "WB / Ozon · Инструменты",
     "image": "/portfolio/info/info-bottle-cutter.webp",
-    "alt": "Инфографика для профессионального бутылкореза"
+    "alt": "Инфографика для профессионального бутылкореза",
+    "width": 736,
+    "height": 981
   },
   {
     "id": "info-reel",
@@ -327,7 +405,9 @@
     "title": "КАТУШКА MAGESTIC",
     "subtitle": "WB / Ozon · Рыбалка",
     "image": "/portfolio/info/info-reel.webp",
-    "alt": "Инфографика для фидерной катушки Magestic 6000"
+    "alt": "Инфографика для фидерной катушки Magestic 6000",
+    "width": 768,
+    "height": 1024
   },
   {
     "id": "info-spinning",
@@ -335,7 +415,9 @@
     "title": "СПИННИНГ ZORRO 2.1",
     "subtitle": "WB / Ozon · Рыбалка",
     "image": "/portfolio/info/info-spinning.webp",
-    "alt": "Инфографика для набора спиннинга Zorro"
+    "alt": "Инфографика для набора спиннинга Zorro",
+    "width": 768,
+    "height": 1024
   },
   {
     "id": "info-organizer",
@@ -343,7 +425,9 @@
     "title": "ОРГАНАЙЗЕР БЬЮТИ",
     "subtitle": "WB / Ozon · Декор и косметика",
     "image": "/portfolio/info/info-organizer.webp",
-    "alt": "Карточка товара декоративный органайзер для косметики"
+    "alt": "Карточка товара декоративный органайзер для косметики",
+    "width": 736,
+    "height": 981
   },
   {
     "id": "info-fur-coat",
@@ -351,7 +435,9 @@
     "title": "НОРКОВАЯ ШУБА",
     "subtitle": "WB / Ozon · WildSpace",
     "image": "/portfolio/info/info-fur-coat.webp",
-    "alt": "Карточка товара норковая шуба WildSpace"
+    "alt": "Карточка товара норковая шуба WildSpace",
+    "width": 736,
+    "height": 981
   },
   {
     "id": "info-porsche",
@@ -359,7 +445,9 @@
     "title": "PORSCHE 911 TURBO S",
     "subtitle": "Концепт-инфографика · Авто",
     "image": "/portfolio/info/info-porsche.webp",
-    "alt": "Инфографика Porsche 911 Turbo S"
+    "alt": "Инфографика Porsche 911 Turbo S",
+    "width": 736,
+    "height": 986
   },
   {
     "id": "info-sausage",
@@ -367,174 +455,232 @@
     "title": "СОСИСКА С ГОРЧИЧКОЙ",
     "subtitle": "Креативная инфографика · Фуд",
     "image": "/portfolio/info/info-sausage.webp",
-    "alt": "Креативная карточка Сосиска с горчичкой"
+    "alt": "Креативная карточка Сосиска с горчичкой",
+    "width": 768,
+    "height": 1024
   },
   {
     "id": "rich-01",
     "category": "rich",
     "image": "/portfolio/rich/rich-01.webp",
-    "alt": "Rich-контент для маркетплейсов #1"
+    "alt": "Rich-контент для маркетплейсов #1",
+    "width": 700,
+    "height": 1400
   },
   {
     "id": "rich-02",
     "category": "rich",
     "image": "/portfolio/rich/rich-02.webp",
-    "alt": "Rich-контент для маркетплейсов #2"
+    "alt": "Rich-контент для маркетплейсов #2",
+    "width": 560,
+    "height": 1400
   },
   {
     "id": "rich-03",
     "category": "rich",
     "image": "/portfolio/rich/rich-03.webp",
-    "alt": "Rich-контент для маркетплейсов #3"
+    "alt": "Rich-контент для маркетплейсов #3",
+    "width": 560,
+    "height": 1400
   },
   {
     "id": "rich-04",
     "category": "rich",
     "image": "/portfolio/rich/rich-04.webp",
-    "alt": "Rich-контент для маркетплейсов #4"
+    "alt": "Rich-контент для маркетплейсов #4",
+    "width": 448,
+    "height": 1400
   },
   {
     "id": "rich-05",
     "category": "rich",
     "image": "/portfolio/rich/rich-05.webp",
-    "alt": "Rich-контент для маркетплейсов #5"
+    "alt": "Rich-контент для маркетплейсов #5",
+    "width": 560,
+    "height": 1400
   },
   {
     "id": "rich-06",
     "category": "rich",
     "image": "/portfolio/rich/rich-06.webp",
-    "alt": "Rich-контент для маркетплейсов #6"
+    "alt": "Rich-контент для маркетплейсов #6",
+    "width": 448,
+    "height": 1400
   },
   {
     "id": "rich-07",
     "category": "rich",
     "image": "/portfolio/rich/rich-07.webp",
-    "alt": "Rich-контент для маркетплейсов #7"
+    "alt": "Rich-контент для маркетплейсов #7",
+    "width": 436,
+    "height": 1400
   },
   {
     "id": "rich-08",
     "category": "rich",
     "image": "/portfolio/rich/rich-08.webp",
-    "alt": "Rich-контент для маркетплейсов #8"
+    "alt": "Rich-контент для маркетплейсов #8",
+    "width": 280,
+    "height": 1400
   },
   {
     "id": "ads-01",
     "category": "ads",
     "image": "/portfolio/ads/ads-01.webp",
-    "alt": "Рекламный креатив #1"
+    "alt": "Рекламный креатив #1",
+    "width": 360,
+    "height": 640
   },
   {
     "id": "ads-02",
     "category": "ads",
     "image": "/portfolio/ads/ads-02.webp",
-    "alt": "Рекламный креатив #2"
+    "alt": "Рекламный креатив #2",
+    "width": 360,
+    "height": 640
   },
   {
     "id": "ads-03",
     "category": "ads",
     "image": "/portfolio/ads/ads-03.webp",
-    "alt": "Рекламный креатив #3"
+    "alt": "Рекламный креатив #3",
+    "width": 360,
+    "height": 640
   },
   {
     "id": "ads-04",
     "category": "ads",
     "image": "/portfolio/ads/ads-04.webp",
-    "alt": "Рекламный креатив #4"
+    "alt": "Рекламный креатив #4",
+    "width": 360,
+    "height": 640
   },
   {
     "id": "ads-05",
     "category": "ads",
     "image": "/portfolio/ads/ads-05.webp",
-    "alt": "Рекламный креатив #5"
+    "alt": "Рекламный креатив #5",
+    "width": 427,
+    "height": 640
   },
   {
     "id": "ads-06",
     "category": "ads",
     "image": "/portfolio/ads/ads-06.webp",
-    "alt": "Рекламный креатив #6"
+    "alt": "Рекламный креатив #6",
+    "width": 360,
+    "height": 640
   },
   {
     "id": "ads-07",
     "category": "ads",
     "image": "/portfolio/ads/ads-07.webp",
-    "alt": "Рекламный креатив #7"
+    "alt": "Рекламный креатив #7",
+    "width": 360,
+    "height": 640
   },
   {
     "id": "ads-08",
     "category": "ads",
     "image": "/portfolio/ads/ads-08.webp",
-    "alt": "Рекламный креатив #8"
+    "alt": "Рекламный креатив #8",
+    "width": 360,
+    "height": 640
   },
   {
     "id": "ads-09",
     "category": "ads",
     "image": "/portfolio/ads/ads-09.webp",
-    "alt": "Рекламный креатив #9"
+    "alt": "Рекламный креатив #9",
+    "width": 360,
+    "height": 640
   },
   {
     "id": "ads-10",
     "category": "ads",
     "image": "/portfolio/ads/ads-10.webp",
-    "alt": "Рекламный креатив #10"
+    "alt": "Рекламный креатив #10",
+    "width": 360,
+    "height": 640
   },
   {
     "id": "ads-11",
     "category": "ads",
     "image": "/portfolio/ads/ads-11.webp",
-    "alt": "SMM и оформление соцсетей #11"
+    "alt": "SMM и оформление соцсетей #11",
+    "width": 625,
+    "height": 640
   },
   {
     "id": "ads-12",
     "category": "ads",
     "image": "/portfolio/ads/ads-12.webp",
-    "alt": "SMM и оформление соцсетей #12"
+    "alt": "SMM и оформление соцсетей #12",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "ads-13",
     "category": "ads",
     "image": "/portfolio/ads/ads-13.webp",
-    "alt": "SMM и оформление соцсетей #13"
+    "alt": "SMM и оформление соцсетей #13",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "ads-14",
     "category": "ads",
     "image": "/portfolio/ads/ads-14.webp",
-    "alt": "SMM и оформление соцсетей #14"
+    "alt": "SMM и оформление соцсетей #14",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "ads-15",
     "category": "ads",
     "image": "/portfolio/ads/ads-15.webp",
-    "alt": "SMM и оформление соцсетей #15"
+    "alt": "SMM и оформление соцсетей #15",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "ads-16",
     "category": "ads",
     "image": "/portfolio/ads/ads-16.webp",
-    "alt": "SMM и оформление соцсетей #16"
+    "alt": "SMM и оформление соцсетей #16",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "ads-17",
     "category": "ads",
     "image": "/portfolio/ads/ads-17.webp",
-    "alt": "SMM и оформление соцсетей #17"
+    "alt": "SMM и оформление соцсетей #17",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "ads-18",
     "category": "ads",
     "image": "/portfolio/ads/ads-18.webp",
-    "alt": "SMM и оформление соцсетей #18"
+    "alt": "SMM и оформление соцсетей #18",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "ads-19",
     "category": "ads",
     "image": "/portfolio/ads/ads-19.webp",
-    "alt": "SMM и оформление соцсетей #19"
+    "alt": "SMM и оформление соцсетей #19",
+    "width": 640,
+    "height": 640
   },
   {
     "id": "ads-20",
     "category": "ads",
     "image": "/portfolio/ads/ads-20.webp",
-    "alt": "SMM и оформление соцсетей #20"
+    "alt": "SMM и оформление соцсетей #20",
+    "width": 640,
+    "height": 640
   }
 ]
