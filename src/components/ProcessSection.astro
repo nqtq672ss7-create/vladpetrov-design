@@ -2,241 +2,124 @@
 const processSteps = [
   {
     num: '01',
-    code: 'ШАГ 1',
-    short: 'Скидываешь задачу',
-    desc: 'Пишешь в Telegram пару строк или голосовое. Через 15 минут уже знаешь точный срок и цену. Никаких «давайте созвонимся на час, чтобы обсудить созвон».',
+    time: '15 минут',
+    tag: 'Telegram',
+    title: 'Скидываешь задачу',
+    desc: 'Пишешь пару строк или голосовое в Telegram: что за проект, какие цели и есть ли референсы. Через 15 минут присылаю понятный план работ, точный срок и фиксированную цену без скрытых доплат и часовых созвонов.',
+    chips: ['Telegram', 'Смета за 15 мин', 'Без созвонов'],
   },
   {
     num: '02',
-    code: 'ШАГ 2',
-    short: 'Дизайн в Figma',
-    desc: 'Показываю не «сырой набросок на салфетке», а готовый экран, который уже хочется кликать. Спокойно правим детали, пока не скажешь «вот это огонь».',
+    time: '2–3 дня',
+    tag: 'Figma',
+    title: 'Дизайн в Figma',
+    desc: 'Собираю структуру смыслов и рисую готовый дизайн в Figma сразу с живой типографикой, цветами и акцентами под твою нишу. Показываю десктоп и мобильную версию, спокойно вносим правки до полного согласования.',
+    chips: ['Figma', 'Десктоп + Мобилка', 'Правки без стресса'],
   },
   {
     num: '03',
-    code: 'ШАГ 3',
-    short: 'Чистый код и анимации',
-    desc: 'Никакой тяжёлой Тильды с костылями. Сайт открывается мгновенно, а на телефоне и компьютере работает плавно без тормозов.',
+    time: '4–6 дней',
+    tag: 'Clean Code',
+    title: 'Чистый код и анимации',
+    desc: 'Верстаю на чистом коде без тяжёлой Тильды и конструкторов: подключаю плавные GPU-анимации, корзину, онлайн-оплату (ЮKassa, Т-Банк, СБП) и базовое SEO. Сайт мгновенно открывается даже на слабом мобильном интернете.',
+    chips: ['Astro / Clean Code', 'GPU 120fps', 'Speed 99/100'],
   },
   {
     num: '04',
-    code: 'ШАГ 4',
-    short: 'Запуск и ключи',
-    desc: 'Привязываю домен, настраиваю заявки в Telegram, выдаю чек самозанятого и отдаю все исходники. Сайт остаётся твоим НАВСЕГДА, без «аренды у студии».',
+    time: 'Запуск',
+    tag: '200 OK',
+    title: 'Запуск и ключи',
+    desc: 'Переношу готовый сайт на твой домен, настраиваю SSL-сертификат, Яндекс.Метрику и мгновенные заявки в Telegram. Выдаю официальный чек самозанятого и передаю все исходники: сайт остаётся твоим навсегда, без ежемесячной аренды.',
+    chips: ['Домен + SSL', 'Заявки в Telegram', 'Чек и исходники'],
   },
 ];
 ---
 
-<section id="workflow" class="vp-section-process vp-proc-sticky-section" data-proc-sticky-section>
-  <div class="vp-proc-sticky-inner">
-    <div class="vp-container" style="width: 100%;">
-      <div class="vp-ed-head" data-reveal="heading">
-        <div class="vp-ed-head-row">
-          <h2 class="vp-ed-h2">
-            <span class="vp-line-mask"><span class="vp-line-inner">КАК ВСЁ ПРОИСХОДИТ</span></span>
-            <span class="vp-line-mask"><span class="vp-line-inner"><span class="vp-ed-light">БЕЗ ЛИШНИХ</span> <span class="vp-ed-pill">СОЗВОНОВ</span></span></span>
-          </h2>
-          <p class="vp-lead-bubble">
-            Четыре шага от сообщения до запуска.
-          </p>
-        </div>
-      </div>
+<section id="workflow" aria-label="Как проходит работа" class="vp-section-process vp-proof-section" data-proof-track>
+  <div class="vp-proof-sticky">
+    <div class="vp-container vp-proof-stage">
+      {processSteps.map((step, i) => (
+        <article class:list={['vp-proof-card', `vp-proof-card--${i}`]} data-proof-card={i}>
+          <div class="vp-proof-top">
+            <span class="vp-proof-kicker">{step.num} · {step.time}</span>
+            <span class="vp-proof-tag">{step.tag}</span>
+          </div>
 
-      <div class="vp-proc-acc" data-proc-acc data-reveal="strip">
-        {processSteps.map((step, idx) => (
-          <button
-            type="button"
-            data-proc-item
-            aria-expanded={idx === 0 ? 'true' : 'false'}
-            class:list={['vp-proc-item', idx === 0 && 'is-open']}
-          >
-            <span class="vp-proc-k">{step.code}</span>
-            <div class="vp-proc-content">
-              <h3 class="vp-proc-h">{step.short}</h3>
-              <div class="vp-proc-body">
-                <p class="vp-proc-desc">{step.desc}</p>
+          <div class="vp-proof-bottom">
+            <div class="vp-proof-copy">
+              <h3 class="vp-proof-title">{step.title}</h3>
+              <p class="vp-proof-desc">{step.desc}</p>
+              <div class="vp-proof-chips">
+                {step.chips.map((c) => (
+                  <span class="vp-proof-chip">{c}</span>
+                ))}
               </div>
             </div>
-          </button>
-        ))}
-      </div>
-
-      <div class="vp-proc-scroll-rail">
-        <div class="vp-proc-scroll-track">
-          <div class="vp-proc-scroll-fill" data-proc-progress></div>
-        </div>
-      </div>
+            <div class="vp-proof-num" aria-hidden="true">{step.num}</div>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
 
-<style>
-  .vp-proc-sticky-section {
-    padding: 0 !important;
-    height: 240vh;
-    position: relative;
-  }
+<script is:inline>
+  function initProofStack() {
+    const track = document.querySelector('[data-proof-track]');
+    if (!track || track.dataset.proofBound === 'true') return;
+    track.dataset.proofBound = 'true';
 
-  .vp-proc-sticky-inner {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 4rem;
-    padding-bottom: 1rem;
-  }
-
-  .vp-proc-item {
-    cursor: default;
-  }
-
-  .vp-proc-scroll-rail {
-    display: block;
-    margin-top: 1.15rem;
-  }
-
-  .vp-proc-scroll-track {
-    width: 100%;
-    height: 2px;
-    background-color: rgba(10, 10, 12, 0.14);
-    overflow: hidden;
-    margin-bottom: 0.5rem;
-  }
-
-  .vp-proc-scroll-fill {
-    width: 100%;
-    height: 100%;
-    background-color: #0029FF;
-    transform-origin: left center;
-    transform: scaleX(0.25);
-    will-change: transform;
-  }
-
-  @media (min-width: 1024px) {
-    .vp-proc-sticky-section {
-      height: 270vh;
-    }
-
-    .vp-proc-sticky-inner {
-      height: 100vh;
-      padding-top: 3rem;
-      padding-bottom: 0;
-    }
-
-    .vp-proc-scroll-rail {
-      margin-top: 1.5rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .vp-proc-sticky-section {
-      height: auto !important;
-      padding: 5.5rem 0 !important;
-    }
-    .vp-proc-sticky-inner {
-      position: static;
-      height: auto;
-      padding-top: 0;
-    }
-    .vp-proc-scroll-rail {
-      display: none;
-    }
-  }
-</style>
-
-<script is:inline define:vars={{ processSteps }}>
-  function initProcessAccordion() {
-    const section = document.querySelector('[data-proc-sticky-section]');
-    const acc = document.querySelector('[data-proc-acc]');
-    if (!section || !acc || acc.dataset.bound === 'true') return;
-    acc.dataset.bound = 'true';
-
-    const items = Array.from(acc.querySelectorAll('[data-proc-item]'));
-    const fill = section.querySelector('[data-proc-progress]');
-    const counter = section.querySelector('[data-proc-counter]');
-    const label = section.querySelector('[data-proc-label]');
-    let currentIdx = 0;
-    let userLockedUntil = 0;
-
-    const setOpen = (targetIdx, fromUser = false) => {
-      if (fromUser) {
-        userLockedUntil = performance.now() + 900;
-      }
-      if (targetIdx === currentIdx && !fromUser) return;
-      currentIdx = targetIdx;
-      items.forEach((el, idx) => {
-        const active = idx === targetIdx;
-        el.classList.toggle('is-open', active);
-        el.setAttribute('aria-expanded', active ? 'true' : 'false');
-      });
-      const step = processSteps[targetIdx];
-      if (step) {
-        if (counter) counter.textContent = `${step.num} / 0${processSteps.length}`;
-        if (label) label.textContent = `${step.code} / ${step.short}`;
-      }
-    };
-
-    items.forEach((item, idx) => {
-      item.addEventListener('click', () => {
-        if (window.innerWidth < 1024) {
-          setOpen(idx, true);
-        }
-      });
-    });
+    const cards = Array.from(track.querySelectorAll('[data-proof-card]'));
+    if (!cards.length) return;
 
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || window.innerWidth < 1024) return;
+    const isDesktop = () => window.innerWidth >= 768 && !reduced;
 
-    let sectionTop = 0;
-    let scrollable = 1;
-    let ticking = false;
-    let measured = false;
+    const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const restAngles = [-2.4, 1.8, -1.5, 0];
 
-    const measure = () => {
-      measured = true;
-      const rect = section.getBoundingClientRect();
-      sectionTop = rect.top + window.scrollY;
-      scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-    };
-
+    let raf = 0;
     const update = () => {
-      ticking = false;
-      if (!measured) measure();
-      const scrolled = window.scrollY - sectionTop;
-      const p = Math.min(1, Math.max(0, scrolled / scrollable));
-
-      if (fill) {
-        const bar = 0.25 + p * 0.75;
-        fill.style.transform = `scaleX(${bar.toFixed(4)})`;
+      raf = 0;
+      if (!isDesktop()) {
+        cards.forEach((c) => { c.style.transform = ''; });
+        return;
       }
 
-      if (scrolled >= -40 && scrolled <= scrollable + 40 && performance.now() > userLockedUntil) {
-        const nextIdx = Math.min(processSteps.length - 1, Math.floor(p * processSteps.length * 0.999));
-        if (nextIdx !== currentIdx) {
-          setOpen(nextIdx, false);
-        }
-      }
-    };
+      const rect = track.getBoundingClientRect();
+      const max = Math.max(1, track.offsetHeight - window.innerHeight);
+      const progress = clamp01(-rect.top / max);
+      const stepFloat = progress * (cards.length - 1);
 
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
+      for (let i = 0; i < cards.length; i++) {
+        const enter = i === 0 ? 1 : clamp01(stepFloat - (i - 1));
+        const exit = i === cards.length - 1 ? 0 : clamp01(stepFloat - i);
+        const y = (1 - enter) * 124 - exit * 14;
+        const rot = (1 - enter) * (i % 2 === 0 ? -4.8 : 4.8) + exit * (restAngles[i] || 0);
+        const sc = 1 - exit * 0.065;
+        cards[i].style.transform = `translate3d(0, ${y.toFixed(2)}%, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
       }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => {
-      if (window.innerWidth >= 1024) measure();
-    }, { passive: true });
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    update();
 
     document.addEventListener('astro:before-swap', () => {
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (raf) cancelAnimationFrame(raf);
     }, { once: true });
   }
 
-  initProcessAccordion();
-  document.addEventListener('astro:page-load', initProcessAccordion);
+  document.addEventListener('astro:page-load', initProofStack);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProofStack);
+  } else {
+    initProofStack();
+  }
 </script>

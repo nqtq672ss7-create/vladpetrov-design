@@ -87,72 +87,37 @@ function initVelocityMarquees(reducedMotion: boolean) {
   const tracks = Array.from(document.querySelectorAll<HTMLElement>('[data-velocity-marquee]'));
   if (!tracks.length || reducedMotion) return;
 
-  const states = tracks.map((track) => {
-    const dir = track.dataset.velocityDir === 'right' ? 1 : -1;
-    const baseSpeed = Number(track.dataset.velocitySpeed || '3.8');
-    const state = {
-      el: track,
-      dir,
-      baseSpeed,
-      offset: dir === 1 ? -50 : 0,
-      hovered: false,
-    };
-    if (track.dataset.vmBound !== 'true') {
-      track.dataset.vmBound = 'true';
-      track.addEventListener('pointerenter', () => { state.hovered = true; }, { passive: true });
-      track.addEventListener('pointerleave', () => { state.hovered = false; }, { passive: true });
-    }
-    return state;
+  const setTrackRate = (track: HTMLElement, rate: number) => {
+    if (typeof track.getAnimations !== 'function') return;
+    track.getAnimations().forEach((anim) => {
+      if (typeof anim.updatePlaybackRate === 'function') {
+        anim.updatePlaybackRate(rate);
+      } else {
+        anim.playbackRate = rate;
+      }
+    });
+  };
+
+  tracks.forEach((track) => {
+    if (track.dataset.vmBound === 'true') return;
+    track.dataset.vmBound = 'true';
+    const lane = track.closest<HTMLElement>('.vp-ed-mq-lane') || track;
+    lane.addEventListener('pointerenter', () => setTrackRate(track, 0.28), { passive: true });
+    lane.addEventListener('pointerleave', () => setTrackRate(track, 1), { passive: true });
   });
-
-  let inView = true;
-  let lastTs = performance.now();
-
-  const tick = (now: number) => {
-    if (!inView) {
-      marqueeRafId = 0;
-      return;
-    }
-    const dt = Math.min(0.05, (now - lastTs) / 1000);
-    lastTs = now;
-
-    for (let i = 0; i < states.length; i++) {
-      const s = states[i];
-      const speedMult = s.hovered ? 0.25 : 1;
-      const boost = Math.abs(scrollVelocity) * 0.24;
-      s.offset += s.dir * (s.baseSpeed * speedMult + boost) * dt;
-      if (s.offset <= -50) s.offset += 50;
-      if (s.offset > 0) s.offset -= 50;
-      s.el.style.transform = `translate3d(${s.offset.toFixed(3)}%, 0, 0)`;
-    }
-
-    marqueeRafId = requestAnimationFrame(tick);
-  };
-
-  const start = () => {
-    if (!marqueeRafId && inView) {
-      lastTs = performance.now();
-      marqueeRafId = requestAnimationFrame(tick);
-    }
-  };
 
   const wrap = tracks[0].closest<HTMLElement>('.vp-ed-mq-wrap') || tracks[0];
   if ('IntersectionObserver' in window) {
     marqueeObserver = new IntersectionObserver(
       (entries) => {
-        inView = entries.some((entry) => entry.isIntersecting);
-        if (inView) {
-          start();
-        } else if (marqueeRafId) {
-          cancelAnimationFrame(marqueeRafId);
-          marqueeRafId = 0;
-        }
+        const visible = entries.some((entry) => entry.isIntersecting);
+        tracks.forEach((track) => {
+          track.style.animationPlayState = visible ? 'running' : 'paused';
+        });
       },
-      { rootMargin: '120px 0px' }
+      { rootMargin: '160px 0px' }
     );
     marqueeObserver.observe(wrap);
-  } else {
-    start();
   }
 }
 
@@ -447,17 +412,32 @@ export function initMotionEngine() {
     const body = card.querySelector<HTMLElement>('[data-folder-body]');
     if (!sheets.length) return;
 
-    const restStates = [
-      { rotate: -6, x: -4, y: 14 },
-      { rotate: 0, x: 0, y: 2 },
-      { rotate: 6, x: 4, y: 14 },
-    ];
+    const ratio = card.dataset.folderRatio || 'landscape';
+    const isPortrait = ratio === 'portrait' || ratio === 'tall';
 
-    const openStates = [
-      { rotate: -15, x: -20, y: -36 },
-      { rotate: 0, x: 0, y: -54 },
-      { rotate: 15, x: 20, y: -36 },
-    ];
+    const restStates = isPortrait
+      ? [
+          { rotate: -9, x: -24, y: 12 },
+          { rotate: 0, x: 0, y: 2 },
+          { rotate: 9, x: 24, y: 12 },
+        ]
+      : [
+          { rotate: -5.5, x: -8, y: 14 },
+          { rotate: 0, x: 0, y: 2 },
+          { rotate: 5.5, x: 8, y: 14 },
+        ];
+
+    const openStates = isPortrait
+      ? [
+          { rotate: -14, x: -46, y: -32 },
+          { rotate: 0, x: 0, y: -52 },
+          { rotate: 14, x: 46, y: -32 },
+        ]
+      : [
+          { rotate: -12, x: -24, y: -32 },
+          { rotate: 0, x: 0, y: -50 },
+          { rotate: 12, x: 24, y: -32 },
+        ];
 
     // Register initial rest transforms directly in Motion's state tracker (prevents first-hover jump)
     sheets.forEach((sheet, i) => {
@@ -465,7 +445,7 @@ export function initMotionEngine() {
       animate(sheet, { x: r.x, y: r.y, rotate: r.rotate }, { duration: 0 });
     });
     if (body) {
-      animate(body, { y: 0 }, { duration: 0 });
+      animate(body, { y: 0, rotateX: 0 }, { duration: 0 });
     }
 
     let enteredAt = 0;
@@ -477,11 +457,11 @@ export function initMotionEngine() {
         animate(
           sheet,
           { x: target.x, y: target.y, rotate: target.rotate },
-          { type: 'spring', stiffness: 380, damping: 24, delay: i * 0.03 }
+          { type: 'spring', stiffness: 360, damping: 24, delay: i * 0.03 }
         );
       });
       if (body) {
-        animate(body, { y: -5 }, { type: 'spring', stiffness: 420, damping: 24 });
+        animate(body, { y: 3, rotateX: -9 }, { type: 'spring', stiffness: 380, damping: 25 });
       }
     });
 
@@ -518,7 +498,7 @@ export function initMotionEngine() {
         );
       });
       if (body) {
-        animate(body, { y: 0 }, { type: 'spring', stiffness: 400, damping: 24 });
+        animate(body, { y: 0, rotateX: 0 }, { type: 'spring', stiffness: 380, damping: 25 });
       }
     });
   });

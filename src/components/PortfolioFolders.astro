@@ -10,9 +10,28 @@ const pluralWorks = (n: number) => {
   if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} работы`;
   return `${n} работ`;
 };
+
+const padCount = (n: number) => String(n).padStart(2, '0');
+const countWord = (n: number) => pluralWorks(n).replace(/^\d+\s*/, '');
+
+const ratioBySlug: Record<string, 'landscape' | 'square' | 'portrait' | 'tall'> = {
+  web: 'landscape',
+  logo: 'square',
+  info: 'portrait',
+  ads: 'tall',
+};
 ---
 
 <section id="folders" class="vp-section-folders">
+  <!-- Shared sculptural folder clip-path (curved shoulder tab) for real frosted glass -->
+  <svg width="0" height="0" class="vp-folder-defs" aria-hidden="true">
+    <defs>
+      <clipPath id="vp-folder-pocket-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.03125,0 L 0.3625,0 C 0.402,0 0.422,0.1447 0.46,0.1447 L 0.96875,0.1447 Q 1,0.1447 1,0.2105 L 1,0.9342 Q 1,1 0.96875,1 L 0.03125,1 Q 0,1 0,0.9342 L 0,0.0658 Q 0,0 0.03125,0 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
   <div class="vp-decor vp-decor--fld-eyes" data-motion-decor data-motion-y="-16" data-motion-rot="-7" aria-hidden="true">
     <img src="/decor/doodle-frame-eyes.webp" alt="" width="353" height="380" loading="lazy" decoding="async" class="vp-decor-float" />
   </div>
@@ -34,6 +53,7 @@ const pluralWorks = (n: number) => {
     <div class="vp-folders-grid">
       {portfolioFolders.map((folder, fIdx) => {
         const items = getProjectsByFolder(folder.slug);
+        const sheetRatio = ratioBySlug[folder.slug] || 'landscape';
         // Build 3 fan slots: if 1-2 items exist, put the hero item in the front center slot (index 1)
         const slots = [0, 1, 2].map((slotIdx) => {
           if (items.length >= 3) {
@@ -51,7 +71,17 @@ const pluralWorks = (n: number) => {
         });
 
         return (
-          <a href={`/portfolio/${folder.slug}/`} data-folder-card data-cursor="ОТКРЫТЬ ПАПКУ" data-reveal="card" data-reveal-delay={fIdx * 65} class="vp-folder-card">
+          <a
+            href={`/portfolio/${folder.slug}/`}
+            data-folder-card
+            data-folder-ratio={sheetRatio}
+            data-cursor="ОТКРЫТЬ ПАПКУ"
+            data-reveal="card"
+            data-reveal-delay={fIdx * 65}
+            class="vp-folder-card"
+          >
+            <div class="vp-folder-backplate" aria-hidden="true"></div>
+
             <div class="vp-folder-fan">
               {slots.map((slot, sIdx) =>
                 slot.type === 'img' ? (
@@ -71,9 +101,9 @@ const pluralWorks = (n: number) => {
                       aria-label={slot.item.title || folder.title}
                       class:list={[
                         'vp-folder-sheet',
-                        sIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper',
+                        `vp-folder-sheet--${sheetRatio}`,
+                        sIdx === 1 ? 'vp-folder-sheet--front' : 'vp-folder-sheet--side',
                       ]}
-                      style="padding: 0; object-fit: cover;"
                     />
                   ) : (
                     <img
@@ -82,13 +112,14 @@ const pluralWorks = (n: number) => {
                       alt={slot.item.title || folder.title}
                       width={slot.item.width}
                       height={slot.item.height}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       class:list={[
                         'vp-folder-sheet',
-                        sIdx === 1 ? 'vp-folder-sheet--dark' : 'vp-folder-sheet--paper',
+                        `vp-folder-sheet--${sheetRatio}`,
+                        sIdx === 1 ? 'vp-folder-sheet--front' : 'vp-folder-sheet--side',
                       ]}
-                      style={`padding: 0; object-fit: cover; object-position: ${folder.slug === 'info' || folder.slug === 'rich' || folder.slug === 'ads' ? 'top center' : 'center'};`}
+                      style={`object-position: ${folder.slug === 'info' || folder.slug === 'rich' || folder.slug === 'ads' ? 'top center' : 'center'};`}
                     />
                   )
                 ) : (
@@ -96,6 +127,7 @@ const pluralWorks = (n: number) => {
                     data-folder-sheet
                     class:list={[
                       'vp-folder-sheet',
+                      `vp-folder-sheet--${sheetRatio}`,
                       sIdx === 0 && 'vp-folder-sheet--paper',
                       sIdx === 1 && 'vp-folder-sheet--dark',
                       sIdx === 2 && 'vp-folder-sheet--blue',
@@ -111,19 +143,33 @@ const pluralWorks = (n: number) => {
             </div>
 
             <div data-folder-body class="vp-folder-body">
-              <div class="vp-folder-tab">{pluralWorks(items.length)}</div>
+              <div class="vp-folder-glass" aria-hidden="true"></div>
+              <svg class="vp-folder-rim" viewBox="0 0 320 152" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  class="vp-folder-rim-path"
+                  vector-effect="non-scaling-stroke"
+                  d="M 10,0.5 L 116,0.5 C 128.6,0.5 135,22 147.2,22 L 310,22 Q 319.5,22 319.5,32 L 319.5,142 Q 319.5,151.5 310,151.5 L 10,151.5 Q 0.5,151.5 0.5,142 L 0.5,10 Q 0.5,0.5 10,0.5 Z"
+                />
+              </svg>
+              <div class="vp-folder-crease" aria-hidden="true"></div>
 
-              <div class="vp-folder-top">
-                <span class="vp-folder-arr" aria-hidden="true">
-                  <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
-                </span>
-              </div>
+              <div class="vp-folder-inner">
+                <div class="vp-folder-top">
+                  <span class="vp-folder-tab">
+                    <strong>{padCount(items.length)}</strong>
+                    <span>{countWord(items.length)}</span>
+                  </span>
+                  <span class="vp-folder-arr" aria-hidden="true">
+                    <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
+                  </span>
+                </div>
 
-              <div>
-                <h3 transition:name={`folder-title-${folder.slug}`} class="vp-folder-title">
-                  {folder.title}
-                </h3>
-                <p class="vp-folder-sub">{folder.subtitle}</p>
+                <div class="vp-folder-meta">
+                  <h3 transition:name={`folder-title-${folder.slug}`} class="vp-folder-title">
+                    {folder.title}
+                  </h3>
+                  <p class="vp-folder-sub">{folder.subtitle}</p>
+                </div>
               </div>
             </div>
           </a>

@@ -1,194 +1,147 @@
 ---
 import reviewsData from '../data/reviews.json';
-import Icon from './Icon.astro';
 
-const reviewsJson = JSON.stringify(reviewsData);
-const initialReviews = [reviewsData[1], reviewsData[0]].filter(Boolean);
+interface ReviewItem {
+  author: string;
+  date: string;
+  source: string;
+  deal: string;
+  category?: string;
+  text: string;
+  avatar?: string;
+  avatarBg?: string;
+  initials?: string;
+}
+
+const allReviews = reviewsData as ReviewItem[];
+const columns: ReviewItem[][] = [[], [], [], []];
+allReviews.forEach((rev, i) => {
+  columns[i % 4].push(rev);
+});
+
+const colConfigs = [
+  { dir: 'up', dur: '42s', darkIdx: 1 },
+  { dir: 'down', dur: '48s', darkIdx: 0 },
+  { dir: 'up', dur: '45s', darkIdx: 2 },
+  { dir: 'down', dur: '50s', darkIdx: 1 },
+] as const;
 ---
 
 <div id="avito" role="region" aria-label="Отзывы клиентов" class="vp-section-reviews">
-  <div class="vp-decor vp-decor--rev-excl" data-motion-decor data-motion-y="-18" data-motion-rot="10" aria-hidden="true">
-    <img src="/decor/doodle-excl.webp" alt="" width="284" height="380" loading="lazy" decoding="async" class="vp-decor-twinkle" />
-  </div>
   <div class="vp-container">
 
-    <div class="vp-ed-head" data-reveal="heading">
-      <div class="vp-ed-head-row">
-        <h2 class="vp-ed-h2">
-          <span class="vp-line-mask"><span class="vp-line-inner">ЧТО ПИШУТ ЛЮДИ,</span></span>
-          <span class="vp-line-mask"><span class="vp-line-inner"><span class="vp-ed-light">КОТОРЫЕ УЖЕ</span> <span class="vp-ed-pill">ЗАКАЗАЛИ</span></span></span>
-        </h2>
-        <p class="vp-lead-bubble">
-          Все 20 штук РЕАЛЬНЫЕ, перенесены с Авито (статус «Сделка состоялась»). Дёргай рычаг слева: в ленту вылетит новый отзыв!
-        </p>
-      </div>
+    <div class="vp-rev-wall" data-rev-wall>
+      {columns.map((items, cIdx) => {
+        const cfg = colConfigs[cIdx];
+        const doubled = [...items, ...items];
+        return (
+          <div class:list={['vp-rev-col', cIdx >= 2 && 'vp-rev-col--desk', cIdx >= 1 && 'vp-rev-col--tab']}>
+            <div
+              class:list={['vp-rev-track', `vp-rev-track--${cfg.dir}`]}
+              style={`animation-duration: ${cfg.dur};`}
+              data-rev-track
+            >
+              {doubled.map((r, idx) => {
+                const isInk = idx % items.length === cfg.darkIdx;
+                const tag = r.deal === 'Постоянный клиент'
+                  ? 'Постоянный'
+                  : (r.category ? r.category.split('·')[0].trim() : r.source);
+                return (
+                  <article class:list={['vp-rev-mcard', isInk && 'vp-rev-mcard--ink']}>
+                    <header class="vp-rev-mhead">
+                      {r.avatar ? (
+                        <img
+                          src={r.avatar}
+                          alt={r.author}
+                          width="40"
+                          height="40"
+                          loading="eager"
+                          decoding="async"
+                          class="vp-rev-mava"
+                        />
+                      ) : (
+                        <span
+                          class="vp-rev-mava-init"
+                          style={`background-color: ${r.avatarBg || '#1E222B'};`}
+                          aria-hidden="true"
+                        >
+                          {r.initials || r.author.slice(0, 2).toUpperCase()}
+                        </span>
+                      )}
+                      <div class="vp-rev-mwho">
+                        <h3 class="vp-rev-mauthor">{r.author}</h3>
+                        <div class="vp-rev-mmeta">{r.date} · {r.source}</div>
+                      </div>
+                    </header>
+
+                    <p class="vp-rev-mtext">{r.text}</p>
+
+                    <footer class="vp-rev-mfoot">
+                      <div class="vp-rev-mstars" role="img" aria-label="Оценка 5 из 5">
+                        {[0, 1, 2, 3, 4].map(() => (
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
+                          </svg>
+                        ))}
+                      </div>
+                      <span class="vp-rev-mtag">{tag}</span>
+                    </footer>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
     </div>
 
-    <div class="vp-split">
-
-      <div class="vp-col-5 vp-sticky-col vp-dispenser-box vp-disp-pad" data-reveal="strip">
-        <div class="vp-disp-top" style="justify-content: flex-end;">
-          <span data-rev-counter class="vp-disp-count">2 / {reviewsData.length}</span>
-        </div>
-
-        <div class="vp-disp-screen">
-          <div class="vp-disp-label">КЛИЕНТ НА ТАБЛО</div>
-          <div data-rev-reel class="vp-disp-name">{initialReviews[0]?.author}</div>
-        </div>
-
-        <button type="button" data-rev-pull class="btn-klein vp-lever-btn">
-          <span data-rev-btn-label>ДЁРНУТЬ РЫЧАГ</span>
-          <span data-rev-lever><Icon name="arrow-down" class="w-4 h-4" /></span>
-        </button>
-
-        <div data-rev-status class="vp-disp-status">
-          Жми, чтобы выбить случайный отзыв в ленту
-        </div>
-      </div>
-
-      <div class="vp-col-7 vp-rev-feed" data-rev-feed>
-        {initialReviews.map((r, idx) => (
-          <article data-reveal="card" data-reveal-delay={idx * 90} class:list={['vp-review-card', idx === 1 && 'vp-review-card--alt']}>
-            <div class="vp-rev-head">
-              <div>
-                <h3 class="vp-rev-author">{r.author}</h3>
-                <div class="vp-rev-meta">{r.date} · {r.source}</div>
-              </div>
-              <span
-                class="vp-rev-badge"
-                style={r.deal === 'Постоянный клиент'
-                  ? 'background:#0A0A0C;color:#F8F8FA;'
-                  : 'background:#0029FF;color:#FFFFFF;'}
-              >{r.deal}</span>
-            </div>
-
-            <p class="vp-rev-text">{r.text}</p>
-
-            <div class="vp-rev-foot">
-              <div class="vp-rev-stars" role="img" aria-label="Оценка 5 из 5">
-                {[0, 1, 2, 3, 4].map(() => (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#0029FF" aria-hidden="true">
-                    <path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
-                  </svg>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-    </div>
   </div>
 </div>
 
-<script is:inline define:vars={{ reviewsJson }}>
-  function initReviewsSection() {
-    const root = document.getElementById('avito');
-    if (!root || root.dataset.bound === 'true') return;
-    root.dataset.bound = 'true';
+<script is:inline>
+  function initReviewsWall() {
+    const wall = document.querySelector('[data-rev-wall]');
+    if (!wall || wall.dataset.bound === 'true') return;
+    wall.dataset.bound = 'true';
 
-    const reviews = JSON.parse(reviewsJson);
-    const shownIndices = new Set([0, 1]);
-    let spinning = false;
+    const tracks = Array.from(wall.querySelectorAll('[data-rev-track]'));
+    if (!tracks.length) return;
 
-    const reelEl = root.querySelector('[data-rev-reel]');
-    const reelCatEl = root.querySelector('[data-rev-reel-cat]');
-    const pullBtn = root.querySelector('[data-rev-pull]');
-    const btnLabel = root.querySelector('[data-rev-btn-label]');
-    const leverEl = root.querySelector('[data-rev-lever]');
-    const counterEl = root.querySelector('[data-rev-counter]');
-    const statusEl = root.querySelector('[data-rev-status]');
-    const feedEl = root.querySelector('[data-rev-feed]');
-
-    function bindReactions(scope) {
-      scope.querySelectorAll('[data-rev-react]').forEach((btn) => {
-        if (btn.dataset.bound === 'true') return;
-        btn.dataset.bound = 'true';
-        btn.addEventListener('click', () => {
-          const active = btn.classList.toggle('is-liked');
-          const num = btn.querySelector('[data-rev-rcount]');
-          if (num) num.textContent = String(Number(num.textContent) + (active ? 1 : -1));
-          if (btn.animate) {
-            btn.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.14)' }, { transform: 'scale(1)' }], { duration: 200 });
-          }
-        });
-      });
-    }
-
-    bindReactions(root);
-
-    pullBtn?.addEventListener('click', () => {
-      if (spinning) return;
-      const unseen = reviews.map((_, i) => i).filter((i) => !shownIndices.has(i));
-      if (!unseen.length) return;
-
-      spinning = true;
-      const nextIdx = unseen[Math.floor(Math.random() * unseen.length)];
-      const next = reviews[nextIdx];
-      if (statusEl) statusEl.textContent = `${next.author} печатает отзыв...`;
-
-      let ticks = 0;
-      const timer = setInterval(() => {
-        ticks++;
-        const rnd = reviews[Math.floor(Math.random() * reviews.length)];
-        if (reelEl) reelEl.textContent = rnd.author;
-        if (reelCatEl) reelCatEl.textContent = rnd.category;
-
-        if (ticks >= 8) {
-          clearInterval(timer);
-          shownIndices.add(nextIdx);
-          if (reelEl) reelEl.textContent = next.author;
-          if (reelCatEl) reelCatEl.textContent = next.category;
-          if (counterEl) counterEl.textContent = `${shownIndices.size} / ${reviews.length}`;
-
-          const card = document.createElement('article');
-          const isDark = shownIndices.size % 3 === 0;
-          card.className = 'vp-review-card';
-          if (isDark) {
-            card.style.background = '#0A0A0C';
-            card.style.color = '#EAEAEC';
-            card.style.boxShadow = '6px 6px 0 #0029FF';
-          } else {
-            card.style.boxShadow = '6px 6px 0 #0029FF';
-          }
-          card.innerHTML = `
-            <div class="vp-rev-head">
-              <div>
-                <h3 class="vp-rev-author" style="${isDark ? 'color:#EAEAEC' : ''}">${next.author}</h3>
-                <div class="vp-rev-meta" style="${isDark ? 'color:rgba(255,255,255,0.55)' : ''}">${next.date} · ${next.source}</div>
-              </div>
-              <span class="vp-rev-badge" style="${next.deal === 'Постоянный клиент' ? (isDark ? 'background:#0A0A0C;color:#F8F8FA;border:1px solid rgba(234,234,236,0.35)' : 'background:#0A0A0C;color:#F8F8FA') : 'background:#0029FF;color:#FFFFFF'}">${next.deal}</span>
-            </div>
-            <p class="vp-rev-text" style="${isDark ? 'color:#EAEAEC' : ''}">${next.text}</p>
-            <div class="vp-rev-foot">
-              <div class="vp-rev-stars" role="img" aria-label="Оценка 5 из 5">
-                ${'<svg width="16" height="16" viewBox="0 0 24 24" fill="#0029FF" aria-hidden="true"><path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" /></svg>'.repeat(5)}
-              </div>
-            </div>
-          `;
-
-          feedEl?.prepend(card);
-          bindReactions(card);
-          if (card.animate) {
-            card.animate(
-              [{ transform: 'translateY(-18px) scale(0.97)', opacity: 0 }, { transform: 'translateY(0) scale(1)', opacity: 1 }],
-              { duration: 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
-            );
-          }
-
-          if (shownIndices.size >= reviews.length) {
-            if (btnLabel) btnLabel.textContent = 'ВСЕ 20 ОТЗЫВОВ ПОКАЗАНЫ';
-            pullBtn.setAttribute('disabled', 'true');
-            if (statusEl) statusEl.textContent = 'Все подтверждённые отзывы с Авито в ленте.';
-          } else if (statusEl) {
-            statusEl.textContent = `Осталось ещё ${reviews.length - shownIndices.size} отзывов. Дёргай ещё!`;
-          }
-          spinning = false;
+    const setRate = (track, rate) => {
+      if (typeof track.getAnimations !== 'function') return;
+      track.getAnimations().forEach((anim) => {
+        if (typeof anim.updatePlaybackRate === 'function') {
+          anim.updatePlaybackRate(rate);
+        } else {
+          anim.playbackRate = rate;
         }
-      }, 45);
+      });
+    };
+
+    tracks.forEach((track) => {
+      const col = track.closest('.vp-rev-col') || track;
+      col.addEventListener('pointerenter', () => setRate(track, 0.1), { passive: true });
+      col.addEventListener('pointerleave', () => setRate(track, 1), { passive: true });
     });
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.some((e) => e.isIntersecting);
+          tracks.forEach((t) => {
+            t.style.animationPlayState = visible ? 'running' : 'paused';
+          });
+        },
+        { rootMargin: '180px 0px' }
+      );
+      obs.observe(wall);
+    }
   }
 
-  initReviewsSection();
-  document.addEventListener('astro:page-load', initReviewsSection);
+  document.addEventListener('astro:page-load', initReviewsWall);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReviewsWall);
+  } else {
+    initReviewsWall();
+  }
 </script>

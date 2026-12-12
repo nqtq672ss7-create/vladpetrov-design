@@ -29,6 +29,34 @@ const marqueeLogosRow2 = [
   { name: 'РАЙОНКА', src: '/portfolio/logo-sm/logo-rayonka.webp' },
   { name: 'САМИ С УСАМИ', src: '/portfolio/logo-sm/logo-sami-s-usami.webp' },
 ];
+type MarqueeItem =
+  | { kind: 'logo'; name: string; src: string }
+  | { kind: 'plate'; tone: 'klein' | 'dark' | 'outline'; kicker: string; line1: string; line2: string };
+
+const weaveRow = (
+  logos: { name: string; src: string }[],
+  plates: { tone: 'klein' | 'dark' | 'outline'; kicker: string; line1: string; line2: string }[]
+): MarqueeItem[] => {
+  const out: MarqueeItem[] = [];
+  let p = 0;
+  logos.forEach((logo, idx) => {
+    out.push({ kind: 'logo', ...logo });
+    if ((idx + 1) % 4 === 0 && p < plates.length) {
+      out.push({ kind: 'plate', ...plates[p++] });
+    }
+  });
+  return out;
+};
+
+const marqueeSeq1 = weaveRow(marqueeLogosRow1, [
+  { tone: 'klein', kicker: 'ARCHIVE · 23+', line1: 'ЗНАКИ И', line2: 'АЙДЕНТИКА' },
+  { tone: 'dark', kicker: 'VECTOR SVG', line1: 'ЧИСТАЯ', line2: 'ГЕОМЕТРИЯ' },
+]);
+
+const marqueeSeq2 = weaveRow(marqueeLogosRow2, [
+  { tone: 'outline', kicker: '3–5 ДНЕЙ', line1: 'ОТ ЭСКИЗА', line2: 'ДО ГАЙДА' },
+  { tone: 'dark', kicker: 'BYPETROV', line1: 'УЗНАВАЕМЫЕ', line2: 'БРЕНДЫ' },
+]);
 ---
 
 <div class="vp-ed-showcase">
@@ -91,33 +119,40 @@ const marqueeLogosRow2 = [
     </a>
   </div>
 
-  <!-- Smooth Infinite Logo Marquee -->
-  <div class="vp-ed-mq-wrap space-y-3" data-reveal="strip" data-reveal-delay="90">
-    <div
-      class="vp-ed-mq-track"
-      style="animation: none; will-change: transform;"
-      data-velocity-marquee
-      data-velocity-dir="left"
-      data-velocity-speed="2.8"
-    >
-      {[...marqueeLogosRow1, ...marqueeLogosRow1].map((logo) => (
-        <a href="/portfolio/logo/" class="vp-ed-mq-tile" data-cursor="ЛОГОТИПЫ">
-          <img src={logo.src} alt={logo.name} width="392" height="392" loading="lazy" decoding="async" />
-        </a>
-      ))}
+  <!-- Counter-Angled GPU Logo Marquee with Editorial Plates -->
+  <div class="vp-ed-mq-wrap" data-reveal="strip" data-reveal-delay="90">
+    <div class="vp-ed-mq-lane vp-ed-mq-lane--up">
+      <div class="vp-ed-mq-track vp-ed-mq-track--left" data-velocity-marquee>
+        {[...marqueeSeq1, ...marqueeSeq1].map((item) =>
+          item.kind === 'plate' ? (
+            <a href="/portfolio/logo/" class:list={['vp-ed-mq-plate', `vp-ed-mq-plate--${item.tone}`]} data-cursor="ЛОГОТИПЫ">
+              <span class="vp-ed-mq-plate-kicker">{item.kicker}</span>
+              <span class="vp-ed-mq-plate-word">{item.line1}<br />{item.line2}</span>
+            </a>
+          ) : (
+            <a href="/portfolio/logo/" class="vp-ed-mq-tile" data-cursor="ЛОГОТИПЫ">
+              <img src={item.src} alt={item.name} width="392" height="392" loading="lazy" decoding="async" />
+            </a>
+          )
+        )}
+      </div>
     </div>
-    <div
-      class="vp-ed-mq-track"
-      style="animation: none; will-change: transform;"
-      data-velocity-marquee
-      data-velocity-dir="right"
-      data-velocity-speed="2.3"
-    >
-      {[...marqueeLogosRow2, ...marqueeLogosRow2].map((logo) => (
-        <a href="/portfolio/logo/" class="vp-ed-mq-tile" data-cursor="ЛОГОТИПЫ">
-          <img src={logo.src} alt={logo.name} width="392" height="392" loading="lazy" decoding="async" />
-        </a>
-      ))}
+
+    <div class="vp-ed-mq-lane vp-ed-mq-lane--down">
+      <div class="vp-ed-mq-track vp-ed-mq-track--right" data-velocity-marquee>
+        {[...marqueeSeq2, ...marqueeSeq2].map((item) =>
+          item.kind === 'plate' ? (
+            <a href="/portfolio/logo/" class:list={['vp-ed-mq-plate', `vp-ed-mq-plate--${item.tone}`]} data-cursor="ЛОГОТИПЫ">
+              <span class="vp-ed-mq-plate-kicker">{item.kicker}</span>
+              <span class="vp-ed-mq-plate-word">{item.line1}<br />{item.line2}</span>
+            </a>
+          ) : (
+            <a href="/portfolio/logo/" class="vp-ed-mq-tile" data-cursor="ЛОГОТИПЫ">
+              <img src={item.src} alt={item.name} width="392" height="392" loading="lazy" decoding="async" />
+            </a>
+          )
+        )}
+      </div>
     </div>
   </div>
 </div>
