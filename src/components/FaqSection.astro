@@ -1,97 +1,27 @@
 ---
-const faqItems = [
-  {
-    q: 'Сколько стоит и как проходит оплата?',
-    a: 'Точную сумму называю в Telegram за 15 минут после пары вопросов про задачу. Работаю ОФИЦИАЛЬНО как самозанятый (НПД): чек из «Мой налог» прилетает сразу после перевода, подходит физлицам и для закрытия расчётов в бухгалтерии компаний (ИП и ООО). Оплата обычно делится 50/50: половина на старте, вторая часть перед переносом готового сайта на ваш домен.',
-  },
-  {
-    q: 'А если мне что-то не понравится? Сколько правок?',
-    a: 'Правки по делу в рамках задачи уже включены. Я показываю дизайн по этапам, а не пропадаю на две недели с «сюрпризом», поэтому мы всегда попадаем в цель без нервов.',
-  },
-  {
-    q: 'Вы делаете только дизайн или сразу рабочий сайт?',
-    a: 'Делаю весь цикл целиком: сам рисую макет в Figma и пишу код, а на финише привязываю домен и заявки в Telegram. Вам не придётся искать отдельно верстальщика и разбираться, кто сломал отступы.',
-  },
-  {
-    q: 'Что нужно от меня на старте? У меня нет ТЗ.',
-    a: 'Готовое ТЗ и не нужно. Достаточно рассказать в Telegram своими словами, чем занимаетесь, и скинуть пару сайтов, которые нравятся. Структуру и тексты помогу собрать сам.',
-  },
-  {
-    q: 'Исходники (Figma, лого в векторе, код) отдаёте?',
-    a: 'Да, ПОЛНОСТЬЮ: передаю исходник в Figma и логотипы (SVG, AI, PDF, PNG). Весь код отдаю в архиве или через GitHub: сайт остаётся вашим без аренды и привязки ко мне.',
-  },
-];
+import faqItems from '../data/faq.json';
 ---
 
-<section id="before-start" class="vp-section-faq">
+<section id="before-start" aria-label="Частые вопросы" class="vp-section-faq">
   <div class="vp-container">
-    <div class="vp-ed-head" data-reveal="heading">
-      <div class="vp-ed-head-row">
-        <h2 class="vp-ed-h2">
-          <span class="vp-line-mask"><span class="vp-line-inner">ПЕРЕД <span class="vp-ed-pill">СТАРТОМ</span></span></span>
-        </h2>
-        <p class="vp-lead-bubble">
-          Коротко по делу.
-        </p>
-      </div>
+    <div class="vp-faq-head" data-reveal="heading">
+      <h2 class="vp-faq-title">
+        ЧАСТЫЕ ВОПРОСЫ<span class="vp-faq-dot">.</span>
+      </h2>
+      <p class="vp-faq-sub">Коротко и по делу перед стартом.</p>
     </div>
 
-    <div class="vp-faq-list" data-faq-list>
+    <div class="vp-faq-matrix">
       {faqItems.map((item, idx) => (
-        <div
-          data-faq-item
+        <article
+          class="vp-faq-cell"
           data-reveal="card"
-          data-reveal-delay={idx * 45}
-          class:list={['vp-faq-item', idx === 0 && 'is-open']}
+          data-reveal-delay={(idx % 2) * 55}
         >
-          <button
-            type="button"
-            data-faq-btn
-            aria-expanded={idx === 0 ? 'true' : 'false'}
-            class="vp-faq-btn"
-          >
-            <span class="vp-faq-q">{item.q}</span>
-            <span class="vp-faq-plus" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </span>
-          </button>
-          <div class="vp-faq-ans-wrap">
-            <div class="vp-faq-ans">
-              <p class="vp-faq-a">{item.a}</p>
-            </div>
-          </div>
-        </div>
+          <h3 class="vp-faq-q">{item.question}</h3>
+          <p class="vp-faq-a">{item.answer}</p>
+        </article>
       ))}
     </div>
   </div>
 </section>
-
-<script is:inline>
-  function initFaqAccordion() {
-    const list = document.querySelector('[data-faq-list]');
-    if (!list || list.dataset.bound === 'true') return;
-    list.dataset.bound = 'true';
-
-    const items = Array.from(list.querySelectorAll('[data-faq-item]'));
-    items.forEach((item) => {
-      const btn = item.querySelector('[data-faq-btn]');
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        const wasOpen = item.classList.contains('is-open');
-        items.forEach((other) => {
-          other.classList.remove('is-open');
-          other.querySelector('[data-faq-btn]')?.setAttribute('aria-expanded', 'false');
-        });
-        if (!wasOpen) {
-          item.classList.add('is-open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-  }
-
-  initFaqAccordion();
-  document.addEventListener('astro:page-load', initFaqAccordion);
-</script>

@@ -1,36 +1,24 @@
 ---
 const processSteps = [
   {
-    num: '01',
-    time: '15 минут',
-    tag: 'Telegram',
     title: 'Скидываешь задачу',
     desc: 'Пишешь пару строк или голосовое в Telegram: что за проект, какие цели и есть ли референсы. Через 15 минут присылаю понятный план работ, точный срок и фиксированную цену без скрытых доплат и часовых созвонов.',
-    chips: ['Telegram', 'Смета за 15 мин', 'Без созвонов'],
+    facts: ['Ответ и смета за 15 мин', 'Фиксированная цена', 'Без лишних созвонов'],
   },
   {
-    num: '02',
-    time: '2–3 дня',
-    tag: 'Figma',
     title: 'Дизайн в Figma',
     desc: 'Собираю структуру смыслов и рисую готовый дизайн в Figma сразу с живой типографикой, цветами и акцентами под твою нишу. Показываю десктоп и мобильную версию, спокойно вносим правки до полного согласования.',
-    chips: ['Figma', 'Десктоп + Мобилка', 'Правки без стресса'],
+    facts: ['Уникальный макет без шаблонов', 'Десктоп + мобильная версия', 'Спокойные итерации правок'],
   },
   {
-    num: '03',
-    time: '4–6 дней',
-    tag: 'Clean Code',
     title: 'Чистый код и анимации',
     desc: 'Верстаю на чистом коде без тяжёлой Тильды и конструкторов: подключаю плавные GPU-анимации, корзину, онлайн-оплату (ЮKassa, Т-Банк, СБП) и базовое SEO. Сайт мгновенно открывается даже на слабом мобильном интернете.',
-    chips: ['Astro / Clean Code', 'GPU 120fps', 'Speed 99/100'],
+    facts: ['Чистый код вместо конструкторов', 'Плавные GPU-анимации', 'Оплата, формы и базовое SEO'],
   },
   {
-    num: '04',
-    time: 'Запуск',
-    tag: '200 OK',
     title: 'Запуск и ключи',
     desc: 'Переношу готовый сайт на твой домен, настраиваю SSL-сертификат, Яндекс.Метрику и мгновенные заявки в Telegram. Выдаю официальный чек самозанятого и передаю все исходники: сайт остаётся твоим навсегда, без ежемесячной аренды.',
-    chips: ['Домен + SSL', 'Заявки в Telegram', 'Чек и исходники'],
+    facts: ['Привязка домена и SSL', 'Заявки напрямую в Telegram', 'Официальный чек и исходники'],
   },
 ];
 ---
@@ -40,22 +28,18 @@ const processSteps = [
     <div class="vp-container vp-proof-stage">
       {processSteps.map((step, i) => (
         <article class:list={['vp-proof-card', `vp-proof-card--${i}`]} data-proof-card={i}>
-          <div class="vp-proof-top">
-            <span class="vp-proof-kicker">{step.num} · {step.time}</span>
-            <span class="vp-proof-tag">{step.tag}</span>
-          </div>
+          <h3 class="vp-proof-title">{step.title}</h3>
 
           <div class="vp-proof-bottom">
-            <div class="vp-proof-copy">
-              <h3 class="vp-proof-title">{step.title}</h3>
-              <p class="vp-proof-desc">{step.desc}</p>
-              <div class="vp-proof-chips">
-                {step.chips.map((c) => (
-                  <span class="vp-proof-chip">{c}</span>
-                ))}
-              </div>
-            </div>
-            <div class="vp-proof-num" aria-hidden="true">{step.num}</div>
+            <p class="vp-proof-desc">{step.desc}</p>
+            <ul class="vp-proof-facts">
+              {step.facts.map((fact) => (
+                <li>
+                  <span class="vp-proof-mark" aria-hidden="true"></span>
+                  <span>{fact}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </article>
       ))}

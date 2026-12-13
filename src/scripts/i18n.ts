@@ -1,9 +1,7 @@
-export type Lang = 'ru' | 'en';
-
-const STORAGE_KEY = 'vp_lang';
-
 const RU_TO_EN: Record<string, string> = {
   // Header & Nav
+  'bypetrov – Разработка сайтов и интернет-магазинов под ключ':
+    'bypetrov — Turnkey Websites, Online Stores & Brand Design',
   'Портфолио': 'Portfolio',
   'Услуги': 'Services',
   'Контакты': 'Contact',
@@ -11,11 +9,24 @@ const RU_TO_EN: Record<string, string> = {
   'Меню': 'Menu',
   'Закрыть': 'Close',
   'Папки портфолио': 'Portfolio folders',
+  'Лендинги и сайты': 'Landing Pages & Websites',
+  'Интернет-магазины': 'Online Stores',
+  'Карточки WB и Ozon': 'WB & Ozon Cards',
+  'Логотип и стиль': 'Logo & Brand Style',
+  'Калькулятор сроков на главной ↓': 'Project estimator on home ↓',
+  'Калькулятор': 'Estimator',
+  '← Назад': '← Back',
+  'Услуги и тарифы': 'Services & Pricing',
+  'Инфографика': 'Infographics',
+  'Обсудить проект в Telegram ↗': 'Discuss on Telegram ↗',
+  'Самозанятый · НПД': 'Independent Studio',
 
   // Hero
+  'БЫСТРО,': 'FAST,',
   'КРАСИВО,': 'SHARP,',
   'Красиво,': 'Sharp,',
   'ПРОДАЖНО': 'CONVERTS',
+  'ПРОДАЖНО.': 'CONVERTS.',
   'продажно': 'converts',
   'ТРИ': 'THREE',
   'Три': 'Three',
@@ -23,22 +34,282 @@ const RU_TO_EN: Record<string, string> = {
   'из': 'of',
   'ТРЁХ': 'THREE',
   'трёх': 'three',
+  'Разработка сайтов и дизайн интерфейсов от bypetrov.':
+    'Web development and interface design by bypetrov.',
+  'Один человек вместо агентства: дизайн в Figma и чистый код НАПРЯМУЮ в одних руках.':
+    'One person instead of an agency: Figma design and clean production code directly in one pair of hands.',
   'Один человек вместо трёх подрядчиков.': 'One designer-developer instead of three contractors.',
   'Дизайн, код и лого в одних руках.': 'Design, clean code, and branding in one pair of hands.',
   'Сайт сразу работает на заявки.': 'A site built to convert from day one.',
   'Смотреть работы': 'View work',
+  'Смотреть работы ↓': 'View work ↓',
+  'Обсудить ↗': 'Discuss ↗',
   'Обсудить проект': 'Discuss project',
 
   // Portfolio Section & Showcase
   'РАБОТЫ': 'WORK',
+  'Кликни по папке, откроется раздел.': 'Click any folder to open the full category.',
   'Наведи на папку или кликай сразу: откроется страница раздела.':
     'Hover a folder or click straight in to open the full category.',
+  'ФОКУС': 'FOCUS',
+  'DЮПЛЕКС': 'DUPLEX',
+  'ЗНАКИ И': 'MARKS &',
+  'АЙДЕНТИКА': 'IDENTITY',
+  'ЧИСТАЯ': 'PURE',
+  'ГЕОМЕТРИЯ': 'GEOMETRY',
+  'ОТ ЭСКИЗА': 'FROM SKETCH',
+  'ДО ГАЙДА': 'TO GUIDE',
+  'УЗНАВАЕМЫЕ': 'MEMORABLE',
+  'БРЕНДЫ': 'BRANDS',
+  'работ': 'works',
+  'работы': 'works',
+  'работа': 'work',
   'Смотреть все сайты': 'All websites',
   'Смотреть все логотипы': 'All logos',
   'Логотипы и айдентика': 'Logos & Brand Identity',
   'Открыть галерею': 'Open gallery',
   'Открыть': 'Open',
   'Все папки': 'All folders',
+
+  // Editorial Sentence Builder (ServicesSection)
+  'Мне нужен': 'I need',
+  'Интернет-магазин': 'Online store',
+  'Telegram-бот / Mini App': 'Telegram bot / Mini App',
+  'Мобильное приложение': 'Mobile app',
+  'SEO-оптимизация': 'SEO growth',
+  'и запустить проект нужно': 'and I want to launch',
+  'в спокойном темпе': 'at a steady pace',
+  'срочно (×1.3)': 'urgent (×1.3)',
+  'Обсудить в Telegram': 'Discuss on Telegram',
+  'Сайты и магазины': 'Websites & Stores',
+  'Telegram-боты и Mini Apps': 'Telegram Bots & Mini Apps',
+  'Мобильные приложения': 'Mobile Apps',
+  'SEO-продвижение': 'SEO Growth',
+  'Креативы и соцсети': 'Creatives & Social',
+  'Дизайн · инфографика · логотипы': 'Design & Branding',
+  'Инфографика для маркетплейсов · дизайн соцсетей': 'Marketplace Infographics',
+  'Графический дизайн · инфографика · логотипы': 'Graphic Design & Logos',
+  'Графический дизайн · креативы · инфографика': 'Graphic Design & Ads',
+  'Авито': 'Avito',
+
+  // Process Section (Swiss Poster Cards)
+  'Пишешь пару строк или голосовое в Telegram: что за проект, какие цели и есть ли референсы. Через 15 минут присылаю понятный план работ, точный срок и фиксированную цену без скрытых доплат и часовых созвонов.':
+    'Drop a few lines or a voice note in Telegram: what you are building, your goals, and any references. Within 15 minutes I reply with a clear roadmap, exact timeline, and fixed quote — no hidden fees or hour-long calls.',
+  'Ответ и смета за 15 мин': 'Quote & plan in 15 min',
+  'Фиксированная цена': 'Fixed transparent price',
+  'Без лишних созвонов': 'Zero pointless calls',
+  'Собираю структуру смыслов и рисую готовый дизайн в Figma сразу с живой типографикой, цветами и акцентами под твою нишу. Показываю десктоп и мобильную версию, спокойно вносим правки до полного согласования.':
+    'I structure the messaging and craft the full design in Figma with real typography, colors, and hierarchy tailored to your niche. You review both desktop and mobile screens, and we refine calmly until every detail clicks.',
+  'Уникальный макет без шаблонов': 'Custom design, zero templates',
+  'Десктоп + мобильная версия': 'Desktop + mobile layouts',
+  'Спокойные итерации правок': 'Calm, focused revisions',
+  'Верстаю на чистом коде без тяжёлой Тильды и конструкторов: подключаю плавные GPU-анимации, корзину, онлайн-оплату (ЮKassa, Т-Банк, СБП) и базовое SEO. Сайт мгновенно открывается даже на слабом мобильном интернете.':
+    'I build on clean production code without bloated site builders: smooth GPU motion, shopping cart, online checkout, and technical SEO. Pages load instantly even on weak mobile networks.',
+  'Чистый код вместо конструкторов': 'Clean code, zero site builders',
+  'Плавные GPU-анимации': 'Silky GPU motion',
+  'Оплата, формы и базовое SEO': 'Payments, forms & core SEO',
+  'Переношу готовый сайт на твой домен, настраиваю SSL-сертификат, Яндекс.Метрику и мгновенные заявки в Telegram. Выдаю официальный чек самозанятого и передаю все исходники: сайт остаётся твоим навсегда, без ежемесячной аренды.':
+    'I deploy to your domain, configure SSL, analytics, and instant Telegram lead notifications. You receive an official invoice and 100% of the source files — your site stays yours forever with zero monthly lock-in.',
+  'Привязка домена и SSL': 'Domain & SSL deployment',
+  'Заявки напрямую в Telegram': 'Instant Telegram leads',
+  'Официальный чек и исходники': 'Official invoice & full sources',
+
+  // Reviews Section (Variant 4 Split)
+  'Все отзывы с различных площадок. Только подтверждённые.':
+    'Verified client reviews gathered across platforms.',
+  'Все': 'All',
+  'Telegram и приложения': 'Telegram & Apps',
+  'Маркетплейсы и SMM': 'Marketplaces & SMM',
+  'Показать ещё': 'Show more',
+
+  // Reviews Authors & Texts (All 36)
+  'Дмитрий Соколов': 'Dmitry Sokolov',
+  '«Заказывал интернет-магазин цветов на коде, до этого мучились с конструктором. Влад собрал каталог, корзину и оплату по СБП, заявки сразу падают в телеграм. С телефона открывается моментально, клиенты перестали отваливаться на оформлении. Респект.»':
+    '"Ordered a custom-coded flower store after struggling with a sluggish site builder. Vlad built the catalog, cart, and instant checkout with orders routed straight to Telegram. Loads instantly on mobile and checkout drop-offs disappeared."',
+  'Елена Морозова': 'Elena Morozova',
+  '«Делали логотип для студии пилатеса. Понравилось что не пришлось объяснять по сто раз, Влад прислал 3 варианта и один сразу попал в точку. Исходники в векторе скинул, уже напечатали на бутылках и вывеске, всё чётко читается)»':
+    '"We designed a logo for our pilates studio. Loved that I did not have to explain things ten times — Vlad sent 3 concepts and the first one nailed it. Vector files delivered, already printed on bottles and storefront signage."',
+  'Илья Громов': 'Ilya Gromov',
+  '«Заказывали Mini App в Telegram для записи на детейлинг: выбор услуги, свободные окна и оплата прямо внутри телеги без перехода на сторонние сайты. Влад сдал за 8 дней, клиенты реально стали записываться чаще, потому что не надо вводить телефон по три раза.»':
+    '"Commissioned a Telegram Mini App for detailing bookings: service picker, live time slots, and in-app payment without leaving Telegram. Vlad shipped it in 8 days and bookings jumped immediately."',
+  'Олег Тарасов': 'Oleg Tarasov',
+  '«Собирали приложение для сети кофеен с картой лояльности и предзаказом к времени. Влад сначала нарисовал кликабельный прототип, потом довёл до релиза на iOS и Android без тормозов. Отдельный плюс — не пропадал и всегда отвечал по делу.»':
+    '"Built a mobile app for our coffee shop chain with a loyalty card and scheduled pre-orders. Vlad started with a clickable prototype and shipped smoothly to iOS and Android. Super responsive and straight to the point."',
+  'Светлана Крылова': 'Svetlana Krylova',
+  '«Пришли с сайтом, который вообще не находился в Яндексе по нашему городу. Влад вычистил дубли, пересобрал структуру посадочных, настроил микроразметку и ускорил загрузку. Через полтора месяца пошли первые заявки из органики без вложений в Директ.»':
+    '"Came in with a site invisible in local search. Vlad cleaned up duplicate pages, restructured landing pages, wired Schema.org markup, and boosted speed. Within six weeks organic leads started coming in without paid ads."',
+  'Артур Альфизович': 'Artur Alfizovich',
+  '«Попросил сделать инфографику для своих услуг — репетитор по информатике, результат превзошёл мои ожидания. Все правки выполнялись сразу. Также Влад помогал мне с идеями, придумал мне даже один слайд, приложу в фото) Советую»':
+    '"Asked for infographics for my computer science tutoring services — the result exceeded expectations. Every revision was done right away, and Vlad even pitched ideas for an extra slide. Highly recommend."',
+  'Юрий Клюев': 'Yury Klyuev',
+  '«Какой же ты гений визуала, это просто пушка, это просто бомба. Спасибо за упаковку ВК, Рутуба, постов. Всё сочно, стильно, в тему, рвём конкурентов. Продолжаем работу. Круто, что тебя встретил, спасибо, что всё сделал без гемора и понял меня, что я хотел 🙂👊🤝💪 Рекомендую всем!»':
+    '"Absolute visual genius — pure fire. Thanks for packaging our social channels and posts. Everything is sharp, cohesive, and stands out from competitors. Zero friction, nailed the brief on the first try. Highly recommend!"',
+  'Никита': 'Nikita',
+  '«Парень может в дизайне 👍🏽 Всё быстро и профессионально.»':
+    '"This guy really knows design. Fast, clean, and professional."',
+  'Юлия': 'Yulia',
+  '«Прекрасная работа, терпелив, вежлив, выполняет всё в срок. Работа прекрасная, сделал именно то, что и хотели. Однозначно профессионал своего дела 👌 Сразу всё рассчитал, скинул свои работы, сроки — рекомендую.»':
+    '"Wonderful work — patient, polite, and right on schedule. Delivered exactly what we had in mind. Quoted upfront with portfolio samples and clear deadlines. Strongly recommend."',
+  'Галина Кондратьева': 'Galina Kondratyeva',
+  '«Владислав отличный специалист, профессионал своего дела. Мы с ним согласовали все мои пожелания по оформлению и дизайну визиток. Он всё понял с первого раза и внёс свои предложения, за что я ему благодарна. Владислав сделал всё быстро и отлично. Мне всё очень понравилось. Спасибо, Владислав, Вам за скорость, креативность, профессионализм. Рекомендую Владислава всем как специалиста своего дела. Владислав, Вы супер!!!»':
+    '"Vladislav is a true professional. We aligned on all my print and business card preferences, he understood everything on the first try and even suggested improvements. Fast, creative, and top quality."',
+  'Владимир': 'Vladimir',
+  '«Отличная работа! Из всех, кому я писал, данный специалист ответил более дружелюбно и понятно)»':
+    '"Great job! Out of everyone I reached out to, Vlad replied the most clearly and helpfully."',
+  'Игорь Белов': 'Igor Belov',
+  '«Второй раз обращаюсь, сначала делали логотип, теперь лендинг под детейлинг. За 9 дней запустили на моём домене, подключили метрику и формы. Выглядит реально дороже конкурентов по городу, окупился с первых двух машин.»':
+    '"Second time working together — first a logo, now a landing page for my detailing studio. Launched on my domain in 9 days with analytics and lead forms. Looks leagues above local competitors and paid for itself in two bookings."',
+  'Грузоперевозки по всей России 24': 'Logistics 24',
+  '«Очень понравился подход к делу, видно руку профессионала сразу, буду обращаться ещё и рекомендовать!»':
+    '"Loved the workflow — you can tell right away he is a pro. Will definitely come back and recommend."',
+  'Анна Вадимовна': 'Anna Vadimovna',
+  '«Всё быстро, ясно и по делу. Прислушался к пожеланиям и крайне корректно дошёл до нужного результата. Я в восторге. Обращалась к огромному количеству исполнителей, было отказано. Владислав, Вы мастер своего дела) Желаю больших успехов!»':
+    '"Fast, clear, and straight to the point. Listened carefully to every note and delivered the exact result I needed after dozens of others turned the task down. A true craftsman."',
+  'Ксения Власова': 'Ksenia Vlasova',
+  '«Заказывала рич-контент на Озон для линейки косметики. Модерацию прошли с первого раза, на телефоне блоки не едут и текст крупный, всё читается. Конверсия в корзину подросла примерно на треть за две недели, будем ещё 4 артикула делать.»':
+    '"Ordered Rich Content for our cosmetics line on Ozon. Passed moderation on the first try, reads effortlessly on mobile, and add-to-cart conversion jumped by nearly a third in two weeks. Ordering 4 more SKUs."',
+  'Светлана': 'Svetlana',
+  '«Отличный дизайнер! Учёл все мои пожелания, сделал заказ очень быстро 👌 Понял меня с первого раза 👍🤩 Всегда на связи! Недорого, качественно, советую однозначно‼️ Спасибо, Влад 🔥 Вы мастер своего дела! Буду сотрудничать с вами ещё 👌»':
+    '"Awesome designer! Captured every detail, delivered super fast, always responsive. Great value and quality — will definitely work together again!"',
+  'Патрик': 'Patrick',
+  '«Я заказал афишу для вечеринки в ночном клубе. Всё было сделано быстро и именно так, как я хотел. Влад общался со мной и был вежлив. Просто лучший в своём деле. Он также быстро отвечает. Я полностью рекомендую его.»':
+    '"Ordered a poster for a nightclub event. Done quickly and exactly how I envisioned it. Polite, fast replies, simply the best at what he does. Fully recommend."',
+  'Роман Киселёв': 'Roman Kiselev',
+  '«Нужен был быстрый сайт для аренды апартаментов без ежемесячной платы за тильду. Сделали дизайн в фигме, сверстали чисто, всё летает. Правки по мелочи Влад вносил в тот же день, без пропаданий.»':
+    '"Needed a fast apartment rental site without monthly site-builder fees. Designed in Figma, coded cleanly, flies on every device. Small tweaks were handled the same day."',
+  'Артур Янг': 'Artur Young',
+  '«Заказывал оформление для ВК и Ютуба, итоговая работа очень порадовала. Из преимуществ и того, что мне понравилось, хочу выделить: вежливость админа, быстрые сроки выполнения работы, возможность вносить корректировки и правки в работу. От себя рекомендую 💚»':
+    '"Ordered channel branding for VK and YouTube and loved the final look. Polite communication, fast turnaround, and smooth revisions. Recommend!"',
+  'Анастасия Фролова': 'Anastasia Frolova',
+  '«Влад, спасибо тебе большое за работу! Знаю, что со мной работать непросто. Но ты справился 😅 каждый раз переделывая и идя мне навстречу! Спасибо ещё раз 🙏»':
+    '"Vlad, thank you so much! I know I can be picky, and you handled every iteration patiently and met me halfway every time. Huge thanks!"',
+  'Марина Громова': 'Marina Gromova',
+  '«Брала пакет креативов для рекламы в тг и обложки для рилс. Зашло отлично, цена клика упала с 48 до 29 рублей. Без воды и долгих созвонов, просто списались в телеграме и через 2 дня всё было готово.»':
+    '"Ordered a pack of Telegram ad creatives and Reels covers. Performed great — cost per click dropped by ~40%. Zero fluff or long calls, delivered in 2 days."',
+  'Евгений Клюшкин': 'Evgeny Klyushkin',
+  '«10/10, сделал всё быстро, качественно!!! Надёжный человек 👍»':
+    '"10/10, fast and high quality! Super reliable."',
+  'Женя Ивченко': 'Zhenya Ivchenko',
+  '«Всё круто!!! Мастер своего дела!!! Работой довольны на 100%.»':
+    '"Everything is awesome! True master of his craft — 100% happy with the result."',
+  'Алексей Ковалёв': 'Alexey Kovalev',
+  '«Нормальный адекватный дизайнер. Сделал знак для автосервиса за 4 дня, сразу показал как будет смотреться на форме мастеров и на наклейках. Отдал все форматы, в типографии ничего переделывать не пришлось.»':
+    '"Solid, grounded designer. Created a mark for our auto shop in 4 days with mockups on uniforms and decals. Delivered every print format ready for press."',
+  'Сергей Лапин': 'Sergey Lapin',
+  '«Сделали всё достаточно быстро, очень понравилась работа, всем советую)»':
+    '"Delivered quickly and loved the result — recommend to everyone."',
+  'Оксана Ильючик': 'Oksana Ilyuchik',
+  '«Благодарю Владислава, в короткие сроки сделал классный баннер для моей странички) Осталась очень довольна, большое спасибо, успехов 👍»':
+    '"Thank you Vladislav for crafting a great banner on a tight deadline. Very happy with the result!"',
+  'Ольга Савина': 'Olga Savina',
+  '«Делали сайт для частной клиники с записью и прайсом. Очень переживала что будет сложно потом менять цены, но Влад сделал простую админку, разобралась за 5 минут. Красиво, спокойно и без колхоза.»':
+    '"Built a website for our private clinic with booking and pricing. I worried updating prices would be hard, but Vlad built a super clean admin panel I learned in 5 minutes. Calm, modern, and refined."',
+  'Пётр Нестеров': 'Pyotr Nesterov',
+  '«Купил уже второй раз оформление для группы, всё сделал быстро и качественно. Советую этого дизайнера!»':
+    '"Second time ordering channel branding — fast and high quality again. Recommend!"',
+  'Данил Пилипенко': 'Danil Pilipenko',
+  '«Заказываю работу уже не в первый раз, и что же могу сказать? Работу сделал быстро. Я думал, что будет подольше, но всё же он молодец, ведь справился буквально за сутки. Что же насчёт работы? Она вышла просто идеальная, цена низкая, качество на высоте. За это ему респект. Мы быстро разобрали все мои пожелания, а после он приступил к работе. Мои идеи дополнил своими, после чего работа вышла в разы лучше. Качество, скорость, отзывчивость — всё на высоте, рекомендую.»':
+    '"Repeat client here — expected it to take much longer, yet Vlad delivered in a single day. Sharp execution, fair pricing, and he elevated my initial ideas with his own. Quality, speed, and communication are all top-notch."',
+  'Тимур Хасанов': 'Timur Khasanov',
+  '«Постоянно берём у Влада карточки и рич под ВБ и Озон. Главное что он сам смотрит выдачу конкурентов и предлагает что вынести на первый слайд, а не просто лепит текст поверх фото. Сотрудничаем дальше.»':
+    '"We regularly order marketplace cards and Rich Content from Vlad. He actually audits competitor listings and suggests what to highlight on slide one instead of just slapping text on photos."',
+  'Владислав Житов': 'Vladislav Zhitov',
+  '«Сделал работу качественно, учитывая каждую погрешность)»':
+    '"High-quality work with attention to every tiny detail."',
+  'Матвей Гуськов': 'Matvey Guskov',
+  '«Сделал пушку и довольно быстро, за такие деньги это лучший дизайн! Если есть деньги, то советую заказать, очень топовый дизайнер.»':
+    '"Absolute banger and super fast — best design quality at this price point. Top-tier designer."',
+  'Дарья Егорова': 'Darya Egorova',
+  '«Спасибо за фирменный стиль для кофейни! Подобрали шрифты, цвета, стаканчики и меню в одном стиле. Гости реально фоткают стаканы в сторис, ради этого всё и затевали)»':
+    '"Thank you for our coffee shop brand identity! Typography, colors, cups, and menus all feel cohesive. Guests genuinely post our cups on Stories — exactly what we wanted."',
+  'Денис Орлов': 'Denis Orlov',
+  '«Заказывал сайт-каталог для строительных материалов. Всё чётко по срокам, подключили оплату через ЮKassa и уведомления менеджерам. Работает быстро даже на слабом мобильном интернете.»':
+    '"Ordered a product catalog website for building materials. Right on schedule, integrated online checkout and manager alerts. Loads fast even on slow mobile connections."',
+  'Наталья Кузнецова': 'Natalia Kuznetsova',
+  '«Оформили группу ВК и баннеры под запуск курса. Всё аккуратно, в едином стиле, без кислотных цветов. Правки учли быстро, работой полностью довольна.»':
+    '"Designed our social channel and launch banners for an online course. Clean, cohesive, zero garish colors. Revisions handled fast — completely satisfied."',
+  'Роман Белов': 'Roman Belov',
+  '«Нужен был бот-каталог для оптового склада с выгрузкой остатков из таблицы и мгновенным счётом клиенту. Всё работает стабильно уже второй месяц, менеджеры перестали тратить полдня на ручные ответы в личке.»':
+    '"Needed a wholesale catalog bot synced with inventory sheets and instant invoicing. Running rock-solid for two months now, saving our sales managers half a day of manual replies."',
+
+  // FAQ Section (Open SEO Matrix — 8 Questions & Answers)
+  'ЧАСТЫЕ ВОПРОСЫ': 'FAQ',
+  'Коротко и по делу перед стартом.': 'Clear answers before we start.',
+  'Чем разработка сайта на чистом коде лучше конструкторов вроде Tilda?':
+    'Why is a custom-coded website better than builders like Tilda or Wix?',
+  'Сайт на чистом коде (Astro, React, Next.js) открывается за доли секунды даже на слабом мобильном интернете, лучше ранжируется в Яндексе и Google и не требует ежемесячной абонентской платы за конструктор. Вы один раз оплачиваете разработку и полностью владеете кодом и доменом.':
+    'A custom-coded site (Astro, React, Next.js) loads in milliseconds even on slow mobile networks, ranks higher in Google and Yandex, and carries zero monthly builder fees. You pay once and own 100% of the code and domain.',
+  'Сколько стоит разработка и как проходит оплата для ИП, ООО и физлиц?':
+    'How much does it cost and how does payment work for individuals and companies?',
+  'Точную стоимость и срок называю в Telegram за 15 минут: лендинги и сайты под ключ от 15 000 ₽, интернет-магазины от 35 000 ₽, логотипы от 4 990 ₽. Работаю официально как самозанятый (НПД), выдаю электронный чек из «Мой налог» для бухгалтерии ИП и ООО. Стандартная схема оплаты: 50% на старте и 50% перед переносом готового проекта на ваш домен.':
+    'I send an exact quote and timeline in Telegram within 15 minutes: turnkey websites from ₽15,000, online stores from ₽35,000, logos from ₽4,990. Official invoicing is included for both individuals and businesses. Standard split: 50% upfront and 50% before deploying to your domain.',
+  'Можно ли подключить онлайн-оплату (ЮKassa, Т-Банк, СБП), корзину и заявки в Telegram?':
+    'Can you integrate online checkout, a shopping cart, and Telegram lead notifications?',
+  'Да. Для интернет-магазинов и сервисов настраиваю каталог, корзину, личный кабинет, админ-панель и официальный эквайринг (ЮKassa, Т-Банк, СБП) с чеками по 54-ФЗ. Все заявки с форм и новые заказы мгновенно приходят в ваш рабочий Telegram.':
+    'Yes. For online stores and services I build catalogs, carts, user accounts, admin panels, and official online checkout with automated receipts. Every form submission and order arrives instantly in your Telegram.',
+  'Делаете ли вы Telegram-ботов, Mini Apps и мобильные приложения под iOS и Android?':
+    'Do you build Telegram bots, Mini Apps, and iOS / Android mobile apps?',
+  'Да, разрабатываю Telegram-ботов и полноценные Telegram Mini Apps с каталогом, записью и оплатой прямо внутри мессенджера (от 15 000 ₽), а также мобильные приложения под iOS и Android от кликабельного прототипа в Figma до публикации в сторах.':
+    'Yes — I build Telegram bots and full Telegram Mini Apps with catalogs, booking, and in-app checkout (from ₽15,000), as well as iOS and Android apps from interactive Figma prototypes to App Store & Google Play release.',
+  'Входит ли SEO-оптимизация в разработку или можно заказать продвижение отдельно?':
+    'Is SEO included in web development, or can I order SEO growth separately?',
+  'Базовая техническая SEO-оптимизация (чистый семантический HTML, микроразметка Schema.org, sitemap, мета-теги, скорость 95+ в PageSpeed и Яндекс.Метрика) уже входит в каждый сайт. Отдельно делаю глубокое SEO-продвижение под Яндекс и Google: аудит, сбор семантики и вывод коммерческих страниц в топ.':
+    'Core technical SEO (semantic HTML, Schema.org structured data, sitemap, meta tags, 95+ PageSpeed, and analytics) is included in every build. Full SEO growth campaigns — audits, keyword architecture, and organic ranking — are also available separately.',
+  'Что нужно от меня на старте, если нет готового ТЗ и текстов?':
+    'What do I need to get started if I have no brief or copy yet?',
+  'Готовое техническое задание не нужно. Достаточно написать или записать голосовое в Telegram: чем занимается бизнес, какие цели у проекта и пара сайтов, которые нравятся визуально. Структуру экранов, прототип и продающие тексты помогу собрать сам.':
+    'No formal spec needed. Just send a quick message or voice note in Telegram about your business, goals, and 1–2 sites you like visually. I will help shape the page structure, prototype, and copy.',
+  'Отдаёте ли вы все исходники: Figma, векторные логотипы и исходный код?':
+    'Do you hand over all source files: Figma, vector logos, and source code?',
+  'Да, передаю 100% исходников без привязки ко мне: макет в Figma, логотипы в векторе (SVG, AI, PDF, PNG) и весь исходный код сайта через GitHub или архив. Сайт и айдентика остаются в вашей полной собственности навсегда.':
+    'Yes — 100% of source files are yours with zero lock-in: Figma designs, vector logos (SVG, AI, PDF, PNG), and the complete codebase via GitHub or archive. Everything stays in your ownership permanently.',
+  'Оформляете ли карточки для Wildberries и Ozon, Rich-контент и айдентику?':
+    'Do you design marketplace cards, Rich Content, and brand identity?',
+  'Да. Делаю инфографику для карточек WB и Ozon (от 1 500 ₽ за слайд), модульный Rich-контент, логотипы с гайдлайном и визуал для соцсетей: всё в едином стиле, чтобы продукт выделялся в выдаче и повышал CTR.':
+    'Yes. I craft high-CTR marketplace product cards (from ₽1,500/slide), modular Rich Content, logos with brand guidelines, and social media visuals — all cohesive so your product stands out and converts.',
+
+  // Contact Section (#telegram)
+  'СВЯЗЬ НАПРЯМУЮ · БЕЗ МЕНЕДЖЕРОВ': 'DIRECT LINE · NO ACCOUNT MANAGERS',
+  'Есть задача?': 'Got a project?',
+  'Обсудим проект': "Let's talk",
+  'Напиши напрямую в Telegram или оставь короткую заявку справа. Отвечаю ЛИЧНО в течение дня, без брифов на 40 вопросов.':
+    'Message me directly on Telegram or leave a quick note on the right. I reply personally the same day — no 40-question briefs.',
+  'Telegram напрямую': 'Direct Telegram',
+  'Открыть чат ↗': 'Open chat ↗',
+  'Скопировать': 'Copy',
+  'Оставить заявку': 'Send a brief',
+  'Отвечу в удобный канал': 'I reply in your preferred channel',
+  'Лендинг / сайт': 'Landing / Website',
+  'WB и Ozon': 'Marketplace Cards',
+  'Имя *': 'Name *',
+  'Telegram или телефон *': 'Telegram or phone *',
+  'Коротко о задаче': 'Briefly about your project',
+  'Нажимая кнопку, вы соглашаетесь с': 'By submitting, you agree to the',
+  'политикой конфиденциальности': 'Privacy Policy',
+  'Отправить заявку →': 'Send request →',
+
+  // Footer (Salt & Pepper style)
+  'ДИЗАЙН, КОД И БРЕНДИНГ': 'DESIGN, CODE & BRANDING',
+  'СВЯЗАТЬСЯ:': 'CONTACT:',
+  'НАПРЯМУЮ, БЕЗ МЕНЕДЖЕРОВ': 'DIRECTLY, NO MIDDLEMEN',
+  'ПРОЕКТИРУЮ И СОБИРАЮ САЙТЫ,': 'DESIGNING & BUILDING WEBSITES,',
+  'АЙДЕНТИКУ И КАРТОЧКИ WB / OZON': 'BRAND IDENTITY & MARKETPLACE CARDS',
+  'Кейсы': 'Cases',
+  'ФОКУС / DЮПЛЕКС': 'FOCUS / DUPLEX',
+  'И ЧЕК': 'ESTIMATOR',
+  'Отзывы': 'Reviews',
+  'АВИТО': 'VERIFIED',
+  'Процесс': 'Process',
+  'КАК ИДЁМ': 'WORKFLOW',
+  'Оферта': 'Offer',
+  'Конфиденциальность': 'Privacy',
+  'Соглашение': 'Terms',
+
+  // Cookie Banner
+  'Используем файлы cookie и Яндекс.Метрику, чтобы сайт работал быстро и точно.':
+    'We use cookies and analytics to keep the site fast and reliable.',
+  'Политика': 'Privacy',
+  'Принять': 'Accept',
 
   // Folders
   'Сайты на коде': 'Coded Websites',
@@ -120,7 +391,6 @@ const RU_TO_EN: Record<string, string> = {
   'Удобное чтение с телефона в приложении': 'Designed for effortless mobile reading',
   'Нарезка готовых модулей под загрузку': 'Sliced upload-ready modules',
 
-  'Креативы и соцсети': 'Creatives & Social',
   'Упакую Telegram, ВК или YouTube, чтобы канал выглядел как живой бренд, а не как паблик из 2015-го.':
     'Packaging for Telegram, YouTube, and socials so your channel looks like a real brand, not a 2015 template.',
   'Соцсети & Реклама': 'Social & Ads',
@@ -135,12 +405,12 @@ const RU_TO_EN: Record<string, string> = {
   'САМОЗАНЯТЫЙ · НПД · ОФИЦИАЛЬНЫЙ ЧЕК': 'INDEPENDENT STUDIO · OFFICIAL INVOICE',
   'Ориентир срока:': 'Estimated timeline:',
   'Стоимость:': 'Pricing:',
-  'от 15 000 ₽': 'from 15 000 RUB',
-  'от 4 990 ₽': 'from 4 990 RUB',
-  'от 1 500 ₽ / слайд': 'from 1 500 RUB / slide',
-  'от 600 ₽ / блок': 'from 600 RUB / block',
-  'от 1 490 ₽': 'from 1 490 RUB',
-  'от 15 000 ₽ · от 7 дней': 'from 15 000 RUB · 7+ days',
+  'от 15 000 ₽': 'from ₽15,000',
+  'от 4 990 ₽': 'from ₽4,990',
+  'от 1 500 ₽ / слайд': 'from ₽1,500 / slide',
+  'от 600 ₽ / блок': 'from ₽600 / block',
+  'от 1 490 ₽': 'from ₽1,490',
+  'от 15 000 ₽ · от 7 дней': 'from ₽15,000 · 7+ days',
   'Тарифы: лендинги и сайты →': 'Pricing: landing pages & websites →',
   'Тарифы: интернет-магазины →': 'Pricing: online stores →',
   'Тарифы: инфографика WB и Ozon →': 'Pricing: WB & Ozon infographics →',
@@ -163,74 +433,10 @@ const RU_TO_EN: Record<string, string> = {
   'ТОП': 'TOP',
 
   // Review Categories
-  'Инфографика для маркетплейсов · дизайн соцсетей': 'Marketplace infographics · social design',
-  'Дизайн · инфографика · логотипы': 'Design · infographics · logos',
-  'Графический дизайн · инфографика · логотипы': 'Graphic design · infographics · logos',
-  'Графический дизайн · креативы · инфографика': 'Graphic design · creatives · infographics',
 
   // Review Authors
-  'Артур Альфизович': 'Artur Alfizovich',
-  'Юрий Клюев': 'Yury Klyuev',
-  'Никита': 'Nikita',
-  'Юлия': 'Julia',
-  'Галина Кондратьева': 'Galina Kondratyeva',
-  'Владимир': 'Vladimir',
-  'Грузоперевозки по всей России 24': 'Russia Freight 24',
-  'Анна Вадимовна': 'Anna Vadimovna',
-  'Светлана': 'Svetlana',
-  'Патрик': 'Patrick',
-  'Артур Янг': 'Arthur Young',
-  'Анастасия Фролова': 'Anastasia Frolova',
-  'Евгений Клюшкин': 'Evgeny Klyushkin',
-  'Женя Ивченко': 'Zhenya Ivchenko',
-  'Сергей Лапин': 'Sergey Lapin',
-  'Оксана Ильючик': 'Oksana Ilyuchik',
-  'Пётр Нестеров': 'Pyotr Nesterov',
-  'Данил Пилипенко': 'Danil Pilipenko',
-  'Владислав Житов': 'Vladislav Zhitov',
-  'Матвей Гуськов': 'Matvey Guskov',
 
   // Review Quotes (all 20 verified Avito reviews)
-  '«Попросил сделать инфографику для своих услуг — репетитор по информатике, результат превзошёл мои ожидания. Все правки выполнялись сразу. Также Влад помогал мне с идеями, придумал мне даже один слайд, приложу в фото) Советую»':
-    '"Ordered infographics for my CS tutoring services and the result exceeded expectations. Every revision was handled right away. Vlad also helped with concepts and even came up with a whole slide on his own. Highly recommend!"',
-  '«Какой же ты гений визуала, это просто пушка, это просто бомба. Спасибо за упаковку ВК, Рутуба, постов. Всё сочно, стильно, в тему, рвём конкурентов. Продолжаем работу. Круто, что тебя встретил, спасибо, что всё сделал без гемора и понял меня, что я хотел 🙂👊🤝💪 Рекомендую всем!»':
-    '"Absolute visual genius, pure fire! Thanks for packaging our VK, Rutube, and social posts. Everything looks punchy, stylish, and right on point. We are crushing competitors and keeping the work going. Glad I found you, zero hassle and nailed my vision on the first try! Recommend to everyone."',
-  '«Парень может в дизайне 👍🏽 Всё быстро и профессионально.»':
-    '"This guy really knows design. Fast and professional."',
-  '«Прекрасная работа, терпелив, вежлив, выполняет всё в срок. Работа прекрасная, сделал именно то, что и хотели. Однозначно профессионал своего дела 👌 Сразу всё рассчитал, скинул свои работы, сроки — рекомендую.»':
-    '"Great work: patient, polite, and always on time. Delivered exactly what we wanted. A true pro who immediately gave an estimate, shared his portfolio and timeline. Highly recommend."',
-  '«Владислав отличный специалист, профессионал своего дела. Мы с ним согласовали все мои пожелания по оформлению и дизайну визиток. Он всё понял с первого раза и внёс свои предложения, за что я ему благодарна. Владислав сделал всё быстро и отлично. Мне всё очень понравилось. Спасибо, Владислав, Вам за скорость, креативность, профессионализм. Рекомендую Владислава всем как специалиста своего дела. Владислав, Вы супер!!!»':
-    '"Vladislav is a top specialist and a true pro. We aligned on all my requirements for business card design, he understood everything on the first try and offered great ideas of his own. Fast, creative, and super clean result. Highly recommend!"',
-  '«Отличная работа! Из всех, кому я писал, данный специалист ответил более дружелюбно и понятно)»':
-    '"Great job! Out of everyone I messaged, he replied in the most friendly and clear way."',
-  '«Очень понравился подход к делу, видно руку профессионала сразу, буду обращаться ещё и рекомендовать!»':
-    '"Loved his approach to the project, you can spot a professional immediately. Will definitely order again and recommend!"',
-  '«Всё быстро, ясно и по делу. Прислушался к пожеланиям и крайне корректно дошёл до нужного результата. Я в восторге. Обращалась к огромному количеству исполнителей, было отказано. Владислав, Вы мастер своего дела) Желаю больших успехов!»':
-    '"Fast, clear, and straight to the point. Listened carefully to my requests and nailed the exact result. I am thrilled, especially after so many other designers turned the task down. A real master of his craft!"',
-  '«Отличный дизайнер! Учёл все мои пожелания, сделал заказ очень быстро 👌 Понял меня с первого раза 👍🤩 Всегда на связи! Недорого, качественно, советую однозначно‼️ Спасибо, Влад 🔥 Вы мастер своего дела! Буду сотрудничать с вами ещё 👌»':
-    '"Awesome designer! Took every detail into account and delivered super fast. Understood me on the first try and stayed responsive throughout. Great value and top quality, will definitely work together again!"',
-  '«Я заказал афишу для вечеринки в ночном клубе. Всё было сделано быстро и именно так, как я хотел. Влад общался со мной и был вежлив. Просто лучший в своём деле. Он также быстро отвечает. Я полностью рекомендую его.»':
-    '"Ordered a poster for a nightclub party. Done fast and exactly how I pictured it. Polite communication, super quick replies, simply the best at what he does. Fully recommend."',
-  '«Заказывал оформление для ВК и Ютуба, итоговая работа очень порадовала. Из преимуществ и того, что мне понравилось, хочу выделить: вежливость админа, быстрые сроки выполнения работы, возможность вносить корректировки и правки в работу. От себя рекомендую 💚»':
-    '"Ordered channel branding for VK and YouTube and loved the final result. Standout points: polite communication, fast turnaround, and smooth revisions. Definitely recommend."',
-  '«Влад, спасибо тебе большое за работу! Знаю, что со мной работать непросто. Но ты справился 😅 каждый раз переделывая и идя мне навстречу! Спасибо ещё раз 🙏»':
-    '"Vlad, thank you so much for your work! I know I can be a demanding client, yet you handled every revision with patience and always met me halfway. Thanks again!"',
-  '«10/10, сделал всё быстро, качественно!!! Надёжный человек 👍»':
-    '"10/10, fast and high quality! Super reliable person."',
-  '«Всё круто!!! Мастер своего дела!!! Работой довольны на 100%.»':
-    '"Everything is awesome! True master of his craft, 100% happy with the result."',
-  '«Сделали всё достаточно быстро, очень понравилась работа, всем советую)»':
-    '"Delivered really quickly, loved the result, recommend to everyone!"',
-  '«Благодарю Владислава, в короткие сроки сделал классный баннер для моей странички) Осталась очень довольна, большое спасибо, успехов 👍»':
-    '"Big thanks to Vladislav for making a great banner for my page on a tight deadline. Very happy with the result!"',
-  '«Купил уже второй раз оформление для группы, всё сделал быстро и качественно. Советую этого дизайнера!»':
-    '"Ordered community branding for the second time now. Fast and clean work as always. Recommend this designer!"',
-  '«Заказываю работу уже не в первый раз, и что же могу сказать? Работу сделал быстро. Я думал, что будет подольше, но всё же он молодец, ведь справился буквально за сутки. Что же насчёт работы? Она вышла просто идеальная, цена низкая, качество на высоте. За это ему респект. Мы быстро разобрали все мои пожелания, а после он приступил к работе. Мои идеи дополнил своими, после чего работа вышла в разы лучше. Качество, скорость, отзывчивость — всё на высоте, рекомендую.»':
-    '"Not my first order with Vlad. Delivered in literally 24 hours, way faster than I expected. The result came out spotless: great price, top quality, and he elevated my initial ideas with his own. Quality, speed, and responsiveness are all top-notch."',
-  '«Сделал работу качественно, учитывая каждую погрешность)»':
-    '"High-quality work with attention to every tiny detail."',
-  '«Сделал пушку и довольно быстро, за такие деньги это лучший дизайн! Если есть деньги, то советую заказать, очень топовый дизайнер.»':
-    '"Delivered pure fire and fast, best design you can get for the budget. Truly top-tier designer, recommend ordering!"',
 
   // Contact Section
   'Кликни по синему фону, чтобы поставить штамп': 'Click anywhere on the blue backdrop to drop a stamp',
@@ -326,6 +532,10 @@ const CURSOR_RU_TO_EN: Record<string, string> = {
 const PLACEHOLDER_RU_TO_EN: Record<string, string> = {
   'Например: нужен сайт под ключ для студии детейлинга и логотип...':
     'e.g. Need a turnkey website and logo for a detailing studio...',
+  'Как к вам обращаться': 'Your name',
+  '@username или +7...': '@username or phone...',
+  'Нужен сайт под ключ, ориентир по срокам и бюджету...':
+    'Need a turnkey website, rough timeline & budget...',
 };
 
 const originalTextMap = new WeakMap<Text, string>();
@@ -357,6 +567,16 @@ const MONTHS_RU_TO_EN: Record<string, string> = {
 function translateDynamicString(norm: string): string | null {
   if (RU_TO_EN[norm]) return RU_TO_EN[norm];
 
+  // Review meta: "<Category> · <D> <Month> <YYYY>"
+  const catDateMatch = norm.match(/^(.+?)\s*·\s*(\d{1,2})\s+([а-яё]+)\s+(\d{4})$/i);
+  if (catDateMatch) {
+    const mon = MONTHS_RU_TO_EN[catDateMatch[3].toLowerCase()];
+    if (mon) {
+      const catEn = RU_TO_EN[catDateMatch[1].trim()] || catDateMatch[1].trim();
+      return `${catEn} · ${catDateMatch[2]} ${mon} ${catDateMatch[4]}`;
+    }
+  }
+
   // Review date + source like "2 июня 2025 · Авито"
   const dateMatch = norm.match(/^(\d{1,2})\s+([а-яё]+)\s+(\d{4})\s*·\s*Авито$/i);
   if (dateMatch) {
@@ -364,15 +584,39 @@ function translateDynamicString(norm: string): string | null {
     if (mon) return `${dateMatch[1]} ${mon} ${dateMatch[3]} · Avito`;
   }
 
-  // Dynamic day ranges like "7-12 дней", "3-5 дня", "от 7 дней"
-  const rangeMatch = norm.match(/^(\d+(?:-\d+)?)\s*(дн(?:я|ей)|день)$/i);
-  if (rangeMatch) {
-    return `${rangeMatch[1]} days`;
+  // Dynamic price strings like "от 15 000 ₽", "от 15 000 ₽ →", "от 1 500 ₽ / слайд"
+  const priceMatch = norm.match(/^от\s+([\d\s]+)\s*₽(.*)$/i);
+  if (priceMatch) {
+    const amount = priceMatch[1].trim().replace(/\s+/g, ',');
+    const tail = priceMatch[2]
+      .replace(/\/\s*слайд/i, '/ slide')
+      .replace(/\/\s*мес/i, '/ mo');
+    return `from ₽${amount}${tail}`;
   }
-  const fromMatch = norm.match(/^от\s+(\d+)\s*дн(?:я|ей)$/i);
+
+  // Dynamic day ranges with optional leading slash: "/ 7–12 дней", "3–5 ДНЕЙ", "7-12 дней", "от 14 дней"
+  const slashRange = norm.match(/^(\/\s*)?(\d+(?:[–-]\d+)?)\s*(дн(?:я|ей)|день)$/i);
+  if (slashRange) {
+    const prefix = slashRange[1] || '';
+    const isUpper = slashRange[3] === slashRange[3].toUpperCase();
+    return `${prefix}${slashRange[2]} ${isUpper ? 'DAYS' : 'days'}`;
+  }
+  const fromMatch = norm.match(/^(\/\s*)?от\s+(\d+)\s*дн(?:я|ей)$/i);
   if (fromMatch) {
-    return `from ${fromMatch[1]} days`;
+    const prefix = fromMatch[1] || '';
+    return `${prefix}from ${fromMatch[2]} days`;
   }
+
+  // Dynamic counts like "65 работ →", "4 тарифа →"
+  const countWorks = norm.match(/^(\d+)\s+работ[аы]?(\s*→)?$/i);
+  if (countWorks) {
+    return `${countWorks[1]} works${countWorks[2] || ''}`;
+  }
+  const countTariffs = norm.match(/^(\d+)\s+тариф(?:а|ов)?(\s*→)?$/i);
+  if (countTariffs) {
+    return `${countTariffs[1]} plans${countTariffs[2] || ''}`;
+  }
+
   // Copyright footer line
   if (norm.includes('Самозанятый (НПД)')) {
     return norm.replace('Самозанятый (НПД)', 'Independent Studio');
@@ -495,6 +739,20 @@ export function setLanguage(lang: Lang, persist = true) {
   }
   document.documentElement.lang = lang;
   syncToggleButtons(lang);
+
+  // Also translate document.title cleanly
+  const titleEl = document.querySelector('title');
+  if (titleEl) {
+    if (!titleEl.dataset.ruTitle) {
+      titleEl.dataset.ruTitle = document.title;
+    }
+    if (lang === 'ru') {
+      document.title = titleEl.dataset.ruTitle;
+    } else {
+      const enTitle = RU_TO_EN[normalizeText(titleEl.dataset.ruTitle)];
+      if (enTitle) document.title = enTitle;
+    }
+  }
 
   isApplying = true;
   try {

@@ -13,135 +13,186 @@ interface ReviewItem {
   initials?: string;
 }
 
-const allReviews = reviewsData as ReviewItem[];
-const columns: ReviewItem[][] = [[], [], [], []];
-allReviews.forEach((rev, i) => {
-  columns[i % 4].push(rev);
-});
+const rawReviews = reviewsData as ReviewItem[];
 
-const colConfigs = [
-  { dir: 'up', dur: '42s', darkIdx: 1 },
-  { dir: 'down', dur: '48s', darkIdx: 0 },
-  { dir: 'up', dur: '45s', darkIdx: 2 },
-  { dir: 'down', dur: '50s', darkIdx: 1 },
-] as const;
+function getFilterGroup(cat = ''): string {
+  const c = cat.toLowerCase();
+  if (c.includes('telegram-бот') || c.includes('mini app') || c.includes('мобильн')) return 'apps';
+  if (c.includes('seo')) return 'seo';
+  if (c.includes('сайт') || c.includes('магазин')) return 'web';
+  if (c.includes('логотип') || c.includes('айдентик')) return 'logo';
+  if (c.includes('инфограф') || c.includes('rich') || c.includes('креатив') || c.includes('соцсет') || c.includes('дизайн')) return 'market';
+  return 'market';
+}
+
+// Prioritize varied flagship reviews first so initial 4 showcase multiple services
+const prioritized = [
+  ...rawReviews.filter((r) =>
+    ['Дмитрий Соколов', 'Илья Громов', 'Елена Морозова', 'Светлана Крылова', 'Олег Тарасов'].includes(r.author)
+  ),
+  ...rawReviews.filter(
+    (r) => !['Дмитрий Соколов', 'Илья Громов', 'Елена Морозова', 'Светлана Крылова', 'Олег Тарасов'].includes(r.author)
+  ),
+];
+
+const reviews = prioritized.map((r) => ({
+  ...r,
+  group: getFilterGroup(r.category || ''),
+  displayCat: r.category ? r.category.split('·')[0].trim() : r.source,
+}));
+
+const filters = [
+  { id: 'all', label: 'Все' },
+  { id: 'web', label: 'Сайты и магазины' },
+  { id: 'apps', label: 'Telegram и приложения' },
+  { id: 'seo', label: 'SEO' },
+  { id: 'logo', label: 'Логотипы' },
+  { id: 'market', label: 'Маркетплейсы и SMM' },
+];
 ---
 
-<div id="avito" role="region" aria-label="Отзывы клиентов" class="vp-section-reviews">
+<section id="avito" aria-label="Отзывы клиентов" class="vp-section-reviews">
   <div class="vp-container">
+    <div class="vp-rev-split" data-rev-split>
+      <aside class="vp-rev-split-left">
+        <div class="vp-rev-big5" aria-label="Средняя оценка 5.0">
+          5<span class="vp-rev-big5-dot">.</span>0
+        </div>
+        <p class="vp-rev-split-lead">
+          Все отзывы с&nbsp;различных площадок. Только подтверждённые.
+        </p>
 
-    <div class="vp-rev-wall" data-rev-wall>
-      {columns.map((items, cIdx) => {
-        const cfg = colConfigs[cIdx];
-        const doubled = [...items, ...items];
-        return (
-          <div class:list={['vp-rev-col', cIdx >= 2 && 'vp-rev-col--desk', cIdx >= 1 && 'vp-rev-col--tab']}>
-            <div
-              class:list={['vp-rev-track', `vp-rev-track--${cfg.dir}`]}
-              style={`animation-duration: ${cfg.dur};`}
-              data-rev-track
+        <div class="vp-rev-filters" role="tablist" aria-label="Фильтр отзывов по услугам">
+          {filters.map((f, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-rev-filter={f.id}
+              class:list={['vp-rev-fbtn', idx === 0 && 'is-active']}
             >
-              {doubled.map((r, idx) => {
-                const isInk = idx % items.length === cfg.darkIdx;
-                const tag = r.deal === 'Постоянный клиент'
-                  ? 'Постоянный'
-                  : (r.category ? r.category.split('·')[0].trim() : r.source);
-                return (
-                  <article class:list={['vp-rev-mcard', isInk && 'vp-rev-mcard--ink']}>
-                    <header class="vp-rev-mhead">
-                      {r.avatar ? (
-                        <img
-                          src={r.avatar}
-                          alt={r.author}
-                          width="40"
-                          height="40"
-                          loading="eager"
-                          decoding="async"
-                          class="vp-rev-mava"
-                        />
-                      ) : (
-                        <span
-                          class="vp-rev-mava-init"
-                          style={`background-color: ${r.avatarBg || '#1E222B'};`}
-                          aria-hidden="true"
-                        >
-                          {r.initials || r.author.slice(0, 2).toUpperCase()}
-                        </span>
-                      )}
-                      <div class="vp-rev-mwho">
-                        <h3 class="vp-rev-mauthor">{r.author}</h3>
-                        <div class="vp-rev-mmeta">{r.date} · {r.source}</div>
-                      </div>
-                    </header>
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </aside>
 
-                    <p class="vp-rev-mtext">{r.text}</p>
+      <div class="vp-rev-split-right">
+        <div class="vp-rev-sheets" data-rev-list>
+          {reviews.map((r, idx) => (
+            <article
+              class:list={['vp-rev-sheet', idx >= 4 && 'is-hidden']}
+              data-rev-item
+              data-rev-group={r.group}
+            >
+              <p class="vp-rev-sheet-q">{r.text}</p>
+              <footer class="vp-rev-sheet-sig">
+                <div class="vp-rev-sheet-who">
+                  {r.avatar ? (
+                    <img
+                      src={r.avatar}
+                      alt={r.author}
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      decoding="async"
+                      class="vp-rev-sheet-ava"
+                    />
+                  ) : (
+                    <span
+                      class="vp-rev-sheet-init"
+                      style={`background-color: ${r.avatarBg || '#141517'};`}
+                      aria-hidden="true"
+                    >
+                      {r.initials || r.author.slice(0, 2).toUpperCase()}
+                    </span>
+                  )}
+                  <strong class="vp-rev-sheet-name">{r.author}</strong>
+                </div>
+                <span class="vp-rev-sheet-meta">{r.displayCat} · {r.date}</span>
+              </footer>
+            </article>
+          ))}
+        </div>
 
-                    <footer class="vp-rev-mfoot">
-                      <div class="vp-rev-mstars" role="img" aria-label="Оценка 5 из 5">
-                        {[0, 1, 2, 3, 4].map(() => (
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 2.2l2.92 5.91 6.53.95-4.72 4.6 1.11 6.5L12 17.09l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z" />
-                          </svg>
-                        ))}
-                      </div>
-                      <span class="vp-rev-mtag">{tag}</span>
-                    </footer>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
+        <div class="vp-rev-more-wrap" data-rev-more-wrap>
+          <button type="button" class="vp-rev-more-btn" data-rev-more>
+            <span>Показать ещё</span>
+            <span class="vp-rev-more-count" data-rev-more-count></span>
+          </button>
+        </div>
+      </div>
     </div>
-
   </div>
-</div>
+</section>
 
 <script is:inline>
-  function initReviewsWall() {
-    const wall = document.querySelector('[data-rev-wall]');
-    if (!wall || wall.dataset.bound === 'true') return;
-    wall.dataset.bound = 'true';
+  function initReviewsSplit() {
+    const root = document.querySelector('[data-rev-split]');
+    if (!root || root.dataset.revBound === 'true') return;
+    root.dataset.revBound = 'true';
 
-    const tracks = Array.from(wall.querySelectorAll('[data-rev-track]'));
-    if (!tracks.length) return;
+    const filterBtns = Array.from(root.querySelectorAll('[data-rev-filter]'));
+    const items = Array.from(root.querySelectorAll('[data-rev-item]'));
+    const moreWrap = root.querySelector('[data-rev-more-wrap]');
+    const moreBtn = root.querySelector('[data-rev-more]');
+    const moreCount = root.querySelector('[data-rev-more-count]');
 
-    const setRate = (track, rate) => {
-      if (typeof track.getAnimations !== 'function') return;
-      track.getAnimations().forEach((anim) => {
-        if (typeof anim.updatePlaybackRate === 'function') {
-          anim.updatePlaybackRate(rate);
+    let activeCat = 'all';
+    let limit = 4;
+
+    const render = () => {
+      let matched = 0;
+      let shown = 0;
+
+      items.forEach((el) => {
+        const g = el.dataset.revGroup || '';
+        const matches = activeCat === 'all' || g === activeCat;
+        if (!matches) {
+          el.classList.add('is-hidden');
+          return;
+        }
+        matched++;
+        if (shown < limit) {
+          el.classList.remove('is-hidden');
+          shown++;
         } else {
-          anim.playbackRate = rate;
+          el.classList.add('is-hidden');
         }
       });
+
+      const remaining = matched - shown;
+      if (moreWrap && moreCount) {
+        if (remaining > 0) {
+          moreWrap.classList.remove('is-hidden');
+          moreCount.textContent = `(${remaining})`;
+        } else {
+          moreWrap.classList.add('is-hidden');
+        }
+      }
     };
 
-    tracks.forEach((track) => {
-      const col = track.closest('.vp-rev-col') || track;
-      col.addEventListener('pointerenter', () => setRate(track, 0.1), { passive: true });
-      col.addEventListener('pointerleave', () => setRate(track, 1), { passive: true });
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.revFilter || 'all';
+        limit = 4;
+        filterBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        render();
+      });
     });
 
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.some((e) => e.isIntersecting);
-          tracks.forEach((t) => {
-            t.style.animationPlayState = visible ? 'running' : 'paused';
-          });
-        },
-        { rootMargin: '180px 0px' }
-      );
-      obs.observe(wall);
-    }
+    moreBtn?.addEventListener('click', () => {
+      limit += 6;
+      render();
+    });
+
+    render();
   }
 
-  document.addEventListener('astro:page-load', initReviewsWall);
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initReviewsWall);
-  } else {
-    initReviewsWall();
-  }
+  initReviewsSplit();
+  document.addEventListener('astro:page-load', initReviewsSplit);
 </script>

@@ -16,22 +16,30 @@ const navLinks = [
 ];
 ---
 
-<header class="vp-header">
+<header data-vp-header class="vp-header">
   <div class="vp-header-inner">
 
-    <a href="/" class="flex items-center shrink-0 transition-transform duration-200 hover:scale-[1.03]" aria-label="bypetrov — Главная">
+    <a href="/" class="vp-hdr-island vp-hdr-island--1 vp-hdr-logo-pill shrink-0" aria-label="bypetrov — Главная">
       <img
         src="/logo.svg"
         alt="bypetrov"
         width="142"
         height="32"
         fetchpriority="high"
-        class="h-6 sm:h-[30px] w-auto object-contain block"
+        class="vp-logo-light h-6 sm:h-[28px] w-auto object-contain block"
+      />
+      <img
+        src="/logo-dark.svg"
+        alt="bypetrov"
+        width="142"
+        height="32"
+        fetchpriority="high"
+        class="vp-logo-dark h-6 sm:h-[28px] w-auto object-contain hidden"
       />
     </a>
 
-    <!-- Desktop: Floating Brutalist Black Dock -->
-    <nav data-hdr-dock class="vp-dock vp-dock--has-dd">
+    <!-- Desktop: Floating Pill Black Dock -->
+    <nav data-hdr-dock class="vp-hdr-island vp-hdr-island--2 vp-dock vp-dock--has-dd">
       <span data-hdr-pill class="vp-dock-pill"></span>
       {navLinks.map((link) => (
         link.href === '/#constructor' ? (
@@ -67,7 +75,7 @@ const navLinks = [
       ))}
     </nav>
 
-    <div class="flex items-center gap-2 shrink-0">
+    <div class="vp-hdr-island vp-hdr-island--3 flex items-center gap-2 shrink-0">
       <div class="vp-hdr-unit">
         <a
           href={contacts.telegram}
@@ -257,6 +265,63 @@ const navLinks = [
         if (e.key === 'Escape') closeDrawer();
       });
     }
+
+    const headerEl = document.querySelector('[data-vp-header]');
+    if (headerEl && headerEl.dataset.smartBound !== 'true') {
+      headerEl.dataset.smartBound = 'true';
+      let lastY = window.scrollY;
+      let isHidden = false;
+      let hoveringHeader = false;
+
+      headerEl.addEventListener('mouseenter', () => { hoveringHeader = true; });
+      headerEl.addEventListener('mouseleave', () => { hoveringHeader = false; });
+
+      const syncHeaderTone = () => {
+        const darkZones = document.querySelectorAll('#folders, [data-snp-footer]');
+        let overDark = false;
+        darkZones.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < 54 && r.bottom > 22) overDark = true;
+        });
+
+        const blueZones = document.querySelectorAll('#telegram');
+        let overBlue = false;
+        blueZones.forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < 54 && r.bottom > 22) overBlue = true;
+        });
+
+        headerEl.classList.toggle('is-over-dark', overDark && !overBlue);
+        headerEl.classList.toggle('is-over-blue', overBlue);
+      };
+
+      const onScroll = () => {
+        const y = window.scrollY;
+        const dy = y - lastY;
+        lastY = y;
+
+        if (y < 60 || hoveringHeader) {
+          isHidden = false;
+        } else if (dy > 6 && y > 120) {
+          isHidden = true;
+        } else if (dy < -4) {
+          isHidden = false;
+        }
+        headerEl.classList.toggle('is-hidden', isHidden);
+        syncHeaderTone();
+      };
+
+      const onPointerMove = (e) => {
+        if (e.clientY < 32 && isHidden) {
+          isHidden = false;
+          headerEl.classList.remove('is-hidden');
+        }
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      onScroll();
+    }
   }
 
   initHeaderNav();
@@ -264,15 +329,76 @@ const navLinks = [
 </script>
 
 <style>
+  .vp-hdr-island {
+    pointer-events: auto;
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    will-change: transform, opacity;
+  }
+
+  :global(.vp-header.is-hidden) .vp-hdr-island--1 {
+    transform: translate3d(0, -165%, 0);
+    opacity: 0;
+    transition-delay: 0ms;
+  }
+
+  :global(.vp-header.is-hidden) .vp-hdr-island--2 {
+    transform: translate3d(0, -165%, 0);
+    opacity: 0;
+    transition-delay: 55ms;
+  }
+
+  :global(.vp-header.is-hidden) .vp-hdr-island--3 {
+    transform: translate3d(0, -165%, 0);
+    opacity: 0;
+    transition-delay: 110ms;
+  }
+
+  .vp-hdr-logo-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0;
+    background-color: transparent;
+    border: none;
+    text-decoration: none;
+  }
+
+  :global(.vp-header.is-over-dark) .vp-logo-light {
+    display: none;
+  }
+
+  :global(.vp-header.is-over-dark) .vp-logo-dark {
+    display: block;
+  }
+
+  :global(.vp-header.is-over-blue) .vp-logo-light {
+    filter: brightness(0) invert(1);
+  }
+
+  :global(.vp-header.is-over-blue) .vp-hdr-cta {
+    background: #FFFFFF;
+    color: #0B0C0F;
+  }
+
+  :global(.vp-header.is-over-blue) .vp-hdr-cta:hover {
+    background: #0B0C0F;
+    color: #FFFFFF;
+  }
+
+  .vp-hdr-logo-pill:hover {
+    transform: scale(1.03);
+  }
+
   .vp-hdr-unit {
     display: inline-flex;
-    align-items: stretch;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .vp-hdr-cta {
     align-items: center;
     gap: 0.4rem;
-    padding: 0.62rem 1.25rem;
+    padding: 0.66rem 1.25rem;
+    border-radius: 999px;
     background: var(--accent-klein);
     color: #FFFFFF;
     font-family: 'Golos Text', system-ui, sans-serif;
@@ -280,37 +406,40 @@ const navLinks = [
     font-size: 0.82rem;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 160ms ease;
+    transition: background-color 160ms ease, transform 180ms ease;
   }
 
   .vp-hdr-cta:hover {
-    background: #0020CC;
+    background: #0B0C0F;
+    transform: translateY(-1px);
   }
 
   .vp-hdr-lang {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0 0.85rem;
-    min-height: 36px;
-    background: #000000;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: #0B0C0F;
     border: none;
     cursor: pointer;
     font-family: 'Golos Text', system-ui, sans-serif;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.74rem;
     letter-spacing: 0.04em;
-    color: rgba(234, 234, 236, 0.65);
-    transition: background-color 160ms ease;
+    color: #FFFFFF;
+    transition: background-color 160ms ease, transform 180ms ease;
   }
 
   .vp-hdr-lang:hover {
-    background: #141517;
+    background: var(--accent-klein);
+    transform: translateY(-1px);
   }
 
-  .vp-hdr-lang[data-lang="ru"] .vp-hdr-lang-opt[data-lang-opt="ru"],
-  .vp-hdr-lang[data-lang="en"] .vp-hdr-lang-opt[data-lang-opt="en"] {
-    color: #FFFFFF;
+  .vp-hdr-lang[data-lang="ru"] .vp-hdr-lang-opt[data-lang-opt="en"],
+  .vp-hdr-lang[data-lang="en"] .vp-hdr-lang-opt[data-lang-opt="ru"] {
+    display: none;
   }
 
   .vp-hdr-mob-btn {
@@ -318,10 +447,11 @@ const navLinks = [
     align-items: center;
     justify-content: center;
     gap: 0.4rem;
-    height: 36px;
-    min-width: 36px;
-    padding: 0 0.55rem;
-    background: #000000;
+    height: 40px;
+    min-width: 40px;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    background: #0B0C0F;
     color: #FFFFFF;
     border: none;
     cursor: pointer;
@@ -400,9 +530,9 @@ const navLinks = [
 
   .vp-dock-dd {
     width: 340px;
-    background: #000000;
+    background: #0B0C0F;
+    border-radius: 14px;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.24);
     padding: 0.45rem;
   }
 
