@@ -83,14 +83,21 @@ const fallbackEmail = contacts.email;
           ></textarea>
         </div>
 
+        <div class="slf-consent-row">
+          <label class="slf-check-label">
+            <input type="checkbox" name="consent" required class="slf-checkbox" />
+            <span>
+              Даю согласие на обработку персональных данных в соответствии с{' '}
+              <a href="/privacy/" class="slf-consent-link">политикой конфиденциальности</a>.
+            </span>
+          </label>
+          <p data-err="consent" class="slf-err hidden"></p>
+        </div>
+
         <div class="slf-actions">
           <button type="submit" data-lead-submit class="btn-klein slf-submit">
             Отправить заявку ↗
           </button>
-          <span class="slf-consent">
-            Нажимая кнопку, вы соглашаетесь с{' '}
-            <a href="/privacy/" class="slf-consent-link">политикой конфиденциальности</a>.
-          </span>
         </div>
 
         <div data-lead-status role="status" aria-live="polite" class="slf-status hidden"></div>
@@ -176,14 +183,21 @@ const fallbackEmail = contacts.email;
           ></textarea>
         </div>
 
+        <div class="slf-consent-row">
+          <label class="slf-check-label">
+            <input type="checkbox" name="consent" required class="slf-checkbox" />
+            <span>
+              Даю согласие на обработку персональных данных в соответствии с{' '}
+              <a href="/privacy/" class="slf-consent-link">политикой конфиденциальности</a>.
+            </span>
+          </label>
+          <p data-err="consent" class="slf-err hidden"></p>
+        </div>
+
         <div class="slf-actions">
           <button type="submit" data-lead-submit class="btn-klein slf-submit">
             Отправить заявку ↗
           </button>
-          <span class="slf-consent">
-            Нажимая кнопку, вы соглашаетесь с{' '}
-            <a href="/privacy/" class="slf-consent-link">политикой конфиденциальности</a>.
-          </span>
         </div>
 
         <div data-lead-status role="status" aria-live="polite" class="slf-status hidden"></div>
@@ -293,15 +307,32 @@ const fallbackEmail = contacts.email;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
   }
-  .slf-consent {
-    font-size: 0.75rem;
-    color: #6B6B66;
+  .slf-consent-row {
+    display: flex;
+    flex-direction: column;
+  }
+  .slf-check-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: rgba(11, 12, 15, 0.72);
+    cursor: pointer;
+  }
+  .slf-checkbox {
+    margin-top: 0.15rem;
+    width: 16px;
+    height: 16px;
+    accent-color: #0029FF;
+    flex-shrink: 0;
+    cursor: pointer;
   }
   .slf-consent-link {
     text-decoration: underline;
-    color: inherit;
+    color: #0B0C0F;
   }
-  .slf-consent-link:hover { color: #000000; }
+  .slf-consent-link:hover { color: #0029FF; }
   .slf-status {
     border: 1px solid rgba(0, 0, 0, 0.2);
     background: #EAEAEC;
@@ -321,6 +352,7 @@ const fallbackEmail = contacts.email;
     const contactInput = form.querySelector('#lead-contact');
     const tariffSelect = form.querySelector('#lead-tariff');
     const detailsInput = form.querySelector('#lead-details');
+    const consentInput = form.querySelector('[name="consent"]');
     const submitBtn = form.querySelector('[data-lead-submit]');
     const statusBox = form.querySelector('[data-lead-status]');
 
@@ -369,6 +401,13 @@ const fallbackEmail = contacts.email;
         valid = false;
       } else {
         setError('contact', '');
+      }
+
+      if (consentInput && !consentInput.checked) {
+        setError('consent', 'Подтвердите согласие на обработку персональных данных.');
+        valid = false;
+      } else {
+        setError('consent', '');
       }
 
       if (!valid) {

@@ -13,6 +13,7 @@ interface Props {
   title?: string;
   description?: string;
   robots?: string;
+  ogType?: 'website' | 'article';
   includeServiceSchema?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -21,6 +22,7 @@ const {
   title = "bypetrov – Разработка сайтов и интернет-магазинов под ключ",
   description = "Владислав Петров (bypetrov): разработка сайтов и интернет-магазинов в Figma и на чистом коде от 7 дней, подключение оплаты и админки. От 15 000 ₽.",
   robots = "index, follow, max-image-preview:large",
+  ogType = "website",
   includeServiceSchema = true,
   jsonLd,
 } = Astro.props;
@@ -173,7 +175,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <link rel="apple-touch-icon" href="/favicon.png" />
 
   <!-- Open Graph / Social -->
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="bypetrov" />
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:title" content={title} />
@@ -181,7 +183,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <meta property="og:image" content={ogImageURL} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="bypetrov: Красиво, #PSDATO, продажно. Три из трёх." />
+  <meta property="og:image:alt" content="bypetrov: Быстро, красиво, продажно. Разработка сайтов и интернет-магазинов под ключ." />
   <meta property="og:locale" content="ru_RU" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />

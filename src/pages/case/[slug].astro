@@ -20,8 +20,8 @@ interface Props {
 const { cs } = Astro.props;
 const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
 const caseUrl = `https://bypetrov.com/case/${cs.slug}/`;
-const caseMetaDesc = cs.summary.ru.length > 150
-  ? `${cs.summary.ru.slice(0, 146).replace(/[\s,.:;-]+$/, '')}...`
+const caseMetaDesc = cs.summary.ru.length > 155
+  ? `${cs.summary.ru.slice(0, 152).replace(/\s+\S*$/, '').replace(/[\s,.:;-]+$/, '')}...`
   : cs.summary.ru;
 
 const caseBreadcrumbSchema = {

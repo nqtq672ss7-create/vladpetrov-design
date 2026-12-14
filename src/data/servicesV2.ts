@@ -62,8 +62,8 @@ export const servicesV2: ServiceV2[] = [
     shortTitle: 'Telegram-бот / Mini App',
     tagline: 'Боты и мини-приложения внутри Telegram: приём заявок и оплат, каталог товаров, автоответы, рассылки и интеграция с CRM.',
     timeline: 'от 5 дней',
-    priceFrom: 'от 12 000 ₽',
-    minPriceRub: 12000,
+    priceFrom: 'от 15 000 ₽',
+    minPriceRub: 15000,
     minDays: 5,
     maxDays: 9,
     deliverables: [
