@@ -118,7 +118,7 @@ import { contacts } from '../data/contacts';
         </div>
 
         <div class="hero-photo-wrapper relative w-full flex justify-center lg:justify-end z-10 pb-8 lg:-mr-2 xl:-mr-4">
-          <picture>
+          <picture class="block w-full max-w-[350px] sm:max-w-[415px] md:max-w-[472px] lg:w-auto lg:max-w-none">
             <source media="(max-width: 767px)" srcset="/vlad-petrov-v6-mob.webp" width="640" height="841" />
             <img
               src="/vlad-petrov-v6.webp"
@@ -127,7 +127,7 @@ import { contacts } from '../data/contacts';
               height="1379"
               loading="eager"
               fetchpriority="high"
-              class="hero-photo w-full max-w-[350px] sm:max-w-[415px] md:max-w-[472px] lg:max-w-none lg:w-auto h-auto lg:h-[88svh] xl:h-[91svh] aspect-[1050/1379] object-contain object-bottom block select-none"
+              class="hero-photo w-full h-auto lg:w-auto lg:max-w-none lg:h-[88svh] xl:h-[91svh] aspect-[1050/1379] object-contain object-bottom block select-none"
             />
           </picture>
         </div>
@@ -201,10 +201,15 @@ import { contacts } from '../data/contacts';
   }
 
   @media (max-width: 440px) {
+    .hero-v2-unit {
+      flex-wrap: nowrap;
+    }
+
     .hero-v2-pri,
     .hero-v2-sec {
-      padding: 0.88rem 1rem;
-      font-size: 0.68rem;
+      padding: 0.85rem 0.85rem;
+      font-size: 0.66rem;
+      white-space: nowrap;
     }
   }
 
