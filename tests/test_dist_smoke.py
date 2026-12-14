@@ -26,7 +26,12 @@ def test_required_production_files_exist() -> None:
         DIST / "offer" / "index.html",
         DIST / "privacy" / "index.html",
         DIST / "terms" / "index.html",
+        DIST / "blog" / "index.html",
     ]
+    blog_dir = ROOT / "src" / "content" / "blog"
+    blog_slugs = sorted(p.stem for p in blog_dir.glob("*.md"))
+    assert len(blog_slugs) >= 24, f"Expected >=24 blog posts, found {len(blog_slugs)}"
+    required.extend(DIST / "blog" / slug / "index.html" for slug in blog_slugs)
     missing = [str(p.relative_to(ROOT)) for p in required if not p.is_file()]
     assert not missing, f"Missing build outputs: {missing}"
     assert not (DIST / "vlad-petrov-v5.png").exists(), (
@@ -62,3 +67,17 @@ def test_cname_and_canonical_domain() -> None:
         assert '"@type":"Offer"' in svc_html
         assert '"@type":"BreadcrumbList"' in svc_html
         assert 'id="lead-form"' in svc_html
+
+    blog_html = (DIST / "blog" / "index.html").read_text(encoding="utf-8")
+    assert '"@type":"Blog"' in blog_html
+    assert '"@type":"BreadcrumbList"' in blog_html
+    assert "https://bypetrov.com/blog/" in sitemap_xml
+    blog_dir = ROOT / "src" / "content" / "blog"
+    blog_slugs = sorted(p.stem for p in blog_dir.glob("*.md"))
+    for post_slug in blog_slugs:
+        assert f"https://bypetrov.com/blog/{post_slug}/" in sitemap_xml
+        post_html = (DIST / "blog" / post_slug / "index.html").read_text(
+            encoding="utf-8"
+        )
+        assert '"@type":"BlogPosting"' in post_html
+        assert '"@type":"BreadcrumbList"' in post_html

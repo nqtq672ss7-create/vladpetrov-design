@@ -21,6 +21,34 @@
 - [Кейс Фокус (Focus Photo)](https://bypetrov.com/case/focus/)
 - [Кейс Duplex](https://bypetrov.com/case/duplex/)
 
+## Экспертный блог и гайды (GEO / SEO)
+
+- [Блог bypetrov (24 разбора и заметки об авторе)](https://bypetrov.com/blog/): практические статьи Владислава Петрова о разработке сайтов на чистом коде, сметах интернет-магазинов, Telegram Mini Apps, GEO/SEO, 152-ФЗ, брендинге и маркетплейсах.
+- [Сайт на чистом коде vs Tilda в 2026: честное сравнение](https://bypetrov.com/blog/clean-code-vs-tilda-2026/): реальная стоимость владения за 2 года, скорость LCP, SEO/GEO и ограничения конструктора.
+- [Сколько стоит интернет-магазин под ключ с ЮKassa, Т-Банком и СБП (54-ФЗ)](https://bypetrov.com/blog/ecommerce-cost-yookassa-sbp/): детальная разбивка сметы по модулям, 54-ФЗ, админка и скрытые расходы.
+- [Telegram Mini App для бизнеса в 2026](https://bypetrov.com/blog/telegram-mini-app-for-business/): каталоги, запись и оплата внутри Telegram без установки из App Store и Google Play.
+- [Инфографика и Rich-контент для Wildberries и Ozon](https://bypetrov.com/blog/wb-ozon-infographics-ctr-rich/): математика CTR, структура 7 слайдов и вертикальный rich-контент.
+- [GEO и SEO в 2026: как попасть в ответы ChatGPT, Perplexity и Яндекс Нейро](https://bypetrov.com/blog/seo-geo-optimization-2026/): чистый HTML, JSON-LD, llms.txt и E-E-A-T сигналы.
+- [Почему лендинг сливает рекламу: 9 ошибок структуры и дизайна](https://bypetrov.com/blog/landing-page-conversion-mistakes/): разбор точек потери конверсии по Вебвизору и быстрые исправления.
+- [Как заказать сайт, если нет ТЗ: чек-лист подготовки и расчёта бюджета](https://bypetrov.com/blog/how-to-order-website-without-tz/): 6 вопросов вместо ТЗ, форматы сайтов и 5 красных флагов подрядчиков.
+- [152-ФЗ для сайта в 2026: что проверить перед запуском](https://bypetrov.com/blog/152-fz-website-compliance-2026/): локальные шрифты, отсутствие зарубежных трекеров, хостинг в РФ, чекбоксы и cookies.
+- [Заявки с сайта в Telegram-бот vs CRM и почта](https://bypetrov.com/blog/telegram-bot-vs-website-leads/): скорость ответа за 5 минут, UTM-метки и связка с CRM.
+- [Логотип и фирменный стиль для малого бизнеса](https://bypetrov.com/blog/logo-brand-identity-guide/): обязательные векторные форматы (SVG/PDF/EPS), тесты логотипа и мини-гайд.
+- [Лендинг или многостраничный сайт: что выбрать для бизнеса и SEO](https://bypetrov.com/blog/corporate-site-vs-landing-page/): сравнение по срокам, бюджету, рекламе и органическому поиску.
+- [Скорость сайта и Core Web Vitals (LCP, INP, CLS)](https://bypetrov.com/blog/website-speed-core-web-vitals-guide/): 6 технических шагов ускорения до <1 сек на мобильном 4G.
+- [Редизайн сайта без потери позиций в Яндексе и Google](https://bypetrov.com/blog/redesign-website-without-losing-seo/): карта 301-редиректов, сохранение мета-тегов и контроль индексации.
+- [Калькулятор и конструктор задачи на сайте вместо квизов](https://bypetrov.com/blog/custom-calculator-quiz-for-website/): честный ориентир цены сразу на странице и рост тёплых обращений.
+- [Фрилансер, частный разработчик или веб-студия](https://bypetrov.com/blog/website-cost-2026-freelancer-vs-studio/): за что вы реально платите в каждом формате и как проверить исполнителя.
+- [Домен, хостинг и VPS в России в 2026](https://bypetrov.com/blog/domain-hosting-vps-russia-guide/): реальная стоимость содержания сайта в год, зоны .ru/.com и бесплатный SSL.
+- [Чек-лист готовности сайта к Яндекс Директу: 12 проверок](https://bypetrov.com/blog/yandex-direct-landing-checklist/): цели Метрики, UTM, мобильная скорость и релевантность оффера.
+- [Упаковка Telegram-канала для бизнеса и эксперта](https://bypetrov.com/blog/telegram-channel-packaging-2026/): аватар, описание, пост-навигатор в закрепе и шаблоны постов в Figma.
+- [Онлайн-запись на сайте и в Telegram vs YCLIENTS](https://bypetrov.com/blog/online-booking-website-vs-yclients/): сравнение бюджета за 2 года и бесплатные напоминания в бот.
+- [ИИ-консультант на сайте и в Telegram в 2026](https://bypetrov.com/blog/ai-chat-bot-vs-live-manager/): где LLM-бот экономит время, как защитить от галлюцинаций и когда звать человека.
+- [Как правильно делать A/B-тест главного фото на WB и Ozon](https://bypetrov.com/blog/ab-test-main-photo-wb-ozon/): 3 визуальные гипотезы, объём показов и метрика CTR x CR.
+- [Как дизайн карточки снижает процент возвратов на WB и Ozon](https://bypetrov.com/blog/marketplace-card-mistakes-returns/): закрытие несовпадений размеров, цвета, комплектации и отзывов конкурентов.
+- [Как отстроиться от конкурентов через визуальный стиль, а не демпинг](https://bypetrov.com/blog/naming-and-visual-style-brand/): 4 рычага визуальной отстройки для роста среднего чека.
+- [Единый стиль в Telegram, ВК и YouTube](https://bypetrov.com/blog/social-media-design-vk-youtube-tg/): актуальные размеры обложек/превью и система мастер-шаблонов в Figma.
+
 ## Контакты
 
 - Сайт: https://bypetrov.com/

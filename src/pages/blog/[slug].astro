@@ -1,0 +1,639 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { contacts } from '../../data/contacts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const sorted = posts.sort(
+    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+  );
+
+  return sorted.map((entry) => {
+    const others = sorted.filter((p) => p.id !== entry.id);
+    const sameCat = others.filter((p) => p.data.categorySlug === entry.data.categorySlug);
+    const rest = others.filter((p) => p.data.categorySlug !== entry.data.categorySlug);
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        relatedPosts: [...sameCat, ...rest].slice(0, 2),
+      },
+    };
+  });
+}
+
+const { entry, relatedPosts } = Astro.props;
+const { Content, headings } = await render(entry);
+const tocHeadings = headings.filter((h) => h.depth === 2);
+
+const siteOrigin = (Astro.site || 'https://bypetrov.com').toString().replace(/\/$/, '');
+const articleUrl = `${siteOrigin}/blog/${entry.id}/`;
+
+const authorSameAs = [
+  contacts.telegram,
+  'https://www.avito.ru/user/6d8f9e5b300ffea22c6f4ead85ee7887/profile',
+  'https://dprofile.ru/bypetrov',
+  'https://habr.com/ru/users/bypetrov/',
+  'https://vc.ru/id6213724',
+  'https://www.behance.net/cc9e9130',
+];
+
+const articleSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${articleUrl}#article`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+    headline: entry.data.title,
+    description: entry.data.description,
+    abstract: entry.data.tldr,
+    keywords: entry.data.keywords.join(', '),
+    articleSection: entry.data.category,
+    inLanguage: 'ru-RU',
+    datePublished: entry.data.date,
+    dateModified: entry.data.date,
+    image: `${siteOrigin}/og-cover.jpg`,
+    author: {
+      '@type': 'Person',
+      name: contacts.author,
+      alternateName: 'bypetrov',
+      jobTitle: 'Веб-дизайнер и разработчик',
+      url: siteOrigin,
+      image: `${siteOrigin}/vlad-petrov-v6.webp`,
+      sameAs: authorSameAs,
+    },
+    publisher: {
+      '@type': 'Person',
+      name: contacts.author,
+      url: siteOrigin,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteOrigin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Блог', item: `${siteOrigin}/blog/` },
+      { '@type': 'ListItem', position: 3, name: entry.data.title, item: articleUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={`${entry.data.title} | Блог bypetrov`}
+  description={entry.data.description}
+  includeServiceSchema={false}
+  jsonLd={articleSchema}
+>
+  <Header />
+
+  <main id="top" class="vp-post-page">
+    <div class="vp-post-container">
+      <!-- Top Editorial Meta Bar (01) -->
+      <div class="vp-post-topbar">
+        <a href="/blog/" class="vp-post-back">← Все статьи</a>
+        <div class="vp-post-meta">
+          <span class="vp-post-cat">{entry.data.category}</span>
+          <time datetime={entry.data.date}>{entry.data.dateLabel}</time>
+          <span>{entry.data.readTime}</span>
+        </div>
+      </div>
+
+      <!-- Article Header + Open Editorial Standfirst (01) -->
+      <header class="vp-post-header">
+        <h1 class="vp-post-h1">{entry.data.title}</h1>
+
+        <aside class="vp-post-lead" aria-label="Короткий ответ">
+          <div class="vp-post-lead-kicker">Коротко</div>
+          <p class="vp-post-lead-text">{entry.data.tldr}</p>
+        </aside>
+      </header>
+
+      <!-- Main Layout: TOC Sidebar + Editorial Prose -->
+      <div class="vp-post-layout">
+        {tocHeadings.length >= 2 && (
+          <aside class="vp-post-toc" aria-label="Содержание статьи">
+            <div class="vp-post-toc-sticky">
+              <div class="vp-post-toc-title">Содержание</div>
+              <ol class="vp-post-toc-list">
+                {tocHeadings.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </aside>
+        )}
+
+        <article class="vp-article-prose">
+          <Content />
+        </article>
+      </div>
+
+      <!-- Author E-E-A-T Footer Card -->
+      <section class="vp-post-author" aria-label="Автор статьи">
+        <div class="vp-post-author-left">
+          <img
+            src="/vlad-petrov-v6.webp"
+            alt="Владислав Петров (bypetrov)"
+            width="68"
+            height="68"
+            class="vp-post-author-img"
+            loading="lazy"
+          />
+          <div>
+            <div class="vp-post-author-kicker">Автор разбора</div>
+            <div class="vp-post-author-name">Владислав Петров · bypetrov</div>
+            <p class="vp-post-author-bio">
+              Делаю сайты на чистом коде, интернет-магазины с оплатой и админкой, Telegram Mini Apps и дизайн карточек WB / Ozon. 65+ проектов, рейтинг 5.0 на Авито.
+            </p>
+          </div>
+        </div>
+        <a
+          href={contacts.telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="vp-post-author-cta"
+        >
+          Обсудить задачу в Telegram ↗
+        </a>
+      </section>
+
+      <!-- Related Articles (03: 2 Wide Monochrome Inversion Cards) -->
+      {relatedPosts.length > 0 && (
+        <section class="vp-post-related" aria-labelledby="related-heading">
+          <div class="vp-post-related-head">
+            <h2 id="related-heading" class="vp-post-related-title">Читать дальше</h2>
+            <a href="/blog/" class="vp-post-related-all">Все статьи</a>
+          </div>
+          <div class="vp-post-related-grid">
+            {relatedPosts.map((post) => (
+              <a href={`/blog/${post.id}/`} class="vp-post-rel-card">
+                <div class="vp-post-rel-meta">
+                  <span>{post.data.category}</span>
+                  <span>{post.data.readTime}</span>
+                </div>
+                <h3 class="vp-post-rel-title">{post.data.title}</h3>
+                <div class="vp-post-rel-foot">
+                  <span>Читать разбор</span>
+                  <svg class="vp-post-rel-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <path d="M5 13L13 5M13 5H6.5M13 5V11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .vp-post-page {
+    flex: 1;
+    background: #EAEAEC;
+    color: #141517;
+    padding: clamp(6.5rem, 11vw, 8.5rem) 0 clamp(4.5rem, 8vw, 6.5rem);
+  }
+
+  .vp-post-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .vp-post-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .vp-post-back {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #0B0C0F;
+    text-decoration: none;
+    transition: opacity 160ms ease;
+  }
+
+  .vp-post-back:hover {
+    opacity: 0.55;
+  }
+
+  .vp-post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.4rem;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.875rem;
+    color: rgba(11, 12, 15, 0.56);
+  }
+
+  .vp-post-cat {
+    color: #0B0C0F;
+    font-weight: 500;
+  }
+
+  /* ---- Header + Open Editorial Standfirst (01) ---- */
+  .vp-post-header {
+    padding: clamp(1.5rem, 3.5vw, 2.5rem) 0 clamp(2rem, 4vw, 2.75rem);
+  }
+
+  .vp-post-h1 {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(1.85rem, 4.2vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: #0B0C0F;
+    margin: 0 0 clamp(1.75rem, 3.5vw, 2.5rem);
+    max-width: 23ch;
+  }
+
+  .vp-post-lead {
+    max-width: 780px;
+  }
+
+  .vp-post-lead-kicker {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #0029FF;
+    margin-bottom: 0.7rem;
+  }
+
+  .vp-post-lead-text {
+    margin: 0;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: clamp(1.12rem, 1.75vw, 1.38rem);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: #0B0C0F;
+    font-weight: 400;
+  }
+
+  /* ---- Layout: TOC + Prose ---- */
+  .vp-post-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: clamp(2.25rem, 4vw, 3.25rem) 0;
+  }
+
+  @media (min-width: 1024px) {
+    .vp-post-layout {
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 3.5rem;
+    }
+  }
+
+  .vp-post-toc-sticky {
+    position: sticky;
+    top: 6rem;
+  }
+
+  .vp-post-toc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(20, 21, 23, 0.5);
+    margin-bottom: 0.9rem;
+  }
+
+  .vp-post-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    border-left: 1px solid rgba(20, 21, 23, 0.14);
+    padding-left: 0.9rem;
+  }
+
+  .vp-post-toc-list a {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: rgba(20, 21, 23, 0.72);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .vp-post-toc-list a:hover {
+    color: #0029FF;
+  }
+
+  /* ---- Editorial Prose ---- */
+  .vp-article-prose {
+    max-width: 72ch;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: clamp(1rem, 1.15vw, 1.08rem);
+    line-height: 1.72;
+    color: #1E2024;
+  }
+
+  .vp-article-prose :global(h2) {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #0B0C0F;
+    margin: 2.5rem 0 1rem;
+    scroll-margin-top: 6rem;
+  }
+
+  .vp-article-prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .vp-article-prose :global(h3) {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #0B0C0F;
+    margin: 1.8rem 0 0.7rem;
+  }
+
+  .vp-article-prose :global(p) {
+    margin: 0 0 1.15rem;
+  }
+
+  .vp-article-prose :global(ul),
+  .vp-article-prose :global(ol) {
+    margin: 0 0 1.25rem;
+    padding-left: 1.35rem;
+  }
+
+  .vp-article-prose :global(li) {
+    margin-bottom: 0.5rem;
+  }
+
+  .vp-article-prose :global(strong) {
+    color: #0B0C0F;
+    font-weight: 600;
+  }
+
+  .vp-article-prose :global(a) {
+    color: #0029FF;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .vp-article-prose :global(a:hover) {
+    color: #0B0C0F;
+  }
+
+  .vp-article-prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.75rem 0;
+    font-size: 0.92rem;
+    background: #F4F4F6;
+    border-radius: 12px;
+    overflow: hidden;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .vp-article-prose :global(th),
+  .vp-article-prose :global(td) {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(20, 21, 23, 0.1);
+    vertical-align: top;
+  }
+
+  .vp-article-prose :global(th) {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #0B0C0F;
+    color: #FFFFFF;
+    font-weight: 500;
+  }
+
+  .vp-article-prose :global(blockquote) {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid #0029FF;
+    background: #F4F4F6;
+    border-radius: 0 10px 10px 0;
+  }
+
+  .vp-article-prose :global(code) {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88em;
+    background: rgba(20, 21, 23, 0.07);
+    padding: 0.14rem 0.38rem;
+    border-radius: 6px;
+  }
+
+  /* ---- Author Card ---- */
+  .vp-post-author {
+    margin-top: 2rem;
+    background: #0B0C0F;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 840px) {
+    .vp-post-author {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .vp-post-author-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.15rem;
+    max-width: 62ch;
+  }
+
+  .vp-post-author-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    object-fit: cover;
+    object-position: center top;
+    flex-shrink: 0;
+    background: #1B1D22;
+  }
+
+  .vp-post-author-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #4D6BFF;
+    margin-bottom: 0.25rem;
+  }
+
+  .vp-post-author-name {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 0.45rem;
+  }
+
+  .vp-post-author-bio {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .vp-post-author-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.45rem;
+    border-radius: 999px;
+    background: #0029FF;
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .vp-post-author-cta:hover {
+    background: #FFFFFF;
+    color: #0B0C0F;
+  }
+
+  /* ---- Related (03: 2 Wide Monochrome Inversion Cards) ---- */
+  .vp-post-related {
+    margin-top: clamp(3.25rem, 5.5vw, 4.5rem);
+    padding-top: 1rem;
+  }
+
+  .vp-post-related-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .vp-post-related-title {
+    margin: 0;
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #0B0C0F;
+  }
+
+  .vp-post-related-all {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.875rem;
+    color: rgba(11, 12, 15, 0.56);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(11, 12, 15, 0.16);
+    padding-bottom: 2px;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+
+  .vp-post-related-all:hover {
+    color: #0B0C0F;
+    border-color: #0B0C0F;
+  }
+
+  .vp-post-related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .vp-post-related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .vp-post-rel-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 230px;
+    padding: clamp(1.65rem, 3vw, 2.2rem);
+    background: #FFFFFF;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #0B0C0F;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  .vp-post-rel-card:hover {
+    background: #0B0C0F;
+    color: #FFFFFF;
+  }
+
+  .vp-post-rel-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.82rem;
+    opacity: 0.56;
+  }
+
+  .vp-post-rel-title {
+    margin: 0;
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.34;
+    letter-spacing: -0.02em;
+    color: inherit;
+  }
+
+  .vp-post-rel-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .vp-post-rel-arrow {
+    flex-shrink: 0;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+  }
+
+  .vp-post-rel-card:hover .vp-post-rel-arrow {
+    transform: translate(3px, -3px);
+    color: #4D6BFF;
+  }
+</style>

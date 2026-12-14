@@ -12,6 +12,7 @@ const totalWorksCount = portfolioFolders.reduce(
 const navLinks = [
   { href: '/#folders', label: 'Портфолио' },
   { href: '/#constructor', label: 'Услуги' },
+  { href: '/blog/', label: 'Блог' },
   { href: '/#telegram', label: 'Контакты' },
 ];
 ---
@@ -144,6 +145,9 @@ const navLinks = [
         <span class="vp-mob-big">Портфолио</span>
         <span class="vp-mob-count">{totalWorksCount} работ →</span>
       </button>
+      <a href="/blog/" data-hdr-drawer-link class="vp-mob-row">
+        <span class="vp-mob-big is-light">Блог</span>
+      </a>
       <a href="/#constructor" data-hdr-drawer-link class="vp-mob-row">
         <span class="vp-mob-big is-light">Калькулятор</span>
       </a>

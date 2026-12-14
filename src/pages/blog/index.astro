@@ -1,0 +1,822 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { contacts } from '../../data/contacts';
+
+const allPosts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+
+const featuredPost = allPosts.find((p) => p.data.featured) ?? allPosts[0];
+const listPosts = allPosts.filter((p) => p.id !== featuredPost?.id);
+
+const categories = [
+  { slug: 'all', label: 'Все', count: allPosts.length },
+  { slug: 'web', label: 'Сайты и код', count: allPosts.filter((p) => p.data.categorySlug === 'web').length },
+  { slug: 'estimates', label: 'Сметы и запуск', count: allPosts.filter((p) => p.data.categorySlug === 'estimates').length },
+  { slug: 'apps', label: 'Telegram и приложения', count: allPosts.filter((p) => p.data.categorySlug === 'apps').length },
+  { slug: 'marketplaces', label: 'Маркетплейсы', count: allPosts.filter((p) => p.data.categorySlug === 'marketplaces').length },
+  { slug: 'branding', label: 'Брендинг', count: allPosts.filter((p) => p.data.categorySlug === 'branding').length },
+];
+
+const siteOrigin = (Astro.site || 'https://bypetrov.com').toString().replace(/\/$/, '');
+const blogUrl = `${siteOrigin}/blog/`;
+
+const authorSameAs = [
+  contacts.telegram,
+  'https://www.avito.ru/user/6d8f9e5b300ffea22c6f4ead85ee7887/profile',
+  'https://dprofile.ru/bypetrov',
+  'https://habr.com/ru/users/bypetrov/',
+  'https://vc.ru/id6213724',
+  'https://www.behance.net/cc9e9130',
+];
+
+const blogSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${blogUrl}#blog`,
+    url: blogUrl,
+    name: 'Блог Владислава Петрова (bypetrov)',
+    description:
+      'Практические разборы разработки сайтов на чистом коде, реальные сметы интернет-магазинов с ЮKassa и СБП, Telegram Mini Apps и дизайн карточек WB / Ozon.',
+    inLanguage: 'ru-RU',
+    author: {
+      '@type': 'Person',
+      name: contacts.author,
+      alternateName: 'bypetrov',
+      jobTitle: 'Веб-дизайнер и разработчик',
+      url: siteOrigin,
+      image: `${siteOrigin}/vlad-petrov-v6.webp`,
+      sameAs: authorSameAs,
+    },
+    blogPost: allPosts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      description: post.data.description,
+      url: `${siteOrigin}/blog/${post.id}/`,
+      datePublished: post.data.date,
+      author: {
+        '@type': 'Person',
+        name: contacts.author,
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteOrigin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Блог', item: blogUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Блог bypetrov | Разборы сайтов, сметы, Telegram Mini Apps и маркетплейсы"
+  description="Авторский блог Владислава Петрова (bypetrov): честные сравнения чистого кода и Tilda, реальные сметы интернет-магазинов с ЮKassa и СБП, Telegram Mini Apps и карточки WB / Ozon."
+  includeServiceSchema={false}
+  jsonLd={blogSchema}
+>
+  <Header />
+
+  <main id="top" class="vp-blog-page">
+    <div class="vp-blog-container">
+      <!-- Monumental Masthead + Editorial Author Block -->
+      <section class="vp-blog-masthead" aria-labelledby="blog-heading">
+        <div class="vp-blog-title-col">
+          <h1 id="blog-heading" class="vp-blog-h1">
+            БЛОГ<span class="vp-blog-dot">.</span>
+          </h1>
+          <p class="vp-blog-lead">
+            Пишу по делу о разработке сайтов на чистом коде, реальных сметах, Telegram Mini Apps и дизайне карточек WB / Ozon. Без воды и теории ради теории.
+          </p>
+        </div>
+
+        <aside class="vp-blog-author" aria-label="Об авторе">
+          <div class="vp-blog-author-photo-wrap">
+            <img
+              src="/vlad-petrov-v6.webp"
+              alt="Владислав Петров (bypetrov)"
+              width="120"
+              height="148"
+              class="vp-blog-avatar"
+              loading="eager"
+            />
+          </div>
+
+          <div class="vp-blog-author-body">
+            <div class="vp-blog-author-head">
+              <strong class="vp-blog-author-name">Владислав Петров</strong>
+              <span class="vp-blog-author-role">65+ проектов, рейтинг 5.0 на Авито</span>
+            </div>
+
+            <p class="vp-blog-author-bio">
+              Проектирую в Figma, собираю на чистом коде без конструкторов, подключаю ЮKassa, СБП и Telegram-ботов. Работаю напрямую.
+            </p>
+
+            <div class="vp-blog-author-links">
+              <a href="https://habr.com/ru/users/bypetrov/" target="_blank" rel="noopener noreferrer">Habr</a>
+              <a href="https://vc.ru/id6213724" target="_blank" rel="noopener noreferrer">VC.ru</a>
+              <a href="https://dprofile.ru/bypetrov" target="_blank" rel="noopener noreferrer">Dprofile</a>
+              <a href="https://www.avito.ru/user/6d8f9e5b300ffea22c6f4ead85ee7887/profile" target="_blank" rel="noopener noreferrer">Avito</a>
+              <a href={contacts.telegram} target="_blank" rel="noopener noreferrer" class="is-tg">Telegram</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Editorial Typographic Topic Nav + Clean Search -->
+      <nav class="vp-blog-filters" aria-label="Фильтр статей по темам" data-blog-filters>
+        <div class="vp-blog-tabs">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class:list={['vp-blog-tab', idx === 0 && 'is-active']}
+              data-blog-filter={cat.slug}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="vp-blog-tab-lbl">{cat.label}</span>
+              <sup class="vp-blog-tab-sup">{cat.count}</sup>
+            </button>
+          ))}
+        </div>
+
+        <label class="vp-blog-search-wrap">
+          <svg class="vp-blog-search-icon" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.7" />
+            <path d="M14 14L18 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            class="vp-blog-search"
+            placeholder="Найти разбор..."
+            aria-label="Поиск по статьям блога"
+            data-blog-search
+          />
+        </label>
+      </nav>
+
+      <!-- Featured Flagship Article (Dark #0B0C0F Card) -->
+      {featuredPost && (
+        <article
+          class="vp-blog-featured"
+          data-blog-card
+          data-category={featuredPost.data.categorySlug}
+          data-search={`${featuredPost.data.title} ${featuredPost.data.tldr} ${featuredPost.data.keywords.join(' ')}`.toLowerCase()}
+        >
+          <a href={`/blog/${featuredPost.id}/`} class="vp-blog-featured-link">
+            <div class="vp-blog-featured-meta">
+              <span class="vp-blog-featured-cat">{featuredPost.data.category}</span>
+              <time datetime={featuredPost.data.date}>{featuredPost.data.dateLabel}</time>
+              <span>{featuredPost.data.readTime}</span>
+            </div>
+
+            <div class="vp-blog-featured-grid">
+              <div class="vp-blog-featured-main">
+                <h2 class="vp-blog-featured-title">{featuredPost.data.title}</h2>
+                <p class="vp-blog-featured-tldr">{featuredPost.data.tldr}</p>
+              </div>
+              <div class="vp-blog-featured-action">
+                <span class="vp-blog-featured-btn">
+                  Читать разбор →
+                </span>
+              </div>
+            </div>
+          </a>
+        </article>
+      )}
+
+      <!-- Borderless Editorial Surface List (No Grey Hairlines) -->
+      <section class="vp-blog-list" aria-label="Список статей">
+        {listPosts.map((post, idx) => (
+          <article
+            class="vp-blog-row"
+            data-blog-card
+            data-category={post.data.categorySlug}
+            data-search={`${post.data.title} ${post.data.tldr} ${post.data.keywords.join(' ')}`.toLowerCase()}
+          >
+            <a href={`/blog/${post.id}/`} class="vp-blog-row-link">
+              <div class="vp-blog-row-meta">
+                <span class="vp-blog-row-num">{String(idx + 2).padStart(2, '0')}</span>
+                <span class="vp-blog-row-cat">{post.data.category}</span>
+                <time datetime={post.data.date} class="vp-blog-row-date">{post.data.dateLabel}</time>
+              </div>
+
+              <div class="vp-blog-row-body">
+                <h2 class="vp-blog-row-title">{post.data.title}</h2>
+                <p class="vp-blog-row-tldr">{post.data.tldr}</p>
+              </div>
+
+              <div class="vp-blog-row-tail">
+                <span class="vp-blog-row-time">{post.data.readTime}</span>
+                <span class="vp-blog-row-arrow" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M5 13L13 5M13 5H6.5M13 5V11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </section>
+
+      <!-- Bottom Direct CTA Strip -->
+      <section class="vp-blog-cta">
+        <div class="vp-blog-cta-text">
+          <span class="vp-blog-cta-kicker">Нужен расчёт под ваш проект?</span>
+          <h2 class="vp-blog-cta-title">Пришлите задачу в Telegram, оценю сроки и бюджет за 15 минут</h2>
+        </div>
+        <a
+          href={contacts.telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="vp-blog-cta-btn"
+        >
+          Написать в Telegram
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<script is:inline>
+  function initBlogFilters() {
+    const root = document.querySelector('[data-blog-filters]');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const buttons = Array.from(root.querySelectorAll('[data-blog-filter]'));
+    const cards = Array.from(document.querySelectorAll('[data-blog-card]'));
+    const searchInput = root.querySelector('[data-blog-search]');
+    let activeCat = 'all';
+
+    const applyFilter = () => {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      cards.forEach((card) => {
+        const catMatch = activeCat === 'all' || card.dataset.category === activeCat;
+        const textMatch = !q || (card.dataset.search || '').includes(q);
+        card.hidden = !(catMatch && textMatch);
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.blogFilter || 'all';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        applyFilter();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilter);
+  }
+
+  initBlogFilters();
+  document.addEventListener('astro:page-load', initBlogFilters);
+</script>
+
+<style>
+  .vp-blog-page {
+    flex: 1;
+    background: #EAEAEC;
+    color: #0B0C0F;
+    padding: clamp(6.5rem, 11vw, 8.75rem) 0 clamp(4.5rem, 8vw, 6.5rem);
+  }
+
+  .vp-blog-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* ---- Monumental Masthead (Zero Grey Lines) ---- */
+  .vp-blog-masthead {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: clamp(2.75rem, 5vw, 4rem);
+  }
+
+  @media (min-width: 1024px) {
+    .vp-blog-masthead {
+      grid-template-columns: minmax(0, 1.25fr) minmax(380px, 0.95fr);
+      align-items: end;
+      gap: 3.5rem;
+    }
+  }
+
+  .vp-blog-h1 {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(4.2rem, 11.2vw, 8.8rem);
+    font-weight: 500;
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    color: #0B0C0F;
+    margin: 0;
+  }
+
+  .vp-blog-dot {
+    color: #0029FF;
+  }
+
+  .vp-blog-lead {
+    margin: 1.65rem 0 0;
+    max-width: 50ch;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+    line-height: 1.54;
+    color: rgba(11, 12, 15, 0.68);
+  }
+
+  /* ---- Editorial Author Block (Awwwards Matte White, Portrait Cut) ---- */
+  .vp-blog-author {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 1.35rem;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 1.35rem;
+    align-items: stretch;
+  }
+
+  @media (max-width: 520px) {
+    .vp-blog-author {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .vp-blog-author-photo-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #EAEAEC;
+    min-height: 132px;
+  }
+
+  .vp-blog-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .vp-blog-author-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.15rem 0.2rem 0.1rem 0;
+  }
+
+  .vp-blog-author-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .vp-blog-author-name {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #0B0C0F;
+  }
+
+  .vp-blog-author-role {
+    font-size: 0.8rem;
+    color: rgba(11, 12, 15, 0.5);
+  }
+
+  .vp-blog-author-bio {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(11, 12, 15, 0.72);
+  }
+
+  .vp-blog-author-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.95rem;
+    padding-top: 0.25rem;
+  }
+
+  .vp-blog-author-links a {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(11, 12, 15, 0.56);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .vp-blog-author-links a:hover {
+    color: #0B0C0F;
+  }
+
+  .vp-blog-author-links a.is-tg {
+    color: #0029FF;
+    margin-left: auto;
+  }
+
+  .vp-blog-author-links a.is-tg:hover {
+    color: #0B0C0F;
+  }
+
+  /* ---- Editorial Superscript Topic Nav + Borderless Search ---- */
+  .vp-blog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    padding: 0.5rem 0 clamp(2rem, 3.5vw, 2.75rem);
+  }
+
+  .vp-blog-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1.25rem 2rem;
+  }
+
+  .vp-blog-tab {
+    position: relative;
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0.35rem 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.22rem;
+    color: rgba(11, 12, 15, 0.42);
+    transition: color 180ms ease;
+  }
+
+  .vp-blog-tab:hover {
+    color: #0B0C0F;
+  }
+
+  .vp-blog-tab.is-active {
+    color: #0B0C0F;
+  }
+
+  .vp-blog-tab::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: #0029FF;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vp-blog-tab.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .vp-blog-tab-lbl {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .vp-blog-tab-sup {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    line-height: 1;
+    margin-top: 2px;
+    color: rgba(11, 12, 15, 0.36);
+    font-variant-numeric: tabular-nums;
+    transition: color 180ms ease;
+  }
+
+  .vp-blog-tab.is-active .vp-blog-tab-sup {
+    color: #0029FF;
+  }
+
+  .vp-blog-search-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: #FFFFFF;
+    border-radius: 999px;
+    padding: 0 1rem;
+    height: 42px;
+    min-width: 220px;
+    color: rgba(11, 12, 15, 0.44);
+    transition: box-shadow 180ms ease, color 180ms ease;
+  }
+
+  .vp-blog-search-wrap:focus-within {
+    color: #0029FF;
+    box-shadow: 0 0 0 2px #0029FF;
+  }
+
+  .vp-blog-search-icon {
+    flex-shrink: 0;
+    margin-right: 0.55rem;
+  }
+
+  .vp-blog-search {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #0B0C0F;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.86rem;
+    outline: none;
+  }
+
+  .vp-blog-search::placeholder {
+    color: rgba(11, 12, 15, 0.42);
+  }
+
+  /* ---- Featured Dark Card ---- */
+  .vp-blog-featured {
+    margin-bottom: 1rem;
+  }
+
+  .vp-blog-featured-link {
+    display: block;
+    background: #0B0C0F;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: clamp(1.85rem, 4vw, 3.1rem);
+    text-decoration: none;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vp-blog-featured-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .vp-blog-featured-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.54);
+    margin-bottom: 1.65rem;
+  }
+
+  .vp-blog-featured-cat {
+    color: #4D6BFF;
+    font-weight: 500;
+  }
+
+  .vp-blog-featured-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: end;
+  }
+
+  @media (min-width: 960px) {
+    .vp-blog-featured-grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 3rem;
+    }
+  }
+
+  .vp-blog-featured-title {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(1.45rem, 3vw, 2.35rem);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    margin: 0 0 1rem;
+  }
+
+  .vp-blog-featured-tldr {
+    margin: 0;
+    max-width: 66ch;
+    font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .vp-blog-featured-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.55rem;
+    border-radius: 999px;
+    background: #0029FF;
+    color: #FFFFFF;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .vp-blog-featured-link:hover .vp-blog-featured-btn {
+    background: #FFFFFF;
+    color: #0B0C0F;
+  }
+
+  /* ---- Borderless White-to-Black Editorial Cards (Zero Grey Lines) ---- */
+  .vp-blog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .vp-blog-row-link {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: clamp(1.5rem, 2.8vw, 2.1rem) clamp(1.4rem, 2.8vw, 2.2rem);
+    background: #FFFFFF;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #0B0C0F;
+    transition: background-color 240ms ease, color 240ms ease;
+  }
+
+  @media (min-width: 960px) {
+    .vp-blog-row-link {
+      grid-template-columns: 200px minmax(0, 1fr) 110px;
+      align-items: start;
+      gap: 2rem;
+    }
+  }
+
+  .vp-blog-row-link:hover {
+    background: #0B0C0F;
+    color: #FFFFFF;
+  }
+
+  .vp-blog-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 960px) {
+    .vp-blog-row-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+  }
+
+  .vp-blog-row-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    opacity: 0.38;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vp-blog-row-cat {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #0029FF;
+    transition: color 200ms ease;
+  }
+
+  .vp-blog-row-link:hover .vp-blog-row-cat {
+    color: #4D6BFF;
+  }
+
+  .vp-blog-row-date {
+    font-size: 0.8rem;
+    opacity: 0.5;
+  }
+
+  .vp-blog-row-title {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(1.12rem, 1.8vw, 1.42rem);
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    color: inherit;
+    margin: 0 0 0.65rem;
+  }
+
+  .vp-blog-row-tldr {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.56;
+    opacity: 0.68;
+    max-width: 64ch;
+  }
+
+  .vp-blog-row-tail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 960px) {
+    .vp-blog-row-tail {
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 100%;
+    }
+  }
+
+  .vp-blog-row-time {
+    font-size: 0.82rem;
+    opacity: 0.5;
+    white-space: nowrap;
+  }
+
+  .vp-blog-row-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    opacity: 0.55;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease, opacity 180ms ease;
+  }
+
+  .vp-blog-row-link:hover .vp-blog-row-arrow {
+    opacity: 1;
+    color: #4D6BFF;
+    transform: translate(3px, -3px);
+  }
+
+  /* ---- Bottom CTA Strip ---- */
+  .vp-blog-cta {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: clamp(1.85rem, 3.5vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  @media (min-width: 840px) {
+    .vp-blog-cta {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .vp-blog-cta-kicker {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #0029FF;
+    margin-bottom: 0.45rem;
+  }
+
+  .vp-blog-cta-title {
+    margin: 0;
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: #0B0C0F;
+    max-width: 36ch;
+  }
+
+  .vp-blog-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.95rem 1.7rem;
+    border-radius: 999px;
+    background: #0029FF;
+    color: #FFFFFF;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease, transform 180ms ease;
+  }
+
+  .vp-blog-cta-btn:hover {
+    background: #0B0C0F;
+    transform: translateY(-1px);
+  }
+</style>
