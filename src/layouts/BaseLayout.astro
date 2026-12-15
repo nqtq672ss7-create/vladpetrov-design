@@ -61,7 +61,30 @@ const baseSchema = {
       "url": siteOrigin,
       "name": "bypetrov",
       "description": description,
-      "inLanguage": "ru-RU"
+      "inLanguage": "ru-RU",
+      "author": { "@id": `${siteOrigin}/#person` }
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteOrigin}/#person`,
+      "name": contacts.author,
+      "alternateName": "bypetrov",
+      "url": siteOrigin,
+      "image": `${siteOrigin}/vlad-petrov-avatar.webp`,
+      "email": contacts.email,
+      "jobTitle": "Веб-дизайнер и разработчик",
+      "sameAs": socialProfiles,
+      "knowsAbout": [
+        "Веб-дизайн",
+        "Разработка сайтов",
+        "Создание интернет-магазинов",
+        "Онлайн-оплата (ЮKassa, Т-Банк, СБП)",
+        "Админ-панели и личные кабинеты",
+        "Frontend и Backend интеграции",
+        "Интеграция с Telegram",
+        "Брендинг и логотипы",
+        "SEO-оптимизация"
+      ]
     },
     ...(includeServiceSchema
       ? [
@@ -88,24 +111,7 @@ const baseSchema = {
               "name": "Россия"
             },
             "sameAs": socialProfiles,
-            "founder": {
-              "@type": "Person",
-              "name": contacts.author,
-              "jobTitle": "Веб-дизайнер и разработчик",
-              "knowsAbout": [
-                "Веб-дизайн",
-                "Разработка сайтов",
-                "Создание интернет-магазинов",
-                "Онлайн-оплата (ЮKassa, Т-Банк, СБП)",
-                "Админ-панели и личные кабинеты",
-                "Frontend и Backend интеграции",
-                "Интеграция с Telegram",
-                "Брендинг и логотипы",
-                "SEO-оптимизация"
-              ],
-              "url": siteOrigin,
-              "sameAs": socialProfiles
-            },
+            "founder": { "@id": `${siteOrigin}/#person` },
             "hasOfferCatalog": {
               "@type": "OfferCatalog",
               "name": "Услуги дизайна и разработки",
@@ -241,7 +247,12 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           window.addEventListener(evt, loadMetrika, { once: true, passive: true });
         });
         window.setTimeout(loadMetrika, 2500);
+        var metrikaFirstLoad = true;
         document.addEventListener('astro:page-load', function() {
+          if (metrikaFirstLoad) {
+            metrikaFirstLoad = false;
+            return;
+          }
           if (window['disableYaCounter114941525']) return;
           if (typeof window.ym === 'function') {
             window.ym(114941525, 'hit', window.location.href);
@@ -270,6 +281,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </script>
 </head>
 <body class="selection:bg-klein selection:text-white bg-[#EAEAEC] text-[#141517] overflow-x-clip">
+  <a href="#main-content" class="vp-skip-link">Перейти к содержимому</a>
   <noscript><div><img src="https://mc.yandex.ru/watch/114941525" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
   <!-- GPU Scroll Progress Line -->
   <div
@@ -278,11 +290,64 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     style="transform: scaleX(0);"
   ></div>
 
-  <div class="min-h-screen flex flex-col w-full overflow-x-clip">
+  <div id="main-content" class="min-h-screen flex flex-col w-full overflow-x-clip">
     <slot />
   </div>
 
   <CookieBanner />
+
+  <style is:global>
+    .vp-skip-link {
+      position: fixed;
+      top: -100px;
+      left: 1rem;
+      z-index: 200;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      background: #0029FF;
+      color: #FFFFFF;
+      font-family: 'Golos Text', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: top 160ms ease;
+    }
+
+    .vp-skip-link:focus {
+      top: 1rem;
+      outline: 2px solid #0B0C0F;
+      outline-offset: 2px;
+    }
+
+    :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+      outline: 2px solid #0029FF;
+      outline-offset: 2px;
+    }
+
+    @media print {
+      header,
+      footer,
+      [data-vp-header],
+      [data-scroll-progress],
+      [data-vp-cookie],
+      .vp-skip-link,
+      .vp-c1-wrap,
+      video {
+        display: none !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+
+      a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #444;
+      }
+    }
+  </style>
 
   <script>
     import { initMotionEngine } from '../scripts/motionEngine';

@@ -59,20 +59,8 @@ const articleSchema = [
     datePublished: entry.data.date,
     dateModified: entry.data.date,
     image: `${siteOrigin}/og-cover.jpg`,
-    author: {
-      '@type': 'Person',
-      name: contacts.author,
-      alternateName: 'bypetrov',
-      jobTitle: 'Веб-дизайнер и разработчик',
-      url: siteOrigin,
-      image: `${siteOrigin}/vlad-petrov-v6.webp`,
-      sameAs: authorSameAs,
-    },
-    publisher: {
-      '@type': 'Person',
-      name: contacts.author,
-      url: siteOrigin,
-    },
+    author: { '@id': `${siteOrigin}/#person` },
+    publisher: { '@id': `${siteOrigin}/#person` },
   },
   {
     '@context': 'https://schema.org',
@@ -104,6 +92,14 @@ const articleSchema = [
           <span class="vp-post-cat">{entry.data.category}</span>
           <time datetime={entry.data.date}>{entry.data.dateLabel}</time>
           <span>{entry.data.readTime}</span>
+          <button
+            type="button"
+            class="vp-post-share"
+            data-share-article
+            data-share-title={entry.data.title}
+          >
+            Поделиться
+          </button>
         </div>
       </div>
 
@@ -198,6 +194,42 @@ const articleSchema = [
   </main>
 
   <Footer />
+
+  <script is:inline>
+    function initArticleShare() {
+      const btn = document.querySelector('[data-share-article]');
+      if (!btn || btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', async () => {
+        const title = btn.getAttribute('data-share-title') || document.title;
+        const url = window.location.href;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title, url });
+            return;
+          } catch {}
+        }
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(url).catch(() => {});
+        } else {
+          const tmp = document.createElement('textarea');
+          tmp.value = url;
+          tmp.setAttribute('readonly', '');
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          try { document.execCommand('copy'); } catch {}
+          document.body.removeChild(tmp);
+        }
+        const orig = btn.textContent;
+        btn.textContent = 'Ссылка скопирована ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    }
+    initArticleShare();
+    document.addEventListener('astro:page-load', initArticleShare);
+  </script>
 </BaseLayout>
 
 <style>
@@ -254,6 +286,26 @@ const articleSchema = [
   .vp-post-cat {
     color: #0B0C0F;
     font-weight: 500;
+  }
+
+  .vp-post-share {
+    appearance: none;
+    border: none;
+    background: #FFFFFF;
+    color: #0B0C0F;
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    min-height: 36px;
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  .vp-post-share:hover {
+    background: #0B0C0F;
+    color: #FFFFFF;
   }
 
   /* ---- Header + Open Editorial Standfirst (01) ---- */

@@ -94,10 +94,13 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
         </label>
 
         <div class="vp-c1-ffoot">
-          <span class="vp-c1-legal">
-            Нажимая кнопку, вы соглашаетесь с{' '}
-            <a href="/privacy/" class="vp-c1-legal-link">политикой конфиденциальности</a>.
-          </span>
+          <label class="vp-c1-consent">
+            <input type="checkbox" name="consent" required class="vp-c1-checkbox" />
+            <span>
+              Даю согласие на обработку ПДн по{' '}
+              <a href="/privacy/" class="vp-c1-legal-link">политике конфиденциальности</a>.
+            </span>
+          </label>
           <button type="submit" data-contact-submit class="vp-c1-submit">
             Отправить заявку →
           </button>
@@ -115,36 +118,93 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
     if (!stage || stage.dataset.bound === 'true') return;
     stage.dataset.bound = 'true';
 
-    // Copy handle
+    // Copy handle with legacy fallback
     const copyBtn = stage.querySelector('[data-contact-copy]');
     const copyLbl = stage.querySelector('[data-contact-copy-label]');
     copyBtn?.addEventListener('click', () => {
-      navigator.clipboard?.writeText(tgHandle).catch(() => {});
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(tgHandle).catch(() => {});
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = tgHandle;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand('copy'); } catch {}
+        document.body.removeChild(tmp);
+      }
       if (!copyLbl) return;
       const orig = copyLbl.textContent;
       copyLbl.textContent = 'Скопировано ✓';
       setTimeout(() => { copyLbl.textContent = orig; }, 1600);
     });
 
-    // Service chips
+    // Service chips + URL prefill (?service=ecommerce|web|wb-ozon|logo) + localStorage draft
+    const DRAFT_KEY = 'vp_contact_draft_v1';
+    const serviceSlugMap = {
+      web: 'Лендинг / сайт',
+      ecommerce: 'Интернет-магазин',
+      'wb-ozon': 'WB и Ozon',
+      logo: 'Логотип и стиль',
+    };
     let selectedService = 'Лендинг / сайт';
     const chips = Array.from(stage.querySelectorAll('[data-contact-chip]'));
+    const selectChip = (label) => {
+      const target = chips.find((c) => c.dataset.contactChip === label);
+      if (!target) return;
+      chips.forEach((c) => {
+        const on = c === target;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      selectedService = label;
+    };
+
     chips.forEach((chip) => {
       chip.addEventListener('click', () => {
-        chips.forEach((c) => {
-          c.classList.remove('is-on');
-          c.setAttribute('aria-pressed', 'false');
-        });
-        chip.classList.add('is-on');
-        chip.setAttribute('aria-pressed', 'true');
-        selectedService = chip.dataset.contactChip || selectedService;
+        selectChip(chip.dataset.contactChip || selectedService);
+        saveDraft();
       });
     });
 
-    // Lead form submit
+    // Lead form submit + draft persistence
     const form = stage.querySelector('[data-contact-form]');
     const statusEl = stage.querySelector('[data-contact-status]');
     const submitBtn = stage.querySelector('[data-contact-submit]');
+    const nameInput = form?.querySelector('input[name="name"]');
+    const taskInput = form?.querySelector('textarea[name="task"]');
+
+    const saveDraft = () => {
+      try {
+        window.localStorage.setItem(
+          DRAFT_KEY,
+          JSON.stringify({
+            service: selectedService,
+            name: nameInput?.value || '',
+            task: taskInput?.value || '',
+          })
+        );
+      } catch {}
+    };
+
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(DRAFT_KEY) || 'null');
+      if (saved) {
+        if (saved.service) selectChip(saved.service);
+        if (saved.name && nameInput && !nameInput.value) nameInput.value = saved.name;
+        if (saved.task && taskInput && !taskInput.value) taskInput.value = saved.task;
+      }
+    } catch {}
+
+    const urlService = new URLSearchParams(window.location.search).get('service');
+    if (urlService && serviceSlugMap[urlService]) {
+      selectChip(serviceSlugMap[urlService]);
+    }
+
+    nameInput?.addEventListener('input', saveDraft);
+    taskInput?.addEventListener('input', saveDraft);
 
     const showStatus = (text, isError = false) => {
       if (!statusEl) return;
@@ -159,6 +219,7 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
       const name = String(fd.get('name') || '').trim();
       const contact = String(fd.get('contact') || '').trim();
       const task = String(fd.get('task') || '').trim();
+      const consentEl = form.querySelector('input[name="consent"]');
 
       if (name.length < 2) {
         showStatus('Укажите ваше имя (минимум 2 символа).', true);
@@ -168,6 +229,11 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
       if (contact.length < 4) {
         showStatus('Укажите Telegram или номер телефона для связи.', true);
         form.querySelector('input[name="contact"]')?.focus();
+        return;
+      }
+      if (consentEl && !consentEl.checked) {
+        showStatus('Поставьте галочку согласия на обработку персональных данных.', true);
+        consentEl.focus();
         return;
       }
 
@@ -194,6 +260,7 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           showStatus('Заявка отправлена. Отвечу вам лично в течение дня.');
+          try { window.localStorage.removeItem(DRAFT_KEY); } catch {}
           form.reset();
         } catch {
           showStatus(`Не удалось отправить автоматически. Напишите напрямую в ${tgHandle} или на ${fallbackEmail}.`, true);
@@ -213,6 +280,7 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
 
       window.open(`${tgUrl}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
       showStatus('Открыли Telegram с вашей заявкой. Если мессенджер не открылся, скопируйте ник слева.');
+      try { window.localStorage.removeItem(DRAFT_KEY); } catch {}
       form.reset();
     });
   }
@@ -484,12 +552,25 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
     flex-wrap: wrap;
   }
 
-  .vp-c1-legal {
+  .vp-c1-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
     font-family: 'Golos Text', system-ui, sans-serif;
-    font-size: 0.7rem;
-    color: rgba(234, 234, 236, 0.44);
-    max-width: 16rem;
-    line-height: 1.38;
+    font-size: 0.76rem;
+    color: rgba(234, 234, 236, 0.68);
+    max-width: 19rem;
+    line-height: 1.42;
+    cursor: pointer;
+  }
+
+  .vp-c1-checkbox {
+    margin-top: 0.1rem;
+    width: 20px;
+    height: 20px;
+    accent-color: #0029FF;
+    flex-shrink: 0;
+    cursor: pointer;
   }
 
   .vp-c1-legal-link {

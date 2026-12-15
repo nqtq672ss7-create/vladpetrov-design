@@ -498,9 +498,10 @@ const caseCreativeWorkSchema = {
 
         <div class="flex flex-wrap items-center gap-4" data-reveal="strip">
           <a
-            href={contacts.telegram}
+            href={`${contacts.telegram}?text=${encodeURIComponent(`Привет! Понравился кейс «${cs.title}», нужен похожий проект.`)}`}
             target="_blank"
             rel="noopener noreferrer"
+            data-ym-goal="case_telegram_click"
             class="inline-flex items-center gap-2.5 bg-klein text-white font-display-black text-xs sm:text-sm uppercase tracking-wider px-7 py-4 hover:bg-[#0A0A0C] transition-colors"
           >
             <span data-en="Build a project like this">Сделать проект такого уровня</span>

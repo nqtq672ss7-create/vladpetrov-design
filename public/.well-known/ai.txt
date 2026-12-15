@@ -12,6 +12,7 @@ Allow: /case/
 
 # Preferred structured context for LLMs and AI search engines
 LLMs: https://bypetrov.com/llms.txt
+LLMs-Full: https://bypetrov.com/llms-full.txt
 Sitemap: https://bypetrov.com/sitemap.xml
 Contact: https://t.me/vladpetroov
 Email: vladislavpetroov723@gmail.com
