@@ -2,8 +2,8 @@
 import { contacts } from '../data/contacts';
 ---
 
-<section data-motion-hero class="relative z-10 pt-4 pb-0 md:pt-6 lg:pt-2 lg:min-h-[calc(100svh-76px)] lg:flex lg:flex-col lg:justify-end bg-[#EAEAEC] overflow-hidden">
-  <div class="max-w-[86.25rem] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<section data-motion-hero class="relative lg:sticky lg:top-0 z-[1] pt-4 pb-0 md:pt-6 lg:pt-2 lg:min-h-[calc(100svh-76px)] lg:flex lg:flex-col lg:justify-end bg-[#EAEAEC] overflow-hidden">
+  <div data-hero-parallax-inner class="hero-parallax-inner max-w-[86.25rem] w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-8 lg:gap-4 items-end relative z-10">
       
@@ -136,9 +136,91 @@ import { contacts } from '../data/contacts';
     </div>
 
   </div>
+  <div data-hero-curtain-veil class="hero-curtain-veil" aria-hidden="true"></div>
 </section>
 
+<script is:inline>
+  (function () {
+    let cleanupParallax = null;
+
+    function initHeroCurtainParallax() {
+      if (cleanupParallax) {
+        cleanupParallax();
+        cleanupParallax = null;
+      }
+
+      const hero = document.querySelector('[data-motion-hero]');
+      const inner = document.querySelector('[data-hero-parallax-inner]');
+      const veil = document.querySelector('[data-hero-curtain-veil]');
+      const folders = document.getElementById('folders');
+      if (!hero || !inner || !veil || !folders) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let rafId = 0;
+
+      const update = () => {
+        rafId = 0;
+        const vh = window.innerHeight || 900;
+        const rect = folders.getBoundingClientRect();
+        const isDesktop = window.innerWidth >= 1024;
+
+        if (rect.top >= vh) {
+          inner.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          veil.style.opacity = '0';
+          return;
+        }
+
+        const p = Math.max(0, Math.min(1, 1 - rect.top / vh));
+        const shiftY = isDesktop ? -(p * 110) : p * 48;
+        const scale = isDesktop ? 1 - p * 0.042 : 1 - p * 0.025;
+        const dim = isDesktop ? p * 0.30 : p * 0.22;
+
+        inner.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        veil.style.opacity = dim.toFixed(3);
+      };
+
+      const onScroll = () => {
+        if (!rafId) rafId = requestAnimationFrame(update);
+      };
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      update();
+
+      cleanupParallax = () => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        if (rafId) cancelAnimationFrame(rafId);
+      };
+    }
+
+    initHeroCurtainParallax();
+    document.addEventListener('astro:page-load', initHeroCurtainParallax);
+    document.addEventListener('astro:before-swap', () => {
+      if (cleanupParallax) {
+        cleanupParallax();
+        cleanupParallax = null;
+      }
+    });
+  })();
+</script>
+
 <style>
+  .hero-parallax-inner {
+    transform-origin: center top;
+    will-change: transform;
+  }
+
+  .hero-curtain-veil {
+    position: absolute;
+    inset: 0;
+    background: #0B0C0F;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 15;
+    will-change: opacity;
+  }
+
   .hero-v2-copy {
     font-family: 'Golos Text', system-ui, sans-serif;
     font-weight: 400;
