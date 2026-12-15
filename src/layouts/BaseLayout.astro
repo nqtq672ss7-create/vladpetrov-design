@@ -133,9 +133,12 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="author" content={contacts.author} />
+  <meta name="format-detection" content="telephone=no" />
   <meta name="robots" content={robots} />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href={canonicalURL} />
+  <link rel="alternate" hreflang="ru" href={canonicalURL} />
+  <link rel="alternate" hreflang="x-default" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <link rel="dns-prefetch" href="https://mc.yandex.ru" />
   <link rel="preload" as="font" type="font/woff2" href={unboundedCyr400} crossorigin />
