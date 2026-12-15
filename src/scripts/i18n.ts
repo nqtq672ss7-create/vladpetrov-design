@@ -308,6 +308,9 @@ const RU_TO_EN: Record<string, string> = {
   'Открыть чат ↗': 'Open chat ↗',
   'Скопировать': 'Copy',
   'Оставить заявку': 'Send a brief',
+  'Удобнее с телефона?': 'Prefer texting on your phone?',
+  'Наведите камеру на QR-код, чтобы сразу открыть чат с @vladpetroov.':
+    'Scan the QR code with your camera to open @vladpetroov directly.',
   'Отвечу в удобный канал': 'I reply in your preferred channel',
   'Лендинг / сайт': 'Landing / Website',
   'WB и Ozon': 'Marketplace Cards',

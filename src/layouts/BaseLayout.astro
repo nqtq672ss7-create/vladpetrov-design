@@ -350,13 +350,46 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </style>
 
   <script>
-    import { initMotionEngine } from '../scripts/motionEngine';
+    import { initI18n } from '../scripts/i18n';
 
-    const scheduleMotion = () => {
-      requestAnimationFrame(() => initMotionEngine());
+    const MOTION_SELECTOR =
+      'main [data-reveal], main [data-motion-hero], main [data-folder-card], main [data-velocity-marquee], main [data-kinetic-site], main [data-preview-video]';
+
+    let progressBound = false;
+    const initLiteScrollProgress = () => {
+      if (progressBound) return;
+      progressBound = true;
+      let raf = 0;
+      const sync = () => {
+        raf = 0;
+        const bar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+        if (!bar) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+        bar.style.transform = `scaleX(${p.toFixed(4)})`;
+      };
+      const onScroll = () => {
+        if (!raf) raf = requestAnimationFrame(sync);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      document.addEventListener('astro:page-load', sync);
+      sync();
     };
 
-    document.addEventListener('astro:page-load', scheduleMotion);
+    const schedulePageScripts = () => {
+      initI18n();
+      initLiteScrollProgress();
+      if (document.querySelector(MOTION_SELECTOR)) {
+        requestAnimationFrame(() => {
+          import('../scripts/motionEngine').then(({ initMotionEngine }) => initMotionEngine());
+        });
+      } else {
+        document.documentElement.classList.remove('vp-motion-ready');
+      }
+    };
+
+    document.addEventListener('astro:page-load', schedulePageScripts);
   </script>
 </body>
 </html>

@@ -38,6 +38,22 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
             </button>
           </div>
         </div>
+
+        <div class="vp-c1-qr-card hidden lg:flex" aria-label="QR-код для перехода в Telegram с телефона">
+          <img
+            src="/qr-telegram.svg"
+            alt="QR-код Telegram @vladpetroov"
+            width="84"
+            height="84"
+            loading="lazy"
+            decoding="async"
+            class="vp-c1-qr-img"
+          />
+          <div class="vp-c1-qr-copy">
+            <span class="vp-c1-qr-title">Удобнее с телефона?</span>
+            <span class="vp-c1-qr-desc">Наведите камеру на QR-код, чтобы сразу открыть чат с {tgHandle}.</span>
+          </div>
+        </div>
       </div>
 
       <form class="vp-c1-form" data-contact-form novalidate data-reveal="strip" data-reveal-delay="100">
@@ -427,6 +443,45 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
 
   .vp-c1-tg-copy:hover {
     background: #141517;
+  }
+
+  .vp-c1-qr-card {
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 24rem;
+  }
+
+  .vp-c1-qr-img {
+    width: 84px;
+    height: 84px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .vp-c1-qr-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .vp-c1-qr-title {
+    font-family: 'Unbounded', system-ui, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #FFFFFF;
+  }
+
+  .vp-c1-qr-desc {
+    font-family: 'Golos Text', system-ui, sans-serif;
+    font-size: 0.78rem;
+    line-height: 1.42;
+    color: rgba(234, 234, 236, 0.66);
   }
 
   .vp-c1-form {
