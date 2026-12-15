@@ -56,7 +56,7 @@ def send_gmail(
     body_text: str,
 ) -> tuple[bool, str]:
     msg = EmailMessage()
-    msg["From"] = f"bypetrov.com <{gmail_user}>"
+    msg["From"] = gmail_user
     msg["To"] = to_email
     msg["Subject"] = subject
     msg.set_content(body_text)
