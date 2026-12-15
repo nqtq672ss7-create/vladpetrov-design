@@ -360,10 +360,30 @@ const navLinks = [
   .vp-hdr-logo-pill {
     display: inline-flex;
     align-items: center;
+    min-height: 40px;
     padding: 0.4rem 0;
     background-color: transparent;
     border: none;
     text-decoration: none;
+    transition: background-color 200ms ease, transform 200ms ease;
+  }
+
+  @media (max-width: 767px) {
+    .vp-hdr-logo-pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(11, 12, 15, 0.08);
+    }
+
+    :global(.vp-header.is-over-dark) .vp-hdr-logo-pill {
+      background-color: #0B0C0F;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    :global(.vp-header.is-over-blue) .vp-hdr-logo-pill {
+      background-color: #0029FF;
+    }
   }
 
   :global(.vp-header.is-over-dark) .vp-logo-light {

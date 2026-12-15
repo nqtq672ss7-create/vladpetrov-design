@@ -70,8 +70,15 @@ const RU_TO_EN: Record<string, string> = {
   'Обсудить проект': 'Discuss project',
 
   // Portfolio Section & Showcase
+  'КЕЙСЫ': 'CASES',
   'РАБОТЫ': 'WORK',
+  'Избранные кейсы и папки по направлениям.': 'Featured case studies and category folders.',
   'Кликни по папке, откроется раздел.': 'Click any folder to open the full category.',
+  'Дизайн в Figma, чистый код без конструкторов, 100/100 PageSpeed.':
+    'Figma design, clean custom code without builders, 100/100 PageSpeed.',
+  'Многостраничный сайт студии архитектуры и интерьеров в Казани.':
+    'Multi-page website for an architecture and interior design studio.',
+  'Кейс ↗': 'Case ↗',
   'Наведи на папку или кликай сразу: откроется страница раздела.':
     'Hover a folder or click straight in to open the full category.',
   'ФОКУС': 'FOCUS',

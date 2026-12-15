@@ -206,3 +206,12 @@ const filters = [
   initReviewsSplit();
   document.addEventListener('astro:page-load', initReviewsSplit);
 </script>
+
+<style>
+  @media (max-width: 767px) {
+    .vp-rev-tab {
+      min-height: 42px;
+      padding: 0.5rem 0.95rem;
+    }
+  }
+</style>

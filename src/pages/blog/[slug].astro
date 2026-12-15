@@ -226,6 +226,9 @@ const articleSchema = [
   }
 
   .vp-post-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
     font-family: 'Golos Text', system-ui, sans-serif;
     font-size: 0.875rem;
     font-weight: 500;
@@ -294,9 +297,14 @@ const articleSchema = [
   /* ---- Layout: TOC + Prose ---- */
   .vp-post-layout {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
     padding: clamp(2.25rem, 4vw, 3.25rem) 0;
+  }
+
+  .vp-post-toc {
+    min-width: 0;
+    max-width: 100%;
   }
 
   @media (min-width: 1024px) {
@@ -332,8 +340,10 @@ const articleSchema = [
   }
 
   .vp-post-toc-list a {
-    font-size: 0.85rem;
-    line-height: 1.4;
+    display: inline-block;
+    padding: 0.25rem 0;
+    font-size: 0.88rem;
+    line-height: 1.45;
     color: rgba(20, 21, 23, 0.72);
     text-decoration: none;
     transition: color 160ms ease;
@@ -345,6 +355,8 @@ const articleSchema = [
 
   /* ---- Editorial Prose ---- */
   .vp-article-prose {
+    min-width: 0;
+    width: 100%;
     max-width: 72ch;
     font-family: 'Golos Text', system-ui, sans-serif;
     font-size: clamp(1rem, 1.15vw, 1.08rem);
@@ -406,14 +418,15 @@ const articleSchema = [
 
   .vp-article-prose :global(table) {
     width: 100%;
+    max-width: 100%;
     border-collapse: collapse;
     margin: 1.75rem 0;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     background: #F4F4F6;
     border-radius: 12px;
-    overflow: hidden;
     display: block;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .vp-article-prose :global(th),
