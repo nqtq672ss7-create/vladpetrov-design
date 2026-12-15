@@ -16,6 +16,8 @@ export const GET: APIRoute = async () => {
     `> Автор: ${contacts.author} (bypetrov)`,
     `> Статус: ${contacts.legalStatus}, официальный чек «Мой налог», договор и поэтапная оплата 50% / 50%`,
     `> Сайт: https://bypetrov.com/`,
+    `> Об авторе: https://bypetrov.com/about/`,
+    `> RSS-лента блога: https://bypetrov.com/rss.xml`,
     `> Telegram: ${contacts.telegram} (${contacts.telegramUsername})`,
     `> Email: ${contacts.email}`,
     `> География: ${contacts.city} и удалённо по всему миру`,

@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import TildaVsCodeCalc from '../../components/TildaVsCodeCalc.astro';
 import { contacts } from '../../data/contacts';
 
 export async function getStaticPaths() {
@@ -58,7 +59,7 @@ const articleSchema = [
     inLanguage: 'ru-RU',
     datePublished: entry.data.date,
     dateModified: entry.data.date,
-    image: `${siteOrigin}/og-cover.jpg`,
+    image: `${siteOrigin}/og/blog-${entry.id}.png`,
     author: { '@id': `${siteOrigin}/#person` },
     publisher: { '@id': `${siteOrigin}/#person` },
   },
@@ -78,6 +79,7 @@ const articleSchema = [
   title={`${entry.data.title} | Блог bypetrov`}
   description={entry.data.description}
   ogType="article"
+  ogImage={`/og/blog-${entry.id}.png`}
   includeServiceSchema={false}
   jsonLd={articleSchema}
 >
@@ -136,6 +138,8 @@ const articleSchema = [
       </div>
 
       <!-- Author E-E-A-T Footer Card -->
+      {entry.id === 'clean-code-vs-tilda-2026' && <TildaVsCodeCalc compact={true} />}
+
       <section class="vp-post-author" aria-label="Автор статьи">
         <div class="vp-post-author-left">
           <img

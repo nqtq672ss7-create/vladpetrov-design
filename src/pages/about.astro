@@ -1,0 +1,714 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { contacts } from '../data/contacts';
+
+const siteOrigin = (Astro.site || 'https://bypetrov.com').toString().replace(/\/$/, '');
+const aboutUrl = `${siteOrigin}/about/`;
+
+const aboutSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${aboutUrl}#profile`,
+    url: aboutUrl,
+    name: 'Владислав Петров (bypetrov): веб-дизайнер и разработчик',
+    description:
+      'Частный веб-дизайнер и разработчик сайтов под ключ на чистом коде без конструкторов. 65+ проектов, рейтинг 5.0 на Авито, официальный статус самозанятого (НПД).',
+    inLanguage: 'ru-RU',
+    dateCreated: '2024-01-15',
+    dateModified: '2026-12-16',
+    mainEntity: { '@id': `${siteOrigin}/#person` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteOrigin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Обо мне', item: aboutUrl },
+    ],
+  },
+];
+
+const facts = [
+  { value: '65+', label: 'запущенных проектов в дизайне и коде' },
+  { value: '5.0', label: 'средний рейтинг по отзывам на Авито' },
+  { value: '0 ₽/мес', label: 'абонентка за конструктор после сдачи' },
+  { value: '14 дней', label: 'бесплатная гарантия на код и вёрстку' },
+];
+
+const principles = [
+  {
+    num: '01',
+    title: 'Напрямую, без менеджеров',
+    text: 'Общаетесь лично со мной на каждом этапе: от разбора задачи до публикации на домене. Решения принимаются за минуты, без испорченного телефона и агентских наценок.',
+  },
+  {
+    num: '02',
+    title: 'Дизайн + чистый код в одних руках',
+    text: 'Сначала проектирую структуру и рисую макет в Figma, затем собираю проект на Astro, React или Next.js. Вёрстка точно повторяет дизайн, грузится меньше секунды и не зависит от подписок Tilda.',
+  },
+  {
+    num: '03',
+    title: 'Фиксированная смета и НПД',
+    text: 'Работаю официально как самозанятый: договор, чек из приложения «Мой налог» для бухгалтерии ООО и ИП, поэтапная оплата 50% / 50%. Смета не растёт в процессе.',
+  },
+  {
+    num: '04',
+    title: 'Готовность к трафику и 152-ФЗ',
+    text: 'Подключаю Яндекс.Метрику, цели, заявки в Telegram, ЮKassa, Т-Банк и СБП (54-ФЗ), локальные шрифты без зарубежных CDN, чистую SEO-структуру и разметку для нейросетей (GEO).',
+  },
+];
+
+const stackGroups = [
+  {
+    tag: 'ДИЗАЙН И СТРУКТУРА',
+    items: ['Figma', 'Прототипирование и UX', 'Айдентика и логотипы (SVG/PDF/EPS)', 'Инфографика и Rich-контент WB / Ozon'],
+  },
+  {
+    tag: 'ФРОНТЕНД И СКОРОСТЬ',
+    items: ['Astro 5', 'React / TypeScript', 'Tailwind CSS', 'Motion & Lenis', 'Core Web Vitals (LCP < 1s)'],
+  },
+  {
+    tag: 'ИНТЕГРАЦИИ И 152-ФЗ',
+    items: ['ЮKassa, Т-Банк, СБП (54-ФЗ)', 'Telegram Bot API & Mini Apps', 'Yandex Cloud Functions', 'SEO, Schema.org JSON-LD, GEO (llms.txt)'],
+  },
+];
+
+const profiles = [
+  { name: 'Telegram', handle: contacts.telegramUsername, url: contacts.telegram, desc: 'Быстрая связь и расчёт задачи' },
+  { name: 'Telegram-канал', handle: '@vladpetrovdzn', url: contacts.telegramChannel, desc: 'Кейсы, процессы и разборы' },
+  { name: 'Авито', handle: 'Рейтинг 5.0', url: 'https://www.avito.ru/user/6d8f9e5b300ffea22c6f4ead85ee7887/profile', desc: 'Подтверждённые отзывы клиентов' },
+  { name: 'Habr', handle: 'habr.com/bypetrov', url: 'https://habr.com/ru/users/bypetrov/', desc: 'Технические статьи и разборы' },
+  { name: 'VC.ru', handle: 'vc.ru/id6213724', url: 'https://vc.ru/id6213724', desc: 'Сметы и кейсы для бизнеса' },
+  { name: 'Behance', handle: 'behance.net', url: 'https://www.behance.net/cc9e9130', desc: 'Презентации дизайн-проектов' },
+  { name: 'Dprofile', handle: 'dprofile.ru/bypetrov', url: 'https://dprofile.ru/bypetrov', desc: 'Портфолио на российской площадке' },
+  { name: 'ВКонтакте', handle: 'vk.ru/vladpetrovagency', url: contacts.vk, desc: 'Сообщество и примеры работ' },
+];
+---
+
+<BaseLayout
+  title="Обо мне: Владислав Петров (bypetrov) | Веб-дизайнер и разработчик"
+  description="Владислав Петров (bypetrov): частный веб-дизайнер и разработчик сайтов на чистом коде без конструкторов. 65+ проектов, рейтинг 5.0 на Авито, официальная работа по НПД."
+  ogImage="/og/about.png"
+  includeServiceSchema={false}
+  jsonLd={aboutSchema}
+>
+  <Header />
+
+  <main id="top" class="vp-about-page">
+    <!-- 1. Obsidian Hero -->
+    <section class="vp-about-hero">
+      <div class="vp-about-container">
+        <div class="vp-about-subnav">
+          <a href="/" class="vp-about-back">← Главная</a>
+          <span class="vp-about-kicker">ОБ АВТОРЕ / E-E-A-T</span>
+        </div>
+
+        <div class="vp-about-hero-grid">
+          <div class="vp-about-hero-copy">
+            <h1 class="vp-about-h1">
+              ВЛАДИСЛАВ<br />ПЕТРОВ<span class="vp-about-dot">.</span>
+            </h1>
+            <p class="vp-about-lead">
+              Частный веб-дизайнер и разработчик (<strong>bypetrov</strong>). Проектирую и собираю сайты, интернет-магазины, логотипы и карточки WB / Ozon под ключ на чистом коде. Без менеджеров, шаблонов и вечной абонентки конструкторов.
+            </p>
+
+            <div class="vp-about-actions">
+              <a
+                href={contacts.telegram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="vp-about-btn vp-about-btn--primary"
+              >
+                Написать в Telegram
+              </a>
+              <a href="/#telegram" class="vp-about-btn vp-about-btn--ghost">
+                Оставить заявку
+              </a>
+            </div>
+          </div>
+
+          <div class="vp-about-portrait-card">
+            <img
+              src="/vlad-petrov-v6.webp"
+              alt="Владислав Петров, веб-дизайнер и разработчик bypetrov"
+              width="520"
+              height="640"
+              class="vp-about-portrait-img"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <div class="vp-about-portrait-caption">
+              <span>{contacts.legalStatus}</span>
+              <span>{contacts.city} / Онлайн по РФ и СНГ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vp-about-facts">
+          {facts.map((f) => (
+            <div class="vp-about-fact">
+              <div class="vp-about-fact-val">{f.value}</div>
+              <div class="vp-about-fact-lbl">{f.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Principles -->
+    <section class="vp-about-section">
+      <div class="vp-about-container">
+        <div class="vp-about-sec-head">
+          <span class="vp-about-sec-kicker">01 / ПОДХОД</span>
+          <h2 class="vp-about-h2">КАК Я РАБОТАЮ</h2>
+        </div>
+
+        <div class="vp-about-grid-2">
+          {principles.map((p) => (
+            <article class="vp-about-card">
+              <span class="vp-about-card-num">{p.num}</span>
+              <h3 class="vp-about-card-title">{p.title}</h3>
+              <p class="vp-about-card-text">{p.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Stack -->
+    <section class="vp-about-section vp-about-section--tight">
+      <div class="vp-about-container">
+        <div class="vp-about-sec-head">
+          <span class="vp-about-sec-kicker">02 / ИНСТРУМЕНТЫ</span>
+          <h2 class="vp-about-h2">СТЕК И КОМПЕТЕНЦИИ</h2>
+        </div>
+
+        <div class="vp-about-grid-3">
+          {stackGroups.map((g) => (
+            <div class="vp-about-card">
+              <div class="vp-about-stack-tag">{g.tag}</div>
+              <ul class="vp-about-stack-list">
+                {g.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Verified Profiles -->
+    <section class="vp-about-section vp-about-section--tight">
+      <div class="vp-about-container">
+        <div class="vp-about-sec-head">
+          <span class="vp-about-sec-kicker">03 / ПЛОЩАДКИ</span>
+          <h2 class="vp-about-h2">ОФИЦИАЛЬНЫЕ ПРОФИЛИ</h2>
+        </div>
+
+        <div class="vp-about-profiles">
+          {profiles.map((prof) => (
+            <a
+              href={prof.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="vp-about-prof-card"
+            >
+              <div class="vp-about-prof-top">
+                <strong class="vp-about-prof-name">{prof.name}</strong>
+                <span class="vp-about-prof-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="vp-about-prof-handle">{prof.handle}</div>
+              <p class="vp-about-prof-desc">{prof.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Final CTA -->
+    <section class="vp-about-section">
+      <div class="vp-about-container">
+        <div class="vp-about-cta-box">
+          <div class="vp-about-cta-copy">
+            <span class="vp-about-cta-kicker">ОБСУДИТЬ ПРОЕКТ</span>
+            <h2 class="vp-about-cta-title">Есть задача по сайту, магазину или брендингу?</h2>
+            <p class="vp-about-cta-text">
+              Пришлите короткое описание в Telegram или через форму на главной. В течение дня дам честный ориентир по срокам, бюджету и структуре.
+            </p>
+          </div>
+          <div class="vp-about-cta-actions">
+            <a
+              href={contacts.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="vp-about-btn vp-about-btn--primary"
+            >
+              Написать в Telegram
+            </a>
+            <a href="/portfolio/web/" class="vp-about-btn vp-about-btn--ghost">
+              Смотреть работы
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .vp-about-page {
+    background: #EAEAEC;
+    color: #0B0C0F;
+    min-height: 100vh;
+  }
+
+  .vp-about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 40px);
+  }
+
+  /* Hero */
+  .vp-about-hero {
+    background: #0B0C0F;
+    color: #FFFFFF;
+    padding: clamp(104px, 12vw, 140px) 0 clamp(48px, 6vw, 72px);
+    border-radius: 0 0 14px 14px;
+  }
+
+  .vp-about-subnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: clamp(28px, 4vw, 44px);
+    flex-wrap: wrap;
+  }
+
+  .vp-about-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .vp-about-back:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .vp-about-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: #A1A6B2;
+  }
+
+  .vp-about-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .vp-about-h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.1rem, 5.2vw, 4.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+    color: #FFFFFF;
+  }
+
+  .vp-about-dot {
+    color: #0029FF;
+  }
+
+  .vp-about-lead {
+    font-family: 'Golos Text', sans-serif;
+    font-size: clamp(1rem, 1.4vw, 1.18rem);
+    line-height: 1.62;
+    color: #D2D5DC;
+    max-width: 58ch;
+    margin: 0 0 28px;
+  }
+
+  .vp-about-lead strong {
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+
+  .vp-about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .vp-about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .vp-about-btn:active {
+    transform: scale(0.98);
+  }
+
+  .vp-about-btn--primary {
+    background: #0029FF;
+    color: #FFFFFF;
+    border: 1px solid #0029FF;
+  }
+
+  .vp-about-btn--primary:hover {
+    background: #1A3FFF;
+  }
+
+  .vp-about-btn--ghost {
+    background: transparent;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .vp-about-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.48);
+  }
+
+  .vp-about-portrait-card {
+    background: #14161B;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .vp-about-portrait-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4.4;
+    object-fit: cover;
+    object-position: center 15%;
+  }
+
+  .vp-about-portrait-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: #A1A6B2;
+  }
+
+  .vp-about-facts {
+    margin-top: clamp(32px, 5vw, 52px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .vp-about-fact {
+    background: #14161B;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+
+  .vp-about-fact-val {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    color: #FFFFFF;
+    margin-bottom: 6px;
+  }
+
+  .vp-about-fact-lbl {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: #A1A6B2;
+  }
+
+  /* Sections */
+  .vp-about-section {
+    padding: clamp(48px, 6vw, 80px) 0;
+  }
+
+  .vp-about-section--tight {
+    padding-top: 0;
+  }
+
+  .vp-about-sec-head {
+    margin-bottom: clamp(20px, 3vw, 32px);
+  }
+
+  .vp-about-sec-kicker {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: #0029FF;
+    margin-bottom: 8px;
+  }
+
+  .vp-about-h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.45rem, 3vw, 2.2rem);
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: #0B0C0F;
+  }
+
+  .vp-about-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .vp-about-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .vp-about-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(11, 12, 15, 0.08);
+    border-radius: 14px;
+    padding: clamp(20px, 3vw, 28px);
+  }
+
+  .vp-about-card-num {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #0029FF;
+    margin-bottom: 12px;
+  }
+
+  .vp-about-card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 10px;
+    color: #0B0C0F;
+  }
+
+  .vp-about-card-text {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #3D414A;
+    margin: 0;
+  }
+
+  .vp-about-stack-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #0029FF;
+    margin-bottom: 14px;
+  }
+
+  .vp-about-stack-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vp-about-stack-list li {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.96rem;
+    color: #1B1E24;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .vp-about-stack-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #0029FF;
+  }
+
+  /* Profiles */
+  .vp-about-profiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .vp-about-prof-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px solid rgba(11, 12, 15, 0.08);
+    border-radius: 14px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease, transform 0.18s ease;
+  }
+
+  .vp-about-prof-card:hover {
+    border-color: #0029FF;
+    transform: translateY(-2px);
+  }
+
+  .vp-about-prof-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .vp-about-prof-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0B0C0F;
+  }
+
+  .vp-about-prof-arrow {
+    color: #0029FF;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .vp-about-prof-handle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    color: #0029FF;
+    word-break: break-word;
+  }
+
+  .vp-about-prof-desc {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: #555966;
+    margin: 2px 0 0;
+  }
+
+  /* CTA */
+  .vp-about-cta-box {
+    background: #0B0C0F;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: clamp(28px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .vp-about-cta-copy {
+    max-width: 600px;
+  }
+
+  .vp-about-cta-kicker {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: #6E8BFF;
+    margin-bottom: 10px;
+  }
+
+  .vp-about-cta-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    line-height: 1.22;
+    margin: 0 0 12px;
+    color: #FFFFFF;
+  }
+
+  .vp-about-cta-text {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: #C7CBD4;
+    margin: 0;
+  }
+
+  .vp-about-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) {
+    .vp-about-hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .vp-about-portrait-card {
+      max-width: 420px;
+    }
+
+    .vp-about-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vp-about-grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    .vp-about-profiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .vp-about-grid-2,
+    .vp-about-profiles {
+      grid-template-columns: 1fr;
+    }
+
+    .vp-about-btn {
+      width: 100%;
+    }
+
+    .vp-about-actions,
+    .vp-about-cta-actions {
+      width: 100%;
+    }
+  }
+</style>

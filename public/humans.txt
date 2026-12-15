@@ -1,0 +1,11 @@
+/* TEAM */
+Designer & Developer: Vladislav Petrov (bypetrov)
+Site: https://bypetrov.com
+Telegram: https://t.me/vladpetroov
+Email: vladislavpetroov723@gmail.com
+Location: Russia (remote worldwide)
+
+/* SITE */
+Stack: Astro 5, Tailwind CSS, TypeScript, Motion, Lenis
+Typography: Unbounded, Golos Text, JetBrains Mono
+Built by hand without website builders.

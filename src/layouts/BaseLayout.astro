@@ -13,6 +13,7 @@ interface Props {
   title?: string;
   description?: string;
   keywords?: string;
+  ogImage?: string;
   robots?: string;
   ogType?: 'website' | 'article';
   includeServiceSchema?: boolean;
@@ -23,6 +24,7 @@ const {
   title = "bypetrov – Разработка сайтов и интернет-магазинов под ключ",
   description = "Владислав Петров (bypetrov): разработка сайтов и интернет-магазинов в Figma и на чистом коде от 7 дней, подключение оплаты и админки. От 15 000 ₽.",
   keywords = "разработка сайтов, интернет-магазин под ключ, дизайн в Figma, сайты на чистом коде, дизайн логотипов, инфографика WB Ozon",
+  ogImage = "/og-cover.jpg",
   robots = "index, follow, max-image-preview:large",
   ogType = "website",
   includeServiceSchema = true,
@@ -36,7 +38,7 @@ const twitterDescription =
 
 const siteOrigin = (Astro.site || "https://bypetrov.com").toString().replace(/\/$/, "");
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
-const ogImageURL = new URL("/og-cover.jpg", siteOrigin);
+const ogImageURL = new URL(ogImage, siteOrigin);
 
 const socialProfiles = [
   contacts.telegram,
@@ -154,6 +156,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <link rel="alternate" hreflang="ru" href={canonicalURL} />
   <link rel="alternate" hreflang="x-default" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Блог bypetrov (RSS)" href="/rss.xml" />
   <link rel="dns-prefetch" href="https://mc.yandex.ru" />
   <link rel="preload" as="font" type="font/woff2" href={unboundedCyr400} crossorigin />
   <link rel="preload" as="font" type="font/woff2" href={unboundedCyr500} crossorigin />
@@ -211,6 +214,22 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   ))}
   <ClientRouter />
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        {
+          "where": {
+            "and": [
+              { "href_matches": "/*" },
+              { "not": { "href_matches": "/#*" } },
+              { "not": { "selector_matches": "[download]" } }
+            ]
+          },
+          "eagerness": "moderate"
+        }
+      ]
+    }
+  </script>
   <script is:inline>
     (function() {
       var consent = null;
