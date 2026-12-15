@@ -83,6 +83,15 @@ const fallbackEmail = contacts.email;
           ></textarea>
         </div>
 
+        <input
+          type="text"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          class="hidden"
+        />
+
         <div class="slf-consent-row">
           <label class="slf-check-label">
             <input type="checkbox" name="consent" required class="slf-checkbox" />
@@ -182,6 +191,15 @@ const fallbackEmail = contacts.email;
             class="slf-input slf-textarea"
           ></textarea>
         </div>
+
+        <input
+          type="text"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          class="hidden"
+        />
 
         <div class="slf-consent-row">
           <label class="slf-check-label">
@@ -447,7 +465,9 @@ const fallbackEmail = contacts.email;
               contact,
               tariff,
               details,
-              pageUrl: window.location.href,
+              website: String(fd.get('website') || ''),
+              source: 'service-page',
+              page: window.location.href,
             }),
           });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);

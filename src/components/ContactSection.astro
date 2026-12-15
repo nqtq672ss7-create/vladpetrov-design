@@ -109,6 +109,15 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
           ></textarea>
         </label>
 
+        <input
+          type="text"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+          class="hidden"
+        />
+
         <div class="vp-c1-ffoot">
           <label class="vp-c1-consent">
             <input type="checkbox" name="consent" required class="vp-c1-checkbox" />
@@ -187,6 +196,7 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
 
     // Lead form submit + draft persistence
     const form = stage.querySelector('[data-contact-form]');
+    const formStartedAt = Date.now();
     const statusEl = stage.querySelector('[data-contact-status]');
     const submitBtn = stage.querySelector('[data-contact-submit]');
     const nameInput = form?.querySelector('input[name="name"]');
@@ -270,6 +280,8 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
               contact,
               service: selectedService,
               task,
+              website: String(fd.get('website') || ''),
+              startedAt: formStartedAt,
               source: 'home-contact',
               page: window.location.href,
             }),
