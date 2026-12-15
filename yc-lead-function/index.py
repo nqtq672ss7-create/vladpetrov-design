@@ -47,16 +47,32 @@ def get_header(headers: dict, name: str) -> str:
     return ""
 
 
-def send_telegram(bot_token: str, chat_id: str, text_html: str) -> bool:
-    url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
-    payload = json.dumps(
-        {
-            "chat_id": chat_id,
-            "text": text_html,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": True,
-        }
-    ).encode("utf-8")
+def send_telegram(
+    bot_token: str,
+    chat_id: str,
+    text_html: str,
+    relay_url: str = "",
+) -> bool:
+    if relay_url:
+        url = relay_url.strip()
+        payload = json.dumps(
+            {
+                "token": bot_token,
+                "chat_id": chat_id,
+                "text": text_html,
+            }
+        ).encode("utf-8")
+    else:
+        url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+        payload = json.dumps(
+            {
+                "chat_id": chat_id,
+                "text": text_html,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            }
+        ).encode("utf-8")
+
     req = urllib.request.Request(
         url,
         data=payload,
@@ -64,8 +80,15 @@ def send_telegram(bot_token: str, chat_id: str, text_html: str) -> bool:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            return 200 <= resp.status < 300
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            if not (200 <= resp.status < 300):
+                return False
+            raw = resp.read().decode("utf-8", errors="ignore")
+            try:
+                parsed = json.loads(raw)
+                return bool(parsed.get("ok", True))
+            except ValueError:
+                return True
     except (urllib.error.URLError, TimeoutError):
         return False
 
@@ -134,13 +157,14 @@ def handler(event, context):
 
     bot_token = os.environ.get("TG_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TG_CHAT_ID", "").strip()
+    relay_url = os.environ.get("TG_RELAY_URL", "").strip()
 
     if not bot_token or not chat_id:
         return make_response(
             500, {"ok": False, "error": "Server not configured"}, origin
         )
 
-    ok = send_telegram(bot_token, chat_id, "\n".join(lines))
+    ok = send_telegram(bot_token, chat_id, "\n".join(lines), relay_url)
     if not ok:
         return make_response(
             502, {"ok": False, "error": "Telegram delivery failed"}, origin
