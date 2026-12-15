@@ -28,13 +28,17 @@ const faqSchema = {
 <BaseLayout jsonLd={faqSchema}>
   <Header />
   <main class="w-full">
-    <Hero />
-    <PortfolioFolders />
-    <ServicesSection />
-    <ProcessSection />
-    <ReviewsSection />
-    <FaqSection />
-    <ContactSection />
+    <div class="relative">
+      <Hero />
+      <PortfolioFolders />
+    </div>
+    <div class="relative z-20 bg-[#EAEAEC]">
+      <ServicesSection />
+      <ProcessSection />
+      <ReviewsSection />
+      <FaqSection />
+      <ContactSection />
+    </div>
   </main>
   <Footer />
 </BaseLayout>

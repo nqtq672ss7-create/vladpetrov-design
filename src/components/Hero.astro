@@ -165,11 +165,18 @@ import { contacts } from '../data/contacts';
         const isDesktop = window.innerWidth >= 1024;
 
         if (rect.top >= vh) {
+          hero.style.visibility = 'visible';
           inner.style.transform = 'translate3d(0, 0, 0) scale(1)';
           veil.style.opacity = '0';
           return;
         }
 
+        if (rect.top <= 0) {
+          hero.style.visibility = 'hidden';
+          return;
+        }
+
+        hero.style.visibility = 'visible';
         const p = Math.max(0, Math.min(1, 1 - rect.top / vh));
         const shiftY = isDesktop ? -(p * 110) : p * 48;
         const scale = isDesktop ? 1 - p * 0.042 : 1 - p * 0.025;
