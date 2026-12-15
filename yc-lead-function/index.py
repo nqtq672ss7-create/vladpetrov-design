@@ -1,9 +1,10 @@
-import html
+import base64
 import json
 import os
+import smtplib
+import ssl
 import time
-import urllib.error
-import urllib.request
+from email.message import EmailMessage
 
 ALLOWED_ORIGINS = {
     "https://bypetrov.com",
@@ -47,50 +48,27 @@ def get_header(headers: dict, name: str) -> str:
     return ""
 
 
-def send_telegram(
-    bot_token: str,
-    chat_id: str,
-    text_html: str,
-    relay_url: str = "",
-) -> bool:
-    if relay_url:
-        url = relay_url.strip()
-        payload = json.dumps(
-            {
-                "token": bot_token,
-                "chat_id": chat_id,
-                "text": text_html,
-            }
-        ).encode("utf-8")
-    else:
-        url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
-        payload = json.dumps(
-            {
-                "chat_id": chat_id,
-                "text": text_html,
-                "parse_mode": "HTML",
-                "disable_web_page_preview": True,
-            }
-        ).encode("utf-8")
+def send_gmail(
+    gmail_user: str,
+    app_password: str,
+    to_email: str,
+    subject: str,
+    body_text: str,
+) -> tuple[bool, str]:
+    msg = EmailMessage()
+    msg["From"] = f"bypetrov.com <{gmail_user}>"
+    msg["To"] = to_email
+    msg["Subject"] = subject
+    msg.set_content(body_text)
 
-    req = urllib.request.Request(
-        url,
-        data=payload,
-        headers={"Content-Type": "application/json; charset=utf-8"},
-        method="POST",
-    )
+    ctx = ssl.create_default_context()
     try:
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            if not (200 <= resp.status < 300):
-                return False
-            raw = resp.read().decode("utf-8", errors="ignore")
-            try:
-                parsed = json.loads(raw)
-                return bool(parsed.get("ok", True))
-            except ValueError:
-                return True
-    except (urllib.error.URLError, TimeoutError):
-        return False
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=10, context=ctx) as srv:
+            srv.login(gmail_user, app_password)
+            srv.send_message(msg)
+        return True, ""
+    except Exception as exc:  # noqa: BLE001
+        return False, str(exc)
 
 
 def handler(event, context):
@@ -112,8 +90,6 @@ def handler(event, context):
 
     raw_body = event.get("body") or ""
     if event.get("isBase64Encoded"):
-        import base64
-
         raw_body = base64.b64decode(raw_body).decode("utf-8", errors="replace")
 
     try:
@@ -142,32 +118,33 @@ def handler(event, context):
             400, {"ok": False, "error": "Missing required fields"}, origin
         )
 
-    lines = [
-        "<b>Новая заявка с bypetrov.com</b>",
-        "",
-        f"<b>Имя:</b> {html.escape(name)}",
-        f"<b>Контакт:</b> {html.escape(contact)}",
-        f"<b>Услуга / тариф:</b> {html.escape(service)}",
-    ]
-    if task:
-        lines.append(f"<b>Задача:</b> {html.escape(task)}")
-    lines.append(f"<b>Источник:</b> {html.escape(source)}")
-    if page:
-        lines.append(f"<b>Страница:</b> {html.escape(page)}")
+    gmail_user = os.environ.get("GMAIL_USER", "vladislavpetroov723@gmail.com").strip()
+    app_password = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "").strip()
+    to_email = os.environ.get("TO_EMAIL", gmail_user).strip()
 
-    bot_token = os.environ.get("TG_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TG_CHAT_ID", "").strip()
-    relay_url = os.environ.get("TG_RELAY_URL", "").strip()
-
-    if not bot_token or not chat_id:
+    if not gmail_user or not app_password:
         return make_response(
-            500, {"ok": False, "error": "Server not configured"}, origin
+            500, {"ok": False, "error": "SMTP not configured"}, origin
         )
 
-    ok = send_telegram(bot_token, chat_id, "\n".join(lines), relay_url)
+    lines = [
+        "Новая заявка с сайта bypetrov.com",
+        "",
+        f"Имя: {name}",
+        f"Контакт: {contact}",
+        f"Услуга / тариф: {service}",
+    ]
+    if task:
+        lines.append(f"Задача: {task}")
+    lines.append(f"Источник: {source}")
+    if page:
+        lines.append(f"Страница: {page}")
+
+    subject = f"Новая заявка с bypetrov.com: {service} ({name})"
+    ok, err = send_gmail(gmail_user, app_password, to_email, subject, "\n".join(lines))
     if not ok:
         return make_response(
-            502, {"ok": False, "error": "Telegram delivery failed"}, origin
+            502, {"ok": False, "error": f"SMTP failed: {err}"}, origin
         )
 
     return make_response(200, {"ok": True}, origin)

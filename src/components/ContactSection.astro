@@ -4,7 +4,7 @@ import { contacts } from '../data/contacts';
 const tgUrl = contacts.telegram;
 const tgHandle = contacts.telegramUsername;
 const fallbackEmail = contacts.email;
-const leadEndpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || '';
+const leadEndpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || contacts.leadEndpoint;
 const services = ['Лендинг / сайт', 'Интернет-магазин', 'WB и Ozon', 'Логотип и стиль'];
 ---
 

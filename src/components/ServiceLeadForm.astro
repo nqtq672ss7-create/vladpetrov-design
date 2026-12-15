@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { serviceTitle, tiers, compact = false } = Astro.props;
-const leadEndpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || '';
+const leadEndpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || contacts.leadEndpoint;
 const telegramBase = contacts.telegram;
 const fallbackEmail = contacts.email;
 ---
