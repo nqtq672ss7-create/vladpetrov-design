@@ -271,30 +271,67 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
 
       if (leadEndpoint) {
         if (submitBtn) submitBtn.disabled = true;
-        try {
-          const res = await fetch(leadEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({
-              name,
-              contact,
-              service: selectedService,
-              task,
-              website: String(fd.get('website') || ''),
-              startedAt: formStartedAt,
-              source: 'home-contact',
-              page: window.location.href,
-            }),
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          showStatus('Заявка отправлена. Отвечу вам лично в течение дня.');
-          try { window.localStorage.removeItem(DRAFT_KEY); } catch {}
-          form.reset();
-        } catch {
-          showStatus(`Не удалось отправить автоматически. Напишите напрямую в ${tgHandle} или на ${fallbackEmail}.`, true);
-        } finally {
-          if (submitBtn) submitBtn.disabled = false;
-        }
+            const utmRaw = (() => {
+              try {
+                const u = JSON.parse(window.sessionStorage.getItem('vp_utm') || 'null');
+                if (!u) return '';
+                return Object.entries(u).map(([k, v]) => `${k}=${v}`).join(', ');
+              } catch {
+                return '';
+              }
+            })();
+            const taskClean = task.slice(0, 2000);
+            const taskWithUtm = utmRaw ? `${taskClean}${taskClean ? '\n' : ''}[UTM: ${utmRaw}]` : taskClean;
+
+            const ctrl = new AbortController();
+            const timer = window.setTimeout(() => ctrl.abort(), 10000);
+            try {
+              const res = await fetch(leadEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                signal: ctrl.signal,
+                body: JSON.stringify({
+                  name: name.slice(0, 120),
+                  contact: contact.slice(0, 160),
+                  service: selectedService,
+                  task: taskWithUtm,
+                  website: String(fd.get('website') || ''),
+                  startedAt: formStartedAt,
+                  source: 'home-contact',
+                  page: window.location.href,
+                }),
+              });
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              showStatus('Заявка отправлена. Отвечу вам лично в течение дня.');
+              try { window.localStorage.removeItem(DRAFT_KEY); } catch {}
+              form.reset();
+            } catch {
+              const fbLines = [
+                `Заявка с сайта bypetrov.com`,
+                `Направление: ${selectedService}`,
+                `Имя: ${name}`,
+                `Контакт: ${contact}`,
+                taskClean ? `Задача: ${taskClean}` : '',
+              ].filter(Boolean);
+              const fbUrl = `${tgUrl}?text=${encodeURIComponent(fbLines.join('\n'))}`;
+              if (statusEl) {
+                statusEl.textContent = '';
+                statusEl.classList.remove('hidden');
+                statusEl.classList.add('is-error');
+                statusEl.append('Не удалось отправить автоматически. ');
+                const a = document.createElement('a');
+                a.href = fbUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.style.textDecoration = 'underline';
+                a.style.fontWeight = '700';
+                a.textContent = `Отправить готовый текст в ${tgHandle}`;
+                statusEl.append(a, ` или написать на ${fallbackEmail}.`);
+              }
+            } finally {
+              window.clearTimeout(timer);
+              if (submitBtn) submitBtn.disabled = false;
+            }
         return;
       }
 

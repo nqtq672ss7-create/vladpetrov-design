@@ -6,6 +6,7 @@ import ServiceLeadForm from '../../components/ServiceLeadForm.astro';
 import TildaVsCodeCalc from '../../components/TildaVsCodeCalc.astro';
 import { contacts } from '../../data/contacts';
 import { servicePages, type ServicePageConfig } from '../../data/servicePages';
+import reviewsData from '../../data/reviews.json';
 
 export function getStaticPaths() {
   return servicePages.map((page) => ({
@@ -22,6 +23,35 @@ const { page } = Astro.props;
 
 const featuredTier = page.tiers.find((t) => t.featured) || page.tiers[1] || page.tiers[0];
 const secondaryTiers = page.tiers.filter((t) => t !== featuredTier);
+
+const reviewKeywords: Record<ServicePageConfig['slug'], RegExp> = {
+  web: /сайт|магазин|веб/i,
+  ecommerce: /магазин|сайт|сбп/i,
+  'wb-ozon': /инфографика|маркетплейс|карточк/i,
+  logo: /логотип|айдентик/i,
+};
+const matchedReviews = reviewsData.filter((r) =>
+  reviewKeywords[page.slug].test(`${r.category} ${r.text}`)
+);
+const serviceReviews = (matchedReviews.length >= 2 ? matchedReviews : reviewsData).slice(0, 2);
+
+const flagshipCases =
+  page.slug === 'web' || page.slug === 'ecommerce'
+    ? [
+        {
+          slug: 'focus',
+          title: 'ФОКУС',
+          meta: 'Фотокомпания · Москва · Чистый код + калькулятор сметы',
+          href: '/case/focus/',
+        },
+        {
+          slug: 'duplex',
+          title: 'DЮПЛЕКС',
+          meta: 'Архитектурное бюро · Казань · Каталог объектов + скролл-маски',
+          href: '/case/duplex/',
+        },
+      ]
+    : [];
 
 const pageUrl = `https://bypetrov.com/services/${page.slug}/`;
 
@@ -240,6 +270,59 @@ const faqSchema = {
       </section>
     )}
 
+    <!-- 2.5 Thematic Social Proof: Client Reviews + Flagship Case Links -->
+    <section class="srv-section srv-proof-sec">
+      <div class="vp-container">
+        {flagshipCases.length > 0 && (
+          <div class="srv-cases-strip">
+            <div class="srv-proof-head">
+              <span class="srv-proof-kicker">ПРИМЕРЫ РЕАЛИЗАЦИИ</span>
+              <h2 class="srv-proof-h2">Живые кейсы на чистом коде</h2>
+            </div>
+            <div class="srv-cases-grid">
+              {flagshipCases.map((fc) => (
+                <a href={fc.href} class="srv-case-card">
+                  <div>
+                    <strong class="srv-case-title">{fc.title}</strong>
+                    <p class="srv-case-meta">{fc.meta}</p>
+                  </div>
+                  <span class="srv-case-arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="srv-reviews-strip">
+          <div class="srv-proof-head srv-proof-head--row">
+            <div>
+              <span class="srv-proof-kicker">ОТЗЫВЫ ПО НАПРАВЛЕНИЮ · РЕЙТИНГ 5.0</span>
+              <h2 class="srv-proof-h2">Что говорят клиенты</h2>
+            </div>
+            <a
+              href="https://www.avito.ru/user/6d8f9e5b300ffea22c6f4ead85ee7887/profile"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="srv-avito-link"
+            >
+              Все отзывы на Авито ↗
+            </a>
+          </div>
+          <div class="srv-reviews-grid">
+            {serviceReviews.map((rev) => (
+              <article class="srv-rev-card">
+                <div class="srv-rev-top">
+                  <strong class="srv-rev-author">{rev.author}</strong>
+                  <span class="srv-rev-meta">{rev.source} · {rev.date}</span>
+                </div>
+                <p class="srv-rev-text">{rev.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 3. Final Split: Service FAQ (Left) + Lead Form (Right) -->
     <section class="srv-section srv-section--bordered srv-final-sec">
       <div class="vp-container">
@@ -292,6 +375,19 @@ const faqSchema = {
   </main>
 
   <Footer />
+
+  <!-- Mobile Sticky CTA Bar (390px) -->
+  <div class="srv-mobile-sticky" role="region" aria-label="Быстрые действия">
+    <a href="#lead-form" class="srv-ms-btn srv-ms-btn--ghost">Рассчитать</a>
+    <a
+      href={contacts.telegram}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="srv-ms-btn srv-ms-btn--primary"
+    >
+      Telegram ↗
+    </a>
+  </div>
 </BaseLayout>
 
 <style>
@@ -828,6 +924,192 @@ const faqSchema = {
   .srv-foot-link.is-muted:hover {
     color: #000000;
     border-bottom-color: #000000;
+  }
+
+  /* ---- 2.5 Thematic Social Proof & Cases ---- */
+  .srv-proof-sec {
+    padding-top: 0;
+  }
+
+  .srv-cases-strip {
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+
+  .srv-proof-head {
+    margin-bottom: 18px;
+  }
+
+  .srv-proof-head--row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .srv-proof-kicker {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    color: #0029FF;
+    margin-bottom: 6px;
+  }
+
+  .srv-proof-h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: #0B0C0F;
+  }
+
+  .srv-avito-link {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0029FF;
+    text-decoration: none;
+  }
+
+  .srv-avito-link:hover {
+    text-decoration: underline;
+  }
+
+  .srv-cases-grid,
+  .srv-reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .srv-case-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: #0B0C0F;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 20px 24px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.2s ease, transform 0.18s ease;
+  }
+
+  .srv-case-card:hover {
+    border-color: #0029FF;
+    transform: translateY(-2px);
+  }
+
+  .srv-case-title {
+    display: block;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+    color: #FFFFFF;
+  }
+
+  .srv-case-meta {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.88rem;
+    color: #B7BCC8;
+    margin: 0;
+  }
+
+  .srv-case-arrow {
+    font-size: 1.35rem;
+    color: #6E8BFF;
+    flex-shrink: 0;
+  }
+
+  .srv-rev-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(11, 12, 15, 0.08);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+
+  .srv-rev-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .srv-rev-author {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: #0B0C0F;
+  }
+
+  .srv-rev-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    color: #555966;
+  }
+
+  .srv-rev-text {
+    font-family: 'Golos Text', sans-serif;
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: #2A2D35;
+    margin: 0;
+  }
+
+  /* ---- Mobile Sticky CTA Bar ---- */
+  .srv-mobile-sticky {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .srv-cases-grid,
+    .srv-reviews-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .srv-mobile-sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: #0B0C0F;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .srv-ms-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 999px;
+      font-family: 'Golos Text', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .srv-ms-btn--ghost {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .srv-ms-btn--primary {
+      background: #0029FF;
+      color: #FFFFFF;
+      border: 1px solid #0029FF;
+    }
   }
 </style>
 

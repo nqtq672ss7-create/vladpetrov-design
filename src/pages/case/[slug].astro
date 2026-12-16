@@ -20,6 +20,7 @@ interface Props {
 const { cs } = Astro.props;
 const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
 const caseUrl = `https://bypetrov.com/case/${cs.slug}/`;
+const wantSameTgUrl = `${contacts.telegram}?text=${encodeURIComponent(`Привет, Влад! Хочу проект уровня кейса ${cs.title}`)}`;
 const caseMetaDesc = cs.summary.ru.length > 155
   ? `${cs.summary.ru.slice(0, 152).replace(/\s+\S*$/, '').replace(/[\s,.:;-]+$/, '')}...`
   : cs.summary.ru;
@@ -558,7 +559,66 @@ const caseCreativeWorkSchema = {
   </main>
 
   <Footer />
+
+  <!-- Mobile Sticky CTA Bar (390px) -->
+  <div class="vp-case-sticky" role="region" aria-label="Обсудить похожий проект">
+    <a href="/portfolio/web/" class="vp-cs-btn vp-cs-btn--ghost">Все работы</a>
+    <a
+      href={wantSameTgUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="vp-cs-btn vp-cs-btn--primary"
+    >
+      Хочу так же ↗
+    </a>
+  </div>
 </BaseLayout>
+
+<style>
+  .vp-case-sticky {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .vp-case-sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 10px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: #0B0C0F;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .vp-cs-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 999px;
+      font-family: 'Golos Text', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .vp-cs-btn--ghost {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .vp-cs-btn--primary {
+      background: #0029FF;
+      color: #FFFFFF;
+      border: 1px solid #0029FF;
+    }
+  }
+</style>
 
 <script>
   function initCaseHexCopy() {

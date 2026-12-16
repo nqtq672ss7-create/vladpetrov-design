@@ -455,17 +455,34 @@ const fallbackEmail = contacts.email;
           submitBtn.disabled = true;
           submitBtn.textContent = 'Отправляем...';
         }
+        const websiteTrap = form.querySelector('input[name="website"]')?.value || '';
+        const utmRaw = (() => {
+          try {
+            const u = JSON.parse(window.sessionStorage.getItem('vp_utm') || 'null');
+            if (!u) return '';
+            return Object.entries(u).map(([k, v]) => `${k}=${v}`).join(', ');
+          } catch {
+            return '';
+          }
+        })();
+        const detailsClean = details.slice(0, 2000);
+        const detailsWithUtm = utmRaw
+          ? `${detailsClean}${detailsClean ? '\n' : ''}[UTM: ${utmRaw}]`
+          : detailsClean;
+        const ctrl = new AbortController();
+        const timer = window.setTimeout(() => ctrl.abort(), 10000);
         try {
           const resp = await fetch(leadEndpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: ctrl.signal,
             body: JSON.stringify({
               service: serviceTitle,
-              name,
-              contact,
+              name: name.slice(0, 120),
+              contact: contact.slice(0, 160),
               tariff,
-              details,
-              website: String(fd.get('website') || ''),
+              details: detailsWithUtm,
+              website: websiteTrap,
               source: 'service-page',
               page: window.location.href,
             }),
@@ -484,6 +501,7 @@ const fallbackEmail = contacts.email;
               `Не удалось отправить напрямую. Продублируйте заявку в <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-klein">Telegram</a> или на <a href="${mailUrl}" class="underline font-bold">почту</a>.`;
           }
         } finally {
+          window.clearTimeout(timer);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Отправить заявку ↗';

@@ -119,7 +119,7 @@ export const caseStudies: CaseStudy[] = [
       },
       painPoints: [
         {
-          ru: 'Отделить большую команду со студийным светом Profoto от одиночных фотографов с авито.',
+          ru: 'Отделить большую команду со студийным светом Profoto от частных фотографов без выездного оборудования.',
           en: 'Separate a full production crew with Profoto studio lighting from solo freelancers.',
         },
         {

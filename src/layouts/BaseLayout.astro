@@ -232,6 +232,26 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </script>
   <script is:inline>
     (function() {
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid', 'ref'];
+        var found = {};
+        var hasAny = false;
+        for (var i = 0; i < keys.length; i++) {
+          var v = sp.get(keys[i]);
+          if (v) {
+            found[keys[i]] = v.slice(0, 120);
+            hasAny = true;
+          }
+        }
+        if (hasAny) {
+          window.sessionStorage.setItem('vp_utm', JSON.stringify(found));
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script is:inline>
+    (function() {
       var consent = null;
       try { consent = window.localStorage.getItem('vp_cookie_consent'); } catch (_) {}
       if (consent === 'essential') {
@@ -316,7 +336,20 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <CookieBanner />
 
   <style is:global>
-    .vp-skip-link {
+    html {
+    scroll-padding-top: 96px;
+    scroll-padding-bottom: 84px;
+  }
+
+  @media (max-width: 768px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  .vp-skip-link {
       position: fixed;
       top: -100px;
       left: 1rem;
