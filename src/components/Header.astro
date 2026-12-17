@@ -376,12 +376,22 @@ const navLinks = [
       box-shadow: 0 6px 20px rgba(11, 12, 15, 0.08);
     }
 
-    :global(.vp-header.is-over-dark) .vp-hdr-logo-pill {
-      background-color: #0B0C0F;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    .vp-hdr-island--3 {
+      padding: 0.24rem;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(11, 12, 15, 0.08);
     }
 
-    :global(.vp-header.is-over-blue) .vp-hdr-logo-pill {
+    :global(.vp-header.is-over-dark) .vp-hdr-logo-pill,
+    :global(.vp-header.is-over-dark) .vp-hdr-island--3 {
+      background-color: #0B0C0F;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    :global(.vp-header.is-over-blue) .vp-hdr-logo-pill,
+    :global(.vp-header.is-over-blue) .vp-hdr-island--3 {
       background-color: #0029FF;
     }
   }

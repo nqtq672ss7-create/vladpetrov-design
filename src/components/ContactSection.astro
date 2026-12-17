@@ -5,17 +5,17 @@ const tgUrl = contacts.telegram;
 const tgHandle = contacts.telegramUsername;
 const fallbackEmail = contacts.email;
 const leadEndpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || contacts.leadEndpoint;
-const services = ['Лендинг / сайт', 'Интернет-магазин', 'WB и Ozon', 'Логотип и стиль'];
+const services = ['Лендинг / сайт', 'Интернет-магазин', 'Telegram-бот / Mini App', 'WB и Ozon', 'Логотип и стиль', 'SEO-продвижение'];
 ---
 
 <section id="telegram" aria-labelledby="contact-title" data-contact-stage class="vp-c1-wrap">
   <div class="vp-c1-container">
     <div class="vp-c1-grid">
-      <div class="vp-c1-left" data-reveal="strip">
+      <div class="vp-c1-left">
         <div class="vp-c1-eyebrow">СВЯЗЬ НАПРЯМУЮ · БЕЗ МЕНЕДЖЕРОВ</div>
         <h2 id="contact-title" class="vp-c1-h2">Есть задача?<br />Обсудим проект</h2>
         <p class="vp-c1-sub">
-          Напиши напрямую в Telegram или оставь короткую заявку справа. Отвечаю ЛИЧНО в течение дня, без брифов на 40 вопросов.
+          Напишите напрямую в Telegram или оставьте короткую заявку справа. Отвечаю ЛИЧНО в течение дня, без брифов на 40 вопросов.
         </p>
 
         <div class="vp-c1-tg-box">
@@ -56,7 +56,7 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
         </div>
       </div>
 
-      <form class="vp-c1-form" data-contact-form novalidate data-reveal="strip" data-reveal-delay="100">
+      <form class="vp-c1-form" data-contact-form novalidate>
         <div class="vp-c1-fhead">
           <span class="vp-c1-ftitle">Оставить заявку</span>
           <span class="vp-c1-fnote">Отвечу в удобный канал</span>
@@ -171,8 +171,10 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
     const serviceSlugMap = {
       web: 'Лендинг / сайт',
       ecommerce: 'Интернет-магазин',
+      bots: 'Telegram-бот / Mini App',
       'wb-ozon': 'WB и Ozon',
       logo: 'Логотип и стиль',
+      seo: 'SEO-продвижение',
     };
     let selectedService = 'Лендинг / сайт';
     const chips = Array.from(stage.querySelectorAll('[data-contact-chip]'));
@@ -360,7 +362,7 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
     background: var(--accent-klein);
     color: #FFFFFF;
     padding: 4.5rem 0;
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 6rem;
   }
 
   @media (min-width: 1024px) {
@@ -564,8 +566,8 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
 
   .vp-c1-fnote {
     font-family: 'Golos Text', system-ui, sans-serif;
-    font-size: 0.76rem;
-    color: rgba(234, 234, 236, 0.48);
+    font-size: 0.78rem;
+    color: rgba(234, 234, 236, 0.72);
   }
 
   .vp-c1-chips {
@@ -618,8 +620,8 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
 
   .vp-c1-field span {
     font-family: 'Golos Text', system-ui, sans-serif;
-    font-size: 0.74rem;
-    color: rgba(234, 234, 236, 0.56);
+    font-size: 0.78rem;
+    color: rgba(234, 234, 236, 0.8);
   }
 
   .vp-c1-field input,
@@ -644,7 +646,7 @@ const services = ['Лендинг / сайт', 'Интернет-магазин'
 
   .vp-c1-field input::placeholder,
   .vp-c1-field textarea::placeholder {
-    color: rgba(234, 234, 236, 0.32);
+    color: rgba(234, 234, 236, 0.62);
   }
 
   .vp-c1-ffoot {

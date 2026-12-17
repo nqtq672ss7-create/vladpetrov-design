@@ -126,23 +126,30 @@ const RU_TO_EN: Record<string, string> = {
   'Авито': 'Avito',
 
   // Process Section (Swiss Poster Cards)
-  'Пишешь пару строк или голосовое в Telegram: что за проект, какие цели и есть ли референсы. Через 15 минут присылаю понятный план работ, точный срок и фиксированную цену без скрытых доплат и часовых созвонов.':
+  '01 / ЗАДАЧА': '01 / BRIEF',
+  '15 МИНУТ': '15 MIN',
+  'Присылаете задачу': 'Send your brief',
+  'Пишете пару строк или голосовое в Telegram: что за проект, какие цели и есть ли референсы. Через 15 минут присылаю понятный план работ, точный срок и фиксированную цену без скрытых доплат и часовых созвонов.':
     'Drop a few lines or a voice note in Telegram: what you are building, your goals, and any references. Within 15 minutes I reply with a clear roadmap, exact timeline, and fixed quote — no hidden fees or hour-long calls.',
+  '02 / ДИЗАЙН': '02 / DESIGN',
+  '2–5 ДНЕЙ': '2–5 DAYS',
+  'Собираю структуру смыслов и рисую готовый дизайн в Figma сразу с живой типографикой, цветами и акцентами под вашу нишу. Показываю десктоп и мобильную версию, спокойно вносим правки до полного согласования.':
+    'I structure the messaging and craft the full design in Figma with real typography, colors, and hierarchy tailored to your niche. You review both desktop and mobile screens, and we refine calmly until every detail clicks.',
+  '03 / РАЗРАБОТКА': '03 / BUILD',
+  '3–10 ДНЕЙ': '3–10 DAYS',
+  '04 / РЕЛИЗ': '04 / LAUNCH',
+  '1 ДЕНЬ': '1 DAY',
+  'Переношу готовый сайт на ваш домен, настраиваю SSL-сертификат, Яндекс.Метрику и мгновенные заявки в Telegram. Выдаю официальный чек самозанятого и передаю все исходники: сайт остаётся вашим навсегда, без ежемесячной аренды.':
+    'I deploy to your domain, configure SSL, analytics, and instant Telegram lead notifications. You receive an official invoice and 100% of the source files — your site stays yours forever with zero monthly lock-in.',
   'Ответ и смета за 15 мин': 'Quote & plan in 15 min',
   'Фиксированная цена': 'Fixed transparent price',
   'Без лишних созвонов': 'Zero pointless calls',
-  'Собираю структуру смыслов и рисую готовый дизайн в Figma сразу с живой типографикой, цветами и акцентами под твою нишу. Показываю десктоп и мобильную версию, спокойно вносим правки до полного согласования.':
-    'I structure the messaging and craft the full design in Figma with real typography, colors, and hierarchy tailored to your niche. You review both desktop and mobile screens, and we refine calmly until every detail clicks.',
   'Уникальный макет без шаблонов': 'Custom design, zero templates',
   'Десктоп + мобильная версия': 'Desktop + mobile layouts',
   'Спокойные итерации правок': 'Calm, focused revisions',
-  'Верстаю на чистом коде без тяжёлой Тильды и конструкторов: подключаю плавные GPU-анимации, корзину, онлайн-оплату (ЮKassa, Т-Банк, СБП) и базовое SEO. Сайт мгновенно открывается даже на слабом мобильном интернете.':
-    'I build on clean production code without bloated site builders: smooth GPU motion, shopping cart, online checkout, and technical SEO. Pages load instantly even on weak mobile networks.',
   'Чистый код вместо конструкторов': 'Clean code, zero site builders',
   'Плавные GPU-анимации': 'Silky GPU motion',
   'Оплата, формы и базовое SEO': 'Payments, forms & core SEO',
-  'Переношу готовый сайт на твой домен, настраиваю SSL-сертификат, Яндекс.Метрику и мгновенные заявки в Telegram. Выдаю официальный чек самозанятого и передаю все исходники: сайт остаётся твоим навсегда, без ежемесячной аренды.':
-    'I deploy to your domain, configure SSL, analytics, and instant Telegram lead notifications. You receive an official invoice and 100% of the source files — your site stays yours forever with zero monthly lock-in.',
   'Привязка домена и SSL': 'Domain & SSL deployment',
   'Заявки напрямую в Telegram': 'Instant Telegram leads',
   'Официальный чек и исходники': 'Official invoice & full sources',
@@ -526,6 +533,8 @@ const RU_TO_EN: Record<string, string> = {
     'Yes, 100% included with zero hidden fees: Figma files, vector SVG/PDF/PNG logos, and full source code. You own everything outright.',
   'ЕСТЬ ЗАДАЧА?': 'GOT A PROJECT?',
   'ПИШИ В TELEGRAM': 'MESSAGE ON TELEGRAM',
+  'Напишите напрямую в Telegram или оставьте короткую заявку справа. Отвечаю ЛИЧНО в течение дня, без брифов на 40 вопросов.':
+    'Message me directly on Telegram or leave a quick brief on the right. I reply personally within the day without 40-question forms.',
   'Отвечаю лично, без менеджеров, созвонов ради созвонов и анкет на 40 вопросов... Просто скинь пару строк справа или скопируй ник.':
     'You talk directly to me: no account managers, pointless calls, or 40-question briefs. Drop a couple of lines on the right or copy my handle.',
   'Скопировать @vladpetroov': 'Copy @vladpetroov',
