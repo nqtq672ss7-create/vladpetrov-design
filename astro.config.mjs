@@ -5,7 +5,6 @@ import tailwind from '@astrojs/tailwind';
 export default defineConfig({
   site: 'https://bypetrov.com',
   prefetch: {
-    prefetchAll: true,
     defaultStrategy: 'hover',
   },
   build: {

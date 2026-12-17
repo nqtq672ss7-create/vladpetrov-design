@@ -508,10 +508,37 @@ import FooterWordmark from './FooterWordmark.astro';
     window.addEventListener('resize', onResize, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
 
+    let gpuInitialized = false;
+    const ensureGpuParticles = () => {
+      if (gpuInitialized || destroyed) return;
+      gpuInitialized = true;
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => {
+        if (destroyed) return;
+        logoImg = img;
+        buildStaticGpuBuffer();
+        startLoop();
+      };
+      img.src = '/logo-dark.svg';
+    };
+
+    const bootIo = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          bootIo.disconnect();
+          ensureGpuParticles();
+        }
+      },
+      { rootMargin: '500px 0px' }
+    );
+    bootIo.observe(footer);
+
     const io = new IntersectionObserver(
       (entries) => {
         inView = entries[0]?.isIntersecting ?? false;
         if (inView) {
+          ensureGpuParticles();
           rectDirty = true;
           startLoop();
         } else if (rafId) {
@@ -523,21 +550,12 @@ import FooterWordmark from './FooterWordmark.astro';
     );
     io.observe(footer);
 
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => {
-      if (destroyed) return;
-      logoImg = img;
-      buildStaticGpuBuffer();
-      startLoop();
-    };
-    img.src = '/logo-dark.svg';
-
     document.addEventListener(
       'astro:before-swap',
       () => {
         destroyed = true;
         if (rafId) cancelAnimationFrame(rafId);
+        bootIo.disconnect();
         io.disconnect();
         footer.removeEventListener('pointermove', onPointerMove);
         footer.removeEventListener('pointerleave', onPointerLeave);

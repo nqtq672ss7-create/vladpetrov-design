@@ -3,8 +3,8 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import unboundedCyr400 from '@fontsource/unbounded/files/unbounded-cyrillic-400-normal.woff2?url';
 import unboundedCyr500 from '@fontsource/unbounded/files/unbounded-cyrillic-500-normal.woff2?url';
-import unboundedLat400 from '@fontsource/unbounded/files/unbounded-latin-400-normal.woff2?url';
 import golosCyr400 from '@fontsource/golos-text/files/golos-text-cyrillic-400-normal.woff2?url';
+import golosLat400 from '@fontsource/golos-text/files/golos-text-latin-400-normal.woff2?url';
 import { contacts } from '../data/contacts';
 import { servicesV2 } from '../data/servicesV2';
 import CookieBanner from '../components/CookieBanner.astro';
@@ -160,8 +160,8 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <link rel="dns-prefetch" href="https://mc.yandex.ru" />
   <link rel="preload" as="font" type="font/woff2" href={unboundedCyr400} crossorigin />
   <link rel="preload" as="font" type="font/woff2" href={unboundedCyr500} crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href={unboundedLat400} crossorigin />
   <link rel="preload" as="font" type="font/woff2" href={golosCyr400} crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href={golosLat400} crossorigin />
   {Astro.url.pathname === '/' && (
     <>
       <link rel="preload" as="image" type="image/webp" href="/vlad-petrov-v6-mob.webp" media="(max-width: 767px)" fetchpriority="high" />
@@ -176,16 +176,6 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       if (!window.location.hash) {
         window.scrollTo(0, 0);
       }
-      window.addEventListener('pageshow', function() {
-        if (!window.location.hash) {
-          window.scrollTo(0, 0);
-        }
-      });
-      window.addEventListener('beforeunload', function() {
-        if (!window.location.hash) {
-          window.scrollTo(0, 0);
-        }
-      });
     })();
   </script>
   <meta name="theme-color" content="#EAEAEC" />
@@ -402,12 +392,46 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </style>
 
   <script>
-    import { initI18n } from '../scripts/i18n';
-
     const MOTION_SELECTOR =
       'main [data-reveal], main [data-motion-hero], main [data-folder-card], main [data-velocity-marquee], main [data-kinetic-site], main [data-preview-video]';
 
     let progressBound = false;
+    let i18nLoaded = false;
+    let i18nPromise: Promise<typeof import('../scripts/i18n')> | null = null;
+
+    const loadAndInitI18n = (initialLang?: 'ru' | 'en') => {
+      if (!i18nPromise) {
+        i18nPromise = import('../scripts/i18n');
+      }
+      i18nPromise.then(({ initI18n, setLanguage }) => {
+        i18nLoaded = true;
+        initI18n();
+        if (initialLang) {
+          setLanguage(initialLang, true);
+        }
+      });
+    };
+
+    const scheduleI18n = () => {
+      let lang = 'ru';
+      try {
+        lang = window.localStorage.getItem('vp_lang') || 'ru';
+      } catch {}
+
+      if (lang === 'en' || i18nLoaded) {
+        loadAndInitI18n();
+        return;
+      }
+
+      document.querySelectorAll<HTMLButtonElement>('[data-lang-toggle]').forEach((btn) => {
+        if (btn.dataset.langLazyBound === 'true') return;
+        btn.dataset.langLazyBound = 'true';
+        btn.addEventListener('click', () => {
+          loadAndInitI18n('en');
+        }, { once: true });
+      });
+    };
+
     const initLiteScrollProgress = () => {
       if (progressBound) return;
       progressBound = true;
@@ -429,11 +453,19 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       sync();
     };
 
+    const runDeferred = (fn: () => void) => {
+      if ('requestIdleCallback' in window) {
+        (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(fn, { timeout: 350 });
+      } else {
+        setTimeout(fn, 60);
+      }
+    };
+
     const schedulePageScripts = () => {
-      initI18n();
+      scheduleI18n();
       initLiteScrollProgress();
       if (document.querySelector(MOTION_SELECTOR)) {
-        requestAnimationFrame(() => {
+        runDeferred(() => {
           import('../scripts/motionEngine').then(({ initMotionEngine }) => initMotionEngine());
         });
       } else {

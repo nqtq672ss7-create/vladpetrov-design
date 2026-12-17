@@ -1,3 +1,6 @@
+type Lang = 'ru' | 'en';
+const STORAGE_KEY = 'vp_lang';
+
 const RU_TO_EN: Record<string, string> = {
   // Header & Nav
   'bypetrov – Разработка сайтов и интернет-магазинов под ключ':

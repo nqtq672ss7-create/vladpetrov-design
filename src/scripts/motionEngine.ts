@@ -1,6 +1,5 @@
 import { animate, scroll } from 'motion';
 import Lenis from 'lenis';
-import { initI18n } from './i18n';
 
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -194,7 +193,7 @@ function initScrollReveals(reducedMotion: boolean) {
     revealObserver = null;
   }
 
-  const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+  const targets = Array.from(document.querySelectorAll<HTMLElement>('main [data-reveal]'));
   if (!targets.length) return;
 
   if (reducedMotion || !('IntersectionObserver' in window)) {
@@ -206,9 +205,8 @@ function initScrollReveals(reducedMotion: boolean) {
     return;
   }
 
-  document.documentElement.classList.add('vp-motion-ready');
-
-  const inViewFlags = targets.map((el) => el.getBoundingClientRect().top < window.innerHeight * 0.94);
+  // Mark everything currently above or within 115% of viewport BEFORE enabling vp-motion-ready (prevents post-load flash/snap)
+  const inViewFlags = targets.map((el) => el.getBoundingClientRect().top < window.innerHeight * 1.15);
 
   targets.forEach((el, i) => {
     const delay = el.dataset.revealDelay;
@@ -222,6 +220,8 @@ function initScrollReveals(reducedMotion: boolean) {
       el.classList.remove('is-in', 'is-out-top');
     }
   });
+
+  document.documentElement.classList.add('vp-motion-ready');
 
   revealObserver = new IntersectionObserver(
     (entries) => {
@@ -342,7 +342,11 @@ export function initMotionEngine() {
   });
   scrollCleanups = [];
 
-  initI18n();
+  try {
+    if (window.localStorage.getItem('vp_lang') === 'en') {
+      import('./i18n').then(({ initI18n }) => initI18n());
+    }
+  } catch {}
   const reducedMotion = prefersReducedMotion();
   initLenisSmoothScroll(reducedMotion);
   initPreviewVideos(reducedMotion);
@@ -439,18 +443,21 @@ export function initMotionEngine() {
           { rotate: 12, x: 24, y: -32 },
         ];
 
-    // Register initial rest transforms directly in Motion's state tracker (prevents first-hover jump)
-    sheets.forEach((sheet, i) => {
-      const r = restStates[i] || restStates[1];
-      animate(sheet, { x: r.x, y: r.y, rotate: r.rotate }, { duration: 0 });
-    });
-    if (body) {
-      animate(body, { y: 0, rotateX: 0 }, { duration: 0 });
-    }
-
+    // CSS already applies resting fan transforms at paint #1; sync Motion tracker lazily on first hover
     let enteredAt = 0;
+    let springPrimed = false;
 
     card.addEventListener('pointerenter', () => {
+      if (!springPrimed) {
+        springPrimed = true;
+        sheets.forEach((sheet, i) => {
+          const r = restStates[i] || restStates[1];
+          animate(sheet, { x: r.x, y: r.y, rotate: r.rotate }, { duration: 0 });
+        });
+        if (body) {
+          animate(body, { y: 0, rotateX: 0 }, { duration: 0 });
+        }
+      }
       enteredAt = performance.now();
       sheets.forEach((sheet, i) => {
         const target = openStates[i] || openStates[1];

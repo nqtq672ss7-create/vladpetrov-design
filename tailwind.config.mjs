@@ -15,8 +15,8 @@ export default {
         borderStrong: 'rgba(20, 21, 23, 0.28)',
       },
       fontFamily: {
-        display: ['"Unbounded"', 'system-ui', 'sans-serif'],
-        sans: ['"Golos Text"', 'system-ui', 'sans-serif'],
+        display: ['"Unbounded"', '"Unbounded Fallback"', 'system-ui', 'sans-serif'],
+        sans: ['"Golos Text"', '"Golos Fallback"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       animation: {

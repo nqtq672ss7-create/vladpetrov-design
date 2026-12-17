@@ -1,15 +1,4 @@
-@import '@fontsource/unbounded/200.css';
-@import '@fontsource/unbounded/400.css';
-@import '@fontsource/unbounded/500.css';
-@import '@fontsource/unbounded/700.css';
-@import '@fontsource/unbounded/800.css';
-@import '@fontsource/unbounded/900.css';
-@import '@fontsource/golos-text/400.css';
-@import '@fontsource/golos-text/500.css';
-@import '@fontsource/golos-text/600.css';
-@import '@fontsource/golos-text/700.css';
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
+@import './fonts.css';
 
 @tailwind base;
 @tailwind components;
@@ -30,7 +19,7 @@
 html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: 'Golos Text', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Golos Text', 'Golos Fallback', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 400;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -50,11 +39,11 @@ body {
 
 /* Expressive Typography (Unbounded) */
 .font-display {
-  font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
+  font-family: 'Unbounded', 'Unbounded Fallback', system-ui, -apple-system, sans-serif;
 }
 
 .font-display-black {
-  font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
+  font-family: 'Unbounded', 'Unbounded Fallback', system-ui, -apple-system, sans-serif;
   font-weight: 900;
   letter-spacing: -0.05em;
   text-transform: uppercase;
@@ -62,12 +51,12 @@ body {
 
 /* Light & Clean Body Typography */
 .font-body-light {
-  font-family: 'Golos Text', system-ui, -apple-system, sans-serif;
+  font-family: 'Golos Text', 'Golos Fallback', system-ui, -apple-system, sans-serif;
   font-weight: 400;
 }
 
 .font-unbounded-light {
-  font-family: 'Unbounded', system-ui, -apple-system, sans-serif;
+  font-family: 'Unbounded', 'Unbounded Fallback', system-ui, -apple-system, sans-serif;
   font-weight: 200;
   letter-spacing: -0.02em;
 }
@@ -517,14 +506,12 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
   inset: 0;
   clip-path: url(#vp-folder-pocket-clip);
   -webkit-clip-path: url(#vp-folder-pocket-clip);
-  background: rgba(13, 14, 19, 0.76);
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  background: rgba(17, 19, 26, 0.94);
   transition: background-color 280ms ease;
 }
 
 .vp-folder-card:hover .vp-folder-glass {
-  background: rgba(6, 16, 56, 0.78);
+  background: #0D1844;
 }
 
 .vp-folder-rim {
@@ -650,6 +637,28 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
   z-index: 20;
 }
 
+.vp-folder-fan .vp-folder-sheet:nth-child(1) {
+  transform: translate3d(-8px, 14px, 0) rotate(-5.5deg);
+}
+
+.vp-folder-fan .vp-folder-sheet:nth-child(2) {
+  transform: translate3d(0, 2px, 0) rotate(0deg);
+}
+
+.vp-folder-fan .vp-folder-sheet:nth-child(3) {
+  transform: translate3d(8px, 14px, 0) rotate(5.5deg);
+}
+
+[data-folder-ratio="portrait"] .vp-folder-fan .vp-folder-sheet:nth-child(1),
+[data-folder-ratio="tall"] .vp-folder-fan .vp-folder-sheet:nth-child(1) {
+  transform: translate3d(-24px, 12px, 0) rotate(-9deg);
+}
+
+[data-folder-ratio="portrait"] .vp-folder-fan .vp-folder-sheet:nth-child(3),
+[data-folder-ratio="tall"] .vp-folder-fan .vp-folder-sheet:nth-child(3) {
+  transform: translate3d(24px, 12px, 0) rotate(9deg);
+}
+
 .vp-folder-card:hover .vp-folder-sheet--side {
   filter: brightness(0.96);
 }
@@ -770,6 +779,18 @@ body {
 @media (min-width: 640px) {
   .vp-header-inner { padding-inline: 1.5rem; height: 4.75rem; }
 }
+@media (min-width: 768px) {
+  .vp-header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-inline: 1.5rem;
+    height: 4.75rem;
+  }
+  .vp-header-inner > :first-child { justify-self: start; }
+  .vp-header-inner > nav { justify-self: center; }
+  .vp-header-inner > :last-child { justify-self: end; }
+}
 @media (min-width: 1024px) {
   .vp-header-inner { padding-inline: 2rem; }
 }
@@ -783,7 +804,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
   padding: 4px;
-  font-family: 'Golos Text', system-ui, sans-serif;
+  font-family: 'Golos Text', 'Golos Fallback', system-ui, sans-serif;
   font-weight: 500;
   font-size: 0.82rem;
 }
@@ -2310,7 +2331,7 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
 
 .vp-proof-card {
   position: relative;
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 2rem 1.75rem 2.15rem;
   display: flex;
   flex-direction: column;
@@ -2434,7 +2455,7 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
     position: absolute;
     width: min(1240px, 95%);
     height: 100%;
-    border-radius: 16px;
+    border-radius: 14px;
     padding: clamp(2.5rem, 4.4vw, 4rem);
   }
 
