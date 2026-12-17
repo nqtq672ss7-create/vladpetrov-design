@@ -2808,8 +2808,12 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   padding-inline: 1.5rem;
+}
+
+.vp-route-word-mask {
+  overflow: hidden;
+  padding-block: 0.08em;
 }
 
 .vp-route-word-inner {
@@ -2821,7 +2825,7 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
   text-transform: uppercase;
   text-align: center;
   color: #FFFFFF;
-  transform: translate3d(0, 110%, 0);
+  transform: translate3d(0, 112%, 0);
   opacity: 1;
   will-change: transform;
 }

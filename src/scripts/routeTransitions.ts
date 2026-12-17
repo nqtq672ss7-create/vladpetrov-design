@@ -68,9 +68,12 @@ function ensureCurtain(): void {
 
   const wordBox = document.createElement('div');
   wordBox.className = 'vp-route-word';
+  const wordMask = document.createElement('div');
+  wordMask.className = 'vp-route-word-mask';
   const wordInner = document.createElement('div');
   wordInner.className = 'vp-route-word-inner';
-  wordBox.appendChild(wordInner);
+  wordMask.appendChild(wordInner);
+  wordBox.appendChild(wordMask);
   wordEl = wordInner;
 
   root.appendChild(colsWrap);
@@ -142,10 +145,10 @@ async function playCover(pathname: string, epoch: number): Promise<void> {
 
   const wordDone = wordEl.animate(
     [
-      { transform: 'translate3d(0, 115%, 0)' },
+      { transform: 'translate3d(0, 112%, 0)' },
       { transform: 'translate3d(0, 0%, 0)' },
     ],
-    { duration: 220, delay: 130, easing: EASE_OUT, fill: 'forwards' }
+    { duration: 210, delay: 140, easing: EASE_OUT, fill: 'forwards' }
   ).finished;
 
   await Promise.all([colsDone, wordDone]);
@@ -173,9 +176,9 @@ async function playReveal(epoch: number): Promise<void> {
     const wordOut = wordEl.animate(
       [
         { transform: 'translate3d(0, 0%, 0)' },
-        { transform: 'translate3d(0, -115%, 0)' },
+        { transform: 'translate3d(0, -112%, 0)' },
       ],
-      { duration: 150, delay: 40, easing: EASE_EXPO, fill: 'forwards' }
+      { duration: 160, delay: 20, easing: EASE_EXPO, fill: 'forwards' }
     ).finished;
 
     const colsOut = Promise.all(
@@ -186,7 +189,7 @@ async function playReveal(epoch: number): Promise<void> {
               { transform: 'translate3d(0, 0%, 0)' },
               { transform: 'translate3d(0, -104%, 0)' },
             ],
-            { duration: 270, delay: 70 + (4 - idx) * 20, easing: EASE_EXPO, fill: 'forwards' }
+            { duration: 280, delay: 110 + (4 - idx) * 20, easing: EASE_EXPO, fill: 'forwards' }
           ).finished
       )
     );
