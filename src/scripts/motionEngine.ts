@@ -448,27 +448,30 @@ export function initMotionEngine() {
     let springPrimed = false;
 
     card.addEventListener('pointerenter', () => {
-      if (!springPrimed) {
-        springPrimed = true;
-        sheets.forEach((sheet, i) => {
-          const r = restStates[i] || restStates[1];
-          animate(sheet, { x: r.x, y: r.y, rotate: r.rotate }, { duration: 0 });
-        });
-        if (body) {
-          animate(body, { y: 0, rotateX: 0 }, { duration: 0 });
-        }
-      }
+      const isFirstHover = !springPrimed;
+      springPrimed = true;
       enteredAt = performance.now();
       sheets.forEach((sheet, i) => {
+        const rest = restStates[i] || restStates[1];
         const target = openStates[i] || openStates[1];
         animate(
           sheet,
-          { x: target.x, y: target.y, rotate: target.rotate },
+          isFirstHover
+            ? {
+                x: [rest.x, target.x],
+                y: [rest.y, target.y],
+                rotate: [rest.rotate, target.rotate],
+              }
+            : { x: target.x, y: target.y, rotate: target.rotate },
           { type: 'spring', stiffness: 360, damping: 24, delay: i * 0.03 }
         );
       });
       if (body) {
-        animate(body, { y: 3, rotateX: -9 }, { type: 'spring', stiffness: 380, damping: 25 });
+        animate(
+          body,
+          isFirstHover ? { y: [0, 3], rotateX: [0, -9] } : { y: 3, rotateX: -9 },
+          { type: 'spring', stiffness: 380, damping: 25 }
+        );
       }
     });
 

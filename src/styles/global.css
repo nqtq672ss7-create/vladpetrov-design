@@ -2200,9 +2200,9 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
   margin: 0.28rem 0.24rem;
   padding: 0.42rem 1.12rem;
   border-radius: 10px;
-  border: 1.5px solid rgba(20, 21, 23, 0.26);
-  background-color: #FFFFFF;
-  color: #141517;
+  border: 1.5px solid rgba(20, 21, 23, 0.2);
+  background-color: transparent;
+  color: rgba(20, 21, 23, 0.62);
   font-family: 'Unbounded', 'Unbounded Fallback', sans-serif;
   font-weight: 400;
   font-size: clamp(0.9rem, 1.52vw, 1.36rem);
@@ -2237,12 +2237,12 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.68em;
   font-weight: 500;
-  color: #4A4D56;
+  opacity: 0.62;
   white-space: nowrap;
 }
 
 .vp-sb-word.is-on .vp-sb-price {
-  color: rgba(255, 255, 255, 0.92);
+  opacity: 0.86;
 }
 
 .vp-sb-air {
