@@ -140,7 +140,19 @@ const ratioBySlug: Record<string, 'landscape' | 'square' | 'portrait' | 'tall'> 
             </div>
 
             <div data-folder-body class="vp-folder-body">
-              <div class="vp-folder-glass" aria-hidden="true"></div>
+              <div class="vp-folder-glass" aria-hidden="true">
+                {slots[1]?.type === 'img' && (
+                  <img
+                    src={slots[1].item.image}
+                    alt=""
+                    width="320"
+                    height="156"
+                    loading="lazy"
+                    decoding="async"
+                    class="vp-folder-frost"
+                  />
+                )}
+              </div>
               <svg class="vp-folder-rim" viewBox="0 0 320 152" preserveAspectRatio="none" aria-hidden="true">
                 <path
                   class="vp-folder-rim-path"

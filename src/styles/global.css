@@ -413,7 +413,7 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
 }
 
 .vp-section-folders .vp-folder-glass {
-  background-color: rgba(26, 30, 42, 0.78);
+  background-color: #131620;
 }
 
 .vp-section-folders .vp-folder-rim-path {
@@ -504,10 +504,29 @@ html.vp-motion-ready [data-reveal="media"]:not(.is-in) .vp-ed-frame video {
 .vp-folder-glass {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   clip-path: url(#vp-folder-pocket-clip);
   -webkit-clip-path: url(#vp-folder-pocket-clip);
-  background: rgba(17, 19, 26, 0.94);
+  background: #131620;
   transition: background-color 280ms ease;
+}
+
+.vp-folder-frost {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.34;
+  transform: scale(1.12);
+  filter: blur(18px) saturate(145%);
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.vp-folder-card:hover .vp-folder-frost {
+  opacity: 0.44;
 }
 
 .vp-folder-card:hover .vp-folder-glass {
@@ -2332,46 +2351,12 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
 .vp-proof-card {
   position: relative;
   border-radius: 14px;
-  padding: 1.75rem 1.65rem 1.9rem;
+  padding: 2rem 1.75rem 2.15rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 2.25rem;
   will-change: transform;
-}
-
-.vp-proof-top {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.vp-proof-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.vp-proof-kicker {
-  color: var(--accent-klein);
-  font-weight: 500;
-}
-
-.vp-proof-card--2 .vp-proof-kicker {
-  color: #6E8BFF;
-}
-
-.vp-proof-card--3 .vp-proof-kicker {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.vp-proof-timing {
-  opacity: 0.65;
 }
 
 .vp-proof-card--0 {
@@ -2462,7 +2447,7 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
 
 @media (min-width: 768px) {
   .vp-proof-section {
-    height: 250vh;
+    height: 300vh;
     padding-top: 0;
     padding-bottom: 1.75rem;
   }
@@ -2471,7 +2456,7 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
     position: sticky;
     top: 4.5rem;
     height: calc(100vh - 5rem);
-    min-height: 440px;
+    min-height: 540px;
     display: flex;
     align-items: center;
     overflow: hidden;
@@ -2480,7 +2465,7 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
   .vp-proof-stage {
     position: relative;
     width: 100%;
-    height: clamp(390px, 52vh, 470px);
+    height: clamp(500px, 70vh, 640px);
     display: grid;
     place-items: center;
   }
@@ -2490,13 +2475,13 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
     width: min(1240px, 95%);
     height: 100%;
     border-radius: 14px;
-    padding: clamp(2rem, 3.6vw, 3.1rem);
+    padding: clamp(2.5rem, 4.4vw, 4rem);
   }
 
   .vp-proof-bottom {
     grid-template-columns: 1.25fr 0.75fr;
-    gap: 2.5rem;
-    padding-top: 1.5rem;
+    gap: 2.75rem;
+    padding-top: 2rem;
   }
 }
 
