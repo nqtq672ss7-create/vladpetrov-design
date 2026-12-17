@@ -2763,4 +2763,65 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
     clip-path: none !important;
     transition: none !important;
   }
+  .vp-route-curtain {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   Klein Column Stairs Route Transition Curtain
+   ============================================================ */
+.vp-route-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: none;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.vp-route-curtain.is-active {
+  display: block;
+}
+
+.vp-route-cols {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.vp-route-col {
+  background-color: #0B0C0F;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  transform: translate3d(0, 102%, 0);
+  will-change: transform;
+}
+
+.vp-route-col--accent {
+  background-color: var(--accent-klein);
+}
+
+.vp-route-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding-inline: 1.5rem;
+}
+
+.vp-route-word-inner {
+  font-family: 'Unbounded', 'Unbounded Fallback', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.1rem, 7vw, 6.25rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #FFFFFF;
+  transform: translate3d(0, 110%, 0);
+  opacity: 1;
+  will-change: transform;
 }

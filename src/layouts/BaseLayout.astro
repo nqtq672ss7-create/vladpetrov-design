@@ -392,6 +392,10 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </style>
 
   <script>
+    import { initRouteTransitions } from '../scripts/routeTransitions';
+
+    initRouteTransitions();
+
     const MOTION_SELECTOR =
       'main [data-reveal], main [data-motion-hero], main [data-folder-card], main [data-velocity-marquee], main [data-kinetic-site], main [data-preview-video]';
 
