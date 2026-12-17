@@ -87,6 +87,12 @@ const serviceLinksByFolder: Record<string, { href: string; label: string }[]> = 
   ads: [{ href: '/services/web/', label: 'Все тарифы на разработку' }],
 };
 const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
+const caseHrefByProject: Record<string, string> = {
+  'web-focus': '/case/focus/',
+  'web-duplex': '/case/duplex/',
+  'web-kinishop': '/case/kinishop/',
+  'web-cocos': '/case/cocos/',
+};
 ---
 
 <BaseLayout
@@ -169,12 +175,7 @@ const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
         {isWebFolder && projects.length > 0 && (
           <div class="vp-spr-wrap hidden md:block" data-spr-wrap>
             {projects.map((project, idx) => {
-              const caseHref =
-                project.id === 'web-focus'
-                  ? '/case/focus/'
-                  : project.id === 'web-duplex'
-                    ? '/case/duplex/'
-                    : null;
+              const caseHref = caseHrefByProject[project.id] || null;
               const rowHref = caseHref || project.link || '#';
               const isExternal = !caseHref && Boolean(project.link);
               return (
@@ -229,12 +230,7 @@ const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
             ]}
           >
             {projects.map((project, idx) => {
-              const caseHref =
-                project.id === 'web-focus'
-                  ? '/case/focus/'
-                  : project.id === 'web-duplex'
-                    ? '/case/duplex/'
-                    : null;
+              const caseHref = caseHrefByProject[project.id] || null;
               return (
                 <article
                   data-cursor={project.link ? 'ОТКРЫТЬ' : 'УВЕЛИЧИТЬ'}

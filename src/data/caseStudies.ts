@@ -430,6 +430,368 @@ export const caseStudies: CaseStudy[] = [
         { label: { ru: 'Статус', en: 'Status' }, value: { ru: 'В продакшне', en: 'Live in Prod' } },
       ],
     },
+    nextSlug: 'kinishop',
+  },
+  {
+    slug: 'kinishop',
+    index: '03',
+    title: 'KINI',
+    domain: 'kinishop.ru',
+    liveUrl: 'https://kinishop.ru',
+    year: '2026',
+    category: {
+      ru: 'E-commerce / Интернет-магазин',
+      en: 'E-commerce / Online Store',
+    },
+    tagline: {
+      ru: 'Интернет-магазин бренда купальников с фильтрами, избранным и оплатой «Долями»',
+      en: 'Swimwear brand online store with price/color filtering, wishlist, and split checkout',
+    },
+    summary: {
+      ru: 'Собрал витрину и каталог интернет-магазина бренда купальников: лукбук-подача на первом экране, фильтрация по категории, цене и цвету, добавление в избранное, быстрый поиск и онлайн-оплата картой или через «Долями».',
+      en: 'Built an editorial swimwear e-commerce store pairing lookbook hero visuals with category, price, and color filters, wishlist support, catalog search, and card + split installment checkout.',
+    },
+    heroPoster: '/cases/kinishop/desktop-01-hero.webp',
+    meta: {
+      role: {
+        ru: 'Дизайн, каталог, сборка магазина',
+        en: 'UI/UX Design, Catalog, Storefront Build',
+      },
+      client: {
+        ru: 'Бренд купальников KINI (kinishop.ru)',
+        en: 'KINI Swimwear Brand (kinishop.ru)',
+      },
+      stack: {
+        ru: 'E-commerce каталог, фильтры, корзина, оплата',
+        en: 'E-commerce Catalog, Filters, Cart & Checkout',
+      },
+      languages: {
+        ru: 'RU',
+        en: 'RU',
+      },
+    },
+    challenge: {
+      heading: {
+        ru: 'Соединить фэшн-витрину с быстрым подбором моделей и размеров',
+        en: 'Pair editorial fashion imagery with frictionless product filtering',
+      },
+      body: {
+        ru: 'Покупатели купальников выбирают глазами по посадке и цвету, а затем отсеивают модели по фасону (слитные, раздельные, отдельный верх/низ) и бюджету. Нужно было уйти от перегруженных карточек и дать чистую сетку с фильтрами без лишних шагов до корзины.',
+        en: 'Swimwear shoppers browse visually by fit and color, then narrow down by silhouette (one-piece, separates, tops/bottoms) and price. The storefront needed editorial breathing room alongside crisp catalog filters.',
+      },
+      painPoints: [
+        {
+          ru: 'Удобный подбор раздельных комплектов (верх и низ продаются как отдельные позиции в разных оттенках).',
+          en: 'Seamless mixing and matching of separates across colors and price points.',
+        },
+        {
+          ru: 'Быстрая фильтрация по диапазону цен, цвету и категориям без перезагрузки страницы.',
+          en: 'Instant filtering by price slider, color swatches, and categories without page reloads.',
+        },
+        {
+          ru: 'Понятный блок оплаты, доставки и возврата с поддержкой рассрочки «Долями».',
+          en: 'Clear payment, shipping, and return flows supporting cards and installment checkout.',
+        },
+      ],
+    },
+    designSystem: {
+      fontName: 'Grotesk & Display',
+      fontSample: {
+        ru: 'СЛИТНЫЕ И РАЗДЕЛЬНЫЕ КУПАЛЬНИКИ С БЫСТРЫМ ПОДБОРОМ ПО ЦВЕТУ',
+        en: 'ONE-PIECE AND SEPARATE SWIMWEAR WITH INSTANT COLOR FILTERING',
+      },
+      fontNote: {
+        ru: 'Воздушная журнальная типографика на чистом белом фоне: весь фокус остаётся на цвете ткани, силуэте и крупных фотографиях коллекции.',
+        en: 'Airy editorial grotesque over pure white canvas keeping full visual priority on fabric tones and collection photography.',
+      },
+      palette: [
+        { hex: '#FFFFFF', name: { ru: 'Чистый белый фон', en: 'Gallery White' }, lightText: false },
+        { hex: '#111111', name: { ru: 'Контрастный чёрный', en: 'Ink Black' }, lightText: true },
+        { hex: '#E6332A', name: { ru: 'Коралловый акцент', en: 'Coral Accent' }, lightText: true },
+        { hex: '#EAEAEA', name: { ru: 'Сетка и рамки', en: 'Grid Border' }, lightText: false },
+      ],
+    },
+    chapters: [
+      {
+        id: 'catalog-filters',
+        tag: { ru: 'РЕШЕНИЕ 01 / КАТАЛОГ', en: 'MOVE 01 / CATALOG' },
+        heading: {
+          ru: 'Фильтры по фасону, цене и цвету в один клик',
+          en: 'Category, price range, and color swatch filters',
+        },
+        lead: {
+          ru: 'В левой колонке каталога собраны разделы («Слитный купальник», «Раздельный купальник», «Подарочный сертификат»), ползунок цены и кружки оттенков. Понравившиеся модели сразу сохраняются в «Избранное» через иконку сердца.',
+          en: 'The left catalog rail combines category switches, a price slider, and color circles, while heart icons save favorites directly across product cards.',
+        },
+        bullets: [
+          {
+            ru: 'Карточки с чётким отображением текущей и старой цены (акции и сезонные скидки).',
+            en: 'Clear sale vs. regular pricing directly on each product card.',
+          },
+          {
+            ru: 'В шапке закреплены быстрый поиск, избранное и счётчик корзины.',
+            en: 'Persistent header triggers for catalog search, wishlist, and cart.',
+          },
+        ],
+        image: '/cases/kinishop/desktop-02-section.webp',
+        imageAlt: {
+          ru: 'Каталог магазина KINI с фильтрами по цене и цвету',
+          en: 'KINI store catalog with price and color filters',
+        },
+        imageCaption: {
+          ru: 'Каталог kinishop.ru: категории, слайдер цены, фильтр по цвету и избранное.',
+          en: 'kinishop.ru catalog: category rail, price slider, color swatches, and wishlist.',
+        },
+      },
+      {
+        id: 'lookbook-split',
+        tag: { ru: 'РЕШЕНИЕ 02 / ВИТРИНА', en: 'MOVE 02 / STOREFRONT' },
+        heading: {
+          ru: 'Крупная лукбук-навигация и прозрачный чекаут',
+          en: 'Lookbook category banners and transparent checkout',
+        },
+        lead: {
+          ru: 'Главная страница сразу разводит трафик в слитные и раздельные модели через крупные фото-блоки, а отдельный раздел «Информация» закрывает частые вопросы по оплате картой, сервисом «Долями», доставке и возврату.',
+          en: 'Home banners route shoppers straight into key silhouettes while the dedicated information hub explains card payments, split installments, shipping, and returns.',
+        },
+        bullets: [
+          {
+            ru: 'Оплата банковской картой онлайн и рассрочкой «Долями».',
+            en: 'Online card checkout and split installment support.',
+          },
+          {
+            ru: 'Адаптация каталога и выдвижных фильтров под мобильный экран 390px.',
+            en: 'Mobile drawer filters and responsive 2-column grid on 390px.',
+          },
+        ],
+        image: '/cases/kinishop/desktop-03-section.webp',
+        imageAlt: {
+          ru: 'Витрина категорий купальников на главной kinishop.ru',
+          en: 'Lookbook category navigation on kinishop.ru',
+        },
+        imageCaption: {
+          ru: 'Крупные входные блоки категорий на главной странице магазина KINI.',
+          en: 'Editorial category entry points on the KINI home page.',
+        },
+      },
+    ],
+    mobileShowcase: {
+      heading: {
+        ru: 'Мобильный шопинг в 2 касания',
+        en: 'Two-tap mobile shopping flow',
+      },
+      note: {
+        ru: 'На смартфоне фильтры убраны в компактную панель сверху, сохранены поиск, сердце избранного и корзина в шапке, а карточки выстраиваются в плотную 2-колоночную сетку.',
+        en: 'On mobile, filters collapse into a clean top trigger while search, wishlist, and cart stay accessible in the sticky header above a two-column product grid.',
+      },
+      screens: [
+        {
+          src: '/cases/kinishop/mobile-01-hero.webp',
+          caption: { ru: 'Мобильный первый экран kinishop.ru', en: 'Mobile lookbook hero' },
+        },
+        {
+          src: '/cases/kinishop/mobile-02-mid.webp',
+          caption: { ru: 'Каталог и сетка товаров на 390px', en: '390px catalog filters and 2-col grid' },
+        },
+      ],
+    },
+    outcome: {
+      heading: {
+        ru: 'Что получил бренд на выходе',
+        en: 'Delivered store capabilities',
+      },
+      summary: {
+        ru: 'Работающий интернет-магазин купальников с лукбук-подачей, фильтрацией по цвету и бюджету, избранным и оплатой картой или «Долями».',
+        en: 'Production swimwear storefront pairing editorial presentation with filtering, wishlist, and card + installment checkout.',
+      },
+      facts: [
+        { label: { ru: 'Тип', en: 'Format' }, value: { ru: 'E-commerce', en: 'Online Store' } },
+        { label: { ru: 'Функции', en: 'Features' }, value: { ru: 'Фильтры + Избранное', en: 'Filters + Wishlist' } },
+        { label: { ru: 'Оплата', en: 'Checkout' }, value: { ru: 'Карта / Долями', en: 'Card / Split Pay' } },
+        { label: { ru: 'Статус', en: 'Status' }, value: { ru: 'В продакшне', en: 'Live in Prod' } },
+      ],
+    },
+    nextSlug: 'cocos',
+  },
+  {
+    slug: 'cocos',
+    index: '04',
+    title: 'COCOS BEAUTY',
+    domain: 'cocosbeauty.shop',
+    liveUrl: 'https://cocosbeauty.shop',
+    year: '2026',
+    category: {
+      ru: 'E-commerce / Брендовый магазин',
+      en: 'E-commerce / Brand Storefront',
+    },
+    tagline: {
+      ru: 'Интернет-магазин уходовой косметики с корзиной и двуязычной витриной',
+      en: 'Skincare & cosmetics online store with instant cart flow and bilingual interface',
+    },
+    summary: {
+      ru: 'Атмосферный тёмный интернет-магазин косметики с акцентом на визуал флаконов и текстур: навигация по зонам ухода, карусель новинок, добавление в корзину в один клик (/korzina) и переключение языка RU/EN.',
+      en: 'Dark luxury botanical cosmetics storefront highlighting product packaging and active ingredients with instant cart actions (/korzina), category navigation, and RU/EN language switching.',
+    },
+    heroPoster: '/cases/cocos/desktop-01-hero.webp',
+    meta: {
+      role: {
+        ru: 'Дизайн витрины, UX каталога, вёрстка',
+        en: 'Storefront Design, Catalog UX, Frontend',
+      },
+      client: {
+        ru: 'Бренд косметики COCOS BEAUTY',
+        en: 'COCOS BEAUTY Skincare Brand',
+      },
+      stack: {
+        ru: 'Каталог, корзина, адаптив, RU/EN',
+        en: 'Catalog, Cart Flow, Responsive, RU/EN',
+      },
+      languages: {
+        ru: 'RU / EN',
+        en: 'RU / EN',
+      },
+    },
+    challenge: {
+      heading: {
+        ru: 'Выделиться среди однотипных белых магазинов косметики и упростить покупку',
+        en: 'Stand out from generic white skincare templates while keeping checkout fast',
+      },
+      body: {
+        ru: 'Рынок уходовой косметики перегружен шаблонными светлыми витринами. Для COCOS BEAUTY нужна была смелая тёмная эстетика с контрастным ягодным акцентом, понятная разбивка по зонам ухода и быстрое добавление позиций в корзину без утомительных переходов.',
+        en: 'Beauty e-commerce is crowded with look-alike white templates. COCOS BEAUTY called for a bold dark botanical identity paired with clear care categories and one-click add-to-cart actions.',
+      },
+      painPoints: [
+        {
+          ru: 'Быстрая навигация по категориям («Для ванной», «Для тела», «Для рук», «Для бровей», «Для душа»).',
+          en: 'Direct top-bar navigation across body, bath, hand, brow, and shower care lines.',
+        },
+        {
+          ru: 'Визуальное раскрытие активных компонентов каждой линейки прямо в карточке презентации продукта.',
+          en: 'Visual breakdown of active botanical ingredients right alongside the product showcase.',
+        },
+        {
+          ru: 'Мгновенное добавление товара в корзину (/korzina) и двуязычная поддержка RU/EN.',
+          en: 'Instant add-to-cart action (/korzina) and built-in RU/EN storefront toggle.',
+        },
+      ],
+    },
+    designSystem: {
+      fontName: 'Montserrat',
+      fontSample: {
+        ru: 'LOVE. COCOS. BEAUTY. УХОДОВАЯ КОСМЕТИКА С ДОСТАВКОЙ',
+        en: 'LOVE. COCOS. BEAUTY. BOTANICAL SKINCARE STOREFRONT',
+      },
+      fontNote: {
+        ru: 'Геометрический гротеск на глубоком чёрном фоне с чёткими ценами и крупным акцентом кнопок покупки.',
+        en: 'Clean geometric grotesque set over deep obsidian with crisp tabular pricing and high-contrast purchase buttons.',
+      },
+      palette: [
+        { hex: '#000000', name: { ru: 'Глубокий чёрный', en: 'Obsidian Base' }, lightText: true },
+        { hex: '#E6005A', name: { ru: 'Ягодный акцент', en: 'Berry Pink' }, lightText: true },
+        { hex: '#2D2D2D', name: { ru: 'Карточка товара', en: 'Product Surface' }, lightText: true },
+        { hex: '#FFFFFF', name: { ru: 'Белая типографика', en: 'Pure White' }, lightText: false },
+      ],
+    },
+    chapters: [
+      {
+        id: 'product-carousel',
+        tag: { ru: 'РЕШЕНИЕ 01 / КАТАЛОГ', en: 'MOVE 01 / CATALOG' },
+        heading: {
+          ru: 'Линейка новинок и добавление в корзину в 1 клик',
+          en: 'Featured launches and one-click cart flow',
+        },
+        lead: {
+          ru: 'Сразу под главным экраном расположена лента новинок: крупное превью упаковки, короткое назначение, цена в рублях и заметная кнопка «Купить», которая сразу отправляет позицию в корзину (/korzina).',
+          en: 'Directly beneath the botanical hero sits the launches carousel with crisp bottle imagery, short product usage notes, ruble pricing, and prominent purchase buttons wired to /korzina.',
+        },
+        bullets: [
+          {
+            ru: 'Карточки с чёткими ценами и маркировкой новых позиций.',
+            en: 'Clean SKU cards highlighting pricing and new releases.',
+          },
+          {
+            ru: 'Быстрая корзина (/korzina) и ссылки на соцсети бренда прямо в первом экране.',
+            en: 'Dedicated cart (/korzina) and brand social channels anchored in the viewport.',
+          },
+        ],
+        image: '/cases/cocos/desktop-02-section.webp',
+        imageAlt: {
+          ru: 'Лента товаров и карточки интернет-магазина COCOS BEAUTY',
+          en: 'COCOS BEAUTY product carousel and SKU cards',
+        },
+        imageCaption: {
+          ru: 'Каталог новинок cocosbeauty.shop с ценами и кнопками быстрого добавления в корзину.',
+          en: 'cocosbeauty.shop catalog cards with ruble pricing and direct add-to-cart buttons.',
+        },
+      },
+      {
+        id: 'ingredients-story',
+        tag: { ru: 'РЕШЕНИЕ 02 / ПРОДУКТ', en: 'MOVE 02 / STORY' },
+        heading: {
+          ru: 'Наглядный разбор состава, который продаёт без длинных текстов',
+          en: 'Visual active-ingredient breakdown that builds trust',
+        },
+        lead: {
+          ru: 'Вместо сухих простыней текста ключевые компоненты (кокосовая стружка, масла ши и миндаля, рисовая пудра, витамин Е) показаны предметно рядом с продуктом — покупатель сразу понимает состав и эффект.',
+          en: 'Instead of walls of copy, key ingredients are presented visually next to the product jar so shoppers grasp formula benefits at a glance.',
+        },
+        bullets: [
+          {
+            ru: 'Предметная композиция удерживает внимание и снимает сомнения перед покупкой.',
+            en: 'Product photography combined with ingredient callouts reduces pre-purchase hesitation.',
+          },
+          {
+            ru: 'Двуязычный переключатель RU/EN в верхней панели магазина.',
+            en: 'RU/EN language switcher integrated in the store header.',
+          },
+        ],
+        image: '/cases/cocos/desktop-03-section.webp',
+        imageAlt: {
+          ru: 'Блок активных компонентов скраба на сайте COCOS BEAUTY',
+          en: 'Active ingredients breakdown on COCOS BEAUTY storefront',
+        },
+        imageCaption: {
+          ru: 'Продуктовая глава cocosbeauty.shop: разбор компонентов рядом с упаковкой.',
+          en: 'cocosbeauty.shop product story pairing packaging with ingredient benefits.',
+        },
+      },
+    ],
+    mobileShowcase: {
+      heading: {
+        ru: 'Удобная витрина и карточки на мобильном 390px',
+        en: 'Clean storefront and SKU cards on 390px mobile',
+      },
+      note: {
+        ru: 'На телефоне товары перестраиваются в аккуратную 2-колоночную карусель с крупными кнопками «Купить», а раздел состава выстраивается вертикально без потери читаемости.',
+        en: 'On smartphones, launches adapt cleanly into a 2-column carousel with full-contrast purchase buttons, followed by vertical ingredient blocks.',
+      },
+      screens: [
+        {
+          src: '/cases/cocos/mobile-01-hero.webp',
+          caption: { ru: 'Первый экран и новинки на 390px', en: '390px hero and product cards' },
+        },
+        {
+          src: '/cases/cocos/mobile-02-mid.webp',
+          caption: { ru: 'Блок состава и уходовых преимуществ', en: 'Mobile ingredient breakdown' },
+        },
+      ],
+    },
+    outcome: {
+      heading: {
+        ru: 'Результат работы витрины',
+        en: 'Live storefront outcome',
+      },
+      summary: {
+        ru: 'Живой брендовый магазин косметики в узнаваемой тёмной эстетике с разбивкой по категориям, корзиной и RU/EN версиями.',
+        en: 'Distinctive dark botanical cosmetics store with category browsing, cart checkout, and bilingual RU/EN access.',
+      },
+      facts: [
+        { label: { ru: 'Ниша', en: 'Industry' }, value: { ru: 'Beauty / Уход', en: 'Beauty / Skincare' } },
+        { label: { ru: 'Языки', en: 'Languages' }, value: { ru: 'RU + EN', en: 'RU + EN' } },
+        { label: { ru: 'Покупка', en: 'Cart Flow' }, value: { ru: 'Корзина 1 клик', en: '1-Click Cart' } },
+        { label: { ru: 'Статус', en: 'Status' }, value: { ru: 'В продакшне', en: 'Live in Prod' } },
+      ],
+    },
     nextSlug: 'focus',
   },
 ];

@@ -170,7 +170,7 @@ export const servicePages: ServicePageConfig[] = [
     timeline: 'от 14 дней',
     portfolioSlug: 'web',
     portfolioLabel: 'Смотреть веб-проекты и магазины',
-    projectIds: ['web-cocos', 'web-sofiya', 'web-nozik'],
+    projectIds: ['web-kinishop', 'web-cocos', 'web-sofiya', 'web-nozik'],
     tiers: [
       {
         name: 'Каталог + корзина',

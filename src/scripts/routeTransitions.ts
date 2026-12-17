@@ -33,6 +33,8 @@ function resolveRouteLabel(pathname: string): string {
   if (clean.startsWith('/blog/')) return isEn ? 'ARTICLE' : 'СТАТЬЯ';
   if (clean === '/case/focus') return isEn ? 'FOCUS' : 'ФОКУС';
   if (clean === '/case/duplex') return 'DЮПЛЕКС';
+  if (clean === '/case/kinishop') return 'KINI';
+  if (clean === '/case/cocos') return 'COCOS BEAUTY';
   if (clean.startsWith('/case/')) return isEn ? 'CASE' : 'КЕЙС';
   if (clean === '/portfolio/web') return isEn ? 'WEBSITES' : 'САЙТЫ';
   if (clean === '/portfolio/logo') return isEn ? 'LOGOTYPES' : 'ЛОГОТИПЫ';

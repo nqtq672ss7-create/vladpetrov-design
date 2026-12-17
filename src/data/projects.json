@@ -34,6 +34,17 @@
     "height": 680
   },
   {
+    "id": "web-kinishop",
+    "category": "web",
+    "title": "KINI",
+    "subtitle": "Интернет-магазин купальников · kinishop.ru",
+    "image": "/portfolio/web/kinishop.webp",
+    "link": "https://kinishop.ru",
+    "alt": "Интернет-магазин купальников KINI с каталогом, фильтрами и оплатой Долями",
+    "width": 960,
+    "height": 720
+  },
+  {
     "id": "web-planeta-b",
     "category": "web",
     "title": "ПЛАНЕТА Б**",

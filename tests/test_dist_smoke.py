@@ -19,6 +19,8 @@ def test_required_production_files_exist() -> None:
         DIST / "services" / "logo" / "index.html",
         DIST / "case" / "focus" / "index.html",
         DIST / "case" / "duplex" / "index.html",
+        DIST / "case" / "kinishop" / "index.html",
+        DIST / "case" / "cocos" / "index.html",
         DIST / "portfolio" / "web" / "index.html",
         DIST / "portfolio" / "logo" / "index.html",
         DIST / "portfolio" / "info" / "index.html",

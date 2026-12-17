@@ -36,22 +36,37 @@ const matchedReviews = reviewsData.filter((r) =>
 const serviceReviews = (matchedReviews.length >= 2 ? matchedReviews : reviewsData).slice(0, 2);
 
 const flagshipCases =
-  page.slug === 'web' || page.slug === 'ecommerce'
+  page.slug === 'ecommerce'
     ? [
         {
-          slug: 'focus',
-          title: 'ФОКУС',
-          meta: 'Фотокомпания · Москва · Чистый код + калькулятор сметы',
-          href: '/case/focus/',
+          slug: 'kinishop',
+          title: 'KINI',
+          meta: 'Интернет-магазин купальников · Фильтры, избранное, оплата Долями',
+          href: '/case/kinishop/',
         },
         {
-          slug: 'duplex',
-          title: 'DЮПЛЕКС',
-          meta: 'Архитектурное бюро · Казань · Каталог объектов + скролл-маски',
-          href: '/case/duplex/',
+          slug: 'cocos',
+          title: 'COCOS BEAUTY',
+          meta: 'Магазин уходовой косметики · Каталог, корзина, RU/EN',
+          href: '/case/cocos/',
         },
       ]
-    : [];
+    : page.slug === 'web'
+      ? [
+          {
+            slug: 'focus',
+            title: 'ФОКУС',
+            meta: 'Фотокомпания · Москва · Чистый код + калькулятор сметы',
+            href: '/case/focus/',
+          },
+          {
+            slug: 'duplex',
+            title: 'DЮПЛЕКС',
+            meta: 'Архитектурное бюро · Казань · Каталог объектов + скролл-маски',
+            href: '/case/duplex/',
+          },
+        ]
+      : [];
 
 const pageUrl = `https://bypetrov.com/services/${page.slug}/`;
 

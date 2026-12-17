@@ -85,7 +85,7 @@ const caseCreativeWorkSchema = {
           <span data-en="All work">Все работы</span>
         </a>
 
-        <div class="flex items-center gap-2" aria-label="Case studies">
+        <div class="flex flex-wrap items-center gap-2" aria-label="Case studies">
           {caseStudies.map((item) => {
             const isCurrent = item.slug === cs.slug;
             return (
