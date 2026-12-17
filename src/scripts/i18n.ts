@@ -81,6 +81,10 @@ const RU_TO_EN: Record<string, string> = {
     'Figma design, clean custom code without builders, 100/100 PageSpeed.',
   'Многостраничный сайт студии архитектуры и интерьеров в Казани.':
     'Multi-page website for an architecture and interior design studio.',
+  'Интернет-магазин купальников: фильтры по цвету и цене, избранное и оплата «Долями».':
+    'Swimwear online store: price & color filters, wishlist, and split installment checkout.',
+  'Магазин уходовой косметики с корзиной в один клик и двуязычной витриной RU/EN.':
+    'Skincare online store with one-click cart flow and bilingual RU/EN storefront.',
   'Кейс ↗': 'Case ↗',
   'Наведи на папку или кликай сразу: откроется страница раздела.':
     'Hover a folder or click straight in to open the full category.',

@@ -71,7 +71,7 @@ const marqueeSeq2 = weaveRow(marqueeLogosRow2, [
   </svg>
 
   <!-- Variant 05: Interactive Expanding Flex Split (Flagship Cases) -->
-  <div class="vp-split-wrap" data-reveal="media" data-reveal-delay="0">
+  <div class="vp-split-wrap vp-split-wrap--row" data-reveal="media" data-reveal-delay="0">
     <a
       href="/case/focus/"
       class="vp-split-card"
@@ -122,6 +122,58 @@ const marqueeSeq2 = weaveRow(marqueeLogosRow2, [
         <div class="vp-split-text">
           <h3 class="vp-split-title" transition:name="case-title-duplex">DЮПЛЕКС</h3>
           <p class="vp-split-desc">Многостраничный сайт студии архитектуры и интерьеров в Казани.</p>
+        </div>
+        <span class="vp-split-btn">Кейс ↗</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="vp-split-wrap" data-reveal="media" data-reveal-delay="60">
+    <a
+      href="/case/kinishop/"
+      class="vp-split-card"
+      data-kinetic-site
+      data-cursor="ОТКРЫТЬ КЕЙС"
+    >
+      <img
+        src="/cases/kinishop/desktop-02-section.webp"
+        alt="KINI"
+        width="1400"
+        height="875"
+        loading="lazy"
+        decoding="async"
+        class="vp-split-media"
+      />
+      <div class="vp-split-scrim" aria-hidden="true"></div>
+      <div class="vp-split-body">
+        <div class="vp-split-text">
+          <h3 class="vp-split-title" transition:name="case-title-kinishop">KINI</h3>
+          <p class="vp-split-desc">Интернет-магазин купальников: фильтры по цвету и цене, избранное и оплата «Долями».</p>
+        </div>
+        <span class="vp-split-btn">Кейс ↗</span>
+      </div>
+    </a>
+
+    <a
+      href="/case/cocos/"
+      class="vp-split-card"
+      data-kinetic-site
+      data-cursor="ОТКРЫТЬ КЕЙС"
+    >
+      <img
+        src="/cases/cocos/desktop-01-hero.webp"
+        alt="COCOS BEAUTY"
+        width="1400"
+        height="875"
+        loading="lazy"
+        decoding="async"
+        class="vp-split-media"
+      />
+      <div class="vp-split-scrim" aria-hidden="true"></div>
+      <div class="vp-split-body">
+        <div class="vp-split-text">
+          <h3 class="vp-split-title" transition:name="case-title-cocos">COCOS BEAUTY</h3>
+          <p class="vp-split-desc">Магазин уходовой косметики с корзиной в один клик и двуязычной витриной RU/EN.</p>
         </div>
         <span class="vp-split-btn">Кейс ↗</span>
       </div>
@@ -196,8 +248,12 @@ const marqueeSeq2 = weaveRow(marqueeLogosRow2, [
   .vp-split-wrap {
     display: flex;
     gap: 1rem;
-    height: clamp(380px, 34vw, 480px);
+    height: clamp(330px, 30vw, 430px);
     margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .vp-split-wrap--row {
+    margin-bottom: 1rem;
   }
 
   @media (max-width: 820px) {
@@ -205,6 +261,10 @@ const marqueeSeq2 = weaveRow(marqueeLogosRow2, [
       flex-direction: column;
       height: auto;
       gap: 0.9rem;
+    }
+
+    .vp-split-wrap--row {
+      margin-bottom: 0.9rem;
     }
   }
 
