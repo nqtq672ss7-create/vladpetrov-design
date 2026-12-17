@@ -93,6 +93,10 @@ const caseHrefByProject: Record<string, string> = {
   'web-kinishop': '/case/kinishop/',
   'web-cocos': '/case/cocos/',
 };
+const ecomProjectIds = new Set(['web-sofiya', 'web-cocos', 'web-kinishop', 'web-nozik']);
+const getWebType = (id: string) => (ecomProjectIds.has(id) ? 'ecom' : 'site');
+const webEcomCount = isWebFolder ? projects.filter((p) => getWebType(p.id) === 'ecom').length : 0;
+const webSiteCount = isWebFolder ? projects.length - webEcomCount : 0;
 ---
 
 <BaseLayout
@@ -159,16 +163,29 @@ const caseHrefByProject: Record<string, string> = {
         )}
 
         {isWebFolder && (
-          <div class="vp-web-view-bar hidden md:flex items-center justify-between gap-4 mb-8">
-            <div class="vp-web-view-tabs" role="tablist" aria-label="Режим просмотра проектов" data-web-view-tabs>
-              <button type="button" role="tab" aria-selected="true" data-web-view="list" class="vp-web-vtab is-active">
-                Список с превью
+          <div class="vp-web-view-bar flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div class="vp-web-view-tabs vp-web-filter-tabs" role="tablist" aria-label="Фильтр по типу проектов" data-web-filter-tabs>
+              <button type="button" role="tab" aria-selected="true" data-web-filter="all" class="vp-web-vtab is-active">
+                Все <span class="opacity-65 ml-1">{projects.length}</span>
               </button>
-              <button type="button" role="tab" aria-selected="false" data-web-view="grid" class="vp-web-vtab">
-                Сетка
+              <button type="button" role="tab" aria-selected="false" data-web-filter="ecom" class="vp-web-vtab">
+                Интернет-магазины <span class="opacity-65 ml-1">{webEcomCount}</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-web-filter="site" class="vp-web-vtab">
+                Сайты и сервисы <span class="opacity-65 ml-1">{webSiteCount}</span>
               </button>
             </div>
-            <span class="vp-web-view-hint">Наведите на строку, чтобы увидеть превью проекта</span>
+
+            <div class="hidden md:flex items-center gap-4">
+              <div class="vp-web-view-tabs" role="tablist" aria-label="Режим просмотра проектов" data-web-view-tabs>
+                <button type="button" role="tab" aria-selected="true" data-web-view="list" class="vp-web-vtab is-active">
+                  Список с превью
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-web-view="grid" class="vp-web-vtab">
+                  Сетка
+                </button>
+              </div>
+            </div>
           </div>
         )}
 
@@ -178,8 +195,9 @@ const caseHrefByProject: Record<string, string> = {
               const caseHref = caseHrefByProject[project.id] || null;
               const rowHref = caseHref || project.link || '#';
               const isExternal = !caseHref && Boolean(project.link);
+              const webType = getWebType(project.id);
               return (
-                <div class="vp-spr-row" data-spr-row data-spr-img={project.image}>
+                <div class="vp-spr-row" data-spr-row data-web-type={webType} data-spr-img={project.image}>
                   <a
                     href={rowHref}
                     target={isExternal ? '_blank' : undefined}
@@ -231,8 +249,10 @@ const caseHrefByProject: Record<string, string> = {
           >
             {projects.map((project, idx) => {
               const caseHref = caseHrefByProject[project.id] || null;
+              const webType = isWebFolder ? getWebType(project.id) : undefined;
               return (
                 <article
+                  data-web-type={webType}
                   data-cursor={project.link ? 'ОТКРЫТЬ' : 'УВЕЛИЧИТЬ'}
                   data-lb-trigger={!project.link ? String(idx) : undefined}
                   data-lb-group={!project.link ? 'main' : undefined}
@@ -565,6 +585,56 @@ const caseHrefByProject: Record<string, string> = {
       const previewImg = document.querySelector('[data-spr-preview]');
       const gridEl = document.querySelector('[data-web-grid]');
       const tabRoot = document.querySelector('[data-web-view-tabs]');
+      const filterRoot = document.querySelector('[data-web-filter-tabs]');
+
+      if (filterRoot && (wrap || gridEl) && filterRoot.dataset.bound !== 'true') {
+        filterRoot.dataset.bound = 'true';
+        const filterBtns = Array.from(filterRoot.querySelectorAll('[data-web-filter]'));
+        const rows = wrap ? Array.from(wrap.querySelectorAll('[data-spr-row]')) : [];
+        const cards = gridEl ? Array.from(gridEl.querySelectorAll('article[data-web-type]')) : [];
+
+        const applyFilter = (type) => {
+          filterBtns.forEach((b) => {
+            const on = b.getAttribute('data-web-filter') === type;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+
+          let visIdx = 1;
+          let firstVisImg = null;
+          rows.forEach((row) => {
+            const match = type === 'all' || row.getAttribute('data-web-type') === type;
+            row.hidden = !match;
+            row.style.display = match ? '' : 'none';
+            if (match) {
+              const numEl = row.querySelector('.vp-spr-num');
+              if (numEl) numEl.textContent = String(visIdx).padStart(2, '0');
+              if (!firstVisImg) firstVisImg = row.getAttribute('data-spr-img');
+              visIdx++;
+            }
+          });
+          if (firstVisImg && previewImg) {
+            previewImg.setAttribute('src', firstVisImg);
+          }
+
+          cards.forEach((card) => {
+            const match = type === 'all' || card.getAttribute('data-web-type') === type;
+            card.hidden = !match;
+            card.style.display = match ? '' : 'none';
+          });
+        };
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyFilter(btn.getAttribute('data-web-filter') || 'all');
+          });
+        });
+
+        const urlType = new URLSearchParams(window.location.search).get('type');
+        if (urlType === 'ecom' || urlType === 'site') {
+          applyFilter(urlType);
+        }
+      }
 
       if (tabRoot && wrap && gridEl && tabRoot.dataset.bound !== 'true') {
         tabRoot.dataset.bound = 'true';
@@ -971,6 +1041,22 @@ const caseHrefByProject: Record<string, string> = {
       border-radius: 999px;
       padding: 4px;
       gap: 4px;
+    }
+
+    @media (max-width: 639px) {
+      .vp-web-filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        border-radius: 14px;
+      }
+
+      .vp-web-filter-tabs .vp-web-vtab {
+        flex: 1 1 auto;
+        text-align: center;
+        padding-inline: 0.75rem;
+        font-size: 0.8rem;
+      }
     }
 
     .vp-web-vtab {
