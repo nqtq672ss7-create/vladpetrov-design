@@ -78,17 +78,6 @@
     "height": 900
   },
   {
-    "id": "web-ava-digital",
-    "category": "web",
-    "title": "AVA DIGITAL",
-    "subtitle": "Диджитал-продакшн · ava-digital.site",
-    "image": "/portfolio/web/ava-digital.webp",
-    "link": "https://ava-digital.site",
-    "alt": "Сайт агентства Ava Digital",
-    "width": 1200,
-    "height": 900
-  },
-  {
     "id": "web-tkbtr",
     "category": "web",
     "title": "БОРТТЕНТРЕФ",

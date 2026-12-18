@@ -61,7 +61,7 @@ export const servicePages: ServicePageConfig[] = [
     timeline: 'от 7 дней',
     portfolioSlug: 'web',
     portfolioLabel: 'Все сайты в портфолио',
-    projectIds: ['web-focus', 'web-konfi', 'web-ava-digital'],
+    projectIds: ['web-focus', 'web-konfi', 'web-duplex'],
     tiers: [
       {
         name: 'Лендинг Старт',
