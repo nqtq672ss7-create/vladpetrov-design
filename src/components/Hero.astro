@@ -451,21 +451,25 @@ fill="#0a0a0c" stroke="none">
 
   @keyframes heroBeatLineTrack {
     0% {
-      transform: translate3d(0, 115%, 0) skewY(2.2deg);
+      transform: translate3d(0, 135%, 0) skewY(2.2deg);
+      clip-path: inset(100% -5% -5% -5%);
       letter-spacing: 0.03em;
     }
     100% {
       transform: translate3d(0, 0, 0) skewY(0deg);
+      clip-path: inset(-20% -5% -15% -5%);
       letter-spacing: inherit;
     }
   }
 
   @keyframes heroBeatLineRise {
     0% {
-      transform: translate3d(0, 110%, 0);
+      transform: translate3d(0, 135%, 0);
+      clip-path: inset(100% -5% -5% -5%);
     }
     100% {
       transform: translate3d(0, 0, 0);
+      clip-path: inset(-20% -5% -15% -5%);
     }
   }
 
@@ -519,10 +523,12 @@ fill="#0a0a0c" stroke="none">
 
   @keyframes heroClimaxRise {
     0% {
-      transform: translate3d(0, 115%, 0) scale(1.1);
+      transform: translate3d(0, 145%, 0) scale(1.08);
+      clip-path: inset(100% -5% -5% -5%);
     }
     100% {
       transform: translate3d(0, 0, 0) scale(1);
+      clip-path: inset(-28% -5% -15% -5%);
     }
   }
 
