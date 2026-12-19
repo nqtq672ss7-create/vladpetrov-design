@@ -2362,28 +2362,24 @@ html.vp-motion-ready [data-reveal="wordmark"]:not(.is-in) .vp-wm-char--slash {
 .vp-proof-card--0 {
   background-color: #F8F8FA;
   color: #141517;
-  border: 1px solid rgba(20, 21, 23, 0.11);
   z-index: 1;
 }
 
 .vp-proof-card--1 {
   background-color: #E2E3E7;
   color: #141517;
-  border: 1px solid rgba(20, 21, 23, 0.13);
   z-index: 2;
 }
 
 .vp-proof-card--2 {
   background-color: #0B0C0F;
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.11);
   z-index: 3;
 }
 
 .vp-proof-card--3 {
   background-color: var(--accent-klein);
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.18);
   z-index: 4;
 }
 
