@@ -25,14 +25,21 @@ function getFilterGroup(cat = ''): string {
   return 'market';
 }
 
-// Prioritize varied flagship reviews first so initial 4 showcase multiple services
+// Prioritize real website and e-commerce reviews first, followed by Mini App, logo, and SEO
+const prioritizedAuthors = [
+  'Дмитрий Соколов',
+  'Денис Орлов',
+  'Ольга Савина',
+  'Илья Громов',
+  'Елена Морозова',
+  'Светлана Крылова',
+  'Олег Тарасов',
+];
 const prioritized = [
-  ...rawReviews.filter((r) =>
-    ['Дмитрий Соколов', 'Илья Громов', 'Елена Морозова', 'Светлана Крылова', 'Олег Тарасов'].includes(r.author)
-  ),
-  ...rawReviews.filter(
-    (r) => !['Дмитрий Соколов', 'Илья Громов', 'Елена Морозова', 'Светлана Крылова', 'Олег Тарасов'].includes(r.author)
-  ),
+  ...prioritizedAuthors
+    .map((name) => rawReviews.find((r) => r.author === name))
+    .filter((r): r is ReviewItem => Boolean(r)),
+  ...rawReviews.filter((r) => !prioritizedAuthors.includes(r.author)),
 ];
 
 const reviews = prioritized.map((r) => ({
