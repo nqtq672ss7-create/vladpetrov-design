@@ -28,19 +28,19 @@ const processSteps = [
     <div class="vp-container vp-proof-stage">
       {processSteps.map((step, i) => (
         <article class:list={['vp-proof-card', `vp-proof-card--${i}`]} data-proof-card={i}>
-          <h3 class="vp-proof-title">{step.title}</h3>
-
-          <div class="vp-proof-bottom">
+          <div class="vp-proof-head">
+            <h3 class="vp-proof-title">{step.title}</h3>
             <p class="vp-proof-desc">{step.desc}</p>
-            <ul class="vp-proof-facts">
-              {step.facts.map((fact) => (
-                <li>
-                  <span class="vp-proof-mark" aria-hidden="true"></span>
-                  <span>{fact}</span>
-                </li>
-              ))}
-            </ul>
           </div>
+
+          <ul class="vp-proof-facts">
+            {step.facts.map((fact) => (
+              <li>
+                <span>{fact}</span>
+                <span class="vp-proof-mark" aria-hidden="true"></span>
+              </li>
+            ))}
+          </ul>
         </article>
       ))}
     </div>
