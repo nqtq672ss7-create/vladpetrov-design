@@ -11,19 +11,32 @@ const posts = (await getCollection('blog')).sort(
 const categories = Array.from(new Set(posts.map((p) => p.data.category)));
 const wideIndices = new Set([0, 7, 14, 21]);
 
-const breadcrumbSchema = {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://bypetrov.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Блог', item: 'https://bypetrov.com/blog/' },
-  ],
-};
+const blogSchemas = [
+  {
+    '@type': 'Blog',
+    '@id': 'https://bypetrov.com/blog/#blog',
+    url: 'https://bypetrov.com/blog/',
+    name: 'Блог BYPETROV',
+    description:
+      'Практические статьи Владислава Петрова о разработке сайтов на чистом коде, интернет-магазинах, Telegram Mini Apps, 152-ФЗ, SEO и GEO.',
+    inLanguage: 'ru-RU',
+    publisher: { '@id': 'https://bypetrov.com/#person' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://bypetrov.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Блог', item: 'https://bypetrov.com/blog/' },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title="Блог BYPETROV: разборы по сайтам, SEO/GEO, интернет-магазинам и ИИ"
   description="24 практические статьи Владислава Петрова: разработка сайтов на чистом коде, сметы интернет-магазинов, Telegram Mini Apps, 152-ФЗ, SEO и GEO-продвижение."
-  jsonLd={breadcrumbSchema}
+  jsonLd={blogSchemas}
+  includeServiceSchema={false}
 >
   <HeaderV2 active="blog" />
 

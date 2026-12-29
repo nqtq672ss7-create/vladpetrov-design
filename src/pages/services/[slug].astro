@@ -155,7 +155,9 @@ const schemas = [
     </div>
 
     <section class="contact-section" id="contact" style="padding-top:24px;">
-      <BriefFormV2 defaultService={defaultServiceMap[page.slug]} />
+      <div id="lead-form">
+        <BriefFormV2 defaultService={defaultServiceMap[page.slug]} />
+      </div>
       <FooterV2 />
     </section>
   </main>
