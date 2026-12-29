@@ -103,9 +103,9 @@ export function initV2Home() {
     })();
 
 
-  // 3. Organic Pixel Mosaic Reveal (plays on every full load/refresh; skipped on SPA back-nav)
+  // 3. Organic Pixel Mosaic Reveal (handled synchronously in AmbientStage.astro when inlineRunning='1')
   const mosaicCanvas = document.getElementById('mosaicReveal');
-  if (mosaicCanvas) {
+  if (mosaicCanvas && mosaicCanvas.dataset.inlineRunning !== '1') {
     if (window.__bpHomeIntroPlayed || reducedMotion) {
       mosaicCanvas.remove();
     } else {

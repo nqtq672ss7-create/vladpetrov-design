@@ -26,7 +26,95 @@ const { mosaic = false } = Astro.props;
     ctx.fillRect(0, 0, w, h);
   })();
 </script>
-{mosaic && <canvas id="mosaicReveal" aria-hidden="true"></canvas>}
+
+{mosaic && (
+  <>
+    <canvas id="mosaicReveal" aria-hidden="true"></canvas>
+    <script is:inline>
+      (function () {
+        var canvas = document.getElementById('mosaicReveal');
+        if (!canvas) return;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (window.__bpHomeIntroPlayed || reduced || window.innerWidth <= 820) {
+          canvas.remove();
+          return;
+        }
+        window.__bpHomeIntroPlayed = true;
+        canvas.dataset.inlineRunning = '1';
+        var ctx = canvas.getContext('2d');
+        if (!ctx) {
+          canvas.remove();
+          return;
+        }
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+
+        var cols = Math.max(10, Math.round(w / 76));
+        var tile = w / cols;
+        var rows = Math.ceil(h / tile);
+        var cx = cols * 0.5;
+        var cy = rows * 0.48;
+        var maxDist = Math.hypot(cx, cy);
+        var tiles = [];
+
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cols; c++) {
+            var dist = Math.hypot(c + 0.5 - cx, r + 0.5 - cy) / maxDist;
+            var cl = Math.sin(Math.floor(c / 2) * 12.9898 + Math.floor(r / 2) * 78.233) * 43758.5453;
+            var cr = cl - Math.floor(cl);
+            var base = 8 + Math.floor(Math.random() * 14);
+            var shim = base + 8 + Math.floor(Math.random() * 12);
+            tiles.push({
+              x: c * tile,
+              y: r * tile,
+              s: tile + 0.6,
+              delay: 0.02 + dist * 0.20 + cr * 0.22 + Math.random() * 0.28,
+              dur: 0.14 + Math.random() * 0.11,
+              base: base,
+              shim: shim
+            });
+          }
+        }
+
+        function paint(elapsed) {
+          ctx.clearRect(0, 0, w, h);
+          var alive = 0;
+          for (var i = 0; i < tiles.length; i++) {
+            var t = tiles[i];
+            if (elapsed < t.delay) {
+              ctx.fillStyle = 'rgb(' + t.base + ',' + t.base + ',' + t.base + ')';
+              ctx.fillRect(t.x, t.y, t.s, t.s);
+              alive++;
+            } else if (elapsed < t.delay + t.dur) {
+              var p = (elapsed - t.delay) / t.dur;
+              var alpha = 1 - p * p;
+              var tone = p < 0.45 ? t.shim : t.base;
+              ctx.fillStyle = 'rgba(' + tone + ',' + tone + ',' + tone + ',' + alpha.toFixed(3) + ')';
+              ctx.fillRect(t.x, t.y, t.s, t.s);
+              alive++;
+            }
+          }
+          return alive;
+        }
+
+        // Draw frame 0 synchronously BEFORE first paint (zero black screen, zero Hero flash)
+        paint(0);
+        var t0 = performance.now();
+        function step(now) {
+          var elapsed = (now - t0) / 1000;
+          if (paint(elapsed) > 0 && elapsed < 1.35) {
+            window.requestAnimationFrame(step);
+          } else if (canvas.parentNode) {
+            canvas.remove();
+          }
+        }
+        window.requestAnimationFrame(step);
+      })();
+    </script>
+  </>
+)}
 
 <div class="grain-stage" aria-hidden="true">
   <div id="grainLayer"></div>
