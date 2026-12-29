@@ -232,9 +232,9 @@ export function initEstimatorAndBrief(): () => void {
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
 
         if (isCompact) {
-          btn.style.transform = '';
-          btn.style.opacity = isActive ? '1' : '0.48';
-          btn.style.filter = isActive ? 'none' : 'blur(1px)';
+          btn.style.transform = isActive ? 'scale(1.04)' : 'scale(0.92)';
+          btn.style.opacity = isActive ? '1' : '0.44';
+          btn.style.filter = isActive ? 'none' : 'blur(0.7px)';
           return;
         }
 

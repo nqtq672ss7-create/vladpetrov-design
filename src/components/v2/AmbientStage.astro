@@ -10,8 +10,10 @@ const { mosaic = false } = Astro.props;
   (function () {
     var c = document.getElementById('bgScene');
     if (!c) return;
-    var w = Math.max(320, Math.round(window.innerWidth * 0.5));
-    var h = Math.max(240, Math.round(window.innerHeight * 0.5));
+    var vw = window.innerWidth;
+    var vh = vw <= 820 ? Math.max(window.innerHeight, c.offsetHeight || window.innerHeight) : window.innerHeight;
+    var w = Math.max(320, Math.round(vw * 0.5));
+    var h = Math.max(240, Math.round(vh * 0.5));
     c.width = w;
     c.height = h;
     var ctx = c.getContext('2d');

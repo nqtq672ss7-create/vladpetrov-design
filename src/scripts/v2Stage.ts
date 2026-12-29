@@ -134,9 +134,14 @@ export function initV2Stage() {
       const vc = document.getElementById('cornerVignette');
       const vctx = vc.getContext('2d');
 
-      function drawVignette() {
-        const w = Math.max(320, Math.round(window.innerWidth * 0.5));
-        const h = Math.max(200, Math.round(window.innerHeight * 0.5));
+      let lastVW = 0;
+      function drawVignette(force) {
+        const vw = window.innerWidth;
+        if (!force && vw <= 820 && vw === lastVW) return;
+        lastVW = vw;
+        const vh = vw <= 820 ? Math.max(window.innerHeight, vc.offsetHeight || window.innerHeight) : window.innerHeight;
+        const w = Math.max(320, Math.round(vw * 0.5));
+        const h = Math.max(200, Math.round(vh * 0.5));
         vc.width = w;
         vc.height = h;
         vctx.clearRect(0, 0, w, h);
@@ -154,8 +159,8 @@ export function initV2Stage() {
         });
       }
 
-      drawVignette();
-      window.addEventListener('resize', drawVignette);
+      drawVignette(true);
+      window.addEventListener('resize', () => drawVignette(false));
     })();
 
   }
@@ -185,14 +190,20 @@ export function initV2Stage() {
       let mx = 0.5, my = 0.5;
       let smx = 0.5, smy = 0.5;
 
-      function resize() {
-        w = Math.max(320, Math.round(window.innerWidth * SCALE));
-        h = Math.max(200, Math.round(window.innerHeight * SCALE));
+      let lastBgVW = 0;
+      function resize(force) {
+        const vw = window.innerWidth;
+        // On mobile, ignore vertical address-bar resizes during scroll so volumetric light never jumps or resets
+        if (!force && vw <= 820 && vw === lastBgVW) return;
+        lastBgVW = vw;
+        const vh = vw <= 820 ? Math.max(window.innerHeight, canvas.offsetHeight || window.innerHeight) : window.innerHeight;
+        w = Math.max(320, Math.round(vw * SCALE));
+        h = Math.max(200, Math.round(vh * SCALE));
         canvas.width = w;
         canvas.height = h;
       }
-      resize();
-      window.addEventListener('resize', resize);
+      resize(true);
+      window.addEventListener('resize', () => resize(false));
 
       window.addEventListener('mousemove', (e) => {
         mx = e.clientX / Math.max(1, window.innerWidth);
@@ -373,8 +384,9 @@ export function initV2Stage() {
         if (!reducedMotion) {
           requestAnimationFrame(tick);
         }
-        const inCasesOpaqueZone = window.scrollY > window.innerHeight * 1.15 && window.scrollY < cachedSrvTop - window.innerHeight * 1.1;
-        if (document.hidden || inCasesOpaqueZone || (lastTs && ts - lastTs < 50)) return; // 20fps cap + auto-pause in opaque Cases (zero layout reads!)
+        const isMobLight = window.innerWidth <= 820;
+        const inCasesOpaqueZone = !isMobLight && window.scrollY > window.innerHeight * 1.15 && window.scrollY < cachedSrvTop - window.innerHeight * 1.1;
+        if (document.hidden || inCasesOpaqueZone || (lastTs && ts - lastTs < 50)) return; // 20fps cap + auto-pause in opaque Cases (desktop only, zero mobile jump!)
         const dt = lastTs ? Math.min(0.06, (ts - lastTs) * 0.001) : 0.033;
         lastTs = ts;
         const dtNorm = dt * 60;

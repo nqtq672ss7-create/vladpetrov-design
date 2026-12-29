@@ -1,0 +1,619 @@
+/* ============================================================
+   BYPETROV V2 MOBILE ARCHITECTURE (<= 1024px / <= 820px)
+   Centered editorial rhythm, zero-jump light, desktop-grade cases,
+   orbital mobile estimator, airy luminous process spine.
+   ============================================================ */
+
+.est-arc-svg-mob {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .est-arc-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+    overflow: visible;
+  }
+
+  .est-arc-svg {
+    display: none;
+  }
+
+  .est-arc-svg-mob {
+    display: block;
+    width: min(360px, 100%);
+    height: auto;
+    margin: 0 auto -12px;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .est-arc-list {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 12px calc(50% - 96px) 16px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .est-arc-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .est-arc-item {
+    position: static;
+    flex-shrink: 0;
+    scroll-snap-align: center;
+    font-size: 1.28rem;
+    padding: 6px 4px;
+    text-align: center;
+    transform-origin: center center;
+    transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+  }
+
+  .est-arc-item.is-active {
+    color: #FFFFFF;
+  }
+}
+
+@media (max-width: 820px) {
+  /* 1. Stable large-viewport height so volumetric light never jumps on iOS/Android URL bar hide */
+  #bgScene,
+  .grain-stage,
+  #cornerVignette {
+    height: 100lvh;
+    bottom: auto;
+  }
+
+  /* 2. Frameless floating mobile header (no dark slab, no bottom border) */
+  .m-nav-bar {
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) var(--inset) 12px;
+    background: transparent;
+    border-bottom: 0;
+  }
+
+  .m-nav-bar::before {
+    display: none;
+  }
+
+  /* 3. Centered Hero bottom: no gray divider line, centered author card & category links */
+  .m-hero-stage {
+    padding: 92px var(--inset) 34px;
+    gap: 24px;
+  }
+
+  .m-bottom {
+    border-top: 0;
+    padding: 6px 0 0;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 22px;
+    text-align: center;
+  }
+
+  .author-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: auto;
+    margin: 0 auto;
+    gap: 4px;
+  }
+
+  .author-photo {
+    grid-row: auto;
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 6px;
+  }
+
+  .author-clip {
+    height: 80px;
+  }
+
+  .author-name {
+    align-self: center;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .author-role {
+    align-self: center;
+    font-size: 12px;
+    line-height: 1.4;
+    max-width: 240px;
+    text-align: center;
+  }
+
+  .cat-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px 14px;
+    max-width: 340px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cat-link {
+    justify-content: center;
+    min-height: 30px;
+    padding: 4px 4px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+  }
+
+  /* 4. Selected Cases: widescreen desktop-grade framing, crisp image, non-overlapping tags & white pill */
+  .cases-section {
+    padding: 52px var(--inset) 64px;
+  }
+
+  .cases-header {
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  .cases-heading {
+    text-align: center;
+    font-size: clamp(2.15rem, 10vw, 3rem);
+  }
+
+  .cases-stack {
+    gap: 16px;
+  }
+
+  .case-card {
+    height: clamp(248px, 66vw, 320px);
+    min-height: 248px;
+    border-radius: 6px;
+  }
+
+  .case-card::after {
+    background: rgba(5, 6, 8, 0.22);
+  }
+
+  .case-bg-wrap {
+    left: -3% !important;
+    top: -3% !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 106%;
+    height: 106%;
+  }
+
+  .case-bg {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: 0;
+    object-fit: cover;
+  }
+
+  .case-tags {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 5px;
+  }
+
+  .case-tag {
+    height: 25px;
+    padding: 0 10px;
+    font-size: 9.5px;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(5, 5, 7, 0.36);
+  }
+
+  .case-open-pill {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    height: 32px;
+    padding: 0 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    background: #FFFFFF;
+    color: #050506;
+    border-color: #FFFFFF;
+    opacity: 1;
+  }
+
+  .case-title-chunk {
+    font-size: clamp(2.35rem, 11vw, 3.6rem);
+    padding-right: 1.8rem;
+  }
+
+  .cases-all-wrap {
+    margin-top: 32px;
+  }
+
+  .cases-all-btn {
+    width: 100%;
+    max-width: 340px;
+    height: 78px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    font-size: clamp(1.35rem, 5.8vw, 1.85rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+  }
+
+  /* 5. Services: centered heading & clean centered accordion rows */
+  .services-section {
+    padding: 56px var(--inset) 60px;
+  }
+
+  .services-header {
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .services-heading {
+    text-align: center;
+  }
+
+  .srv-trigger {
+    align-items: center;
+    text-align: center;
+    padding: 22px 0;
+    gap: 12px;
+  }
+
+  .srv-title {
+    padding-right: 0;
+    text-align: center;
+    font-size: clamp(1.22rem, 5.4vw, 1.56rem);
+  }
+
+  .srv-right {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .srv-plus {
+    position: static;
+    width: 28px;
+    height: 28px;
+    font-size: 18px;
+  }
+
+  .srv-drawer {
+    align-items: center;
+    text-align: center;
+    padding: 0 6px 24px;
+  }
+
+  .srv-desc {
+    text-align: center;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  /* 6. Orbital Estimator: centered optical stage with stippled eclipse arc */
+  .estimate-section {
+    padding: 48px var(--inset) 68px;
+  }
+
+  .est-grid {
+    gap: 28px;
+  }
+
+  .est-panel {
+    align-items: center;
+    text-align: center;
+  }
+
+  .est-optics-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .est-optic-group {
+    align-items: center;
+    text-align: center;
+  }
+
+  .est-optic-rail {
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .est-readout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding: 10px 0 6px;
+  }
+
+  .est-price-line {
+    justify-content: center;
+  }
+
+  .est-term-line {
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .est-term-sep {
+    display: none;
+  }
+
+  .est-scope {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    text-align: center;
+  }
+
+  .est-scope-item {
+    border-left: 0;
+    padding-left: 0;
+    align-items: center;
+    text-align: center;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .est-action-row {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .est-kinetic-cta {
+    justify-content: center;
+  }
+
+  .est-legal-hint {
+    text-align: center;
+  }
+
+  /* 7. Process ("Как идет работа"): airy centered luminous editorial rhythm */
+  .process-section {
+    padding: 64px var(--inset) 76px;
+  }
+
+  .process-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .process-heading,
+  .process-sub {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .proc-spine-wrap {
+    padding-left: 0;
+    gap: 56px;
+  }
+
+  .proc-spine-track {
+    display: none;
+  }
+
+  .proc-row {
+    position: relative;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 28px 6px 0;
+  }
+
+  .proc-row + .proc-row::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -42px;
+    width: 1px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .proc-row.is-lit + .proc-row::after {
+    background: rgba(255, 255, 255, 0.56);
+  }
+
+  .proc-row.is-right .proc-content,
+  .proc-row.is-right .proc-artifact,
+  .proc-content,
+  .proc-artifact {
+    grid-column: 1;
+    grid-row: auto;
+    text-align: center;
+    align-items: center;
+    justify-items: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .proc-kicker {
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .proc-name {
+    font-size: clamp(1.65rem, 7.2vw, 2.2rem);
+    line-height: 1.12;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .proc-desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 330px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .proc-artifact {
+    padding-top: 8px;
+  }
+
+  .proc-art-label {
+    text-align: center;
+  }
+
+  .proc-art-val {
+    text-align: center;
+    font-size: 14.5px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* 8. Reviews: centered portraits & teleprompter quotes */
+  .reviews-section {
+    padding: 52px var(--inset) 68px;
+  }
+
+  .rev-tele-list {
+    gap: 56px;
+  }
+
+  .rev-tele-row {
+    justify-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .rev-tele-author {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .rev-tele-portrait-box {
+    width: 80px;
+    height: 100px;
+    aspect-ratio: 4 / 5;
+    border-radius: 8px;
+  }
+
+  .rev-tele-meta {
+    align-items: center;
+    text-align: center;
+  }
+
+  .rev-tele-quote {
+    text-align: center;
+    font-size: clamp(1.22rem, 5.2vw, 1.5rem);
+    line-height: 1.45;
+  }
+
+  /* 9. FAQ: centered intro block */
+  .faq-section {
+    padding: 52px var(--inset) 56px;
+  }
+
+  .faq-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .faq-heading,
+  .faq-lead {
+    text-align: center;
+  }
+
+  .faq-tg-link {
+    justify-content: center;
+  }
+
+  /* 10. Brief, Blog & Footer: centered rhythm */
+  .contact-header {
+    text-align: center;
+    align-items: center;
+  }
+
+  .contact-heading,
+  .contact-sub,
+  .brief-label {
+    text-align: center;
+  }
+
+  .brief-chips {
+    justify-content: center;
+  }
+
+  .blog-header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .blog-title {
+    text-align: center;
+  }
+
+  .blog-subbar {
+    align-items: center;
+    text-align: center;
+  }
+
+  .blog-sub-copy {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .blog-sub-links {
+    justify-content: center;
+  }
+
+  .blog-card {
+    text-align: center;
+  }
+
+  .blog-meta {
+    justify-content: center;
+  }
+
+  .blog-footer-cta {
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-top-row,
+  .footer-top-cols,
+  .footer-top-col,
+  .footer-wings,
+  .footer-wing-left,
+  .footer-wing-right {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+}

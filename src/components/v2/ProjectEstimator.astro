@@ -83,6 +83,53 @@
           <circle cx="214" cy="280" r="13" stroke="rgba(255,255,255,0.34)" stroke-width="1" class="est-reticle-ring" />
         </svg>
 
+        <!-- Mobile Horizontal Semicircular Orbital Eclipse Arc -->
+        <svg class="est-arc-svg-mob" viewBox="0 0 360 96" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="estMobRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02" />
+              <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0.24" />
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.62" />
+              <stop offset="70%" stop-color="#FFFFFF" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
+            </linearGradient>
+            <linearGradient id="estMobStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.04" />
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.62" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 22 14 C 82 54, 130 68, 180 68 C 230 68, 278 54, 338 14"
+            stroke="url(#estMobRimGrad)"
+            stroke-width="26"
+            stroke-linecap="round"
+            filter="url(#estStippleBlur)"
+          />
+          <path
+            d="M 8 4 C 76 58, 128 78, 180 78 C 232 78, 284 58, 352 4"
+            stroke="rgba(255,255,255,0.09)"
+            stroke-width="1"
+          />
+          <path
+            d="M 22 14 C 82 54, 130 68, 180 68 C 230 68, 278 54, 338 14"
+            stroke="url(#estMobStrokeGrad)"
+            stroke-width="1.25"
+          />
+          <path
+            d="M 52 24 C 98 52, 138 60, 180 60 C 222 60, 262 52, 308 24"
+            stroke="rgba(255,255,255,0.18)"
+            stroke-width="1"
+            stroke-dasharray="2 6"
+          />
+          <g class="est-reticle-cross">
+            <line x1="164" y1="68" x2="196" y2="68" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
+            <line x1="180" y1="52" x2="180" y2="84" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
+          </g>
+          <circle cx="180" cy="68" r="3.5" fill="#FFFFFF" />
+          <circle cx="180" cy="68" r="11" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
+        </svg>
+
         <div class="est-arc-list" id="estArcList">
           <button type="button" role="tab" class="est-arc-item" data-est-type="web" data-idx="0" aria-selected="false">
             <span>Сайт или лендинг</span>
