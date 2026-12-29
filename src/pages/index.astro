@@ -55,29 +55,29 @@ const processSteps = [
     step: 'Этап первый',
     time: '2-3 дня',
     title: 'Разбор и стратегия',
-    text: 'Погружаюсь в продукт, экономику, боли клиентов и конкурентов. Фиксируем цель, структуру экранов, смету и сроки до старта работы.',
-    foot: 'Бриф, структура и фикс-смета',
+    text: 'Изучаю продукт и конкурентов. Фиксируем смету и срок до старта.',
+    foot: 'Прототип и фиксированная смета',
   },
   {
     step: 'Этап второй',
     time: '4-6 дней',
     title: 'Прототип и арт-дирекшн',
-    text: 'Собираю визуальную систему в Figma: типографика, сетка, ключевые экраны для десктопа и смартфона, сценарии конверсии.',
-    foot: 'Макеты и UI-кит в Figma',
+    text: 'Рисую первый экран в Figma, согласовываем визуальное направление, после чего собираю остальные блоки для десктопа и смартфона. К моменту передачи в код каждый отступ и состояние кнопок уже утверждены.',
+    foot: 'Макеты в Figma',
   },
   {
     step: 'Этап третий',
     time: '5-10 дней',
     title: 'Чистый код и моушн',
-    text: 'Верстаю на Astro, React или TypeScript без конструкторов. Подключаю плавные анимации, оплаты, SEO/GEO-разметку и Telegram-заявки.',
-    foot: 'PageSpeed 95+, 152-ФЗ, чистый код',
+    text: 'Верстаю на Astro без конструкторов. Подключаю приём оплаты и отправку заявок в Telegram.',
+    foot: 'Готовый код на Astro',
   },
   {
     step: 'Этап четвёртый',
     time: '1-2 дня',
     title: 'Запуск и поддержка',
-    text: 'Переношу на ваш домен, настраиваю Метрику, цели и индексацию, передаю 100% исходников и 30 дней бесплатно сопровождаю проект.',
-    foot: 'Домен, исходники и 30 дней гарантии',
+    text: 'Переношу проект на ваш домен, подключаю Яндекс Метрику с целями на клики и передаю репозиторий в GitHub. В течение 30 дней после запуска правлю найденные баги за свой счёт, а дальше при необходимости помогаю развивать сайт.',
+    foot: 'Запуск на домене и 30 дней гарантии',
   },
 ];
 
@@ -427,19 +427,17 @@ const featuredReviews = [
         <div class="process-header">
           <h2 class="process-heading" id="processHeading">КАК ИДЁТ РАБОТА</h2>
           <p class="process-sub">
-            Без менеджеров-посредников и размытых смет. На каждом этапе вы видите живой результат и управляете сроками.
+            Работаю без менеджеров и размытых смет.
           </p>
         </div>
 
         <div class="proc-spine-wrap" id="procSpineWrap">
           <div class="proc-spine-track" aria-hidden="true">
             <div class="proc-spine-beam" id="procSpineBeam"></div>
-            <div class="proc-spine-head" id="procSpineHead"></div>
           </div>
 
           {processSteps.map((s, idx) => (
             <article class:list={['proc-row', { 'is-right': idx % 2 === 1 }]} data-proc-row={idx}>
-              <div class="proc-node" aria-hidden="true"></div>
               <div class="proc-content" data-proc-shift={idx % 2 === 1 ? '1' : '-1'}>
                 <div class="proc-kicker">
                   <span>{s.step}</span>
@@ -495,7 +493,7 @@ const featuredReviews = [
         <div class="faq-aside">
           <h2 class="faq-heading" id="faqHeading">ЧАСТЫЕ ВОПРОСЫ</h2>
           <p class="faq-lead">
-            Коротко по деньгам, срокам, договору, передаче исходников и отличию чистого кода от конструкторов.
+            Оплата, сроки и права на код.
           </p>
           <a href={contacts.telegram} target="_blank" rel="noreferrer" class="faq-tg-link">
             <span>Задать свой вопрос в Telegram</span>
@@ -540,7 +538,7 @@ const featuredReviews = [
 
         <div class="blog-subbar" id="blogSubbar">
           <p class="blog-sub-copy">
-            Разбираем разработку, дизайн, ИИ и продажи на реальных задачах клиентов, без общих слов и пересказа чужих статей.
+            Пишу про разработку и запуск коммерческих сайтов на реальных задачах клиентов.
           </p>
           <div class="blog-sub-links">
             <a href={contacts.telegramChannel} target="_blank" rel="noreferrer" class="blog-sub-link">Подписаться на TG канал</a>
@@ -563,7 +561,7 @@ const featuredReviews = [
 
         <div class="blog-footer-cta" id="blogFooterCta">
           <p class="blog-footer-note">
-            В базе знаний собраны {allPosts.length} разбора по разработке, SEO и GEO, интернет-магазинам, брендингу и Telegram-автоматизации.
+            Всего в базе {allPosts.length} разбора с реальными сметами и чек-листами.
           </p>
           <a href="/blog/" class="blog-all-btn">Открыть весь блог <span>↗</span></a>
         </div>
@@ -572,6 +570,34 @@ const featuredReviews = [
       <FooterV2 />
     </section>
   </main>
+
+  <style>
+    .proc-row::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #080808;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      transform: translate(-50%, -50%);
+      transition: border-color 0.45s ease, background-color 0.45s ease;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .proc-row.is-lit::before {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+    @media (max-width: 820px) {
+      .proc-row::before {
+        left: 11px;
+        top: 22px;
+      }
+    }
+  </style>
 
   <script>
     import { initV2Home, destroyV2Home } from '../scripts/v2Home';

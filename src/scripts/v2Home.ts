@@ -496,13 +496,12 @@ export function initV2Home() {
           if (estArcStage) estArcStage.style.transform = '';
           if (estPanelEl) estPanelEl.style.transform = '';
           // Keep luminous spine + progressive word reveal alive on mobile too!
-          if (procSpineWrap && procSpineBeam && procSpineHead) {
+          if (procSpineWrap && procSpineBeam) {
             const vhM = window.innerHeight;
             const r = procSpineWrap.getBoundingClientRect();
             const rawSpine = Math.max(0, Math.min(1, (vhM * 0.58 - r.top) / Math.max(1, r.height)));
             procSpineSmooth += (rawSpine - procSpineSmooth) * 0.16;
             procSpineBeam.style.transform = `scaleY(${procSpineSmooth.toFixed(4)})`;
-            procSpineHead.style.transform = `translate(-50%, ${(procSpineSmooth * r.height).toFixed(1)}px)`;
             procRows.forEach((row) => {
               const rr = row.getBoundingClientRect();
               const rowMid = rr.top + rr.height * 0.45;
@@ -531,7 +530,7 @@ export function initV2Home() {
         const preEstRect = (estimateSection && estArcStage && estPanelEl && !reducedMotion)
           ? estimateSection.getBoundingClientRect()
           : null;
-        const preProcRect = (procSpineWrap && procSpineBeam && procSpineHead && !reducedMotion)
+        const preProcRect = (procSpineWrap && procSpineBeam && !reducedMotion)
           ? procSpineWrap.getBoundingClientRect()
           : null;
         const preProcRowRects = preProcRect
@@ -567,11 +566,10 @@ export function initV2Home() {
         }
 
         // 1b. Luminous Spine & Counter-Parallax (#process)
-        if (preProcRect && preProcRowRects && procSpineBeam && procSpineHead) {
+        if (preProcRect && preProcRowRects && procSpineBeam) {
           const rawSpine = Math.max(0, Math.min(1, (vh * 0.55 - preProcRect.top) / Math.max(1, preProcRect.height)));
           procSpineSmooth += (rawSpine - procSpineSmooth) * 0.14;
           procSpineBeam.style.transform = `scaleY(${procSpineSmooth.toFixed(4)})`;
-          procSpineHead.style.transform = `translate(-50%, ${(procSpineSmooth * preProcRect.height).toFixed(1)}px)`;
 
           for (let i = 0; i < procRows.length; i++) {
             const row = procRows[i];
