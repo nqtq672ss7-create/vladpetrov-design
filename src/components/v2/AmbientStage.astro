@@ -6,26 +6,27 @@ const { mosaic = false } = Astro.props;
 ---
 
 <canvas id="bgScene" aria-hidden="true"></canvas>
-{mosaic && (
-  <>
-    <canvas id="mosaicReveal" aria-hidden="true"></canvas>
-    <script is:inline>
-      (function () {
-        var c = document.getElementById('mosaicReveal');
-        if (!c) return;
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (window.__bpHomeIntroPlayed || reduced || window.innerWidth <= 820) {
-          c.remove();
-          return;
-        }
-        c.style.backgroundColor = '#070707';
-        window.setTimeout(function () {
-          if (c && c.parentNode) c.style.backgroundColor = '';
-        }, 1600);
-      })();
-    </script>
-  </>
-)}
+<script is:inline>
+  (function () {
+    var c = document.getElementById('bgScene');
+    if (!c) return;
+    var w = Math.max(320, Math.round(window.innerWidth * 0.5));
+    var h = Math.max(240, Math.round(window.innerHeight * 0.5));
+    c.width = w;
+    c.height = h;
+    var ctx = c.getContext('2d');
+    if (!ctx) return;
+    ctx.fillStyle = '#020202';
+    ctx.fillRect(0, 0, w, h);
+    var g = ctx.createRadialGradient(w * 0.5, 0, 0, w * 0.5, h * 0.12, Math.max(w * 0.42, h * 0.82));
+    g.addColorStop(0, 'rgba(255,255,255,0.22)');
+    g.addColorStop(0.45, 'rgba(255,255,255,0.07)');
+    g.addColorStop(1, 'rgba(2,2,2,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  })();
+</script>
+{mosaic && <canvas id="mosaicReveal" aria-hidden="true"></canvas>}
 
 <div class="grain-stage" aria-hidden="true">
   <div id="grainLayer"></div>
