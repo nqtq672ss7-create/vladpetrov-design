@@ -349,7 +349,7 @@ const featuredReviews = [
             </span>
           </button>
           <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
-            <p class="srv-desc">Онлайн-магазины с каталогом и быстрой оплатой через ЮKassa или СБП. Заказ улетает в админку и Telegram мгновенно.</p>
+            <p class="srv-desc">Каталог, корзина и оплата через ЮKassa или СБП. Заказ сразу приходит в админку и Telegram.</p>
             <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
               <a href="/services/ecommerce/" class="srv-cta">Подробнее о тарифах <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
             </div>
@@ -366,14 +366,14 @@ const featuredReviews = [
             </span>
           </button>
           <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
-            <p class="srv-desc">Имиджевые сайты под ключ: арт-дирекшн в Figma с плавной анимацией на чистом коде. Грузятся за доли секунды.</p>
+            <p class="srv-desc">Макет в Figma и вёрстка на Astro без конструкторов.</p>
             <a href="/services/web/" class="srv-cta">Подробнее о тарифах <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
           </div></div></div>
         </article>
 
         <article class="srv-item" data-srv-row data-srv-dir="1">
           <button type="button" class="srv-trigger" aria-expanded="false">
-            <span class="srv-title">TELEGRAM-БОТЫ</span>
+            <span class="srv-title">TELEGRAM-БОТЫ И MINI APPS</span>
             <span class="srv-right">
               <span class="srv-pill">от 10 дней</span>
               <span class="srv-pill">от 75 000 ₽</span>
@@ -381,7 +381,7 @@ const featuredReviews = [
             </span>
           </button>
           <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
-            <p class="srv-desc">Мини-приложения внутри Telegram с витриной и приёмом оплаты. Клиент покупает прямо в мессенджере без лишних переходов.</p>
+            <p class="srv-desc">Простые боты для заявок (от 15 000 ₽) или полноценные Mini Apps с витриной и приёмом оплаты внутри мессенджера (от 75 000 ₽). Покупатель оформляет заказ без перехода в браузер и повторного ввода контактов.</p>
             <a href="#estimate" class="srv-cta">Посчитать проект <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
           </div></div></div>
         </article>
@@ -396,7 +396,7 @@ const featuredReviews = [
             </span>
           </button>
           <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
-            <p class="srv-desc">Фирменный стиль с характером: логотип и система носителей. Бизнес сразу перестаёт сливаться с шаблонными конкурентами.</p>
+            <p class="srv-desc">Векторный логотип (SVG, PDF, PNG), цветовая палитра, шрифтовая пара и шаблоны носителей для сайта и соцсетей.</p>
             <a href="/services/logo/" class="srv-cta">Подробнее о тарифах <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
           </div></div></div>
         </article>
@@ -411,7 +411,7 @@ const featuredReviews = [
             </span>
           </button>
           <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
-            <p class="srv-desc">Умные ИИ-ассистенты для продаж с прямой интеграцией в вашу CRM. Рутина уходит, заявки обрабатываются круглосуточно.</p>
+            <p class="srv-desc">Ассистенты для первичной обработки обращений и связка с CRM: типовые вопросы закрываются ночью и в выходные без участия менеджера.</p>
             <a href="#estimate" class="srv-cta">Посчитать проект <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
           </div></div></div>
         </article>
@@ -443,7 +443,6 @@ const featuredReviews = [
               <div class="proc-content" data-proc-shift={idx % 2 === 1 ? '1' : '-1'}>
                 <div class="proc-kicker">
                   <span>{s.step}</span>
-                  <span class="proc-dot" aria-hidden="true">·</span>
                   <span>{s.time}</span>
                 </div>
                 <h3 class="proc-name" data-proc-words>{s.title}</h3>

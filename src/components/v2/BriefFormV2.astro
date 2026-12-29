@@ -53,7 +53,9 @@ const servicesList = [
             class={`bp-chip${item === defaultService ? ' is-active' : ''}`}
             data-service-chip={item}
           >
-            <span class="chip-check">✓</span>{item}
+            <svg class="chip-check" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2 6.2L4.7 8.8L10 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>{item}
           </button>
         ))}
       </div>
@@ -81,7 +83,11 @@ const servicesList = [
         </label>
         <span class="file-tag" id="briefFileTag">
           <span id="briefFileName"></span>
-          <button type="button" class="file-remove" id="briefFileClear" aria-label="Удалить файл">×</button>
+          <button type="button" class="file-remove" id="briefFileClear" aria-label="Удалить файл">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
         </span>
       </div>
     </div>
@@ -92,7 +98,11 @@ const servicesList = [
 
     <div id="briefEstBanner" class="brief-est-banner" hidden>
       <span id="briefEstBannerText"></span>
-      <button type="button" id="briefEstBannerClear" class="brief-est-banner-clear" aria-label="Очистить расчёт">×</button>
+      <button type="button" id="briefEstBannerClear" class="brief-est-banner-clear" aria-label="Очистить расчёт">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
 
     <div class="bp-field">
@@ -103,14 +113,14 @@ const servicesList = [
 
     <div class="seg-wrap" id="briefSeg">
       <div class="seg-thumb" id="briefSegThumb"></div>
-      <button type="button" class="seg-btn is-active" data-idx="0" data-ph="@username в Telegram">Telegram</button>
-      <button type="button" class="seg-btn" data-idx="1" data-ph="+7 (999) 000-00-00 (WhatsApp)">WhatsApp</button>
-      <button type="button" class="seg-btn" data-idx="2" data-ph="+7 (999) 000-00-00 (Звонок)">Позвонить</button>
+      <button type="button" class="seg-btn is-active" data-idx="0" data-ph="Ник в Telegram (@username)">Telegram</button>
+      <button type="button" class="seg-btn" data-idx="1" data-ph="Номер телефона для WhatsApp">WhatsApp</button>
+      <button type="button" class="seg-btn" data-idx="2" data-ph="Номер телефона для звонка">Позвонить</button>
     </div>
 
     <div class="bp-field">
       <input type="text" id="briefContact" name="contact" placeholder=" " required />
-      <label for="briefContact" id="briefContactLabel">@username в Telegram</label>
+      <label for="briefContact" id="briefContactLabel">Ник в Telegram (@username)</label>
       <span class="bp-field-bar"></span>
     </div>
 
