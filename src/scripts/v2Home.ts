@@ -123,6 +123,7 @@ export function initV2Home() {
           const h = window.innerHeight;
           canvas.width = w;
           canvas.height = h;
+          canvas.style.backgroundColor = '';
 
           // Exact square mosaic grid (~19 columns on 1440px)
           const cols = Math.max(10, Math.round(w / 76));

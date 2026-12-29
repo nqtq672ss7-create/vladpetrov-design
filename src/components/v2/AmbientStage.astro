@@ -6,7 +6,26 @@ const { mosaic = false } = Astro.props;
 ---
 
 <canvas id="bgScene" aria-hidden="true"></canvas>
-{mosaic && <canvas id="mosaicReveal" aria-hidden="true"></canvas>}
+{mosaic && (
+  <>
+    <canvas id="mosaicReveal" aria-hidden="true"></canvas>
+    <script is:inline>
+      (function () {
+        var c = document.getElementById('mosaicReveal');
+        if (!c) return;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (window.__bpHomeIntroPlayed || reduced || window.innerWidth <= 820) {
+          c.remove();
+          return;
+        }
+        c.style.backgroundColor = '#070707';
+        window.setTimeout(function () {
+          if (c && c.parentNode) c.style.backgroundColor = '';
+        }, 1600);
+      })();
+    </script>
+  </>
+)}
 
 <div class="grain-stage" aria-hidden="true">
   <div id="grainLayer"></div>
