@@ -1,0 +1,97 @@
+---
+import { contacts } from '../../data/contacts';
+---
+
+<footer class="site-footer" id="siteFooter">
+  <div class="footer-webgl-stage" aria-hidden="true">
+    <canvas id="footerPortraitCanvas"></canvas>
+    <img
+      src="/cases-hq/vlad-footer-photoroom-mob.webp"
+      alt=""
+      width="460"
+      height="680"
+      loading="lazy"
+      decoding="async"
+      class="footer-static-portrait"
+    />
+  </div>
+  <div class="footer-vignette" aria-hidden="true"></div>
+
+  <div class="footer-overlay">
+    <div class="footer-top-row">
+      <div class="footer-top-cols">
+        <div class="footer-top-col">
+          <span>ДИЗАЙН, КОД И БРЕНДИНГ</span>
+          <span>
+            СВЯЗАТЬСЯ:{' '}
+            <a
+              href={contacts.telegram}
+              target="_blank"
+              rel="noreferrer"
+              data-ym-goal="footer_tg_click"
+            >
+              @VLADPETROOV
+            </a>
+          </span>
+        </div>
+        <div class="footer-top-col">
+          <span>НАПРЯМУЮ, БЕЗ МЕНЕДЖЕРОВ</span>
+          <span>
+            <a
+              href={`mailto:${contacts.email}`}
+              data-copy={contacts.email}
+              title="Нажмите, чтобы скопировать почту"
+            >
+              HELLO@BYPETROV.COM
+            </a>
+          </span>
+        </div>
+      </div>
+      <a href="#top" class="footer-up-btn" id="backToTop" aria-label="Наверх">(↑...)</a>
+    </div>
+
+    <div class="footer-wings">
+      <nav class="footer-wing-left" aria-label="Навигация в подвале">
+        <a href="/portfolio/" class="footer-nav-item">
+          <span>Портфолио</span><sup>РАБОТЫ</sup><span class="nav-arr" aria-hidden="true">↗</span>
+        </a>
+        <a href="/services/" class="footer-nav-item">
+          <span>Услуги</span><sup>И СРОКИ</sup><span class="nav-arr" aria-hidden="true">↗</span>
+        </a>
+        <a href="/blog/" class="footer-nav-item">
+          <span>Блог</span><sup>СТАТЬИ</sup><span class="nav-arr" aria-hidden="true">↗</span>
+        </a>
+        <a href={contacts.telegram} target="_blank" rel="noreferrer" class="footer-nav-item" data-ym-goal="footer_wing_tg">
+          <span>Telegram</span><sup>@VLADPETROOV</sup><span class="nav-arr" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <div class="footer-wing-right">
+        <span class="footer-wing-label">ПЛОЩАДКИ</span>
+        <a href={contacts.behance} target="_blank" rel="noreferrer" class="footer-wing-r-link">
+          <span>Behance</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href={contacts.dprofile} target="_blank" rel="noreferrer" class="footer-wing-r-link">
+          <span>Dprofile</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="/about/" class="footer-wing-r-link">
+          <span>Обо мне</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom-wrap">
+      <div class="footer-word-stack" id="footerWordStack">
+        <canvas id="footerParticleWordmark" aria-label="BYPETROV"></canvas>
+        <div class="footer-static-wordmark" aria-hidden="true">BYPETROV</div>
+      </div>
+
+      <div class="footer-legal-row">
+        <span>© 2027 BYPETROV</span>
+        <a href="/privacy/">Конфиденциальность</a>
+        <a href="/terms/">Условия</a>
+        <a href="/offer/">Оферта</a>
+      </div>
+    </div>
+  </div>
+</footer>

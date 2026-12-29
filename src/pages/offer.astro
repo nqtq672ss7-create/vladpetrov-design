@@ -1,104 +1,43 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { contacts } from "../data/contacts";
+import LegalShell from '../components/v2/LegalShell.astro';
+import { contacts } from '../data/contacts';
 ---
 
-<BaseLayout
-  title="Публичная оферта на дизайн и разработку | bypetrov"
-  description="Публичная оферта самозанятого (НПД) Владислава Петрова (bypetrov) на разработку сайтов, интернет-магазинов, Telegram Mini Apps, логотипов и карточек товаров."
+<LegalShell
+  title="Публичная оферта на дизайн и разработку | BYPETROV"
+  description="Публичная оферта самозанятого (НПД) Владислава Петрова (BYPETROV) на разработку сайтов, интернет-магазинов, Telegram Mini Apps и брендинг."
+  heading="Публичная оферта"
+  subtitle="Редакция от 27.12.2026 · НПД, ГК РФ · bypetrov.com"
 >
-  <Header />
-  <main class="w-full py-16 md:py-24">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="border-b swiss-border pb-8 mb-10">
-        <div class="flex items-center gap-3 font-code text-xs text-[#6B6B66] tracking-widest uppercase mb-3">
-          <span class="text-klein font-semibold">[ ДОКУМЕНТ ]</span>
-          <span>//</span>
-          <span>НПД · ГК РФ</span>
-        </div>
-        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-normal text-[#141517] tracking-tight">
-          Публичная оферта
-        </h1>
-        <p class="font-swiss text-xs text-[#6B6B66] mt-3">
-          Редакция от 15.12.2026 · Действует для сайта bypetrov.com
-        </p>
-      </div>
+  <h2>1. Общие положения</h2>
+  <p>1.1. Настоящий документ является официальным предложением (публичной офертой) <strong>Петрова Владислава Владимировича</strong> (самозанятый, плательщик НПД, РФ) заключить договор на оказание услуг веб-разработки и дизайна с любым физическим или юридическим лицом.</p>
+  <p>1.2. В соответствии со ст. 437 и ст. 438 ГК РФ, внесение предоплаты после согласования объёма и стоимости работ является полным акцептом настоящей оферты.</p>
 
-      <div class="legal-prose">
-        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">1. Общие положения</h2>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          1.1. Настоящий документ является официальным предложением (публичной офертой) <strong class="text-[#141517] font-semibold">Петрова Владислава Владимировича</strong> (физическое лицо, плательщик налога на профессиональный доход / самозанятый, г. Анапа, РФ), именуемого далее «Исполнитель», заключить договор на оказание услуг веб-разработки и дизайна с любым физическим или юридическим лицом (далее «Заказчик»).
-        </p>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          1.2. В соответствии со ст. 437 и ст. 438 Гражданского кодекса РФ, внесение предоплаты Заказчиком после согласования состава и стоимости работ является полным и безоговорочным акцептом настоящей оферты.
-        </p>
+  <h2>2. Предмет оферты</h2>
+  <p>2.1. Исполнитель оказывает услуги по проектированию, дизайну и разработке сайтов, лендингов, интернет-магазинов, Telegram-ботов и Mini Apps, логотипов, фирменного стиля, инфографики и Rich-контента для маркетплейсов.</p>
+  <p>2.2. Точный объём, функциональные требования, фиксированная стоимость и сроки фиксируются в переписке (Telegram или почта) до старта работ.</p>
 
-        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">2. Предмет оферты</h2>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          2.1. Исполнитель обязуется оказать Заказчику услуги по проектированию, дизайну и разработке лендингов, многостраничных сайтов, интернет-магазинов, Telegram-ботов и Telegram Mini Apps, логотипов, фирменного стиля, инфографики и Rich-контента для маркетплейсов (WB, Ozon), а также рекламных креативов.
-        </p>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          2.2. Конкретный объём работ, функциональные требования, итоговая фиксированная стоимость, сроки выполнения и перечень передаваемых исходников фиксируются сторонами в переписке (Telegram или электронная почта) до момента внесения предоплаты.
-        </p>
+  <h2>3. Порядок работы, приёмка и гарантия</h2>
+  <p>3.1. Работа начинается после согласования объёма, внесения <strong>50% предоплаты</strong> и передачи исходных материалов Заказчиком.</p>
+  <p>3.2. В стоимость каждого этапа включено <strong>до 3 структурированных итераций правок</strong> в рамках согласованного объёма.</p>
+  <p>3.3. В течение <strong>30 календарных дней</strong> после переноса сайта на домен Заказчика Исполнитель бесплатно устраняет технические ошибки вёрстки и кода, возникшие по его вине.</p>
 
-        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">3. Порядок работы, приёмка и гарантия</h2>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          3.1. Работа над проектом начинается после согласования объёма работ, получения <strong class="text-[#141517] font-semibold">50% предоплаты</strong> и предоставления Заказчиком необходимых исходных материалов (фотографий, текстов, доступов к домену или сервисам).
-        </p>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          3.2. В стоимость каждого этапа (дизайн-макет / готовая сборка) включено <strong class="text-[#141517] font-semibold">до 3 итераций правок</strong> в рамках согласованного объёма. Итерация представляет собой единый структурированный список замечаний. Добавление нового функционала или смена ранее утверждённой концепции оцениваются отдельно.
-        </p>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          3.3. После демонстрации готового результата Заказчик проверяет работу в течение 3 рабочих дней и направляет замечания либо подтверждает приёмку в переписке.
-        </p>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          3.4. В течение <strong class="text-[#141517] font-semibold">14 календарных дней</strong> после переноса сайта на домен Заказчика Исполнитель бесплатно устраняет любые технические ошибки вёрстки или кода, возникшие по вине Исполнителя (гарантийный период).
-        </p>
+  <h2>4. Порядок расчётов и чеки НПД</h2>
+  <ul>
+    <li><strong>50% предоплата</strong> перед стартом проекта.</li>
+    <li><strong>50% постоплата</strong> после утверждения готового результата, до передачи финальных исходников и переноса на домен.</li>
+  </ul>
+  <p>4.2. Исполнитель применяет режим НПД (ФЗ № 422-ФЗ) и формирует официальный электронный чек «Мой налог» после каждого платежа, пригодный для бухгалтерии ИП и ООО.</p>
 
-        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">4. Порядок расчётов и чеки НПД</h2>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-3">
-          4.1. Стандартный порядок оплаты состоит из двух этапов:
-        </p>
-        <ul class="list-disc list-inside font-swiss text-sm text-[#3F4147] space-y-2 mb-4 pl-2">
-          <li><strong class="text-[#141517] font-semibold">50% предоплата</strong> перед стартом работ.</li>
-          <li><strong class="text-[#141517] font-semibold">50% постоплата</strong> после согласования готового результата, до передачи финальных исходников или переноса сайта на домен Заказчика.</li>
-        </ul>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          4.2. Исполнитель применяет специальный налоговый режим «Налог на профессиональный доход» (самозанятый, ФЗ № 422-ФЗ). После каждого платежа Заказчику направляется официальный электронный чек из приложения <strong class="text-[#141517] font-semibold">«Мой налог»</strong>, пригодный для бухгалтерской отчётности ИП и ООО.
-        </p>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          4.3. При отказе Заказчика от проекта в процессе работы фактически выполненные и показанные этапы оплачиваются пропорционально затраченному объёму работ; неизрасходованная часть предоплаты возвращается Заказчику в течение 5 рабочих дней.
-        </p>
+  <h2>5. Исходники, права и портфолио</h2>
+  <p>5.1. Исключительные права на дизайн и исходный код переходят к Заказчику в полном объёме после 100% оплаты. Все исходники (Figma, вектор, код в Git) передаются без привязки к Исполнителю.</p>
+  <p>5.2. Исполнитель вправе публиковать проект в портфолио bypetrov.com, если до старта работ не был согласован NDA.</p>
 
-        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">5. Исходники, права и портфолио</h2>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          5.1. Исключительные права на созданный дизайн и исходный код переходят к Заказчику в полном объёме сразу после внесения 100% оплаты.
-        </p>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          5.2. По итогам проекта Исполнитель передаёт все исходные материалы (файл Figma, векторные логотипы SVG/PDF/EPS/PNG, архив или Git-репозиторий кода, доступы к админ-панели). Домен и хостинг регистрируются на имя Заказчика.
-        </p>
-        <p class="font-swiss text-sm text-[#3F4147] leading-relaxed mb-4">
-          5.3. Исполнитель вправе публиковать результат работы в личном портфолио (на сайте bypetrov.com и в соцсетях), если стороны до старта работ не согласовали режим конфиденциальности (NDA).
-        </p>
-
-        <h2 class="font-display text-xl sm:text-2xl text-[#141517] font-normal mt-8 mb-3 pt-4 border-t swiss-border">6. Реквизиты Исполнителя</h2>
-        <div class="bg-[#F8F8FA] border border-[#0A0A0C]/15 rounded-[10px] p-6 sm:p-8 mt-4 text-sm text-[#3F4147] space-y-2">
-          <p class="m-0"><strong class="text-[#0A0A0C] font-semibold">Статус:</strong> Физическое лицо, самозанятый (плательщик НПД)</p>
-          <p class="m-0"><strong class="text-[#0A0A0C] font-semibold">ФИО:</strong> Петров Владислав Владимирович</p>
-          <p class="m-0"><strong class="text-[#0A0A0C] font-semibold">Город:</strong> г. Анапа, Российская Федерация</p>
-          <p class="m-0"><strong class="text-[#0A0A0C] font-semibold">Email:</strong> <a href={`mailto:${contacts.email}`} class="text-klein underline">{contacts.email}</a></p>
-          <p class="m-0"><strong class="text-[#0A0A0C] font-semibold">Telegram:</strong> <a href={contacts.telegram} target="_blank" rel="noopener noreferrer" class="text-klein underline">{contacts.telegramUsername}</a></p>
-        </div>
-      </div>
-
-      <div class="mt-12 pt-8 border-t swiss-border">
-        <a href="/" class="btn-outline px-6 py-3 text-xs uppercase tracking-wider font-code">
-          ← Вернуться на главную
-        </a>
-      </div>
-    </div>
-  </main>
-  <Footer />
-</BaseLayout>
+  <h2>6. Реквизиты Исполнителя</h2>
+  <div class="legal-box">
+    <p><strong>Статус:</strong> Физическое лицо, самозанятый (плательщик НПД)</p>
+    <p><strong>ФИО:</strong> Петров Владислав Владимирович</p>
+    <p><strong>Email:</strong> <a href={`mailto:${contacts.email}`}>{contacts.email}</a></p>
+    <p style="margin-bottom:0;"><strong>Telegram:</strong> <a href={contacts.telegram} target="_blank" rel="noreferrer">{contacts.telegramUsername}</a></p>
+  </div>
+</LegalShell>

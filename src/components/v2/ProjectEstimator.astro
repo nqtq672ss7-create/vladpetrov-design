@@ -1,0 +1,180 @@
+---
+// Frameless Semicircular Orbital Estimator (Monumental Awwwards Stage)
+---
+
+<section class="estimate-section" id="estimate" aria-label="Расчёт бюджета и сроков">
+  <div class="est-ambient" id="estAmbient" aria-hidden="true"></div>
+
+  <div class="est-stage">
+    <div class="est-grid">
+      <!-- LEFT: Monumental Semicircular Optical Arc with Stippled Eclipse Rim Light -->
+      <div class="est-arc-stage" id="estArcStage" role="tablist" aria-label="Формат задачи">
+        <svg class="est-arc-svg" viewBox="0 0 340 560" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="estRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.02" />
+              <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.22" />
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.58" />
+              <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
+            </linearGradient>
+            <linearGradient id="estArcStrokeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06" />
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.62" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+            </linearGradient>
+            <filter id="estStippleBlur" x="-30%" y="-15%" width="160%" height="130%">
+              <feGaussianBlur stdDeviation="14" result="softGlow" />
+              <feTurbulence type="fractalNoise" baseFrequency="0.92" numOctaves="2" seed="11" result="noise" />
+              <feColorMatrix
+                type="matrix"
+                values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0"
+                in="noise"
+                result="stipple"
+              />
+              <feComposite in="softGlow" in2="stipple" operator="in" result="grainGlow" />
+              <feMerge>
+                <feMergeNode in="softGlow" />
+                <feMergeNode in="grainGlow" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Coarse stippled archival rim light along the orbital eclipse -->
+          <path
+            class="est-arc-halo"
+            d="M 18 38 C 166 104, 214 192, 214 280 C 214 368, 166 456, 18 522"
+            stroke="url(#estRimGrad)"
+            stroke-width="34"
+            stroke-linecap="round"
+            filter="url(#estStippleBlur)"
+          />
+
+          <!-- Outer architectural eclipse hairline -->
+          <path
+            class="est-arc-outer"
+            d="M 4 12 C 184 86, 244 182, 244 280 C 244 378, 184 474, 4 548"
+            stroke="rgba(255,255,255,0.08)"
+            stroke-width="1"
+          />
+
+          <path
+            id="estArcMain"
+            class="est-arc-main"
+            d="M 18 38 C 166 104, 214 192, 214 280 C 214 368, 166 456, 18 522"
+            stroke="url(#estArcStrokeGrad)"
+            stroke-width="1.25"
+          />
+          <path
+            id="estArcTicks"
+            class="est-arc-ticks"
+            d="M 52 88 C 162 144, 194 210, 194 280 C 194 350, 162 416, 52 472"
+            stroke="rgba(255,255,255,0.16)"
+            stroke-width="1"
+            stroke-dasharray="2 7"
+          />
+
+          <!-- Architectural crosshair reticle -->
+          <g class="est-reticle-cross">
+            <line x1="196" y1="280" x2="232" y2="280" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
+            <line x1="214" y1="262" x2="214" y2="298" stroke="rgba(255,255,255,0.34)" stroke-width="1" />
+          </g>
+          <circle id="estReticlePing" class="est-reticle-ping" cx="214" cy="280" r="12" stroke="rgba(255,255,255,0.72)" stroke-width="1" />
+          <circle cx="214" cy="280" r="4" fill="#FFFFFF" class="est-reticle-core" />
+          <circle cx="214" cy="280" r="13" stroke="rgba(255,255,255,0.34)" stroke-width="1" class="est-reticle-ring" />
+        </svg>
+
+        <div class="est-arc-list" id="estArcList">
+          <button type="button" role="tab" class="est-arc-item" data-est-type="web" data-idx="0" aria-selected="false">
+            <span>Сайт или лендинг</span>
+          </button>
+          <button type="button" role="tab" class="est-arc-item is-active" data-est-type="shop" data-idx="1" aria-selected="true">
+            <span>Интернет-магазин</span>
+          </button>
+          <button type="button" role="tab" class="est-arc-item" data-est-type="bot" data-idx="2" aria-selected="false">
+            <span>Telegram Mini App</span>
+          </button>
+          <button type="button" role="tab" class="est-arc-item" data-est-type="brand" data-idx="3" aria-selected="false">
+            <span>Брендинг и стиль</span>
+          </button>
+          <button type="button" role="tab" class="est-arc-item" data-est-type="ai" data-idx="4" aria-selected="false">
+            <span>ИИ и автоматизация</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Airy Frameless Optical Controls, Monumental Odometer, Poetic Scope & Kinetic Link CTA -->
+      <div class="est-panel">
+        <div class="est-optics-row">
+          <div class="est-optic-group">
+            <span class="est-optic-label">Масштаб</span>
+            <div class="est-optic-rail" id="estTierRail">
+              <button type="button" class="est-optic-btn" data-est-tier="start">Старт</button>
+              <button type="button" class="est-optic-btn is-active" data-est-tier="flagship">Флагман</button>
+              <button type="button" class="est-optic-btn" data-est-tier="ecosystem">Экосистема</button>
+              <span class="est-optic-beam" id="estTierBeam" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="est-optic-group">
+            <span class="est-optic-label">Темп</span>
+            <div class="est-optic-rail" id="estPaceRail">
+              <button type="button" class="est-optic-btn is-active" data-est-pace="normal">Спокойный</button>
+              <button type="button" class="est-optic-btn" data-est-pace="fast">Ускоренный</button>
+              <span class="est-optic-beam" id="estPaceBeam" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="est-readout">
+          <div class="est-price-line">
+            <span class="est-price-pre">от</span>
+            <span class="est-odo" id="estOdo"></span>
+            <span class="est-price-cur">₽</span>
+          </div>
+          <div class="est-term-line">
+            <span id="estTermValue">17-29 дней</span>
+            <span class="est-term-sep" aria-hidden="true">·</span>
+            <span id="estTierNote">Индивидуальный моушн и SEO/GEO</span>
+          </div>
+        </div>
+
+        <div class="est-scope" id="estScope">
+          <div class="est-scope-item">
+            <span class="est-scope-kicker">Витрина</span>
+            <span class="est-scope-text">Каталог с мгновенными фильтрами и избранным</span>
+          </div>
+          <div class="est-scope-item">
+            <span class="est-scope-kicker">Оплата</span>
+            <span class="est-scope-text">ЮKassa, Т-Банк, СБП и фискальные чеки 54-ФЗ</span>
+          </div>
+          <div class="est-scope-item">
+            <span class="est-scope-kicker">Управление</span>
+            <span class="est-scope-text">Админ-панель и заказы в Telegram за секунду</span>
+          </div>
+          <div class="est-scope-item">
+            <span class="est-scope-kicker">Рост</span>
+            <span class="est-scope-text">YML-фид, SEO категорий и загрузка 95+</span>
+          </div>
+        </div>
+
+        <div class="est-action-row">
+          <button type="button" class="est-kinetic-cta" id="estTransferBtn">
+            <span class="est-kinetic-label">
+              <b>Перенести расчёт в бриф</b>
+              <i aria-hidden="true">Перенести расчёт в бриф</i>
+            </span>
+            <span class="est-kinetic-arrow" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M5 19L19 5M19 5H8.5M19 5V15.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="est-kinetic-line" aria-hidden="true"></span>
+          </button>
+
+          <span class="est-legal-hint">Фиксированная смета до старта · 50/50 · НПД, ИП, ООО</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,65 +1,403 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { portfolioFolders } from '../data/portfolioHelpers';
+import HeaderV2 from '../components/v2/HeaderV2.astro';
+import BrandMark from '../components/v2/BrandMark.astro';
 import { contacts } from '../data/contacts';
 ---
 
 <BaseLayout
-  title="404 · Страница не найдена | bypetrov"
-  description="Такой страницы на сайте нет. Вернитесь на главную или выберите раздел портфолио."
+  title="404 · Страница не найдена | BYPETROV"
+  description="Такой страницы на сайте нет. Вернитесь на главную или откройте портфолио."
   robots="noindex, follow"
+  includeServiceSchema={false}
 >
-  <Header />
+  <HeaderV2 />
 
-  <main class="w-full flex-1 bg-[#EAEAEC] flex items-center py-16 md:py-24">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-      <div class="border-2 border-[#0A0A0C] bg-[#F8F8FA] shadow-[8px_8px_0px_#0A0A0C] p-8 sm:p-12 lg:p-16">
-        <div class="inline-block font-code text-xs uppercase tracking-widest px-3 py-1 bg-klein text-white mb-6">
-          ОШИБКА 404
+  <main class="nf-stage" id="top">
+    <h1 class="sr-only">Ошибка 404: страница не найдена</h1>
+
+    <!-- Frameless architectural crosshair grid (BLACK IS NEVER JUST BLACK mood) -->
+    <div class="nf-grid" aria-hidden="true">
+      <span class="nf-cross nf-cross--tl">+</span>
+      <span class="nf-cross nf-cross--tr">+</span>
+      <span class="nf-cross nf-cross--bl">+</span>
+      <span class="nf-cross nf-cross--br">+</span>
+    </div>
+
+    <section class="nf-canvas" id="nfPoster" aria-label="Ошибка 404">
+      <!-- Monumental smokey archival 404 emerging from obsidian fog -->
+      <svg
+        class="nf-digits-svg"
+        viewBox="0 0 1440 760"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <!-- Stippled archival light gradient (Refs 4, 5, 6) -->
+          <linearGradient id="nfStippleGrad" x1="18%" y1="8%" x2="82%" y2="92%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+            <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.10" />
+          </linearGradient>
+          <filter id="nfGrainMask" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="noise" />
+            <feColorMatrix
+              type="matrix"
+              values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0"
+              in="noise"
+              result="grain"
+            />
+            <feComposite in="SourceGraphic" in2="grain" operator="arithmetic" k1="0" k2="1" k3="-0.38" k4="0" />
+          </filter>
+        </defs>
+
+        <g transform="skewX(-14) translate(116, 0)" filter="url(#nfGrainMask)">
+          <text
+            x="720"
+            y="675"
+            text-anchor="middle"
+            fill="url(#nfStippleGrad)"
+            font-family="'BP Sans', -apple-system, BlinkMacSystemFont, sans-serif"
+            font-weight="800"
+            font-size="880"
+            letter-spacing="-58"
+          >404</text>
+        </g>
+      </svg>
+
+      <!-- Sweeping orbital eclipse rings with difference inversion -->
+      <svg
+        class="nf-orbits-svg"
+        id="nfOrbits"
+        viewBox="0 0 1440 760"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <g class="nf-orbit-group">
+          <ellipse
+            cx="720"
+            cy="380"
+            rx="720"
+            ry="165"
+            transform="rotate(-22 720 380)"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="2"
+            stroke-opacity="0.72"
+          />
+          <ellipse
+            cx="720"
+            cy="380"
+            rx="640"
+            ry="118"
+            transform="rotate(-17 720 380)"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="14"
+            stroke-opacity="0.88"
+          />
+        </g>
+      </svg>
+
+      <!-- Center editorial content inside the '0' cavity -->
+      <div class="nf-cavity">
+        <div class="nf-top-tag">
+          <BrandMark width={24} height={19} class="nf-mark" />
+          <span>СТРАНИЦА НЕ НАЙДЕНА</span>
         </div>
 
-        <h1 class="font-display-black text-5xl sm:text-7xl lg:text-8xl text-[#0A0A0C] leading-[0.95] tracking-tight mb-6">
-          СТРАНИЦА НЕ НАЙДЕНА
-        </h1>
+        <a href="/" class="nf-home-oval">
+          <span class="nf-home-oval-inner">
+            <span>На главную</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.25 11.75L11.75 4.25M11.75 4.25H5.75M11.75 4.25V10.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </a>
 
-        <p class="font-medium text-base sm:text-lg text-[#141517]/80 max-w-xl leading-relaxed mb-10">
-          Возможно, ссылка устарела или адрес введён с опечаткой. Все актуальные работы и услуги доступны ниже.
+        <p class="nf-caption">
+          Ссылка устарела или адрес введён с опечаткой.<br />
+          Все актуальные кейсы, услуги и статьи на месте.
         </p>
-
-        <div class="flex flex-wrap items-center gap-4 mb-10">
-          <a href="/" class="btn-klein px-7 py-3.5 text-xs tracking-wider">
-            На главную
-          </a>
-          <a
-            href={contacts.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-outline px-6 py-3.5 text-xs tracking-wider border-[#0A0A0C]"
-          >
-            Написать в Telegram ↗
-          </a>
-        </div>
-
-        <div class="pt-8 border-t-2 border-[#0A0A0C]/15">
-          <div class="font-code text-[11px] uppercase tracking-widest text-[#6B6B66] mb-4">
-            Разделы портфолио
-          </div>
-          <div class="flex flex-wrap gap-2.5">
-            {portfolioFolders.map((f) => (
-              <a
-                href={`/portfolio/${f.slug}/`}
-                class="font-code text-xs uppercase tracking-wider px-4 py-2 border-2 border-[#0A0A0C] bg-[#EAEAEC] text-[#0A0A0C] hover:bg-klein hover:text-white hover:border-klein transition-colors"
-              >
-                {f.title}
-              </a>
-            ))}
-          </div>
-        </div>
       </div>
+    </section>
+
+    <div class="nf-bottom-bar">
+      <span class="nf-meta-code">ERR / 404 · BYPETROV</span>
+      <nav class="nf-quick-links" aria-label="Быстрые переходы">
+        <a href="/portfolio/">Портфолио ↗</a>
+        <a href="/services/">Услуги ↗</a>
+        <a href="/blog/">Блог ↗</a>
+        <a href={contacts.telegram} target="_blank" rel="noreferrer">Telegram ↗</a>
+      </nav>
     </div>
   </main>
-
-  <Footer />
 </BaseLayout>
+
+<script>
+  function initNfPoster() {
+    const poster = document.getElementById('nfPoster');
+    const orbits = document.getElementById('nfOrbits');
+    if (!poster || !orbits || poster.dataset.bound === '1') return;
+    poster.dataset.bound = '1';
+
+    let tx = 0;
+    let ty = 0;
+    let cx = 0;
+    let cy = 0;
+    let raf = 0;
+
+    const tick = () => {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      orbits.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) rotate(${(cx * 0.12).toFixed(2)}deg)`;
+      if (Math.abs(tx - cx) > 0.05 || Math.abs(ty - cy) > 0.05) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    window.addEventListener('pointermove', (e) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      tx = nx * 28;
+      ty = ny * 18;
+      if (!raf) raf = requestAnimationFrame(tick);
+    });
+  }
+
+  initNfPoster();
+  document.addEventListener('astro:page-load', initNfPoster);
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .nf-stage {
+    position: relative;
+    z-index: 30;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 88px var(--inset) 26px;
+    overflow: hidden;
+  }
+
+  .nf-grid {
+    position: fixed;
+    inset: 84px var(--inset) 64px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .nf-cross {
+    position: absolute;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.28);
+    user-select: none;
+  }
+  .nf-cross--tl { top: 0; left: 0; }
+  .nf-cross--tr { top: 0; right: 0; }
+  .nf-cross--bl { bottom: 0; left: 0; }
+  .nf-cross--br { bottom: 0; right: 0; }
+
+  .nf-canvas {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: min(680px, calc(100vh - 150px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    user-select: none;
+  }
+
+  .nf-digits-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.92;
+  }
+
+  .nf-orbits-svg {
+    position: absolute;
+    inset: -4%;
+    width: 108%;
+    height: 108%;
+    display: block;
+    z-index: 3;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .nf-orbit-group {
+    transform-origin: 720px 380px;
+    animation: nfOrbitBreathe 16s ease-in-out infinite alternate;
+  }
+
+  @keyframes nfOrbitBreathe {
+    0% { transform: rotate(-1.8deg) scale(1); }
+    100% { transform: rotate(2.2deg) scale(1.025); }
+  }
+
+  .nf-cavity {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    min-height: min(560px, calc(100vh - 190px));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 16px;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .nf-top-tag {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .nf-mark {
+    color: #FFFFFF;
+  }
+
+  .nf-home-oval {
+    pointer-events: auto;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(5, 5, 5, 0.65);
+    text-decoration: none;
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  }
+
+  .nf-home-oval-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #050505;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 0.26s ease, color 0.26s ease;
+  }
+
+  .nf-home-oval:hover {
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.85);
+  }
+  .nf-home-oval:hover .nf-home-oval-inner {
+    background: #050505;
+    color: #FFFFFF;
+  }
+
+  .nf-caption {
+    margin: 0;
+    max-width: 360px;
+    color: rgba(255, 255, 255, 0.54);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .nf-bottom-bar {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+  }
+
+  .nf-meta-code {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  .nf-quick-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .nf-quick-links a {
+    color: rgba(255, 255, 255, 0.62);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 460;
+    letter-spacing: 0.04em;
+    transition: color 0.22s ease;
+  }
+  .nf-quick-links a:hover {
+    color: #FFFFFF;
+  }
+
+  @media (max-width: 768px) {
+    .nf-stage {
+      padding: 82px 16px 24px;
+    }
+    .nf-grid { display: none; }
+    .nf-bottom-bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .nf-quick-links {
+      gap: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nf-orbit-group { animation: none; }
+  }
+</style>

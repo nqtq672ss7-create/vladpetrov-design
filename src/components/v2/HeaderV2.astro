@@ -1,0 +1,67 @@
+---
+import { contacts } from '../../data/contacts';
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  active?: 'home' | 'portfolio' | 'services' | 'blog' | 'contacts';
+}
+
+const { active = 'home' } = Astro.props;
+---
+
+<header class="m-nav-bar" aria-label="Основная навигация">
+  <a href="/" class="nb-brand" aria-label="BYPETROV на главную">
+    <BrandMark width={24} height={19} />
+    <span style="letter-spacing:0.04em;">BYPETROV</span>
+  </a>
+
+  <nav class="glass-dock" aria-label="Разделы сайта">
+    <a href="/portfolio/" class={`glass-link${active === 'portfolio' ? ' is-active' : ''}`}>Портфолио</a>
+    <a href="/services/" class={`glass-link${active === 'services' ? ' is-active' : ''}`}>Услуги</a>
+    <a href="/blog/" class={`glass-link${active === 'blog' ? ' is-active' : ''}`}>Блог</a>
+    <a href="/contacts/" class={`glass-link${active === 'contacts' ? ' is-active' : ''}`}>Контакты</a>
+  </nav>
+
+  <div class="nav-right">
+    <button type="button" class="glass-lang" data-lang-toggle aria-label="Сменить язык">RU</button>
+    <a href={contacts.telegram} target="_blank" rel="noreferrer" class="nav-cta" data-ym-goal="header_tg_click">
+      <span>Написать</span>
+      <svg class="nb-arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </a>
+    <button
+      type="button"
+      class="m-burger"
+      id="mobileMenuBtn"
+      aria-label="Открыть меню"
+      aria-expanded="false"
+      aria-controls="mobileDrawer"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div class="m-drawer" id="mobileDrawer" aria-hidden="true">
+  <nav class="m-drawer-nav" aria-label="Мобильное меню">
+    <a href="/portfolio/" class="m-drawer-link"><span>Портфолио</span><span>↗</span></a>
+    <a href="/services/" class="m-drawer-link"><span>Услуги</span><span>↗</span></a>
+    <a href="/blog/" class="m-drawer-link"><span>Блог</span><span>↗</span></a>
+    <a href="/contacts/" class="m-drawer-link"><span>Контакты</span><span>↗</span></a>
+    <a href="/about/" class="m-drawer-link"><span>Обо мне</span><span>↗</span></a>
+  </nav>
+  <div class="m-drawer-foot">
+    <a href={contacts.telegram} target="_blank" rel="noreferrer" class="m-drawer-cta" data-ym-goal="drawer_tg_click">
+      Написать в Telegram ↗
+    </a>
+    <div class="m-drawer-socials">
+      <a href={`mailto:${contacts.email}`} data-copy={contacts.email}>{contacts.email}</a>
+      <span>
+        <a href={contacts.behance} target="_blank" rel="noreferrer">Behance</a> ·
+        <a href={contacts.dprofile} target="_blank" rel="noreferrer">Dprofile</a>
+      </span>
+    </div>
+  </div>
+</div>

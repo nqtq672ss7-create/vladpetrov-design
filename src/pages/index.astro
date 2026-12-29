@@ -1,44 +1,580 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import PortfolioFolders from '../components/PortfolioFolders.astro';
-import ServicesSection from '../components/ServicesSection.astro';
-import ProcessSection from '../components/ProcessSection.astro';
-import ReviewsSection from '../components/ReviewsSection.astro';
-import FaqSection from '../components/FaqSection.astro';
-import ContactSection from '../components/ContactSection.astro';
-import Footer from '../components/Footer.astro';
+import HeaderV2 from '../components/v2/HeaderV2.astro';
+import BrandMark from '../components/v2/BrandMark.astro';
+import FooterV2 from '../components/v2/FooterV2.astro';
+import ProjectEstimator from '../components/v2/ProjectEstimator.astro';
+import BriefFormV2 from '../components/v2/BriefFormV2.astro';
+import { contacts } from '../data/contacts';
 import faqItems from '../data/faq.json';
 
+const faqHighlights = [
+  'на чистом коде',
+  'Сколько стоит разработка',
+  'онлайн-оплату (ЮKassa, Т-Банк, СБП)',
+  'Telegram-ботов, Mini Apps',
+  'SEO-оптимизация',
+  'если нет готового ТЗ и текстов',
+  'все исходники',
+  'карточки для Wildberries и Ozon',
+];
+
+function splitFaqQuestion(question: string, idx: number) {
+  const phrase = faqHighlights[idx];
+  if (!phrase) return { before: question, em: '', after: '' };
+  const pos = question.indexOf(phrase);
+  if (pos === -1) return { before: question, em: '', after: '' };
+  return {
+    before: question.slice(0, pos),
+    em: phrase,
+    after: question.slice(pos + phrase.length),
+  };
+}
+
+const allPosts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+const featuredPosts = allPosts.slice(0, 20);
+const wideIndices = new Set([0, 11, 18, 19]);
+
 const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqItems.map((item) => ({
-    "@type": "Question",
-    "name": item.question,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": item.answer.replace(/\s+/g, " ").trim(),
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer.replace(/\s+/g, ' ').trim(),
     },
   })),
 };
+
+const processSteps = [
+  {
+    step: 'Этап первый',
+    time: '2-3 дня',
+    title: 'Разбор и стратегия',
+    text: 'Погружаюсь в продукт, экономику, боли клиентов и конкурентов. Фиксируем цель, структуру экранов, смету и сроки до старта работы.',
+    foot: 'Бриф, структура и фикс-смета',
+  },
+  {
+    step: 'Этап второй',
+    time: '4-6 дней',
+    title: 'Прототип и арт-дирекшн',
+    text: 'Собираю визуальную систему в Figma: типографика, сетка, ключевые экраны для десктопа и смартфона, сценарии конверсии.',
+    foot: 'Макеты и UI-кит в Figma',
+  },
+  {
+    step: 'Этап третий',
+    time: '5-10 дней',
+    title: 'Чистый код и моушн',
+    text: 'Верстаю на Astro, React или TypeScript без конструкторов. Подключаю плавные анимации, оплаты, SEO/GEO-разметку и Telegram-заявки.',
+    foot: 'PageSpeed 95+, 152-ФЗ, чистый код',
+  },
+  {
+    step: 'Этап четвёртый',
+    time: '1-2 дня',
+    title: 'Запуск и поддержка',
+    text: 'Переношу на ваш домен, настраиваю Метрику, цели и индексацию, передаю 100% исходников и 30 дней бесплатно сопровождаю проект.',
+    foot: 'Домен, исходники и 30 дней гарантии',
+  },
+];
+
+const featuredReviews = [
+  {
+    author: 'Дмитрий Соколов',
+    category: 'Интернет-магазин',
+    avatar: '/avatars/m-02.webp',
+    text: '«Нужен был быстрый магазин цветов на чистом коде. <em>Оплату по СБП</em> подключили сразу, заявки улетают напрямую в телеграм. <em>С телефона всё открывается за секунду.</em> Отвалы в корзине исчезли.»',
+  },
+  {
+    author: 'Илья Громов',
+    category: 'Telegram Mini App',
+    avatar: '/avatars/m-13.webp',
+    text: '«Запустили Mini App в Telegram для записи на детейлинг: выбор услуги и свободные окна прямо внутри мессенджера. <em>Уложились в 8 дней.</em> Записей с мобильного <em>стало заметно больше</em>.»',
+  },
+  {
+    author: 'Олег Тарасов',
+    category: 'Мобильное приложение',
+    avatar: '/avatars/m-15.webp',
+    text: '«Делали мобильное приложение для сети кофеен с картой лояльности. Прототип согласовали быстро, затем <em>вышли в релиз на iOS и Android без тормозов</em>. По срокам ни разу не подвели.»',
+  },
+  {
+    author: 'Елена Морозова',
+    category: 'Брендинг',
+    avatar: '/avatars/w-01.webp',
+    text: '«Обновляли айдентику для студии пилатеса. <em>Из предложенных концепций одна попала в точку с первого раза.</em> Вывеску и форму уже напечатали: смотрится дорого.»',
+  },
+];
 ---
 
-<BaseLayout jsonLd={faqSchema}>
-  <Header />
-  <main class="w-full">
-    <div class="relative">
-      <Hero />
-      <PortfolioFolders />
-    </div>
-    <div class="relative z-20 bg-[#EAEAEC]">
-      <ServicesSection />
-      <ProcessSection />
-      <ReviewsSection />
-      <FaqSection />
-      <ContactSection />
-    </div>
+<BaseLayout
+  title="BYPETROV: Разработка сайтов, интернет-магазинов и Telegram Mini Apps"
+  description="Владислав Петров (BYPETROV): дизайн в Figma и разработка быстрых сайтов, интернет-магазинов и Telegram-ботов на чистом коде напрямую. Казань, Москва, онлайн по РФ."
+  mosaicReveal={true}
+  jsonLd={faqSchema}
+>
+  <HeaderV2 active="home" />
+
+  <main class="home-main">
+    <!-- SECTION 01: STICKY HERO STAGE -->
+    <section class="m-hero" id="top">
+      <div class="m-hero-stage" id="heroStage">
+        <div class="ghost-marquee" aria-hidden="true">
+          <div class="gm-band gm-band--bokeh"><div class="gm-strip" id="gmBokeh"></div></div>
+          <div class="gm-band gm-band--focus"><div class="gm-strip" id="gmFocus"></div></div>
+        </div>
+
+        <div class="m-hero-center">
+          <BrandMark width={46} height={37} class="m-emblem" />
+
+          <h1 class="m-hero-title">
+            <strong>ДИЗАЙН</strong>
+            <svg class="x-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <strong>КОД</strong> ДЛЯ РОСТА<br />
+            БИЗНЕСА И ПРОДАЖ
+          </h1>
+
+          <p class="m-hero-sub">
+            Делаю быстрые сайты и Telegram-боты на чистом коде. Веду проект лично от первой идеи до запуска.
+          </p>
+
+          <div class="cta-slot">
+            <a href={contacts.telegram} target="_blank" rel="noreferrer" class="cta-v1" data-spotlight data-ym-goal="hero_tg_click">
+              <span class="k-roll"><b>Обсудить проект</b><i>Обсудить проект</i></span>
+              <span class="cta-v1-orb">
+                <span class="k-arrows">
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M4.25 11.75L11.75 4.25M11.75 4.25H5.75M11.75 4.25V10.25" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  <svg viewBox="0 0 16 16" fill="none"><path d="M4.25 11.75L11.75 4.25M11.75 4.25H5.75M11.75 4.25V10.25" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div class="m-bottom">
+          <nav class="cat-links" aria-label="Категории работ">
+            <a href="/services/ecommerce/" class="cat-link">Интернет-магазины</a>
+            <a href="/services/web/" class="cat-link">Лендинги</a>
+            <a href="/portfolio/web/" class="cat-link">Сайты</a>
+            <a href="/services/logo/" class="cat-link">Брендинг</a>
+            <a href="/services/wb-ozon/" class="cat-link">Карточки WB и Ozon</a>
+            <a href="#estimate" class="cat-link">Расчёт бюджета</a>
+          </nav>
+
+          <a href="#cases" class="m-scroll-cue" style="text-decoration:none;">
+            <svg width="13" height="18" viewBox="0 0 14 20" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="12" height="18" rx="6" stroke="currentColor" stroke-width="1.25" />
+              <line x1="7" y1="5" x2="7" y2="9" stroke="currentColor" stroke-width="1.35" />
+            </svg>
+            <span>SCROLL DOWN</span>
+          </a>
+
+          <a href="/about/" class="author-card" aria-label="Об авторе: Владислав Петров" style="text-decoration:none;color:inherit;">
+            <div class="author-photo">
+              <div class="author-plate" aria-hidden="true"></div>
+              <div class="author-clip">
+                <picture>
+                  <source srcset="/vlad-petrov-v6-mob.webp" media="(max-width: 767px)" type="image/webp" />
+                  <img src="/vlad-petrov-v6.webp" alt="Владислав Петров" width="198" height="248" fetchpriority="high" />
+                </picture>
+              </div>
+            </div>
+            <div class="author-name">Владислав Петров</div>
+            <p class="author-role">Арт-директор и разработчик, создатель bypetrov</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: SELECTED WORKS (WITH LIVE HOVER MOTION REELS & VIEW TRANSITION MORPH) -->
+    <section class="cases-section" id="cases" aria-label="Избранные кейсы">
+      <div class="cases-header" id="casesHeader">
+        <h2 class="cases-heading" data-rf-group>
+          <span class="rf-word">ИЗБРАННЫЕ</span> <span class="rf-word">КЕЙСЫ</span>
+        </h2>
+      </div>
+
+      <div class="cases-stack">
+        <a href="/case/kinishop/" class="case-card" transition:name="case-cover-kinishop">
+          <div class="case-bg-wrap" data-parallax data-tilt="-3.4">
+            <img
+              src="/cases-hq/kinishop-clean.webp"
+              srcset="/cases-hq/kinishop-clean-mob.webp 760w, /cases-hq/kinishop-clean.webp 1440w"
+              sizes="(max-width: 767px) 100vw, 1380px"
+              alt="Kinishop интернет-магазин"
+              class="case-bg"
+              style="object-position: center 45%;"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="case-tags">
+            <span class="case-tag">E-COMMERCE</span>
+            <span class="case-tag">UX/UI</span>
+            <span class="case-tag">DEV</span>
+          </div>
+          <span class="case-open-pill" aria-hidden="true">Открыть кейс ↗</span>
+          <div class="case-marquee" aria-hidden="true">
+            <div class="case-track" data-marquee-speed="66">
+              <span class="case-title-chunk">KINISHOP</span>
+              <span class="case-title-chunk">KINISHOP</span>
+              <span class="case-title-chunk">KINISHOP</span>
+              <span class="case-title-chunk">KINISHOP</span>
+              <span class="case-title-chunk">KINISHOP</span>
+              <span class="case-title-chunk">KINISHOP</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="/case/cocos/" class="case-card" transition:name="case-cover-cocos">
+          <div class="case-bg-wrap" data-parallax data-tilt="-3.1">
+            <img
+              src="/cases-hq/cocosbeauty-clean.webp"
+              srcset="/cases-hq/cocosbeauty-clean-mob.webp 760w, /cases-hq/cocosbeauty-clean.webp 1440w"
+              sizes="(max-width: 767px) 100vw, 1380px"
+              alt="Cocos Beauty интернет-магазин косметики"
+              class="case-bg"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="case-tags">
+            <span class="case-tag">E-COMMERCE</span>
+            <span class="case-tag">BRANDING</span>
+            <span class="case-tag">UX/UI</span>
+            <span class="case-tag">DEV</span>
+          </div>
+          <span class="case-open-pill" aria-hidden="true">Открыть кейс ↗</span>
+          <div class="case-marquee" aria-hidden="true">
+            <div class="case-track" data-marquee-speed="60">
+              <span class="case-title-chunk">COCOS BEAUTY</span>
+              <span class="case-title-chunk">COCOS BEAUTY</span>
+              <span class="case-title-chunk">COCOS BEAUTY</span>
+              <span class="case-title-chunk">COCOS BEAUTY</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="/case/duplex/" class="case-card" transition:name="case-cover-duplex">
+          <div class="case-bg-wrap" data-parallax data-tilt="-3.5">
+            <img
+              src="/cases-hq/duplex-clean.webp"
+              srcset="/cases-hq/duplex-clean-mob.webp 760w, /cases-hq/duplex-clean.webp 1440w"
+              sizes="(max-width: 767px) 100vw, 1380px"
+              alt="Duplex Studio архитектура"
+              class="case-bg"
+              style="object-position: center 35%;"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="case-tags">
+            <span class="case-tag">UX/UI</span>
+            <span class="case-tag">BRANDING</span>
+            <span class="case-tag">DEV</span>
+          </div>
+          <span class="case-open-pill" aria-hidden="true">Открыть кейс ↗</span>
+          <div class="case-marquee" aria-hidden="true">
+            <div class="case-track" data-marquee-speed="64">
+              <span class="case-title-chunk">DUPLEX STUDIO</span>
+              <span class="case-title-chunk">DUPLEX STUDIO</span>
+              <span class="case-title-chunk">DUPLEX STUDIO</span>
+              <span class="case-title-chunk">DUPLEX STUDIO</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="/case/focus/" class="case-card" transition:name="case-cover-focus">
+          <div class="case-bg-wrap" data-parallax data-tilt="-3.2">
+            <img
+              src="/cases-hq/focus-clean.webp"
+              srcset="/cases-hq/focus-clean-mob.webp 760w, /cases-hq/focus-clean.webp 1440w"
+              sizes="(max-width: 767px) 100vw, 1380px"
+              alt="Фокус фотостудия"
+              class="case-bg"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="case-tags">
+            <span class="case-tag">BRANDING</span>
+            <span class="case-tag">UX/UI</span>
+            <span class="case-tag">DEV</span>
+          </div>
+          <span class="case-open-pill" aria-hidden="true">Открыть кейс ↗</span>
+          <div class="case-marquee" aria-hidden="true">
+            <div class="case-track" data-marquee-speed="68">
+              <span class="case-title-chunk">FOCUS STUDIO</span>
+              <span class="case-title-chunk">FOCUS STUDIO</span>
+              <span class="case-title-chunk">FOCUS STUDIO</span>
+              <span class="case-title-chunk">FOCUS STUDIO</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="cases-all-wrap">
+        <a href="/portfolio/" class="cases-all-btn">ВСЕ КЕЙСЫ</a>
+      </div>
+    </section>
+
+    <!-- SECTION 03: KINETIC MONOCHROME SERVICES -->
+    <section class="services-section" id="services" aria-label="Услуги">
+      <div class="services-header" id="servicesHeader">
+        <h2 class="services-heading">
+          <span class="rf-word" data-srv-rf>УСЛУГИ</span>
+        </h2>
+      </div>
+
+      <div class="srv-list" id="srvList">
+        <article class="srv-item" data-srv-row data-srv-dir="1">
+          <button type="button" class="srv-trigger" aria-expanded="false">
+            <span class="srv-title">ИНТЕРНЕТ-МАГАЗИНЫ</span>
+            <span class="srv-right">
+              <span class="srv-pill">от 14 дней</span>
+              <span class="srv-pill">от 120 000 ₽</span>
+              <span class="srv-plus" aria-hidden="true">+</span>
+            </span>
+          </button>
+          <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
+            <p class="srv-desc">Онлайн-магазины с каталогом и быстрой оплатой через ЮKassa или СБП. Заказ улетает в админку и Telegram мгновенно.</p>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+              <a href="/services/ecommerce/" class="srv-cta">Подробнее о тарифах <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
+            </div>
+          </div></div></div>
+        </article>
+
+        <article class="srv-item" data-srv-row data-srv-dir="-1">
+          <button type="button" class="srv-trigger" aria-expanded="false">
+            <span class="srv-title">САЙТЫ И ЛЕНДИНГИ</span>
+            <span class="srv-right">
+              <span class="srv-pill">от 7 дней</span>
+              <span class="srv-pill">от 65 000 ₽</span>
+              <span class="srv-plus" aria-hidden="true">+</span>
+            </span>
+          </button>
+          <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
+            <p class="srv-desc">Имиджевые сайты под ключ: арт-дирекшн в Figma с плавной анимацией на чистом коде. Грузятся за доли секунды.</p>
+            <a href="/services/web/" class="srv-cta">Подробнее о тарифах <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
+          </div></div></div>
+        </article>
+
+        <article class="srv-item" data-srv-row data-srv-dir="1">
+          <button type="button" class="srv-trigger" aria-expanded="false">
+            <span class="srv-title">TELEGRAM-БОТЫ</span>
+            <span class="srv-right">
+              <span class="srv-pill">от 10 дней</span>
+              <span class="srv-pill">от 75 000 ₽</span>
+              <span class="srv-plus" aria-hidden="true">+</span>
+            </span>
+          </button>
+          <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
+            <p class="srv-desc">Мини-приложения внутри Telegram с витриной и приёмом оплаты. Клиент покупает прямо в мессенджере без лишних переходов.</p>
+            <a href="#estimate" class="srv-cta">Посчитать проект <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
+          </div></div></div>
+        </article>
+
+        <article class="srv-item" data-srv-row data-srv-dir="-1">
+          <button type="button" class="srv-trigger" aria-expanded="false">
+            <span class="srv-title">БРЕНДИНГ</span>
+            <span class="srv-right">
+              <span class="srv-pill">от 10 дней</span>
+              <span class="srv-pill">от 60 000 ₽</span>
+              <span class="srv-plus" aria-hidden="true">+</span>
+            </span>
+          </button>
+          <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
+            <p class="srv-desc">Фирменный стиль с характером: логотип и система носителей. Бизнес сразу перестаёт сливаться с шаблонными конкурентами.</p>
+            <a href="/services/logo/" class="srv-cta">Подробнее о тарифах <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
+          </div></div></div>
+        </article>
+
+        <article class="srv-item" data-srv-row data-srv-dir="1">
+          <button type="button" class="srv-trigger" aria-expanded="false">
+            <span class="srv-title">ИИ И АВТОМАТИЗАЦИЯ</span>
+            <span class="srv-right">
+              <span class="srv-pill">от 7 дней</span>
+              <span class="srv-pill">от 80 000 ₽</span>
+              <span class="srv-plus" aria-hidden="true">+</span>
+            </span>
+          </button>
+          <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
+            <p class="srv-desc">Умные ИИ-ассистенты для продаж с прямой интеграцией в вашу CRM. Рутина уходит, заявки обрабатываются круглосуточно.</p>
+            <a href="#estimate" class="srv-cta">Посчитать проект <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
+          </div></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PROJECT ESTIMATOR -->
+    <ProjectEstimator />
+
+    <!-- EDITORIAL PROCESS -->
+    <section class="process-section" id="process" aria-labelledby="processHeading">
+      <div class="process-inner">
+        <div class="process-header">
+          <h2 class="process-heading" id="processHeading">КАК ИДЁТ РАБОТА</h2>
+          <p class="process-sub">
+            Без менеджеров-посредников и размытых смет. На каждом этапе вы видите живой результат и управляете сроками.
+          </p>
+        </div>
+
+        <div class="proc-spine-wrap" id="procSpineWrap">
+          <div class="proc-spine-track" aria-hidden="true">
+            <div class="proc-spine-beam" id="procSpineBeam"></div>
+            <div class="proc-spine-head" id="procSpineHead"></div>
+          </div>
+
+          {processSteps.map((s, idx) => (
+            <article class:list={['proc-row', { 'is-right': idx % 2 === 1 }]} data-proc-row={idx}>
+              <div class="proc-node" aria-hidden="true"></div>
+              <div class="proc-content" data-proc-shift={idx % 2 === 1 ? '1' : '-1'}>
+                <div class="proc-kicker">
+                  <span>{s.step}</span>
+                  <span class="proc-dot" aria-hidden="true">·</span>
+                  <span>{s.time}</span>
+                </div>
+                <h3 class="proc-name" data-proc-words>{s.title}</h3>
+                <p class="proc-desc">{s.text}</p>
+              </div>
+              <div class="proc-artifact" data-proc-shift={idx % 2 === 1 ? '-1' : '1'}>
+                <div class="proc-art-label">Результат этапа</div>
+                <div class="proc-art-val">{s.foot}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: SCROLL-SCRUBBED CINEMA TELEPROMPTER REVIEWS -->
+    <section class="reviews-section" id="reviews" aria-label="Отзывы клиентов">
+      <div class="rev-tele-inner">
+        <div class="rev-tele-list" id="revTeleList">
+          {featuredReviews.map((r) => (
+            <article class="rev-tele-row" data-rev-row>
+              <div class="rev-tele-author">
+                <div class="rev-tele-portrait-box">
+                  <img
+                    class="rev-tele-img"
+                    data-rev-img
+                    src={r.avatar}
+                    alt={r.author}
+                    width="320"
+                    height="400"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="rev-tele-meta">
+                  <span class="rev-tele-name">{r.author}</span>
+                  <span class="rev-tele-cat">{r.category}</span>
+                </div>
+              </div>
+              <p class="rev-tele-quote" data-rev-words set:html={r.text} />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIET OBSIDIAN FAQ (WIRED TO FAQPAGE JSON-LD) -->
+    <section class="faq-section" id="faq" aria-labelledby="faqHeading">
+      <div class="faq-inner">
+        <div class="faq-aside">
+          <h2 class="faq-heading" id="faqHeading">ЧАСТЫЕ ВОПРОСЫ</h2>
+          <p class="faq-lead">
+            Коротко по деньгам, срокам, договору, передаче исходников и отличию чистого кода от конструкторов.
+          </p>
+          <a href={contacts.telegram} target="_blank" rel="noreferrer" class="faq-tg-link">
+            <span>Задать свой вопрос в Telegram</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="faq-list">
+          {faqItems.map((item, idx) => {
+            const parts = splitFaqQuestion(item.question, idx);
+            return (
+              <article class={`faq-item${idx === 0 ? ' is-open' : ''}`}>
+                <button
+                  type="button"
+                  class="faq-trigger"
+                  data-faq-trigger
+                  aria-expanded={idx === 0 ? 'true' : 'false'}
+                >
+                  <span class="faq-q-text">{parts.before}{parts.em && <em class="faq-em">{parts.em}</em>}{parts.after}</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel">
+                  <div class="faq-panel-inner">
+                    <p class="faq-answer">{item.answer}</p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: ARCHITECTURAL SPLIT BRIEF + BLOG + MONUMENTAL FOOTER -->
+    <section class="contact-section" id="contact" aria-label="Оставить заявку">
+      <BriefFormV2 />
+
+      <section class="blog-section" id="blog" aria-labelledby="blogHeading">
+        <div class="blog-header" id="blogHeader">
+          <h2 class="blog-title" id="blogHeading">БЛОГ</h2>
+        </div>
+
+        <div class="blog-subbar" id="blogSubbar">
+          <p class="blog-sub-copy">
+            Разбираем разработку, дизайн, ИИ и продажи на реальных задачах клиентов, без общих слов и пересказа чужих статей.
+          </p>
+          <div class="blog-sub-links">
+            <a href={contacts.telegramChannel} target="_blank" rel="noreferrer" class="blog-sub-link">Подписаться на TG канал</a>
+            <a href="/blog/" class="blog-sub-link">Все статьи в блоге</a>
+          </div>
+        </div>
+
+        <div class="blog-grid" id="blogGrid">
+          {featuredPosts.map((post, idx) => (
+            <a href={`/blog/${post.id}/`} class={`blog-card${wideIndices.has(idx) ? ' blog-card--wide' : ''}`}>
+              <div class="blog-meta">
+                <span>{post.data.dateLabel}</span>
+                <span>#{(post.data.category || 'разбор').toLowerCase()}</span>
+              </div>
+              <div class="blog-card-title">{post.data.title}</div>
+              <p class="blog-card-lead">{post.data.description}</p>
+            </a>
+          ))}
+        </div>
+
+        <div class="blog-footer-cta" id="blogFooterCta">
+          <p class="blog-footer-note">
+            В базе знаний собраны {allPosts.length} разбора по разработке, SEO и GEO, интернет-магазинам, брендингу и Telegram-автоматизации.
+          </p>
+          <a href="/blog/" class="blog-all-btn">Открыть весь блог <span>↗</span></a>
+        </div>
+      </section>
+
+      <FooterV2 />
+    </section>
   </main>
-  <Footer />
+
+  <script>
+    import { initV2Home, destroyV2Home } from '../scripts/v2Home';
+
+    document.addEventListener('astro:before-swap', () => {
+      destroyV2Home();
+    });
+
+    document.addEventListener('astro:page-load', () => {
+      initV2Home();
+    });
+  </script>
 </BaseLayout>

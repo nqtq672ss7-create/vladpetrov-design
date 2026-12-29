@@ -1,0 +1,139 @@
+---
+import { contacts } from '../../data/contacts';
+
+interface Props {
+  heading?: string;
+  showHeading?: boolean;
+  defaultService?: string;
+}
+
+const {
+  heading = 'ОБСУДИТЬ ПРОЕКТ',
+  showHeading = true,
+  defaultService = 'Интернет-магазин',
+} = Astro.props;
+
+const servicesList = [
+  'Интернет-магазин',
+  'Сайт или лендинг',
+  'Telegram Mini App',
+  'Приложение',
+  'ИИ и автоматизация',
+  'Брендинг',
+  'Нужна консультация',
+  'Другое',
+];
+---
+
+{showHeading && (
+  <div class="contact-header" id="contactHeader">
+    <h2 class="contact-heading">{heading}</h2>
+  </div>
+)}
+
+<form class="brief-grid" id="briefForm" data-endpoint={contacts.leadEndpoint} novalidate>
+  <!-- Honeypot anti-spam -->
+  <input
+    type="text"
+    name="website_url"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+    style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;"
+  />
+  <input type="hidden" id="briefEstimateHidden" name="estimate" value="" />
+
+  <div>
+    <div class="brief-group">
+      <div class="brief-label">Что нужно<br />сделать?</div>
+      <div class="brief-chips" data-brief-multi>
+        {servicesList.map((item) => (
+          <button
+            type="button"
+            class={`bp-chip${item === defaultService ? ' is-active' : ''}`}
+            data-service-chip={item}
+          >
+            <span class="chip-check">✓</span>{item}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="brief-group">
+      <div class="brief-label">Когда нужен<br />результат?</div>
+      <div class="brief-chips" data-brief-single>
+        <button type="button" class="bp-chip" data-timing-chip="Срочно">Срочно</button>
+        <button type="button" class="bp-chip is-active" data-timing-chip="В течение месяца">В течение месяца</button>
+        <button type="button" class="bp-chip" data-timing-chip="В течение квартала">В течение квартала</button>
+        <button type="button" class="bp-chip" data-timing-chip="Сроки не горят">Сроки не горят</button>
+      </div>
+    </div>
+
+    <div class="brief-group">
+      <div class="brief-label">Файлы и ТЗ</div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <label class="file-zone" id="briefFileZone">
+          <input type="file" id="briefFileInput" />
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>Прикрепить файл или перетащить сюда</span>
+        </label>
+        <span class="file-tag" id="briefFileTag">
+          <span id="briefFileName"></span>
+          <button type="button" class="file-remove" id="briefFileClear" aria-label="Удалить файл">×</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="brief-right-title">Ваше имя и контакт</div>
+
+    <div id="briefEstBanner" class="brief-est-banner" hidden>
+      <span id="briefEstBannerText"></span>
+      <button type="button" id="briefEstBannerClear" class="brief-est-banner-clear" aria-label="Очистить расчёт">×</button>
+    </div>
+
+    <div class="bp-field">
+      <input type="text" id="briefName" name="name" placeholder=" " autocomplete="name" required />
+      <label for="briefName">Как к вам обращаться</label>
+      <span class="bp-field-bar"></span>
+    </div>
+
+    <div class="seg-wrap" id="briefSeg">
+      <div class="seg-thumb" id="briefSegThumb"></div>
+      <button type="button" class="seg-btn is-active" data-idx="0" data-ph="@username в Telegram">Telegram</button>
+      <button type="button" class="seg-btn" data-idx="1" data-ph="+7 (999) 000-00-00 (WhatsApp)">WhatsApp</button>
+      <button type="button" class="seg-btn" data-idx="2" data-ph="+7 (999) 000-00-00 (Звонок)">Позвонить</button>
+    </div>
+
+    <div class="bp-field">
+      <input type="text" id="briefContact" name="contact" placeholder=" " required />
+      <label for="briefContact" id="briefContactLabel">@username в Telegram</label>
+      <span class="bp-field-bar"></span>
+    </div>
+
+    <button type="submit" class="bp-submit" id="briefSubmitBtn">
+      <span id="briefSubmitLabel">Оставить заявку</span>
+      <span class="bp-submit-orb">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+    </button>
+
+    <label class="consent-row">
+      <input type="checkbox" id="briefConsent" checked required />
+      <span class="consent-box">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.2 6.2L4.8 8.8L9.8 3.2" stroke="#050505" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span>
+        Я даю <a href="/privacy/">согласие на обработку персональных данных</a> и принимаю политику конфиденциальности
+      </span>
+    </label>
+    <div class="brief-toast" id="briefToast" role="status" aria-live="polite"></div>
+  </div>
+</form>

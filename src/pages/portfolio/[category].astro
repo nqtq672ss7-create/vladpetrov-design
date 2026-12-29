@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import HeaderV2 from '../../components/v2/HeaderV2.astro';
+import FooterV2 from '../../components/v2/FooterV2.astro';
 import { contacts } from '../../data/contacts';
 import { portfolioFolders, getProjectsByFolder, type FolderConfig } from '../../data/portfolioHelpers';
 
@@ -18,85 +18,35 @@ interface Props {
 
 const { folder } = Astro.props;
 const projects = getProjectsByFolder(folder.slug);
-const isWebFolder = folder.slug === 'web';
 const hasRichTab = folder.slug === 'info';
 const richProjects = hasRichTab ? getProjectsByFolder('rich') : [];
-const isVisualOnly = folder.slug === 'info' || folder.slug === 'rich' || folder.slug === 'ads';
 const isMasonry = folder.slug === 'rich' || folder.slug === 'ads';
-const mediaAspectClass = isMasonry
-  ? ''
-  : folder.slug === 'logo'
-    ? 'aspect-square'
-    : folder.slug === 'info'
-      ? 'aspect-[3/4]'
-      : 'aspect-[4/3]';
-const lightboxGroupsJson = JSON.stringify({
-  main: projects.map((p, i) => ({
-    src: p.image,
-    title: p.title || `${folder.shortTitle} #${i + 1}`,
-    subtitle: p.subtitle || '',
-    link: p.link || '',
-  })),
-  rich: richProjects.map((p, i) => ({
-    src: p.image,
-    title: p.title || `Rich-контент #${i + 1}`,
-    subtitle: p.subtitle || '',
-    link: p.link || '',
-  })),
-});
+const isLogo = folder.slug === 'logo';
 
-const breadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Главная",
-      "item": "https://bypetrov.com/",
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": folder.pageH1,
-      "item": `https://bypetrov.com/portfolio/${folder.slug}/`,
-    },
-  ],
-};
-
-const categoryFaqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": folder.faq.map((item) => ({
-    "@type": "Question",
-    "name": item.q,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": item.a,
-    },
-  })),
-};
-
-const serviceLinksByFolder: Record<string, { href: string; label: string }[]> = {
-  web: [
-    { href: '/services/web/', label: 'Тарифы: лендинги и сайты' },
-    { href: '/services/ecommerce/', label: 'Тарифы: интернет-магазины' },
-  ],
-  logo: [{ href: '/services/logo/', label: 'Тарифы: логотип и стиль' }],
-  info: [{ href: '/services/wb-ozon/', label: 'Тарифы: карточки WB / Ozon' }],
-  ads: [{ href: '/services/web/', label: 'Все тарифы на разработку' }],
-};
-const relatedServiceLinks = serviceLinksByFolder[folder.slug] || [];
 const caseHrefByProject: Record<string, string> = {
   'web-focus': '/case/focus/',
   'web-duplex': '/case/duplex/',
   'web-kinishop': '/case/kinishop/',
   'web-cocos': '/case/cocos/',
 };
-const ecomProjectIds = new Set(['web-sofiya', 'web-cocos', 'web-kinishop', 'web-nozik']);
-const getWebType = (id: string) => (ecomProjectIds.has(id) ? 'ecom' : 'site');
-const webEcomCount = isWebFolder ? projects.filter((p) => getWebType(p.id) === 'ecom').length : 0;
-const webSiteCount = isWebFolder ? projects.length - webEcomCount : 0;
+
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://bypetrov.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Портфолио', item: 'https://bypetrov.com/portfolio/' },
+    { '@type': 'ListItem', position: 3, name: folder.pageH1, item: `https://bypetrov.com/portfolio/${folder.slug}/` },
+  ],
+};
+
+const categoryFaqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: folder.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
 ---
 
 <BaseLayout
@@ -104,1199 +54,327 @@ const webSiteCount = isWebFolder ? projects.length - webEcomCount : 0;
   description={folder.seoDescription}
   jsonLd={[breadcrumbSchema, categoryFaqSchema]}
 >
-  <Header />
+  <HeaderV2 active="portfolio" />
 
-  <main class="w-full flex-1 bg-[#EAEAEC]">
-    <section class="relative overflow-x-clip pt-4 sm:pt-8 lg:pt-12 pb-16 md:pb-24">
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <main class="v2-subpage-main" id="top">
+    <div class="v2-wrap">
+      <div class="cat-top-nav">
+        <a href="/portfolio/" class="cat-back">← Всё портфолио</a>
+        <nav class="cat-pills" aria-label="Разделы портфолио">
+          {portfolioFolders.map((f) => (
+            <a
+              href={`/portfolio/${f.slug}/`}
+              class={`cat-pill${f.slug === folder.slug ? ' is-active' : ''}`}
+            >
+              {f.shortTitle}
+            </a>
+          ))}
+        </nav>
+      </div>
 
-        <!-- Variant 02: Obsidian Arch Category Hero -->
-        <header class="vp-cat-arch">
-          <div class="vp-cat-arch-nav">
-            <a href="/#folders" class="vp-cat-back">← Все папки</a>
-            <nav class="vp-cat-pills" aria-label="Разделы портфолио">
-              {portfolioFolders.map((f) => {
-                const isCurrent = f.slug === folder.slug;
-                return (
-                  <a
-                    href={`/portfolio/${f.slug}/`}
-                    class:list={['vp-cat-pill', isCurrent && 'is-active']}
-                  >
-                    {f.shortTitle}
-                  </a>
-                );
-              })}
-            </nav>
-          </div>
-
-          <div class="vp-cat-arch-body">
-            <h1 transition:name={`folder-title-${folder.slug}`} class="vp-cat-h1">
-              {folder.pageH1}<span class="vp-cat-dot">.</span>
-            </h1>
-            <p class="vp-cat-lead">{folder.description}</p>
-          </div>
-        </header>
-
+      <header class="cat-hero">
+        <h1 class="cat-title">{folder.pageH1}</h1>
+        <p class="cat-sub">{folder.pageSubtitle}</p>
         {hasRichTab && (
-          <div class="mb-9">
-            <div class="vp-web-view-tabs" role="tablist" aria-label="Подразделы инфографики">
-              <button
-                type="button"
-                role="tab"
-                aria-selected="true"
-                data-info-tab="main"
-                class="vp-web-vtab is-active"
-              >
-                Карточки WB / Ozon <span class="opacity-60 ml-1">({projects.length})</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected="false"
-                data-info-tab="rich"
-                class="vp-web-vtab"
-              >
-                Rich-контент <span class="opacity-60 ml-1">({richProjects.length})</span>
-              </button>
-            </div>
+          <div class="cat-subtabs">
+            <button type="button" class="cat-subtab is-active" data-gal-tab="main">Карточки ({projects.length})</button>
+            <button type="button" class="cat-subtab" data-gal-tab="rich">Rich-контент ({richProjects.length})</button>
           </div>
         )}
+      </header>
 
-        {isWebFolder && (
-          <div class="vp-web-view-bar flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            <div class="vp-web-view-tabs vp-web-filter-tabs" role="tablist" aria-label="Фильтр по типу проектов" data-web-filter-tabs>
-              <button type="button" role="tab" aria-selected="true" data-web-filter="all" class="vp-web-vtab is-active">
-                Все <span class="opacity-65 ml-1">{projects.length}</span>
+      <section class={`cat-grid${isLogo ? ' cat-grid--logo' : isMasonry ? ' cat-grid--masonry' : ''}`} data-gal-pane="main">
+        {projects.map((p, idx) => {
+          const caseHref = caseHrefByProject[p.id];
+          return (
+            <article class="cat-card">
+              <button
+                type="button"
+                class="cat-card-media"
+                data-lb-open={p.image}
+                data-lb-title={p.title || `${folder.shortTitle} #${idx + 1}`}
+                aria-label={`Увеличить: ${p.title || folder.shortTitle}`}
+              >
+                <img src={p.image} alt={p.title || folder.shortTitle} loading="lazy" decoding="async" />
               </button>
-              <button type="button" role="tab" aria-selected="false" data-web-filter="ecom" class="vp-web-vtab">
-                Интернет-магазины <span class="opacity-65 ml-1">{webEcomCount}</span>
-              </button>
-              <button type="button" role="tab" aria-selected="false" data-web-filter="site" class="vp-web-vtab">
-                Сайты и сервисы <span class="opacity-65 ml-1">{webSiteCount}</span>
-              </button>
-            </div>
-
-            <div class="hidden md:flex items-center gap-4">
-              <div class="vp-web-view-tabs" role="tablist" aria-label="Режим просмотра проектов" data-web-view-tabs>
-                <button type="button" role="tab" aria-selected="true" data-web-view="list" class="vp-web-vtab is-active">
-                  Список с превью
-                </button>
-                <button type="button" role="tab" aria-selected="false" data-web-view="grid" class="vp-web-vtab">
-                  Сетка
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {isWebFolder && projects.length > 0 && (
-          <div class="vp-spr-wrap hidden md:block" data-spr-wrap>
-            {projects.map((project, idx) => {
-              const caseHref = caseHrefByProject[project.id] || null;
-              const rowHref = caseHref || project.link || '#';
-              const isExternal = !caseHref && Boolean(project.link);
-              const webType = getWebType(project.id);
-              return (
-                <div class="vp-spr-row" data-spr-row data-web-type={webType} data-spr-img={project.image}>
-                  <a
-                    href={rowHref}
-                    target={isExternal ? '_blank' : undefined}
-                    rel={isExternal ? 'noopener noreferrer' : undefined}
-                    class="vp-spr-main"
-                  >
-                    <span class="vp-spr-num">{String(idx + 1).padStart(2, '0')}</span>
-                    <span class="vp-spr-info">
-                      <span class="vp-spr-title">{project.title || `Проект #${idx + 1}`}</span>
-                      {project.subtitle && <span class="vp-spr-sub">{project.subtitle}</span>}
-                    </span>
-                  </a>
-                  <div class="vp-spr-actions">
-                    {caseHref && (
-                      <a href={caseHref} class="vp-spr-btn is-primary">
-                        Кейс
-                      </a>
-                    )}
-                    {project.link && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="vp-spr-btn"
-                      >
-                        Сайт ↗
-                      </a>
-                    )}
+              {(p.title || caseHref || p.link) && (
+                <div class="cat-card-foot">
+                  <div>
+                    {p.title && <h2 class="cat-card-title">{p.title}</h2>}
+                    {p.subtitle && <p class="cat-card-sub">{p.subtitle}</p>}
                   </div>
+                  {caseHref ? (
+                    <a href={caseHref} class="cat-card-link">Кейс ↗</a>
+                  ) : p.link ? (
+                    <a href={p.link} target="_blank" rel="noreferrer" class="cat-card-link">Сайт ↗</a>
+                  ) : null}
                 </div>
-              );
-            })}
-            <div class="vp-spr-float" data-spr-float aria-hidden="true">
-              <img data-spr-preview src={projects[0]?.image || ''} alt="" />
-            </div>
-          </div>
-        )}
+              )}
+            </article>
+          );
+        })}
+      </section>
 
-        <!-- Variant 01: Borderless Museum Gallery + Spotlight -->
-        {projects.length > 0 ? (
-          <div
-            data-info-panel="main"
-            data-web-grid
-            class:list={[
-              'vp-m-grid',
-              isMasonry ? 'columns-1 sm:columns-2 lg:columns-3 gap-6' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7',
-              isWebFolder && 'md:hidden',
-            ]}
-          >
-            {projects.map((project, idx) => {
-              const caseHref = caseHrefByProject[project.id] || null;
-              const webType = isWebFolder ? getWebType(project.id) : undefined;
-              return (
-                <article
-                  data-web-type={webType}
-                  data-cursor={project.link ? 'ОТКРЫТЬ' : 'УВЕЛИЧИТЬ'}
-                  data-lb-trigger={!project.link ? String(idx) : undefined}
-                  data-lb-group={!project.link ? 'main' : undefined}
-                  role={!project.link ? 'button' : undefined}
-                  tabindex={!project.link ? '0' : undefined}
-                  class:list={[
-                    'vp-m-card',
-                    !project.link && 'cursor-pointer',
-                    isMasonry && 'break-inside-avoid mb-6',
-                  ]}
-                >
-                  <div class:list={['vp-m-frame', mediaAspectClass]}>
-                    {project.video ? (
-                      <video
-                        data-preview-video
-                        src={project.video}
-                        poster={project.image}
-                        autoplay
-                        loop
-                        muted
-                        playsinline
-                        preload="auto"
-                        disablepictureinpicture
-                        disableremoteplayback
-                        aria-label={project.alt || project.title || folder.title}
-                        class="vp-m-media w-full h-full object-cover"
-                      />
-                    ) : (
-                      <img
-                        src={project.image}
-                        alt={project.alt || project.title || folder.title}
-                        width={project.width}
-                        height={project.height}
-                        loading="lazy"
-                        decoding="async"
-                        class:list={[
-                          'vp-m-media w-full',
-                          isMasonry ? 'h-auto block' : 'h-full object-cover',
-                        ]}
-                      />
-                    )}
+      {hasRichTab && (
+        <section class="cat-grid cat-grid--masonry" data-gal-pane="rich" hidden>
+          {richProjects.map((p, idx) => (
+            <article class="cat-card">
+              <button
+                type="button"
+                class="cat-card-media"
+                data-lb-open={p.image}
+                data-lb-title={p.title || `Rich-контент #${idx + 1}`}
+                aria-label={`Увеличить Rich-контент #${idx + 1}`}
+              >
+                <img src={p.image} alt={p.title || `Rich-контент #${idx + 1}`} loading="lazy" decoding="async" />
+              </button>
+            </article>
+          ))}
+        </section>
+      )}
+
+      {folder.faq.length > 0 && (
+        <section class="cat-faq">
+          <h2 class="cat-faq-title">Вопросы по направлению</h2>
+          <div class="faq-list">
+            {folder.faq.map((item, idx) => (
+              <article class={`faq-item${idx === 0 ? ' is-open' : ''}`}>
+                <button type="button" class="faq-trigger" data-cat-faq aria-expanded={idx === 0 ? 'true' : 'false'}>
+                  <span>{item.q}</span>
+                  <span class="faq-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-panel">
+                  <div class="faq-panel-inner">
+                    <p class="faq-answer">{item.a}</p>
                   </div>
-
-                  {!isVisualOnly && (
-                    <div class="vp-m-meta">
-                      <div class="vp-m-info">
-                        <h2 class="vp-m-title">
-                          {project.title || `${folder.shortTitle} #${idx + 1}`}
-                        </h2>
-                        {project.subtitle && (
-                          <p class="vp-m-sub">{project.subtitle}</p>
-                        )}
-                      </div>
-                      {project.link ? (
-                        <div class="vp-m-actions">
-                          {caseHref && (
-                            <a href={caseHref} class="vp-spr-btn is-primary" data-en="Case">
-                              Кейс
-                            </a>
-                          )}
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="vp-spr-btn"
-                          >
-                            Сайт ↗
-                          </a>
-                        </div>
-                      ) : (
-                        <span class="vp-m-arrow" aria-hidden="true">↗</span>
-                      )}
-                    </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <div class="rounded-[14px] bg-white p-10 sm:p-16 text-center">
-            <div class="inline-block font-code text-xs uppercase tracking-widest px-3.5 py-1.5 rounded-full bg-[#0B0C0F] text-white mb-5">
-              Архив обновляется
-            </div>
-            <h2 class="font-display font-medium text-2xl sm:text-3xl text-[#0B0C0F] mb-3">
-              Свежие кейсы скоро здесь появятся
-            </h2>
-            <p class="font-medium text-sm sm:text-base text-[#0B0C0F]/70 max-w-lg mx-auto mb-8 leading-relaxed">
-              Мы обновляем архив раздела «{folder.title}». Если нужен пример похожей задачи прямо сейчас, напишите в Telegram: скину актуальные работы лично.
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={contacts.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="vp-cat-btn is-primary"
-              >
-                Запросить примеры в Telegram ↗
-              </a>
-              <a href="/#folders" class="vp-cat-btn">
-                ← Вернуться к папкам
-              </a>
-            </div>
-          </div>
-        )}
-
-        {hasRichTab && richProjects.length > 0 && (
-          <div data-info-panel="rich" class="vp-m-grid hidden columns-1 sm:columns-2 lg:columns-3 gap-6">
-            {richProjects.map((project, idx) => (
-              <article
-                data-cursor="УВЕЛИЧИТЬ"
-                data-lb-trigger={String(idx)}
-                data-lb-group="rich"
-                role="button"
-                tabindex="0"
-                class="vp-m-card cursor-pointer break-inside-avoid mb-6"
-              >
-                <div class="vp-m-frame">
-                  <img
-                    src={project.image}
-                    alt={project.alt || project.title || 'Rich-контент'}
-                    width={project.width}
-                    height={project.height}
-                    loading="lazy"
-                    decoding="async"
-                    class="vp-m-media w-full h-auto block"
-                  />
                 </div>
               </article>
             ))}
           </div>
-        )}
-
-        <!-- Variant 02: White Matte Details + Interactive Obsidian FAQ Accordion -->
-        <section class="vp-cat-bottom" aria-label="Условия и частые вопросы">
-          <div class="vp-cat-details">
-            <div>
-              <div class="vp-cat-details-head">
-                <h2 class="vp-cat-h2">Что входит в работу</h2>
-                <span class="vp-cat-time">{folder.timeline}</span>
-              </div>
-
-              <p class="vp-cat-seo-lead">{folder.seoLead}</p>
-
-              <ul class="vp-cat-ul">
-                {folder.deliverables.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div class="vp-cat-actions">
-              <a
-                href={contacts.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="vp-cat-btn is-primary"
-              >
-                Обсудить задачу в Telegram
-              </a>
-              {relatedServiceLinks.map((svc) => (
-                <a href={svc.href} class="vp-cat-btn">
-                  {svc.label} →
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div class="vp-cat-faq" data-cat-acc>
-            <h2 class="vp-cat-h2 vp-cat-faq-h">Частые вопросы</h2>
-            <div class="vp-cat-acc-list">
-              {folder.faq.map((item, idx) => (
-                <div class:list={['vp-cat-acc-item', idx === 0 && 'is-open']} data-cat-acc-item>
-                  <button
-                    type="button"
-                    class="vp-cat-acc-btn"
-                    aria-expanded={idx === 0 ? 'true' : 'false'}
-                    data-cat-acc-btn
-                  >
-                    <span>{item.q}</span>
-                    <span class="vp-cat-acc-icon" aria-hidden="true">{idx === 0 ? '×' : '+'}</span>
-                  </button>
-                  <p class="vp-cat-acc-ans">{item.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </section>
+      )}
 
-      </div>
-    </section>
-  </main>
-
-  <Footer />
-
-  <!-- Fullscreen Lightbox for Graphic Works -->
-  <div
-    data-vp-lightbox
-    class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#0B0C0F] p-4 sm:p-8"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Просмотр работы"
-  >
-    <div class="relative w-full max-w-4xl flex flex-col items-center gap-4">
-      <div class="w-full flex items-center justify-between text-[#EAEAEC]">
-        <div>
-          <div data-lb-title class="font-display font-bold text-base sm:text-lg uppercase"></div>
-          <div data-lb-sub class="font-code text-xs text-[#EAEAEC]/65"></div>
-        </div>
-        <div class="flex items-center gap-2">
-          <span data-lb-count class="font-code text-xs text-[#EAEAEC]/70 mr-2"></span>
-          <button type="button" data-lb-prev class="w-11 h-11 rounded-full border border-white/20 text-sm font-code hover:border-klein hover:bg-klein transition-colors cursor-pointer" aria-label="Предыдущая">←</button>
-          <button type="button" data-lb-next class="w-11 h-11 rounded-full border border-white/20 text-sm font-code hover:border-klein hover:bg-klein transition-colors cursor-pointer" aria-label="Следующая">→</button>
-          <button type="button" data-lb-close class="w-11 h-11 rounded-full bg-klein text-white text-sm font-code hover:bg-[#0022D6] transition-colors cursor-pointer" aria-label="Закрыть">✕</button>
-        </div>
-      </div>
-
-      <div class="w-full max-h-[78vh] flex items-center justify-center rounded-[14px] border border-white/15 bg-[#141517] overflow-hidden">
-        <img
-          data-lb-img
-          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-          alt="Просмотр работы"
-          class="max-h-[76vh] w-auto max-w-full object-contain"
-        />
+      <div class="cat-bottom-cta">
+        <a href={contacts.telegram} target="_blank" rel="noreferrer" class="cat-cta-btn">
+          Обсудить задачу в Telegram ↗
+        </a>
       </div>
     </div>
+
+    <FooterV2 />
+  </main>
+
+  <!-- Obsidian Lightbox -->
+  <div class="ob-lb" id="obLightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр работы">
+    <button type="button" class="ob-lb-close" id="obLbClose" aria-label="Закрыть">×</button>
+    <figure class="ob-lb-figure">
+      <img id="obLbImg" src="" alt="" />
+      <figcaption id="obLbCap"></figcaption>
+    </figure>
   </div>
-
-  <script is:inline define:vars={{ lightboxGroupsJson }}>
-    function initCategoryLightbox() {
-      const tabBtns = document.querySelectorAll('[data-info-tab]');
-      const panels = document.querySelectorAll('[data-info-panel]');
-      if (tabBtns.length && panels.length) {
-        function switchTab(target) {
-          tabBtns.forEach((btn) => {
-            const active = btn.getAttribute('data-info-tab') === target;
-            btn.setAttribute('aria-selected', active ? 'true' : 'false');
-            btn.classList.toggle('is-active', active);
-          });
-          panels.forEach((panel) => {
-            const match = panel.getAttribute('data-info-panel') === target;
-            panel.classList.toggle('hidden', !match);
-          });
-        }
-        tabBtns.forEach((btn) => {
-          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-info-tab') || 'main'));
-        });
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('tab') === 'rich' || window.location.hash === '#rich') {
-          switchTab('rich');
-        }
-      }
-
-      const modal = document.querySelector('[data-vp-lightbox]');
-      if (!modal || modal.dataset.bound === 'true') return;
-      modal.dataset.bound = 'true';
-
-      const groups = JSON.parse(lightboxGroupsJson);
-      let activeItems = groups.main || [];
-      if (!activeItems.length) return;
-
-      const imgEl = modal.querySelector('[data-lb-img]');
-      const titleEl = modal.querySelector('[data-lb-title]');
-      const subEl = modal.querySelector('[data-lb-sub]');
-      const countEl = modal.querySelector('[data-lb-count]');
-      const prevBtn = modal.querySelector('[data-lb-prev]');
-      const nextBtn = modal.querySelector('[data-lb-next]');
-      const closeBtn = modal.querySelector('[data-lb-close]');
-      let activeIdx = 0;
-
-      function render(idx) {
-        if (!activeItems.length) return;
-        activeIdx = (idx + activeItems.length) % activeItems.length;
-        const item = activeItems[activeIdx];
-        if (imgEl) {
-          imgEl.src = item.src;
-          imgEl.alt = item.title;
-        }
-        if (titleEl) titleEl.textContent = item.title;
-        if (subEl) subEl.textContent = item.subtitle;
-        if (countEl) countEl.textContent = `${activeIdx + 1} / ${activeItems.length}`;
-      }
-
-      function openAt(idx, groupKey) {
-        activeItems = groups[groupKey] || groups.main || [];
-        render(idx);
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function close() {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-      }
-
-      document.querySelectorAll('[data-lb-trigger]').forEach((el) => {
-        el.addEventListener('click', () => {
-          const groupKey = el.getAttribute('data-lb-group') || 'main';
-          openAt(Number(el.getAttribute('data-lb-trigger')), groupKey);
-        });
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            const groupKey = el.getAttribute('data-lb-group') || 'main';
-            openAt(Number(el.getAttribute('data-lb-trigger')), groupKey);
-          }
-        });
-      });
-
-      prevBtn?.addEventListener('click', () => render(activeIdx - 1));
-      nextBtn?.addEventListener('click', () => render(activeIdx + 1));
-      closeBtn?.addEventListener('click', close);
-      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
-
-      window.addEventListener('keydown', (e) => {
-        if (modal.classList.contains('hidden')) return;
-        if (e.key === 'Escape') close();
-        if (e.key === 'ArrowLeft') render(activeIdx - 1);
-        if (e.key === 'ArrowRight') render(activeIdx + 1);
-      });
-    }
-
-    initCategoryLightbox();
-    document.addEventListener('astro:page-load', initCategoryLightbox);
-
-    function initWebSpringPreview() {
-      const wrap = document.querySelector('[data-spr-wrap]');
-      const floatEl = document.querySelector('[data-spr-float]');
-      const previewImg = document.querySelector('[data-spr-preview]');
-      const gridEl = document.querySelector('[data-web-grid]');
-      const tabRoot = document.querySelector('[data-web-view-tabs]');
-      const filterRoot = document.querySelector('[data-web-filter-tabs]');
-
-      if (filterRoot && (wrap || gridEl) && filterRoot.dataset.bound !== 'true') {
-        filterRoot.dataset.bound = 'true';
-        const filterBtns = Array.from(filterRoot.querySelectorAll('[data-web-filter]'));
-        const rows = wrap ? Array.from(wrap.querySelectorAll('[data-spr-row]')) : [];
-        const cards = gridEl ? Array.from(gridEl.querySelectorAll('article[data-web-type]')) : [];
-
-        const applyFilter = (type) => {
-          filterBtns.forEach((b) => {
-            const on = b.getAttribute('data-web-filter') === type;
-            b.classList.toggle('is-active', on);
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-
-          let visIdx = 1;
-          let firstVisImg = null;
-          rows.forEach((row) => {
-            const match = type === 'all' || row.getAttribute('data-web-type') === type;
-            row.hidden = !match;
-            row.style.display = match ? '' : 'none';
-            if (match) {
-              const numEl = row.querySelector('.vp-spr-num');
-              if (numEl) numEl.textContent = String(visIdx).padStart(2, '0');
-              if (!firstVisImg) firstVisImg = row.getAttribute('data-spr-img');
-              visIdx++;
-            }
-          });
-          if (firstVisImg && previewImg) {
-            previewImg.setAttribute('src', firstVisImg);
-          }
-
-          cards.forEach((card) => {
-            const match = type === 'all' || card.getAttribute('data-web-type') === type;
-            card.hidden = !match;
-            card.style.display = match ? '' : 'none';
-          });
-        };
-
-        filterBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            applyFilter(btn.getAttribute('data-web-filter') || 'all');
-          });
-        });
-
-        const urlType = new URLSearchParams(window.location.search).get('type');
-        if (urlType === 'ecom' || urlType === 'site') {
-          applyFilter(urlType);
-        }
-      }
-
-      if (tabRoot && wrap && gridEl && tabRoot.dataset.bound !== 'true') {
-        tabRoot.dataset.bound = 'true';
-        const tabBtns = Array.from(tabRoot.querySelectorAll('[data-web-view]'));
-        tabBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const mode = btn.getAttribute('data-web-view');
-            tabBtns.forEach((b) => {
-              const on = b === btn;
-              b.classList.toggle('is-active', on);
-              b.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
-            if (mode === 'grid') {
-              wrap.classList.remove('md:block');
-              wrap.classList.add('md:hidden');
-              gridEl.classList.remove('md:hidden');
-              gridEl.classList.add('md:grid');
-            } else {
-              wrap.classList.remove('md:hidden');
-              wrap.classList.add('md:block');
-              gridEl.classList.remove('md:grid');
-              gridEl.classList.add('md:hidden');
-            }
-          });
-        });
-      }
-
-      if (!wrap || !floatEl || !previewImg || wrap.dataset.sprBound === 'true') return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      wrap.dataset.sprBound = 'true';
-
-      let sx = -400, sy = -400, tx = -400, ty = -400;
-      let active = false;
-      let rafId = 0;
-
-      const tick = () => {
-        const prevX = sx;
-        sx += (tx - sx) * 0.14;
-        sy += (ty - sy) * 0.14;
-        const vx = sx - prevX;
-        const rot = Math.max(-10, Math.min(10, vx * 0.45));
-        floatEl.style.transform = `translate3d(${sx}px, ${sy}px, 0) rotate(${rot}deg)`;
-        if (active || Math.abs(tx - sx) > 0.5 || Math.abs(ty - sy) > 0.5) {
-          rafId = requestAnimationFrame(tick);
-        } else {
-          rafId = 0;
-        }
-      };
-
-      const startLoop = () => {
-        if (!rafId) rafId = requestAnimationFrame(tick);
-      };
-
-      wrap.querySelectorAll('[data-spr-row]').forEach((row) => {
-        row.addEventListener('mouseenter', (e) => {
-          const src = row.getAttribute('data-spr-img');
-          if (src && previewImg.getAttribute('src') !== src) {
-            previewImg.setAttribute('src', src);
-          }
-          if (!active) {
-            sx = e.clientX + 26;
-            sy = e.clientY - 104;
-            tx = sx;
-            ty = sy;
-          }
-          wrap.classList.add('is-hover');
-          floatEl.classList.add('is-on');
-          active = true;
-          startLoop();
-        });
-      });
-
-      wrap.addEventListener('mousemove', (e) => {
-        tx = e.clientX + 26;
-        ty = e.clientY - 104;
-        startLoop();
-      });
-
-      wrap.addEventListener('mouseleave', () => {
-        wrap.classList.remove('is-hover');
-        floatEl.classList.remove('is-on');
-        active = false;
-      });
-    }
-
-    initWebSpringPreview();
-    document.addEventListener('astro:page-load', initWebSpringPreview);
-
-    function initCatFaqAccordion() {
-      const root = document.querySelector('[data-cat-acc]');
-      if (!root || root.dataset.bound === 'true') return;
-      root.dataset.bound = 'true';
-      const items = Array.from(root.querySelectorAll('[data-cat-acc-item]'));
-      items.forEach((item) => {
-        const btn = item.querySelector('[data-cat-acc-btn]');
-        btn?.addEventListener('click', () => {
-          const wasOpen = item.classList.contains('is-open');
-          items.forEach((el) => {
-            el.classList.remove('is-open');
-            const b = el.querySelector('[data-cat-acc-btn]');
-            const ic = el.querySelector('.vp-cat-acc-icon');
-            if (b) b.setAttribute('aria-expanded', 'false');
-            if (ic) ic.textContent = '+';
-          });
-          if (!wasOpen) {
-            item.classList.add('is-open');
-            btn.setAttribute('aria-expanded', 'true');
-            const ic = item.querySelector('.vp-cat-acc-icon');
-            if (ic) ic.textContent = '×';
-          }
-        });
-      });
-    }
-
-    initCatFaqAccordion();
-    document.addEventListener('astro:page-load', initCatFaqAccordion);
-  </script>
-
-  <style>
-    /* ---- Variant 02: Obsidian Arch Hero ---- */
-    .vp-cat-arch {
-      background: #0B0C0F;
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: clamp(1.5rem, 3.2vw, 2.5rem) clamp(1.4rem, 3.5vw, 2.75rem) clamp(2rem, 4vw, 3rem);
-      margin-bottom: clamp(2rem, 4vw, 3rem);
-    }
-
-    .vp-cat-arch-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: clamp(2rem, 4vw, 2.75rem);
-    }
-
-    .vp-cat-back {
-      display: inline-flex;
-      align-items: center;
-      min-height: 40px;
-      color: rgba(255, 255, 255, 0.72);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 160ms ease;
-    }
-
-    .vp-cat-back:hover {
-      color: #FFFFFF;
-    }
-
-    .vp-cat-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .vp-cat-pill {
-      display: inline-flex;
-      align-items: center;
-      min-height: 40px;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.74);
-      background: rgba(255, 255, 255, 0.08);
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-
-    .vp-cat-pill:hover {
-      background: rgba(255, 255, 255, 0.16);
-      color: #FFFFFF;
-    }
-
-    .vp-cat-pill.is-active {
-      background: #0029FF;
-      color: #FFFFFF;
-    }
-
-    .vp-cat-arch-body {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-      align-items: end;
-    }
-
-    @media (min-width: 960px) {
-      .vp-cat-arch-body {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-        gap: 2.5rem;
-      }
-    }
-
-    .vp-cat-h1 {
-      font-family: 'Unbounded', system-ui, sans-serif;
-      font-size: clamp(2rem, 4.6vw, 3.65rem);
-      font-weight: 500;
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-      color: #FFFFFF;
-      margin: 0;
-    }
-
-    .vp-cat-dot {
-      color: #0029FF;
-    }
-
-    .vp-cat-lead {
-      margin: 0;
-      font-size: clamp(0.95rem, 1.15vw, 1.04rem);
-      line-height: 1.56;
-      color: rgba(255, 255, 255, 0.74);
-    }
-
-    /* ---- Variant 02: Bottom White Matte + Obsidian Accordion ---- */
-    .vp-cat-bottom {
-      margin-top: clamp(3rem, 5.5vw, 4.5rem);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    @media (min-width: 1024px) {
-      .vp-cat-bottom {
-        grid-template-columns: 1.05fr 0.95fr;
-        gap: 1.5rem;
-      }
-    }
-
-    .vp-cat-details {
-      background: #FFFFFF;
-      border-radius: 14px;
-      padding: clamp(1.65rem, 3.2vw, 2.4rem);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.75rem;
-    }
-
-    .vp-cat-details-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .vp-cat-h2 {
-      font-family: 'Unbounded', system-ui, sans-serif;
-      font-size: clamp(1.2rem, 2vw, 1.5rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      color: #0B0C0F;
-      margin: 0;
-    }
-
-    .vp-cat-time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      background: #EAEAEC;
-      color: #0B0C0F;
-    }
-
-    .vp-cat-seo-lead {
-      margin: 0 0 1.4rem;
-      font-size: 0.96rem;
-      line-height: 1.6;
-      color: rgba(11, 12, 15, 0.72);
-    }
-
-    .vp-cat-ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .vp-cat-ul li {
-      position: relative;
-      padding-left: 1.15rem;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      color: #0B0C0F;
-    }
-
-    .vp-cat-ul li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.52rem;
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #0029FF;
-    }
-
-    .vp-cat-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .vp-cat-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.78rem 1.25rem;
-      border-radius: 999px;
-      background: #EAEAEC;
-      color: #0B0C0F;
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 500;
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-
-    .vp-cat-btn:hover {
-      background: #0B0C0F;
-      color: #FFFFFF;
-    }
-
-    .vp-cat-btn.is-primary {
-      background: #0029FF;
-      color: #FFFFFF;
-    }
-
-    .vp-cat-btn.is-primary:hover {
-      background: #0B0C0F;
-    }
-
-    .vp-cat-faq-h {
-      margin-bottom: 1rem;
-    }
-
-    .vp-cat-acc-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .vp-cat-acc-item {
-      background: #FFFFFF;
-      border-radius: 14px;
-      padding: 1.25rem 1.45rem;
-      color: #0B0C0F;
-      transition: background-color 200ms ease, color 200ms ease;
-    }
-
-    .vp-cat-acc-item.is-open {
-      background: #0B0C0F;
-      color: #FFFFFF;
-    }
-
-    .vp-cat-acc-btn {
-      width: 100%;
-      appearance: none;
-      background: none;
-      border: none;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      text-align: left;
-      cursor: pointer;
-      color: inherit;
-      font-family: 'Unbounded', system-ui, sans-serif;
-      font-size: 0.94rem;
-      font-weight: 500;
-      line-height: 1.38;
-    }
-
-    .vp-cat-acc-icon {
-      font-family: 'Golos Text', system-ui, sans-serif;
-      font-size: 1.25rem;
-      font-weight: 400;
-      flex-shrink: 0;
-      opacity: 0.72;
-    }
-
-    .vp-cat-acc-ans {
-      display: none;
-      margin: 0.8rem 0 0;
-      font-size: 0.9rem;
-      line-height: 1.58;
-      opacity: 0.78;
-    }
-
-    .vp-cat-acc-item.is-open .vp-cat-acc-ans {
-      display: block;
-    }
-    .vp-web-view-tabs {
-      display: inline-flex;
-      background: #FFFFFF;
-      border-radius: 999px;
-      padding: 4px;
-      gap: 4px;
-    }
-
-    @media (max-width: 639px) {
-      .vp-web-filter-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        width: 100%;
-        border-radius: 14px;
-      }
-
-      .vp-web-filter-tabs .vp-web-vtab {
-        flex: 1 1 auto;
-        text-align: center;
-        padding-inline: 0.75rem;
-        font-size: 0.8rem;
-      }
-    }
-
-    .vp-web-vtab {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: rgba(11, 12, 15, 0.65);
-      font-family: 'Golos Text', system-ui, sans-serif;
-      font-size: 0.84rem;
-      font-weight: 500;
-      min-height: 40px;
-      padding: 0.52rem 1.05rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-
-    .vp-web-vtab.is-active {
-      background: #0B0C0F;
-      color: #FFFFFF;
-    }
-
-    .vp-web-view-hint {
-      font-size: 0.84rem;
-      color: rgba(11, 12, 15, 0.62);
-    }
-
-    .vp-spr-wrap {
-      background: #FFFFFF;
-      border-radius: 14px;
-      padding: 0.5rem clamp(1.25rem, 3vw, 2.5rem);
-    }
-
-    .vp-spr-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid rgba(11, 12, 15, 0.08);
-      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .vp-spr-row:last-of-type {
-      border-bottom: none;
-    }
-
-    .vp-spr-wrap.is-hover .vp-spr-row {
-      opacity: 0.28;
-    }
-
-    .vp-spr-wrap.is-hover .vp-spr-row:hover {
-      opacity: 1;
-      transform: translateX(10px);
-    }
-
-    .vp-spr-main {
-      display: grid;
-      grid-template-columns: 52px minmax(0, 1fr);
-      align-items: baseline;
-      gap: 1.25rem;
-      text-decoration: none;
-      color: #0B0C0F;
-      flex: 1;
-    }
-
-    .vp-spr-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      color: #0029FF;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .vp-spr-info {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .vp-spr-title {
-      font-family: 'Unbounded', system-ui, sans-serif;
-      font-size: clamp(1.25rem, 2.3vw, 1.85rem);
-      font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      color: #0B0C0F;
-    }
-
-    .vp-spr-sub {
-      font-size: 0.88rem;
-      color: rgba(11, 12, 15, 0.62);
-    }
-
-    .vp-spr-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      flex-shrink: 0;
-    }
-
-    .vp-spr-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.55rem 1.05rem;
-      border-radius: 999px;
-      border: 1px solid rgba(11, 12, 15, 0.16);
-      color: #0B0C0F;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
-    }
-
-    .vp-spr-btn:hover {
-      background: #0B0C0F;
-      border-color: #0B0C0F;
-      color: #FFFFFF;
-    }
-
-    .vp-spr-btn.is-primary {
-      background: #0029FF;
-      border-color: #0029FF;
-      color: #FFFFFF;
-    }
-
-    .vp-spr-btn.is-primary:hover {
-      background: #0B0C0F;
-      border-color: #0B0C0F;
-    }
-
-    .vp-spr-float {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 320px;
-      height: 210px;
-      border-radius: 12px;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 95;
-      opacity: 0;
-      background: #0B0C0F;
-      box-shadow: 0 24px 60px rgba(11, 12, 15, 0.28);
-      transition: opacity 200ms ease;
-      will-change: transform, opacity;
-    }
-
-    .vp-spr-float.is-on {
-      opacity: 1;
-    }
-
-    .vp-spr-float img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-
-    /* ---- Variant 01: Borderless Museum Gallery + Spotlight ---- */
-    .vp-m-card {
-      display: flex;
-      flex-direction: column;
-      transition: opacity 280ms ease;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .vp-m-grid:hover .vp-m-card {
-        opacity: 0.55;
-      }
-
-      .vp-m-grid .vp-m-card:hover {
-        opacity: 1;
-      }
-    }
-
-    .vp-m-frame {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #FFFFFF;
-    }
-
-    .vp-m-media {
-      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .vp-m-card:hover .vp-m-media {
-      transform: scale(1.035);
-    }
-
-    .vp-m-meta {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 0.85rem;
-      padding: 0.85rem 0.2rem 0;
-    }
-
-    .vp-m-info {
-      min-width: 0;
-    }
-
-    .vp-m-title {
-      font-family: 'Unbounded', system-ui, sans-serif;
-      font-size: 0.94rem;
-      font-weight: 500;
-      letter-spacing: -0.015em;
-      color: #0B0C0F;
-      margin: 0;
-      line-height: 1.3;
-    }
-
-    .vp-m-sub {
-      font-size: 0.82rem;
-      color: rgba(11, 12, 15, 0.62);
-      margin: 0.22rem 0 0;
-      line-height: 1.4;
-    }
-
-    .vp-m-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
-
-    .vp-m-arrow {
-      font-size: 1.05rem;
-      color: rgba(11, 12, 15, 0.38);
-      line-height: 1.2;
-      flex-shrink: 0;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
-    }
-
-    .vp-m-card:hover .vp-m-arrow {
-      color: #0029FF;
-      transform: translate(3px, -3px);
-    }
-  </style>
 </BaseLayout>
+
+<style>
+  .cat-top-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .cat-back { color: rgba(255, 255, 255, 0.72); text-decoration: none; font-size: 14px; }
+  .cat-back:hover { color: #FFFFFF; }
+  .cat-pills {
+    display: flex;
+    gap: clamp(16px, 2.2vw, 28px);
+    flex-wrap: wrap;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .cat-pill {
+    padding: 4px 0 8px;
+    color: rgba(255, 255, 255, 0.46);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 380;
+    transition: color 0.2s ease;
+  }
+  .cat-pill:hover { color: rgba(255, 255, 255, 0.88); }
+  .cat-pill.is-active { color: #FFFFFF; font-weight: 480; border-bottom: 1.5px solid #FFFFFF; }
+
+  .cat-hero { margin-bottom: 40px; max-width: 820px; }
+  .cat-title {
+    margin: 0 0 14px;
+    font-size: clamp(2.1rem, 4.8vw, 4rem);
+    font-weight: 260;
+    letter-spacing: -0.032em;
+    line-height: 1.04;
+  }
+  .cat-sub { margin: 0; font-size: 16px; font-weight: 320; line-height: 1.56; color: rgba(255, 255, 255, 0.62); }
+  .cat-subtabs { display: flex; gap: 24px; margin-top: 24px; }
+  .cat-subtab {
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.46);
+    padding: 6px 0 8px;
+    font-family: var(--sans);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .cat-subtab.is-active { color: #FFFFFF; font-weight: 480; border-bottom: 1.5px solid #FFFFFF; }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 24px;
+    margin-bottom: 72px;
+  }
+  .cat-grid--logo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cat-grid--masonry {
+    display: block;
+    column-count: 3;
+    column-gap: 24px;
+  }
+  .cat-grid--masonry .cat-card { break-inside: avoid; margin-bottom: 28px; }
+  .cat-grid[hidden] { display: none; }
+
+  .cat-card {
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+  }
+  .cat-card-media {
+    border: 0;
+    padding: 0;
+    background: #08080A;
+    width: 100%;
+    cursor: zoom-in;
+    overflow: hidden;
+    display: block;
+  }
+  .cat-card-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cat-card-media:hover img { transform: scale(1.03); }
+  .cat-card-foot {
+    padding: 14px 0 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .cat-card-title { margin: 0; font-size: 15.5px; font-weight: 420; color: #FFFFFF; }
+  .cat-card-sub { margin: 4px 0 0; font-size: 13px; font-weight: 320; color: rgba(255, 255, 255, 0.52); }
+  .cat-card-link {
+    flex-shrink: 0;
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    font-size: 13px;
+    padding-bottom: 2px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  }
+  .cat-card-link:hover { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+
+  .cat-faq { max-width: 860px; margin-bottom: 56px; }
+  .cat-faq-title { margin: 0 0 24px; font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 280; }
+  .cat-bottom-cta { margin-bottom: 64px; }
+  .cat-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1.5px solid #FFFFFF;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 440;
+  }
+
+  .ob-lb {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(4, 4, 6, 0.94);
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .ob-lb[hidden] { display: none; }
+  .ob-lb-close {
+    position: fixed;
+    top: 20px;
+    right: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(16, 16, 20, 0.8);
+    color: #FFFFFF;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .ob-lb-figure { margin: 0; max-width: min(1160px, 92vw); max-height: 88vh; text-align: center; }
+  .ob-lb-figure img { max-width: 100%; max-height: 80vh; border-radius: 14px; object-fit: contain; }
+  .ob-lb-figure figcaption { margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, 0.7); }
+
+  @media (max-width: 960px) {
+    .cat-grid, .cat-grid--logo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cat-grid--masonry { column-count: 2; }
+  }
+  @media (max-width: 600px) {
+    .cat-grid { grid-template-columns: 1fr; }
+    .cat-grid--logo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cat-grid--masonry { column-count: 1; }
+  }
+</style>
+
+<script>
+  function initCatGallery() {
+    document.querySelectorAll<HTMLButtonElement>('[data-gal-tab]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.galTab;
+        document.querySelectorAll('[data-gal-tab]').forEach((b) => b.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        document.querySelectorAll<HTMLElement>('[data-gal-pane]').forEach((p) => {
+          p.hidden = p.dataset.galPane !== key;
+        });
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-cat-faq]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        if (!item) return;
+        const open = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    const lb = document.getElementById('obLightbox');
+    const lbImg = document.getElementById('obLbImg') as HTMLImageElement | null;
+    const lbCap = document.getElementById('obLbCap');
+    const lbClose = document.getElementById('obLbClose');
+    if (lb && lbImg && lbCap) {
+      const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+      document.querySelectorAll<HTMLButtonElement>('[data-lb-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lbImg.src = btn.dataset.lbOpen || '';
+          lbImg.alt = btn.dataset.lbTitle || '';
+          lbCap.textContent = btn.dataset.lbTitle || '';
+          lb.hidden = false;
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      lbClose?.addEventListener('click', close);
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) close(); });
+    }
+  }
+  document.addEventListener('astro:page-load', initCatGallery);
+</script>

@@ -1,13 +1,10 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import '../styles/global.css';
-import unboundedCyr400 from '@fontsource/unbounded/files/unbounded-cyrillic-400-normal.woff2?url';
-import unboundedCyr500 from '@fontsource/unbounded/files/unbounded-cyrillic-500-normal.woff2?url';
-import golosCyr400 from '@fontsource/golos-text/files/golos-text-cyrillic-400-normal.woff2?url';
-import golosLat400 from '@fontsource/golos-text/files/golos-text-latin-400-normal.woff2?url';
+import '../styles/v2-obsidian.css';
 import { contacts } from '../data/contacts';
 import { servicesV2 } from '../data/servicesV2';
 import CookieBanner from '../components/CookieBanner.astro';
+import AmbientStage from '../components/v2/AmbientStage.astro';
 
 interface Props {
   title?: string;
@@ -17,17 +14,19 @@ interface Props {
   robots?: string;
   ogType?: 'website' | 'article';
   includeServiceSchema?: boolean;
+  mosaicReveal?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
-  title = "bypetrov – Разработка сайтов и интернет-магазинов под ключ",
-  description = "Владислав Петров (bypetrov): разработка сайтов и интернет-магазинов в Figma и на чистом коде от 7 дней, подключение оплаты и админки. От 15 000 ₽.",
-  keywords = "разработка сайтов, интернет-магазин под ключ, дизайн в Figma, сайты на чистом коде, дизайн логотипов, инфографика WB Ozon",
-  ogImage = "/og-cover.jpg",
-  robots = "index, follow, max-image-preview:large",
-  ogType = "website",
+  title = 'BYPETROV: Разработка сайтов, интернет-магазинов и Telegram Mini Apps',
+  description = 'Владислав Петров (BYPETROV): дизайн в Figma и разработка быстрых сайтов, интернет-магазинов и Telegram-ботов на чистом коде напрямую. Казань, Москва, онлайн по РФ.',
+  keywords = 'разработка сайтов, интернет-магазин под ключ, дизайн в Figma, сайты на чистом коде, Telegram Mini App, брендинг, BYPETROV',
+  ogImage = '/og-cover.jpg',
+  robots = 'index, follow, max-image-preview:large',
+  ogType = 'website',
   includeServiceSchema = true,
+  mosaicReveal = false,
   jsonLd,
 } = Astro.props;
 
@@ -36,108 +35,122 @@ const twitterDescription =
     ? `${description} Работа напрямую без агентств.`
     : description;
 
-const siteOrigin = (Astro.site || "https://bypetrov.com").toString().replace(/\/$/, "");
+const siteOrigin = (Astro.site || 'https://bypetrov.com').toString().replace(/\/$/, '');
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
 const ogImageURL = new URL(ogImage, siteOrigin);
 
 const socialProfiles = [
   contacts.telegram,
-  "https://t.me/vladpetrovdzn",
-  "https://www.avito.ru/user/6d8f9e5b300ffea22c6f4ead85ee7887/profile",
-  "https://vk.ru/sautdesigner",
-  "https://vk.ru/vladpetrovagency",
-  "https://www.behance.net/cc9e9130",
-  "https://dprofile.ru/bypetrov",
-  "https://habr.com/ru/users/bypetrov/",
-  "https://vc.ru/id6213724",
-  "https://ru.pinterest.com/vladpetroov/",
-  "https://yandex.ru/profile/112483466083",
+  contacts.telegramChannel,
+  'https://www.avito.ru/user/6d8f9e5b300ffea22c6f4ead85ee7887/profile',
+  'https://vk.ru/sautdesigner',
+  'https://vk.ru/vladpetrovagency',
+  contacts.behance,
+  contacts.dprofile,
+  'https://habr.com/ru/users/bypetrov/',
+  'https://vc.ru/id6213724',
+  'https://ru.pinterest.com/vladpetroov/',
+  'https://yandex.ru/profile/112483466083',
 ];
 
-const baseSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+const unifiedGraph = {
+  '@context': 'https://schema.org',
+  '@graph': [
     {
-      "@type": "WebSite",
-      "@id": `${siteOrigin}/#website`,
-      "url": siteOrigin,
-      "name": "bypetrov",
-      "description": description,
-      "inLanguage": "ru-RU",
-      "author": { "@id": `${siteOrigin}/#person` }
+      '@type': 'WebSite',
+      '@id': `${siteOrigin}/#website`,
+      url: siteOrigin,
+      name: 'BYPETROV',
+      alternateName: 'bypetrov',
+      description,
+      inLanguage: 'ru-RU',
+      author: { '@id': `${siteOrigin}/#person` },
     },
     {
-      "@type": "Person",
-      "@id": `${siteOrigin}/#person`,
-      "name": contacts.author,
-      "alternateName": "bypetrov",
-      "url": siteOrigin,
-      "image": `${siteOrigin}/vlad-petrov-avatar.webp`,
-      "email": contacts.email,
-      "jobTitle": "Веб-дизайнер и разработчик",
-      "sameAs": socialProfiles,
-      "knowsAbout": [
-        "Веб-дизайн",
-        "Разработка сайтов",
-        "Создание интернет-магазинов",
-        "Онлайн-оплата (ЮKassa, Т-Банк, СБП)",
-        "Админ-панели и личные кабинеты",
-        "Frontend и Backend интеграции",
-        "Интеграция с Telegram",
-        "Брендинг и логотипы",
-        "SEO-оптимизация"
-      ]
+      '@type': 'Person',
+      '@id': `${siteOrigin}/#person`,
+      name: contacts.author,
+      alternateName: 'BYPETROV',
+      url: siteOrigin,
+      image: `${siteOrigin}/vlad-petrov-avatar.webp`,
+      email: contacts.email,
+      jobTitle: 'Арт-директор, веб-дизайнер и Senior-разработчик',
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Институт бизнеса и дизайна (B&D), Москва',
+      },
+      homeLocation: {
+        '@type': 'Place',
+        name: 'Казань, Россия',
+      },
+      sameAs: socialProfiles,
+      knowsAbout: [
+        'Веб-дизайн',
+        'Разработка сайтов на чистом коде',
+        'Создание интернет-магазинов',
+        'Онлайн-оплата (ЮKassa, Т-Банк, СБП, 54-ФЗ)',
+        'Telegram Mini Apps и боты',
+        'Frontend и Backend разработка (TypeScript, Astro, React, Node.js, Python)',
+        'Интерактивная графика (GSAP, Three.js, GLSL, OGL)',
+        'Брендинг и дизайн-системы',
+        'SEO и GEO-оптимизация',
+        'AI-интеграции и автоматизация',
+      ],
     },
     ...(includeServiceSchema
       ? [
           {
-            "@type": "ProfessionalService",
-            "@id": `${siteOrigin}/#service`,
-            "name": "bypetrov · Владислав Петров",
-            "alternateName": "bypetrov",
-            "url": siteOrigin,
-            "image": ogImageURL.toString(),
-            "email": contacts.email,
-            "serviceType": [
-              "Разработка сайтов под ключ",
-              "Создание интернет-магазинов",
-              "Подключение онлайн-оплаты (ЮKassa, Т-Банк, СБП)",
-              "Разработка админ-панелей и личных кабинетов",
-              "Веб-дизайн в Figma",
-              "Дизайн логотипов и айдентики",
-              "Инфографика и оформление карточек WB/Ozon",
-              "Rich-контент для маркетплейсов"
+            '@type': 'ProfessionalService',
+            '@id': `${siteOrigin}/#service`,
+            name: 'BYPETROV · Владислав Петров',
+            alternateName: 'bypetrov',
+            url: siteOrigin,
+            image: ogImageURL.toString(),
+            email: contacts.email,
+            serviceType: [
+              'Разработка сайтов и лендингов под ключ',
+              'Создание интернет-магазинов',
+              'Разработка Telegram-ботов и Mini Apps',
+              'Подключение онлайн-оплаты (ЮKassa, Т-Банк, СБП)',
+              'Брендинг и логотипы',
+              'ИИ и автоматизация процессов',
+              'Инфографика и Rich-контент для WB и Ozon',
             ],
-            "areaServed": {
-              "@type": "Country",
-              "name": "Россия"
+            areaServed: {
+              '@type': 'Country',
+              name: 'Россия',
             },
-            "sameAs": socialProfiles,
-            "founder": { "@id": `${siteOrigin}/#person` },
-            "hasOfferCatalog": {
-              "@type": "OfferCatalog",
-              "name": "Услуги дизайна и разработки",
-              "itemListElement": servicesV2.map((s) => ({
-                "@type": "Offer",
-                "priceSpecification": {
-                  "@type": "PriceSpecification",
-                  "minPrice": s.minPriceRub,
-                  "priceCurrency": "RUB"
+            sameAs: socialProfiles,
+            founder: { '@id': `${siteOrigin}/#person` },
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: 'Услуги дизайна и разработки',
+              itemListElement: servicesV2.map((s) => ({
+                '@type': 'Offer',
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  minPrice: s.minPriceRub,
+                  priceCurrency: 'RUB',
                 },
-                "itemOffered": {
-                  "@type": "Service",
-                  "name": s.title,
-                  "description": s.tagline
-                }
-              }))
-            }
-          }
+                itemOffered: {
+                  '@type': 'Service',
+                  name: s.title,
+                  description: s.tagline,
+                },
+              })),
+            },
+          },
         ]
-      : [])
-  ]
+      : []),
+    ...extraSchemas.map((s) => {
+      const clone = { ...s };
+      delete clone['@context'];
+      return clone;
+    }),
+  ],
 };
-
-const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!DOCTYPE html>
@@ -156,54 +169,41 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <link rel="alternate" hreflang="ru" href={canonicalURL} />
   <link rel="alternate" hreflang="x-default" href={canonicalURL} />
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
-  <link rel="alternate" type="application/rss+xml" title="Блог bypetrov (RSS)" href="/rss.xml" />
+  <link rel="alternate" type="application/rss+xml" title="Блог BYPETROV (RSS)" href="/rss.xml" />
+  <link rel="alternate" type="text/plain" title="LLMs Info" href="/llms.txt" />
   <link rel="dns-prefetch" href="https://mc.yandex.ru" />
-  <link rel="preload" as="font" type="font/woff2" href={unboundedCyr400} crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href={unboundedCyr500} crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href={golosCyr400} crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href={golosLat400} crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/bp-sans-var.woff2" crossorigin />
   {Astro.url.pathname === '/' && (
     <>
       <link rel="preload" as="image" type="image/webp" href="/vlad-petrov-v6-mob.webp" media="(max-width: 767px)" fetchpriority="high" />
       <link rel="preload" as="image" type="image/webp" href="/vlad-petrov-v6.webp" media="(min-width: 768px)" fetchpriority="high" />
     </>
   )}
-  <script is:inline>
-    (function() {
-      if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
-      }
-      if (!window.location.hash) {
-        window.scrollTo(0, 0);
-      }
-    })();
-  </script>
-  <meta name="theme-color" content="#EAEAEC" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
-  <link rel="shortcut icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#020202" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content={ogType} />
-  <meta property="og:site_name" content="bypetrov" />
+  <meta property="og:site_name" content="BYPETROV" />
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImageURL} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="bypetrov: Быстро, красиво, продажно. Разработка сайтов и интернет-магазинов под ключ." />
+  <meta property="og:image:alt" content="BYPETROV: дизайн, чистый код и цифровые продукты для роста бизнеса." />
   <meta property="og:locale" content="ru_RU" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={twitterDescription} />
   <meta name="twitter:image" content={ogImageURL} />
-  <script type="application/ld+json" set:html={JSON.stringify(baseSchema)} />
-  {extraSchemas.map((schema) => (
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  ))}
+
+  <script type="application/ld+json" set:html={JSON.stringify(unifiedGraph)} />
   <ClientRouter />
+
   <script type="speculationrules">
     {
       "prefetch": [
@@ -220,6 +220,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       ]
     }
   </script>
+
   <script is:inline>
     (function() {
       try {
@@ -234,12 +235,11 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
             hasAny = true;
           }
         }
-        if (hasAny) {
-          window.sessionStorage.setItem('vp_utm', JSON.stringify(found));
-        }
+        if (hasAny) window.sessionStorage.setItem('vp_utm', JSON.stringify(found));
       } catch (_) {}
     })();
   </script>
+
   <script is:inline>
     (function() {
       var consent = null;
@@ -255,7 +255,16 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       ) {
         window.ym = window.ym || function() { (window.ym.a = window.ym.a || []).push(arguments); };
         window.ym.l = 1 * new Date();
-        window.ym(114941525,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+        window.ym(114941525, 'init', {
+          ssr: true,
+          webvisor: true,
+          clickmap: true,
+          ecommerce: 'dataLayer',
+          referrer: document.referrer,
+          url: location.href,
+          accurateTrackBounce: true,
+          trackLinks: true,
+        });
 
         var metrikaLoaded = false;
         function loadMetrika() {
@@ -276,6 +285,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           window.addEventListener(evt, loadMetrika, { once: true, passive: true });
         });
         window.setTimeout(loadMetrika, 2500);
+
         var metrikaFirstLoad = true;
         document.addEventListener('astro:page-load', function() {
           if (metrikaFirstLoad) {
@@ -287,6 +297,7 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
             window.ym(114941525, 'hit', window.location.href);
           }
         });
+
         document.addEventListener('click', function(ev) {
           if (window['disableYaCounter114941525'] || typeof window.ym !== 'function') return;
           var target = ev.target && ev.target.closest ? ev.target.closest('a, [data-ym-goal]') : null;
@@ -309,175 +320,63 @@ const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     })();
   </script>
 </head>
-<body class="selection:bg-klein selection:text-white bg-[#EAEAEC] text-[#141517] overflow-x-clip">
+<body>
   <a href="#main-content" class="vp-skip-link">Перейти к содержимому</a>
   <noscript><div><img src="https://mc.yandex.ru/watch/114941525" style="position:absolute;left:-9999px;" alt="" /></div></noscript>
-  <!-- GPU Scroll Progress Line -->
-  <div
-    data-scroll-progress
-    class="fixed top-0 left-0 right-0 h-[2.5px] bg-klein origin-left z-[60] pointer-events-none"
-    style="transform: scaleX(0);"
-  ></div>
 
-  <div id="main-content" class="min-h-screen flex flex-col w-full overflow-x-clip">
+  <AmbientStage mosaic={mosaicReveal} />
+
+  <div id="main-content" class="w-full flex flex-col min-h-screen">
     <slot />
   </div>
 
   <CookieBanner />
 
-  <style is:global>
-    html {
-    scroll-padding-top: 96px;
-    scroll-padding-bottom: 84px;
-  }
-
-  @media (max-width: 768px) {
-    input:not([type='checkbox']):not([type='radio']):not([type='range']),
-    textarea,
-    select {
-      font-size: 16px;
-    }
-  }
-
-  .vp-skip-link {
-      position: fixed;
-      top: -100px;
-      left: 1rem;
-      z-index: 200;
-      padding: 0.65rem 1.15rem;
-      border-radius: 999px;
-      background: #0029FF;
-      color: #FFFFFF;
-      font-family: 'Golos Text', system-ui, sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: top 160ms ease;
-    }
-
-    .vp-skip-link:focus {
-      top: 1rem;
-      outline: 2px solid #0B0C0F;
-      outline-offset: 2px;
-    }
-
-    :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-      outline: 2px solid #0029FF;
-      outline-offset: 2px;
-    }
-
-    @media print {
-      header,
-      footer,
-      [data-vp-header],
-      [data-scroll-progress],
-      [data-vp-cookie],
-      .vp-skip-link,
-      .vp-c1-wrap,
-      video {
-        display: none !important;
-      }
-
-      body {
-        background: #FFFFFF !important;
-        color: #000000 !important;
-      }
-
-      a[href^="http"]::after {
-        content: " (" attr(href) ")";
-        font-size: 0.8em;
-        color: #444;
-      }
-    }
-  </style>
-
   <script>
     import { initRouteTransitions } from '../scripts/routeTransitions';
+    import { initV2Stage, destroyV2Stage } from '../scripts/v2Stage';
+    import { initSoundEngine, syncSoundButtons } from '../scripts/soundEngine';
+    import { initCopyToasts } from '../scripts/toastCopy';
 
     initRouteTransitions();
+    initCopyToasts();
 
-    const MOTION_SELECTOR =
-      'main [data-reveal], main [data-motion-hero], main [data-folder-card], main [data-velocity-marquee], main [data-kinetic-site], main [data-preview-video]';
-
-    let progressBound = false;
-    let i18nLoaded = false;
     let i18nPromise: Promise<typeof import('../scripts/i18n')> | null = null;
+    let i18nLoaded = false;
 
-    const loadAndInitI18n = (initialLang?: 'ru' | 'en') => {
-      if (!i18nPromise) {
-        i18nPromise = import('../scripts/i18n');
-      }
+    const loadI18n = (initialLang?: 'ru' | 'en') => {
+      if (!i18nPromise) i18nPromise = import('../scripts/i18n');
       i18nPromise.then(({ initI18n, setLanguage }) => {
         i18nLoaded = true;
         initI18n();
-        if (initialLang) {
-          setLanguage(initialLang, true);
-        }
+        if (initialLang) setLanguage(initialLang, true);
+        syncSoundButtons();
       });
     };
 
-    const scheduleI18n = () => {
+    const bindI18n = () => {
       let lang = 'ru';
-      try {
-        lang = window.localStorage.getItem('vp_lang') || 'ru';
-      } catch {}
-
+      try { lang = window.localStorage.getItem('vp_lang') || 'ru'; } catch {}
       if (lang === 'en' || i18nLoaded) {
-        loadAndInitI18n();
+        loadI18n();
         return;
       }
-
       document.querySelectorAll<HTMLButtonElement>('[data-lang-toggle]').forEach((btn) => {
         if (btn.dataset.langLazyBound === 'true') return;
         btn.dataset.langLazyBound = 'true';
-        btn.addEventListener('click', () => {
-          loadAndInitI18n('en');
-        }, { once: true });
+        btn.addEventListener('click', () => loadI18n('en'), { once: true });
       });
     };
 
-    const initLiteScrollProgress = () => {
-      if (progressBound) return;
-      progressBound = true;
-      let raf = 0;
-      const sync = () => {
-        raf = 0;
-        const bar = document.querySelector<HTMLElement>('[data-scroll-progress]');
-        if (!bar) return;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        const p = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
-        bar.style.transform = `scaleX(${p.toFixed(4)})`;
-      };
-      const onScroll = () => {
-        if (!raf) raf = requestAnimationFrame(sync);
-      };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll, { passive: true });
-      document.addEventListener('astro:page-load', sync);
-      sync();
-    };
+    document.addEventListener('astro:before-swap', () => {
+      destroyV2Stage();
+    });
 
-    const runDeferred = (fn: () => void) => {
-      if ('requestIdleCallback' in window) {
-        (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback(fn, { timeout: 350 });
-      } else {
-        setTimeout(fn, 60);
-      }
-    };
-
-    const schedulePageScripts = () => {
-      scheduleI18n();
-      initLiteScrollProgress();
-      if (document.querySelector(MOTION_SELECTOR)) {
-        runDeferred(() => {
-          import('../scripts/motionEngine').then(({ initMotionEngine }) => initMotionEngine());
-        });
-      } else {
-        document.documentElement.classList.remove('vp-motion-ready');
-      }
-    };
-
-    document.addEventListener('astro:page-load', schedulePageScripts);
+    document.addEventListener('astro:page-load', () => {
+      initV2Stage();
+      initSoundEngine();
+      bindI18n();
+    });
   </script>
 </body>
 </html>

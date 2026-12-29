@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeaderV2 from './HeaderV2.astro';
+import FooterV2 from './FooterV2.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  subtitle?: string;
+}
+
+const { title, description, heading, subtitle } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} includeServiceSchema={false}>
+  <HeaderV2 />
+
+  <main class="v2-subpage-main" id="top">
+    <div class="v2-wrap legal-wrap">
+      <a href="/" class="legal-back">← На главную</a>
+      <header class="legal-head">
+        <h1>{heading}</h1>
+        {subtitle && <p>{subtitle}</p>}
+      </header>
+      <div class="legal-body">
+        <slot />
+      </div>
+    </div>
+
+    <FooterV2 />
+  </main>
+</BaseLayout>
+
+<style>
+  .legal-wrap { max-width: 860px; margin-bottom: 64px; }
+  .legal-back { display: inline-block; color: rgba(255, 255, 255, 0.68); text-decoration: none; font-size: 14px; margin-bottom: 24px; }
+  .legal-back:hover { color: #FFFFFF; }
+  .legal-head { padding-bottom: 28px; margin-bottom: 32px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .legal-head h1 { margin: 0 0 10px; font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 350; letter-spacing: -0.03em; line-height: 1.06; }
+  .legal-head p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.48); }
+  .legal-body { font-size: 15.5px; line-height: 1.68; color: rgba(255, 255, 255, 0.74); }
+  .legal-body :global(h2) { margin: 36px 0 14px; font-size: 21px; font-weight: 500; color: #FFFFFF; }
+  .legal-body :global(p) { margin: 0 0 14px; }
+  .legal-body :global(strong) { color: #FFFFFF; font-weight: 550; }
+  .legal-body :global(ul) { margin: 0 0 18px; padding-left: 20px; }
+  .legal-body :global(li) { margin-bottom: 8px; }
+  .legal-body :global(a) { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+  .legal-body :global(.legal-box) {
+    margin-top: 22px;
+    padding: 24px 28px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(15, 15, 18, 0.72);
+  }
+</style>

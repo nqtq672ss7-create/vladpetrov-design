@@ -1,0 +1,16 @@
+---
+interface Props {
+  mosaic?: boolean;
+}
+const { mosaic = false } = Astro.props;
+---
+
+<canvas id="bgScene" aria-hidden="true"></canvas>
+{mosaic && <canvas id="mosaicReveal" aria-hidden="true"></canvas>}
+
+<div class="grain-stage" aria-hidden="true">
+  <div id="grainLayer"></div>
+  <div id="grainLayerB"></div>
+  <div id="grainLayerC"></div>
+</div>
+<canvas id="cornerVignette" aria-hidden="true"></canvas>

@@ -1,650 +1,918 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import Icon from '../../components/Icon.astro';
+import HeaderV2 from '../../components/v2/HeaderV2.astro';
+import FooterV2 from '../../components/v2/FooterV2.astro';
+import { caseStudies, type CaseStudy } from '../../data/caseStudies';
 import { contacts } from '../../data/contacts';
-import { caseStudies, getCaseStudyBySlug, type CaseStudy } from '../../data/caseStudies';
 
 export function getStaticPaths() {
-  return caseStudies.map((cs) => ({
-    params: { slug: cs.slug },
-    props: { cs },
+  return caseStudies.map((study) => ({
+    params: { slug: study.slug },
+    props: { study },
   }));
 }
 
 interface Props {
-  cs: CaseStudy;
+  study: CaseStudy;
 }
 
-const { cs } = Astro.props;
-const nextCase = getCaseStudyBySlug(cs.nextSlug) || caseStudies[0];
-const caseUrl = `https://bypetrov.com/case/${cs.slug}/`;
-const wantSameTgUrl = `${contacts.telegram}?text=${encodeURIComponent(`Привет, Влад! Хочу проект уровня кейса ${cs.title}`)}`;
-const caseMetaDesc = cs.summary.ru.length > 155
-  ? `${cs.summary.ru.slice(0, 152).replace(/\s+\S*$/, '').replace(/[\s,.:;-]+$/, '')}...`
-  : cs.summary.ru;
+const { study } = Astro.props;
+const nextStudy = caseStudies.find((c) => c.slug === study.nextSlug) || caseStudies[0];
+const siteOrigin = (Astro.site || 'https://bypetrov.com').toString().replace(/\/$/, '');
+const pageUrl = `${siteOrigin}/case/${study.slug}/`;
 
-const caseBreadcrumbSchema = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Главная",
-      "item": "https://bypetrov.com/",
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": `Кейс: ${cs.title}`,
-      "item": caseUrl,
-    },
+const heroCoverMap: Record<string, string> = {
+  kinishop: '/cases-hq/kinishop-clean.webp',
+  cocos: '/cases-hq/cocosbeauty-clean.webp',
+  duplex: '/cases-hq/duplex-clean.webp',
+  focus: '/cases-hq/focus-clean.webp',
+};
+
+const flowStepsMap: Record<string, { tab: string; title: string; text: string }[]> = {
+  kinishop: [
+    { tab: 'Витрина', title: 'Лукбук-подача на первом экране', text: 'Крупная съёмка коллекции без лишнего визуального шума сразу задаёт премиальное ощущение бренда и ведёт в ключевые категории.' },
+    { tab: 'Каталог', title: 'Слитные, раздельные и комплекты', text: 'Покупатель свободно собирает верх и низ в разных размерах и оттенках, видя реальную посадку на модели.' },
+    { tab: 'Фильтры', title: 'Подбор по цвету и бюджету без перезагрузки', text: 'Ползунок цены, палитра оттенков и сохранение понравившихся моделей в избранное одним касанием.' },
+    { tab: 'Чекаут', title: 'Оплата картой и рассрочкой «Долями»', text: 'Быстрая корзина без обязательной регистрации, расчёт доставки и сплит-оплата для роста среднего чека.' },
+    { tab: 'Поддержка', title: 'Размерная сетка, примерка и обмен', text: 'Все тревоги покупательницы закрыты прямо в интерфейсе: таблица размеров, условия примерки и возврата.' },
+  ],
+  cocos: [
+    { tab: 'Атмосфера', title: 'Тёмная ботаническая витрина', text: 'Глубокий чёрный фон с ягодным акцентом выделяет бренд среди сотен одинаковых белых магазинов косметики.' },
+    { tab: 'Навигация', title: 'Разделение по зонам ухода', text: 'Мгновенный вход в линейки для тела, ванной, рук, душа и бровей без долгого поиска по каталогу.' },
+    { tab: 'Состав', title: 'Предметный разбор активных компонентов', text: 'Масла ши, кокосовая стружка и витамин Е показаны визуально рядом с флаконом вместо сухих простыней текста.' },
+    { tab: 'Покупка', title: 'Добавление в корзину в 1 клик', text: 'Яркая кнопка покупки сразу отправляет позицию в /korzina, сокращая путь до оплаты до двух касаний.' },
+    { tab: 'Масштаб', title: 'Двуязычная витрина RU / EN', text: 'Встроенный переключатель языка позволяет продавать косметику как в РФ, так и на международную аудиторию.' },
+  ],
+  duplex: [
+    { tab: 'Галерея', title: 'Полноэкранная архитектура без рамок', text: 'Интерфейс отступает на второй план, чтобы пространства и свет объектов работали на статус бюро с первой секунды.' },
+    { tab: 'Команда', title: 'Скролл-маска фирменного знака', text: 'Чёрная глава с манифестом «Наше сердце в Казани» плавно раскрывает панораму реальной команды через знак студии.' },
+    { tab: 'Объекты', title: 'Девелоперские и частные проекты', text: 'Чёткая структура кейсов с метражом, локацией, задачами и архитектурными решениями для крупных заказчиков.' },
+    { tab: 'Регалии', title: 'Редакционный индекс наград и прессы', text: 'Вместо пестрых бейджей заслуги бюро оформлены как строгая швейцарская таблица музейного уровня.' },
+    { tab: 'Контакт', title: 'Прямой вход в бриф с любого экрана', text: 'Фиксированная шапка и двуязычный режим RU / EN держат путь к диалогу с бюро в одном клике.' },
+  ],
+  focus: [
+    { tab: 'Продакшн', title: 'Тёмный кинозал первого экрана', text: 'Живое видео-превью и монументальная типографика сразу отделяют команду со светом Profoto от частных фотографов.' },
+    { tab: 'NDA-мудборд', title: 'Контрастный белый лист референсов', text: 'Показывает свет, ракурс и колористику по 4 направлениям без нарушения NDA по закрытым отелям и виллам.' },
+    { tab: 'Смета', title: 'Живой калькулятор стоимости съёмки', text: 'Клиент за 30 секунд выбирает тип объекта, объём кадров, пакет освещения и город выезда, сразу видя бюджет.' },
+    { tab: 'Заявка', title: 'Передача готового расчёта в Telegram', text: 'Собранная смета улетает менеджеру с параметрами съёмки и согласием по 152-ФЗ, ускоряя закрытие сделки.' },
+    { tab: 'Мобила', title: 'Адаптив под отельеров на ходу', text: 'На 390px сохранён быстрый вход в калькулятор и комфортный просмотр всех примеров прямо из мессенджера.' },
   ],
 };
 
-const caseCreativeWorkSchema = {
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": `${cs.title}: ${cs.tagline.ru}`,
-  "headline": `${cs.title}: ${cs.category.ru}`,
-  "description": cs.summary.ru,
-  "url": caseUrl,
-  "image": `https://bypetrov.com${cs.heroPoster}`,
-  "copyrightYear": cs.year,
-  "inLanguage": "ru-RU",
-  "creator": {
-    "@type": "Person",
-    "name": contacts.author,
-    "url": "https://bypetrov.com/",
+const flowSteps = flowStepsMap[study.slug] || flowStepsMap.kinishop;
+
+const caseSchemas = [
+  {
+    '@type': 'CreativeWork',
+    '@id': `${pageUrl}#case`,
+    name: `${study.title}: ${study.tagline.ru}`,
+    description: study.summary.ru,
+    url: pageUrl,
+    image: `${siteOrigin}${study.heroPoster}`,
+    datePublished: `${study.year}-01-01`,
+    creator: { '@id': `${siteOrigin}/#person` },
   },
-  "mainEntityOfPage": caseUrl,
-};
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteOrigin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Портфолио', item: `${siteOrigin}/portfolio/` },
+      { '@type': 'ListItem', position: 3, name: study.title, item: pageUrl },
+    ],
+  },
+];
 ---
 
 <BaseLayout
-  title={`${cs.title}: кейс разработки сайта | bypetrov`}
-  description={caseMetaDesc}
-  includeServiceSchema={false}
-  jsonLd={[caseBreadcrumbSchema, caseCreativeWorkSchema]}
+  title={`${study.title}: кейс разработки | BYPETROV`}
+  description={study.summary.ru}
+  ogImage={study.heroPoster}
+  jsonLd={caseSchemas}
 >
-  <Header />
+  <HeaderV2 active="portfolio" />
 
-  <main class="w-full flex-1 bg-[#EAEAEC] text-[#0A0A0C]">
-    <!-- Top Case Utility Strip -->
-    <div class="border-b border-[#0A0A0C]/15 bg-[#EAEAEC]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
-        <a
-          href="/#portfolio"
-          class="inline-flex items-center gap-2 font-code text-xs uppercase tracking-wider px-3.5 py-2 border border-[#0A0A0C] text-[#0A0A0C] hover:bg-[#0A0A0C] hover:text-[#EAEAEC] transition-colors"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
-            <path d="M19 12H5M11 6l-6 6 6 6" />
-          </svg>
-          <span data-en="All work">Все работы</span>
-        </a>
-
-        <div class="flex flex-wrap items-center gap-2" aria-label="Case studies">
-          {caseStudies.map((item) => {
-            const isCurrent = item.slug === cs.slug;
-            return (
-              <a
-                href={`/case/${item.slug}/`}
-                class:list={[
-                  'font-code text-xs uppercase tracking-wider px-3 py-1.5 border transition-colors',
-                  isCurrent
-                    ? 'bg-[#0A0A0C] text-[#EAEAEC] border-[#0A0A0C]'
-                    : 'border-[#0A0A0C]/25 text-[#0A0A0C] hover:border-klein hover:text-klein',
-                ]}
-              >
-                {item.index} / {item.title}
-              </a>
-            );
-          })}
-        </div>
-
-        <a
-          href={cs.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-wider px-4 py-2 bg-klein text-white hover:bg-[#0A0A0C] transition-colors"
-          data-cursor="LIVE"
-        >
-          <span data-en="Live site">Живой сайт</span>
-          <Icon name="arrow-up-right" class="w-3.5 h-3.5" />
-        </a>
-      </div>
-    </div>
-
-    <!-- Editorial Case Hero -->
-    <section class="pt-12 md:pt-20 pb-14 md:pb-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center justify-between gap-4 mb-6" data-reveal="strip">
-          <div class="inline-flex items-center gap-3 font-code text-xs uppercase tracking-widest text-[#0A0A0C]/70">
-            <span class="px-2 py-0.5 bg-klein text-white font-bold">CASE {cs.index}</span>
-            <span data-en={cs.category.en}>{cs.category.ru}</span>
-          </div>
-          <span class="font-code text-xs uppercase tracking-widest text-[#0A0A0C]/60">{cs.year} / {cs.domain}</span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12 md:mb-16">
-          <div class="lg:col-span-7">
-            <h1
-              transition:name={`case-title-${cs.slug}`}
-              class="font-display-black text-5xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[0.94] tracking-[-0.04em] text-[#0A0A0C] uppercase"
-            >
-              {cs.title}<span class="text-klein">.</span>
-            </h1>
-            <p
-              class="mt-5 font-display text-lg sm:text-xl lg:text-2xl font-light text-[#0A0A0C]/80 leading-snug max-w-2xl"
-              data-en={cs.tagline.en}
-            >
-              {cs.tagline.ru}
-            </p>
-          </div>
-          <div class="lg:col-span-5">
-            <p
-              class="text-base sm:text-lg text-[#141517]/85 leading-relaxed font-medium"
-              data-en={cs.summary.en}
-            >
-              {cs.summary.ru}
-            </p>
-          </div>
-        </div>
-
-        <!-- 4-Column Swiss Spec Bar -->
-        <div
-          class="grid grid-cols-2 lg:grid-cols-4 border-y border-[#0A0A0C]/20 mb-12 md:mb-16"
-          data-reveal="strip"
-        >
-          <div class="py-5 pr-4 border-b lg:border-b-0 border-r border-[#0A0A0C]/15">
-            <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/70 mb-1.5" data-en="Role">Роль</div>
-            <div class="text-sm font-semibold text-[#0A0A0C]" data-en={cs.meta.role.en}>{cs.meta.role.ru}</div>
-          </div>
-          <div class="py-5 px-4 border-b lg:border-b-0 lg:border-r border-[#0A0A0C]/15">
-            <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/70 mb-1.5" data-en="Client">Клиент</div>
-            <div class="text-sm font-semibold text-[#0A0A0C]" data-en={cs.meta.client.en}>{cs.meta.client.ru}</div>
-          </div>
-          <div class="py-5 pr-4 lg:px-4 border-r border-[#0A0A0C]/15">
-            <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/70 mb-1.5" data-en="Stack">Стек</div>
-            <div class="text-sm font-semibold text-[#0A0A0C]" data-en={cs.meta.stack.en}>{cs.meta.stack.ru}</div>
-          </div>
-          <div class="py-5 pl-4">
-            <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/70 mb-1.5" data-en="Languages">Языки</div>
-            <div class="text-sm font-semibold text-[#0A0A0C]" data-en={cs.meta.languages.en}>{cs.meta.languages.ru}</div>
-          </div>
-        </div>
-
-        <!-- Architectural Framed Hero Media -->
-        <div
-          class="border-2 border-[#0A0A0C] bg-[#0A0A0C] overflow-hidden shadow-[8px_8px_0px_#0A0A0C]"
-          data-reveal="media"
-        >
-          <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/15 bg-[#0A0A0C] text-[#EAEAEC]">
-            <div class="flex items-center gap-2 font-code text-[11px] uppercase tracking-wider text-white/70">
-              <span class="w-2 h-2 bg-klein inline-block"></span>
-              <span>{cs.domain}</span>
-            </div>
-            <a
-              href={cs.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 font-code text-[11px] uppercase tracking-wider text-white/75 hover:text-white transition-colors"
-            >
-              <span data-en="Open live">Открыть сайт</span>
-              <Icon name="arrow-up-right" class="w-3 h-3" />
-            </a>
-          </div>
-          <div class="aspect-[16/10] w-full bg-[#0A0A0C] overflow-hidden">
-            {cs.heroVideo ? (
-              <video
-                data-preview-video
-                src={cs.heroVideo}
-                poster={cs.heroPoster}
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="auto"
-                disablepictureinpicture
-                disableremoteplayback
-                class="w-full h-full object-cover block"
-                aria-label={cs.title}
-              />
-            ) : (
-              <img
-                src={cs.heroPoster}
-                alt={cs.title}
-                width="1400"
-                height="875"
-                loading="eager"
-                fetchpriority="high"
-                class="w-full h-full object-cover object-top block"
-              />
-            )}
-          </div>
+  <main class="v2-subpage-main cs-main" id="top">
+    <div class="v2-wrap">
+      <!-- Top bar -->
+      <div class="cs-top-bar">
+        <a href="/portfolio/" class="cs-back">← Все работы</a>
+        <div class="cs-top-right">
+          <span class="cs-cat">{study.category.ru}</span>
+          <a href={study.liveUrl} target="_blank" rel="noreferrer" class="cs-live-link">
+            {study.domain} ↗
+          </a>
         </div>
       </div>
-    </section>
 
-    <!-- Chapter 1: The Challenge -->
-    <section class="py-16 md:py-24 border-t border-[#0A0A0C]/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          <div class="lg:col-span-4">
-            <div class="lg:sticky lg:top-28" data-reveal="strip">
-              <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
-                <span class="w-5 h-[2px] bg-klein inline-block"></span>
-                <span data-en="01 / The Challenge">01 / Задача</span>
-              </div>
-              <p class="font-code text-xs uppercase tracking-wider text-[#0A0A0C]/55" data-en="Context & Business Problem">
-                Контекст и точка входа
-              </p>
-            </div>
-          </div>
+      <!-- Hero -->
+      <header class="cs-hero">
+        <h1 class="cs-title">{study.title}</h1>
+        <p class="cs-tagline">{study.tagline.ru}</p>
+        <p class="cs-summary">{study.summary.ru}</p>
+      </header>
 
-          <div class="lg:col-span-8">
-            <h2
-              class="font-display-black text-2xl sm:text-3xl lg:text-4xl leading-[1.08] tracking-[-0.03em] text-[#0A0A0C] mb-6"
-              data-reveal="strip"
-              data-en={cs.challenge.heading.en}
-            >
-              {cs.challenge.heading.ru}
-            </h2>
-            <p
-              class="text-base sm:text-lg text-[#141517]/85 leading-relaxed mb-10"
-              data-reveal="strip"
-              data-en={cs.challenge.body.en}
-            >
-              {cs.challenge.body.ru}
-            </p>
+      <!-- Meta strip (pure BP Sans, no monospace slop) -->
+      <dl class="cs-meta-grid">
+        <div>
+          <dt>Клиент</dt>
+          <dd>{study.meta.client.ru}</dd>
+        </div>
+        <div>
+          <dt>Роль</dt>
+          <dd>{study.meta.role.ru}</dd>
+        </div>
+        <div>
+          <dt>Стек и решения</dt>
+          <dd>{study.meta.stack.ru}</dd>
+        </div>
+        <div>
+          <dt>Год и языки</dt>
+          <dd>{study.year} · {study.meta.languages.ru}</dd>
+        </div>
+      </dl>
 
-            <div class="border-t border-[#0A0A0C]/20">
-              {cs.challenge.painPoints.map((point, idx) => (
-                <div
-                  class="py-5 border-b border-[#0A0A0C]/15 grid grid-cols-12 gap-4 items-baseline"
-                  data-reveal="card"
-                  data-reveal-delay={String(idx * 70)}
-                >
-                  <span class="col-span-2 sm:col-span-1 font-code text-xs font-bold text-klein">
-                    0{idx + 1}
-                  </span>
-                  <p class="col-span-10 sm:col-span-11 text-sm sm:text-base font-medium text-[#0A0A0C] leading-relaxed" data-en={point.en}>
-                    {point.ru}
-                  </p>
-                </div>
-              ))}
-            </div>
+      <!-- Hero Showcase with Shared-Element View Transition + Live Reel Toggle -->
+      <section class="cs-stage-wrap" aria-label="Главный экран проекта">
+        <div class="cs-stage" transition:name={`case-cover-${study.slug}`}>
+          <img
+            src={heroCoverMap[study.slug] || study.heroPoster}
+            alt={`${study.title} главный экран`}
+            class="cs-stage-img"
+            fetchpriority="high"
+          />
+          <video
+            id="csHeroVideo"
+            class="cs-stage-video is-active"
+            src={`/cases-reels/${study.slug}.mp4`}
+            autoplay
+            muted
+            loop
+            playsinline
+            poster={heroCoverMap[study.slug] || study.heroPoster}
+          ></video>
+          <div class="cs-stage-controls">
+            <button type="button" class="cs-mode-btn is-active" data-stage-mode="video">Движение</button>
+            <button type="button" class="cs-mode-btn" data-stage-mode="still">Статика</button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Chapter 2: Obsidian Design System Specimen -->
-    <section class="py-16 md:py-24 bg-[#0A0A0C] text-[#EAEAEC]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-6 pb-8 mb-12 border-b border-white/15" data-reveal="strip">
-          <div>
-            <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
-              <span class="w-5 h-[2px] bg-klein inline-block"></span>
-              <span data-en="02 / Visual Language">02 / Визуальная система</span>
-            </div>
-            <h2 class="font-display-black text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] uppercase">
-              <span data-en="Type & Palette">Типографика и палитра</span>
-            </h2>
-          </div>
-          <span class="font-code text-xs uppercase tracking-widest text-white/50" data-en="Extracted from live production">
-            Реальные токены продакшна
-          </span>
+      <!-- Challenge & Pain Points -->
+      <section class="cs-band cs-split">
+        <div>
+          <div class="cs-kicker">Задача бизнеса</div>
+          <h2 class="cs-h2">{study.challenge.heading.ru}</h2>
+        </div>
+        <div>
+          <p class="cs-body">{study.challenge.body.ru}</p>
+          <ul class="cs-bullets">
+            {study.challenge.painPoints.map((p) => (
+              <li>{p.ru}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Interactive 5-Step Flow -->
+      <section class="cs-band" aria-label="Архитектура сценария">
+        <div class="cs-kicker">Логика и путь клиента</div>
+        <h2 class="cs-h2">Как устроен продукт внутри</h2>
+
+        <div class="cs-flow-tabs" role="tablist">
+          {flowSteps.map((step, i) => (
+            <button
+              type="button"
+              role="tab"
+              class={`case-flow-tab${i === 0 ? ' is-active' : ''}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-flow-idx={i}
+            >
+              {step.tab}
+            </button>
+          ))}
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-          <!-- Type Specimen -->
-          <div class="lg:col-span-7 border border-white/15 p-6 sm:p-8 flex flex-col justify-between bg-[#111215]" data-reveal="card">
+        <div class="cs-flow-panel">
+          {flowSteps.map((step, i) => (
+            <div class={`cs-flow-pane${i === 0 ? ' is-active' : ''}`} data-flow-pane={i}>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Interactive Before / After Screen Comparison Slider -->
+      {study.chapters.length >= 2 && (
+        <section class="cs-band" aria-label="Интерактивное сравнение экранов">
+          <div class="cs-compare-head">
             <div>
-              <div class="flex items-center justify-between gap-4 mb-6">
-                <span class="font-code text-xs uppercase tracking-widest text-white/50" data-en="Primary Typeface">Основной шрифт</span>
-                <span class="font-code text-xs px-2.5 py-1 bg-klein text-white font-bold uppercase">{cs.designSystem.fontName}</span>
-              </div>
-              <div class="font-display-black text-2xl sm:text-3xl lg:text-4xl leading-[1.08] tracking-[-0.03em] text-[#EAEAEC] mb-6" data-en={cs.designSystem.fontSample.en}>
-                {cs.designSystem.fontSample.ru}
-              </div>
+              <div class="cs-kicker">Интерактивный просмотр</div>
+              <h2 class="cs-h2">Потяните шторку, чтобы сравнить экраны</h2>
             </div>
-            <p class="text-sm sm:text-base text-white/70 leading-relaxed pt-6 border-t border-white/10" data-en={cs.designSystem.fontNote.en}>
-              {cs.designSystem.fontNote.ru}
-            </p>
+            <span class="cs-compare-hint">Главный экран ↔ Каталог и конверсия</span>
           </div>
 
-          <!-- Palette Swatches (Click to Copy Hex) -->
-          <div class="lg:col-span-5 grid grid-cols-2 gap-3" data-reveal="card" data-reveal-delay="90">
-            {cs.designSystem.palette.map((swatch) => (
+          <div class="cs-compare" id="csCompare" style="--split: 50%;">
+            <img
+              src={study.chapters[0].image}
+              alt={study.chapters[0].imageAlt?.ru || study.title}
+              class="cs-compare-img"
+              loading="lazy"
+            />
+            <div class="cs-compare-top">
+              <img
+                src={study.heroPoster}
+                alt={`${study.title} первый экран`}
+                class="cs-compare-img"
+                loading="lazy"
+              />
+            </div>
+            <div class="cs-compare-divider" aria-hidden="true">
+              <span class="cs-compare-knob">↔</span>
+            </div>
+            <input
+              type="range"
+              min="5"
+              max="95"
+              value="50"
+              aria-label="Сравнение экранов проекта"
+              class="cs-compare-range"
+              id="csCompareRange"
+            />
+          </div>
+        </section>
+      )}
+
+      <!-- Typography + Color System 50/50 -->
+      <section class="cs-band cs-ds-grid">
+        <div class="cs-ds-card">
+          <div class="cs-kicker">Типографика</div>
+          <div class="cs-ds-aa">Aa</div>
+          <div class="cs-ds-font">{study.designSystem.fontName}</div>
+          <p class="cs-ds-sample">{study.designSystem.fontSample.ru}</p>
+          <p class="cs-body-sm">{study.designSystem.fontNote.ru}</p>
+        </div>
+
+        <div class="cs-ds-card">
+          <div class="cs-kicker">Палитра</div>
+          <div class="cs-swatches">
+            {study.designSystem.palette.map((sw) => (
               <button
                 type="button"
-                data-copy-hex={swatch.hex}
-                class:list={[
-                  'p-5 min-h-[140px] flex flex-col justify-between text-left border border-white/15 transition-transform duration-200 hover:-translate-y-1 cursor-pointer',
-                  swatch.lightText ? 'text-[#EAEAEC]' : 'text-[#0A0A0C]',
-                ]}
-                style={`background-color: ${swatch.hex};`}
+                class="cs-swatch"
+                style={`background:${sw.hex};color:${sw.lightText ? '#FFFFFF' : '#08080A'};`}
+                data-copy={sw.hex}
+                title={`Скопировать ${sw.hex}`}
               >
-                <span class="font-code text-xs font-bold uppercase tracking-wider">{swatch.hex}</span>
-                <div>
-                  <div class="text-xs font-semibold leading-snug" data-en={swatch.name.en}>{swatch.name.ru}</div>
-                  <div class="font-code text-[10px] uppercase tracking-wider opacity-65 mt-1" data-copy-hint data-en="Click to copy">
-                    Скопировать
-                  </div>
-                </div>
+                <span class="cs-swatch-name">{sw.name.ru}</span>
+                <span class="cs-swatch-hex">{sw.hex}</span>
               </button>
             ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Chapters 3 & 4: Key Design & UX Moves -->
-    {cs.chapters.map((ch, idx) => (
-      <section class="py-16 md:py-24 border-b border-[#0A0A0C]/15">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10 md:mb-14">
-            <div class="lg:col-span-5" data-reveal="strip">
-              <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
-                <span class="w-5 h-[2px] bg-klein inline-block"></span>
-                <span data-en={ch.tag.en}>{ch.tag.ru}</span>
-              </div>
-              <h2
-                class="font-display-black text-2xl sm:text-3xl lg:text-4xl leading-[1.06] tracking-[-0.03em] text-[#0A0A0C]"
-                data-en={ch.heading.en}
-              >
-                {ch.heading.ru}
-              </h2>
+      <!-- Chapters -->
+      {study.chapters.map((ch) => (
+        <section class="cs-band cs-chapter">
+          <div class="cs-split">
+            <div>
+              <h2 class="cs-h2">{ch.heading.ru}</h2>
             </div>
-
-            <div class="lg:col-span-7" data-reveal="strip" data-reveal-delay="80">
-              <p class="text-base sm:text-lg text-[#141517]/85 leading-relaxed mb-6" data-en={ch.lead.en}>
-                {ch.lead.ru}
-              </p>
-              <ul class="space-y-3 border-t border-[#0A0A0C]/15 pt-5">
+            <div>
+              <p class="cs-body">{ch.lead.ru}</p>
+              <ul class="cs-bullets">
                 {ch.bullets.map((b) => (
-                  <li class="flex items-start gap-3 text-sm sm:text-base text-[#0A0A0C] font-medium">
-                    <span class="w-2 h-2 bg-klein mt-2 shrink-0"></span>
-                    <span data-en={b.en}>{b.ru}</span>
-                  </li>
+                  <li>{b.ru}</li>
                 ))}
               </ul>
             </div>
           </div>
-
           {ch.image && (
-            <figure
-              class="border-2 border-[#0A0A0C] bg-[#0A0A0C] overflow-hidden shadow-[6px_6px_0px_#0A0A0C]"
-              data-reveal="media"
-              data-reveal-delay={String(idx * 40)}
-            >
-              <img
-                src={ch.image}
-                alt={ch.imageAlt ? ch.imageAlt.ru : ch.heading.ru}
-                width={cs.slug === 'duplex' ? '1800' : '1400'}
-                height={cs.slug === 'duplex' ? '1125' : '875'}
-                loading="lazy"
-                decoding="async"
-                class="w-full h-auto block"
-              />
-              {ch.imageCaption && (
-                <figcaption
-                  class="px-4 sm:px-6 py-3 bg-[#0A0A0C] text-[#EAEAEC]/80 font-code text-xs border-t border-white/10"
-                  data-en={ch.imageCaption.en}
-                >
-                  {ch.imageCaption.ru}
-                </figcaption>
-              )}
+            <figure class="cs-figure">
+              <img src={ch.image} alt={ch.imageAlt?.ru || ch.heading.ru} loading="lazy" decoding="async" />
+              {ch.imageCaption && <figcaption>{ch.imageCaption.ru}</figcaption>}
             </figure>
           )}
+        </section>
+      ))}
+
+      <!-- Mobile Showcase -->
+      <section class="cs-band">
+        <div class="cs-split">
+          <div>
+            <div class="cs-kicker">Мобильный опыт</div>
+            <h2 class="cs-h2">{study.mobileShowcase.heading.ru}</h2>
+          </div>
+          <p class="cs-body">{study.mobileShowcase.note.ru}</p>
+        </div>
+
+        <div class="cs-phones">
+          {study.mobileShowcase.screens.map((scr) => (
+            <figure class="cs-phone-card">
+              <div class="cs-iphone-frame">
+                <img src={scr.src} alt={scr.caption.ru} loading="lazy" decoding="async" />
+              </div>
+              <figcaption>{scr.caption.ru}</figcaption>
+            </figure>
+          ))}
         </div>
       </section>
-    ))}
 
-    <!-- Chapter 5: Mobile Experience (390px Real Captures) -->
-    <section class="py-16 md:py-24 border-b border-[#0A0A0C]/15 bg-[#F8F8FA]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div class="lg:col-span-4 lg:sticky lg:top-28" data-reveal="strip">
-            <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
-              <span class="w-5 h-[2px] bg-klein inline-block"></span>
-              <span data-en="Responsive / 390px">Адаптив / 390px</span>
-            </div>
-            <h2
-              class="font-display-black text-2xl sm:text-3xl leading-[1.08] tracking-[-0.03em] text-[#0A0A0C] mb-5"
-              data-en={cs.mobileShowcase.heading.en}
-            >
-              {cs.mobileShowcase.heading.ru}
-            </h2>
-            <p class="text-sm sm:text-base text-[#141517]/80 leading-relaxed" data-en={cs.mobileShowcase.note.en}>
-              {cs.mobileShowcase.note.ru}
-            </p>
+      <!-- Outcome -->
+      <section class="cs-band cs-outcome">
+        <div class="cs-split">
+          <div>
+            <div class="cs-kicker">Итог в продакшне</div>
+            <h2 class="cs-h2">{study.outcome.heading.ru}</h2>
           </div>
-
-          <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
-            {cs.mobileShowcase.screens.map((screen, idx) => (
-              <figure
-                class:list={[
-                  'flex flex-col',
-                  idx === 1 && 'sm:mt-12',
-                ]}
-                data-reveal="media"
-                data-reveal-delay={String(idx * 100)}
-              >
-                <div class="border-[5px] border-[#0A0A0C] bg-[#0A0A0C] shadow-[6px_6px_0px_#0A0A0C] overflow-hidden">
-                  <img
-                    src={screen.src}
-                    alt={screen.caption.ru}
-                    width={screen.src.includes('mobile-01-hero') && cs.slug === 'duplex' ? '647' : '780'}
-                    height={screen.src.includes('mobile-01-hero') && cs.slug === 'duplex' ? '1400' : '1688'}
-                    loading="lazy"
-                    decoding="async"
-                    class="w-full h-auto block"
-                  />
-                </div>
-                <figcaption
-                  class="mt-3 font-code text-xs text-[#0A0A0C]/70 leading-relaxed"
-                  data-en={screen.caption.en}
-                >
-                  {screen.caption.ru}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 6: Outcome & Shipped Facts -->
-    <section class="py-16 md:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-12" data-reveal="strip">
-          <div class="inline-flex items-center gap-2 font-code text-xs font-bold uppercase tracking-widest text-klein mb-3">
-            <span class="w-5 h-[2px] bg-klein inline-block"></span>
-            <span data-en="Outcome">Результат</span>
-          </div>
-          <h2
-            class="font-display-black text-3xl sm:text-4xl lg:text-5xl leading-[1.04] tracking-[-0.03em] text-[#0A0A0C] mb-5"
-            data-en={cs.outcome.heading.en}
-          >
-            {cs.outcome.heading.ru}
-          </h2>
-          <p class="text-base sm:text-lg text-[#141517]/85 leading-relaxed" data-en={cs.outcome.summary.en}>
-            {cs.outcome.summary.ru}
-          </p>
+          <p class="cs-body">{study.outcome.summary.ru}</p>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 border-2 border-[#0A0A0C] bg-[#F8F8FA] mb-12" data-reveal="card">
-          {cs.outcome.facts.map((fact, idx) => (
-            <div
-              class:list={[
-                'p-6 border-[#0A0A0C]',
-                idx % 2 === 0 && 'border-r',
-                idx < 2 && 'border-b lg:border-b-0',
-                idx === 1 && 'lg:border-r',
-              ]}
-            >
-              <div class="font-code text-[11px] uppercase tracking-widest text-[#0A0A0C]/70 mb-2" data-en={fact.label.en}>
-                {fact.label.ru}
-              </div>
-              <div class="font-display-black text-lg sm:text-xl text-[#0A0A0C]" data-en={fact.value.en}>
-                {fact.value.ru}
-              </div>
+        <div class="cs-facts">
+          {study.outcome.facts.map((f) => (
+            <div class="cs-fact">
+              <span>{f.label.ru}</span>
+              <strong>{f.value.ru}</strong>
             </div>
           ))}
         </div>
 
-        <div class="flex flex-wrap items-center gap-4" data-reveal="strip">
-          <a
-            href={`${contacts.telegram}?text=${encodeURIComponent(`Привет! Понравился кейс «${cs.title}», нужен похожий проект.`)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-ym-goal="case_telegram_click"
-            class="inline-flex items-center gap-2.5 bg-klein text-white font-display-black text-xs sm:text-sm uppercase tracking-wider px-7 py-4 hover:bg-[#0A0A0C] transition-colors"
-          >
-            <span data-en="Build a project like this">Сделать проект такого уровня</span>
-            <Icon name="arrow-up-right" class="w-4 h-4" />
+        <div class="cs-cta-row">
+          <a href={contacts.telegram} target="_blank" rel="noreferrer" class="cs-btn-primary">
+            Хочу такой же уровень для своего бизнеса ↗
           </a>
-          <a
-            href={cs.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 border-2 border-[#0A0A0C] text-[#0A0A0C] font-code text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-3.5 hover:bg-[#0A0A0C] hover:text-[#EAEAEC] transition-colors"
-          >
-            <span data-en={`Visit ${cs.domain}`}>Открыть {cs.domain}</span>
-            <Icon name="arrow-up-right" class="w-4 h-4" />
+          <a href={study.liveUrl} target="_blank" rel="noreferrer" class="cs-btn-ghost">
+            Открыть {study.domain} ↗
           </a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Next Case Study Curtain Banner -->
-    <a
-      href={`/case/${nextCase.slug}/`}
-      class="group block bg-[#0A0A0C] hover:bg-klein text-[#EAEAEC] transition-colors duration-300 border-t-2 border-[#0A0A0C]"
-      data-cursor="СЛЕДУЮЩИЙ КЕЙС"
-    >
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7">
-          <div class="font-code text-xs uppercase tracking-widest text-white/60 mb-3" data-en={`Next Case Study / ${nextCase.index}`}>
-            Следующий кейс / {nextCase.index}
+      <!-- Next Case -->
+      <section class="cs-next-wrap">
+        <a href={`/case/${nextStudy.slug}/`} class="cs-next-card">
+          <div>
+            <span class="cs-kicker">Следующий кейс</span>
+            <div class="cs-next-title">{nextStudy.title}</div>
+            <p class="cs-next-sub">{nextStudy.tagline.ru}</p>
           </div>
-          <div class="font-display-black text-4xl sm:text-5xl lg:text-6xl uppercase tracking-[-0.03em] leading-none flex items-center gap-4">
-            <span>{nextCase.title}</span>
-            <Icon name="arrow-up-right" class="w-8 h-8 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5" />
-          </div>
-          <p class="mt-4 text-sm sm:text-base text-white/75 max-w-xl" data-en={nextCase.tagline.en}>
-            {nextCase.tagline.ru}
-          </p>
-        </div>
+          <span class="cs-next-orb" aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </div>
 
-        <div class="lg:col-span-5">
-          <div class="aspect-[16/10] border border-white/20 overflow-hidden bg-black">
-            <img
-              src={nextCase.heroPoster}
-              alt={nextCase.title}
-              width="1400"
-              height="875"
-              loading="lazy"
-              decoding="async"
-              class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          </div>
-        </div>
-      </div>
-    </a>
+    <FooterV2 />
   </main>
-
-  <Footer />
-
-  <!-- Mobile Sticky CTA Bar (390px) -->
-  <div class="vp-case-sticky" role="region" aria-label="Обсудить похожий проект">
-    <a href="/portfolio/web/" class="vp-cs-btn vp-cs-btn--ghost">Все работы</a>
-    <a
-      href={wantSameTgUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="vp-cs-btn vp-cs-btn--primary"
-    >
-      Хочу так же ↗
-    </a>
-  </div>
 </BaseLayout>
 
 <style>
-  .vp-case-sticky {
-    display: none;
+  .cs-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(28px, 5vh, 52px);
+  }
+  .cs-back, .cs-live-link {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 450;
+    transition: color 0.2s ease;
+  }
+  .cs-back:hover, .cs-live-link:hover { color: #FFFFFF; }
+  .cs-top-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .cs-cat { font-size: 13.5px; color: rgba(255, 255, 255, 0.48); }
+
+  .cs-hero { max-width: 980px; margin-bottom: clamp(32px, 5vh, 56px); }
+  .cs-title {
+    margin: 0 0 18px;
+    font-size: clamp(2.8rem, 7.6vw, 6.4rem);
+    font-weight: 350;
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+    color: #FFFFFF;
+  }
+  .cs-tagline {
+    margin: 0 0 16px;
+    font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+    font-weight: 400;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .cs-summary {
+    margin: 0;
+    max-width: 740px;
+    font-size: 16.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.64);
   }
 
-  @media (max-width: 768px) {
-    .vp-case-sticky {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 45;
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 10px;
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      background: #0B0C0F;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
+  .cs-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    padding: 26px 0;
+    margin: 0 0 clamp(32px, 5vh, 56px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .cs-meta-grid dt {
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.44);
+    margin-bottom: 6px;
+  }
+  .cs-meta-grid dd {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 450;
+    color: #FFFFFF;
+    line-height: 1.4;
+  }
 
-    .vp-cs-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      border-radius: 999px;
-      font-family: 'Golos Text', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
+  .cs-stage-wrap { margin-bottom: clamp(56px, 9vh, 110px); }
+  .cs-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #0A0A0D;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .cs-stage-img, .cs-stage-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cs-stage-video {
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+  }
+  .cs-stage-video.is-active { opacity: 1; }
+  .cs-stage-controls {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 4;
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(10, 10, 12, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    gap: 2px;
+  }
+  .cs-mode-btn {
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.65);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .cs-mode-btn.is-active { background: #FFFFFF; color: #050505; }
 
-    .vp-cs-btn--ghost {
-      background: transparent;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
+  .cs-band { margin-bottom: clamp(64px, 10vh, 128px); }
+  .cs-kicker {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.44);
+    margin-bottom: 12px;
+  }
+  .cs-h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+    font-weight: 350;
+    letter-spacing: -0.028em;
+    line-height: 1.12;
+    color: #FFFFFF;
+  }
+  .cs-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: start;
+  }
+  .cs-body {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.62;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .cs-body-sm {
+    margin: 14px 0 0;
+    font-size: 14.5px;
+    line-height: 1.56;
+    color: rgba(255, 255, 255, 0.62);
+  }
+  .cs-bullets {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cs-bullets li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 15px;
+    line-height: 1.54;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .cs-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
+  }
 
-    .vp-cs-btn--primary {
-      background: #0029FF;
-      color: #FFFFFF;
-      border: 1px solid #0029FF;
-    }
+  /* Interactive Flow Tabs */
+  .cs-flow-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 28px 0 20px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .cs-flow-tabs::-webkit-scrollbar { display: none; }
+  .case-flow-tab {
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.74);
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 450;
+    cursor: pointer;
+    transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  }
+  .case-flow-tab.is-active {
+    background: #FFFFFF;
+    color: #050505;
+    border-color: #FFFFFF;
+    font-weight: 550;
+  }
+  .cs-flow-panel {
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(14, 14, 17, 0.68);
+    padding: clamp(24px, 3.5vw, 42px);
+  }
+  .cs-flow-pane { display: none; }
+  .cs-flow-pane.is-active { display: block; animation: csFade 0.3s ease; }
+  @keyframes csFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .cs-flow-pane h3 {
+    margin: 0 0 10px;
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 450;
+    color: #FFFFFF;
+  }
+  .cs-flow-pane p {
+    margin: 0;
+    max-width: 720px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  /* Interactive Before/After Slider */
+  .cs-compare-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .cs-compare-hint {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .cs-compare {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #0B0B0D;
+    user-select: none;
+  }
+  .cs-compare-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+  .cs-compare-top {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+  }
+  .cs-compare-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    width: 2px;
+    background: rgba(255, 255, 255, 0.85);
+    pointer-events: none;
+    transform: translateX(-1px);
+  }
+  .cs-compare-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(12, 12, 15, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(14px);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  }
+  .cs-compare-range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 5;
+  }
+
+  /* Design System 50/50 */
+  .cs-ds-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .cs-ds-card {
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(13, 13, 16, 0.68);
+    padding: clamp(24px, 3vw, 40px);
+  }
+  .cs-ds-aa {
+    font-size: clamp(4.2rem, 8vw, 7rem);
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+    color: #FFFFFF;
+    margin: 10px 0 14px;
+  }
+  .cs-ds-font { font-size: 18px; font-weight: 500; color: #FFFFFF; margin-bottom: 10px; }
+  .cs-ds-sample { font-size: 15px; line-height: 1.45; color: rgba(255, 255, 255, 0.86); margin: 0; }
+  .cs-swatches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .cs-swatch {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 18px;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cs-swatch:hover { transform: translateY(-3px); }
+  .cs-swatch-name { font-size: 13.5px; font-weight: 500; }
+  .cs-swatch-hex { font-size: 13px; opacity: 0.78; font-variant-numeric: tabular-nums; }
+
+  /* Figures & Phones */
+  .cs-figure { margin: 34px 0 0; }
+  .cs-figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: block;
+  }
+  .cs-figure figcaption {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.48);
+  }
+
+  .cs-phones {
+    display: flex;
+    justify-content: center;
+    gap: clamp(20px, 4vw, 56px);
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .cs-phone-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: min(290px, 78vw);
+  }
+  .cs-iphone-frame {
+    width: 100%;
+    border-radius: 36px;
+    padding: 10px;
+    background: #141417;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+  }
+  .cs-iphone-frame img {
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+    display: block;
+  }
+  .cs-phone-card figcaption {
+    font-size: 13px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.54);
+  }
+
+  /* Outcome */
+  .cs-facts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 34px 0 36px;
+  }
+  .cs-fact {
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(14, 14, 17, 0.65);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cs-fact span { font-size: 12.5px; color: rgba(255, 255, 255, 0.46); }
+  .cs-fact strong { font-size: 18px; font-weight: 500; color: #FFFFFF; }
+
+  .cs-cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .cs-btn-primary {
+    height: 54px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #050505;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .cs-btn-primary:hover { transform: translateY(-2px); }
+  .cs-btn-ghost {
+    height: 54px;
+    padding: 0 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 450;
+    display: inline-flex;
+    align-items: center;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .cs-btn-ghost:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
+
+  /* Next Case */
+  .cs-next-wrap { margin-bottom: 56px; }
+  .cs-next-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(26px, 4vw, 48px);
+    border-radius: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(14, 14, 18, 0.72);
+    text-decoration: none;
+    color: #FFFFFF;
+    transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cs-next-card:hover {
+    border-color: rgba(255, 255, 255, 0.36);
+    transform: translateY(-3px);
+  }
+  .cs-next-title {
+    font-size: clamp(2rem, 4.5vw, 3.6rem);
+    font-weight: 350;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .cs-next-sub { margin: 0; font-size: 15px; color: rgba(255, 255, 255, 0.6); }
+  .cs-next-orb {
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .cs-next-card:hover .cs-next-orb { background: #FFFFFF; color: #050505; }
+
+  @media (max-width: 900px) {
+    .cs-meta-grid, .cs-facts, .cs-ds-grid, .cs-split { grid-template-columns: 1fr; }
+    .cs-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cs-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .cs-meta-grid, .cs-facts, .cs-swatches { grid-template-columns: 1fr; }
+    .cs-next-orb { width: 48px; height: 48px; font-size: 18px; }
   }
 </style>
 
 <script>
-  function initCaseHexCopy() {
-    document.querySelectorAll<HTMLButtonElement>('[data-copy-hex]').forEach((btn) => {
-      if (btn.dataset.copyBound === 'true') return;
-      btn.dataset.copyBound = 'true';
-      btn.addEventListener('click', async () => {
-        const hex = btn.dataset.copyHex || '';
-        const hint = btn.querySelector<HTMLElement>('[data-copy-hint]');
-        try {
-          await navigator.clipboard.writeText(hex);
-          if (hint) {
-            const isEn = document.documentElement.lang === 'en';
-            const prev = hint.textContent;
-            hint.textContent = isEn ? 'Copied!' : 'Скопировано!';
-            window.setTimeout(() => {
-              if (hint) hint.textContent = prev;
-            }, 1400);
+  function initCasePage() {
+    // Stage video/still toggle
+    const video = document.getElementById('csHeroVideo') as HTMLVideoElement | null;
+    document.querySelectorAll<HTMLButtonElement>('[data-stage-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.stageMode;
+        document.querySelectorAll('[data-stage-mode]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        if (video) {
+          if (mode === 'video') {
+            video.classList.add('is-active');
+            video.play().catch(() => {});
+          } else {
+            video.classList.remove('is-active');
+            video.pause();
           }
-        } catch {
-          // ignore clipboard errors
         }
       });
     });
+
+    // Flow tabs
+    document.querySelectorAll<HTMLButtonElement>('[data-flow-idx]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = tab.dataset.flowIdx;
+        document.querySelectorAll('[data-flow-idx]').forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll<HTMLElement>('[data-flow-pane]').forEach((pane) => {
+          pane.classList.toggle('is-active', pane.dataset.flowPane === idx);
+        });
+      });
+    });
+
+    // Before / After compare slider
+    const cmp = document.getElementById('csCompare');
+    const range = document.getElementById('csCompareRange') as HTMLInputElement | null;
+    if (cmp && range) {
+      range.addEventListener('input', () => {
+        cmp.style.setProperty('--split', `${range.value}%`);
+      });
+    }
   }
 
-  initCaseHexCopy();
-  document.addEventListener('astro:page-load', initCaseHexCopy);
+  document.addEventListener('astro:page-load', initCasePage);
 </script>

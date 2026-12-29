@@ -3,12 +3,124 @@ const STORAGE_KEY = 'vp_lang';
 
 const RU_TO_EN: Record<string, string> = {
   // Header & Nav
+  'BYPETROV: Разработка сайтов, интернет-магазинов и Telegram Mini Apps':
+    'BYPETROV: Websites, E-Commerce & Telegram Mini Apps',
   'bypetrov – Разработка сайтов и интернет-магазинов под ключ':
-    'bypetrov — Turnkey Websites, Online Stores & Brand Design',
+    'BYPETROV: Turnkey Websites, Online Stores & Brand Design',
   'Портфолио': 'Portfolio',
   'Услуги': 'Services',
   'Блог': 'Blog',
+  'Контакты': 'Contact',
+  'Написать': 'Contact',
+  'Обо мне': 'About',
+  'ДИЗАЙН': 'DESIGN',
+  'КОД': 'CODE',
+  'ДЛЯ РОСТА': 'FOR BUSINESS',
+  'БИЗНЕСА И ПРОДАЖ': 'GROWTH & SALES',
+  'Делаю быстрые сайты и Telegram-боты на чистом коде. Веду проект лично от первой идеи до запуска.':
+    'I craft fast custom-coded websites and Telegram apps. Leading every project personally from concept to launch.',
+  'Обсудить проект': 'Discuss project',
+  'Интернет-магазины': 'Online stores',
+  'Лендинги': 'Landings',
+  'Сайты': 'Websites',
+  'Брендинг': 'Branding',
+  'Карточки WB и Ozon': 'WB & Ozon cards',
+  'Расчёт бюджета': 'Estimator',
+  'Владислав Петров': 'Vladislav Petrov',
+  'Арт-директор и разработчик, создатель bypetrov': 'Art Director & Senior Developer, founder of BYPETROV',
+  'ИЗБРАННЫЕ': 'SELECTED',
+  'КЕЙСЫ': 'CASES',
+  'Открыть кейс ↗': 'Open case ↗',
+  'ВСЕ КЕЙСЫ': 'ALL CASES',
+  'УСЛУГИ': 'SERVICES',
+  'ИНТЕРНЕТ-МАГАЗИНЫ': 'E-COMMERCE STORES',
+  'САЙТЫ И ЛЕНДИНГИ': 'WEBSITES & LANDINGS',
+  'TELEGRAM-БОТЫ': 'TELEGRAM MINI APPS',
+  'БРЕНДИНГ': 'BRANDING',
+  'ИИ И АВТОМАТИЗАЦИЯ': 'AI & AUTOMATION',
+  'от 14 дней': 'from 14 days',
+  'от 7 дней': 'from 7 days',
+  'от 10 дней': 'from 10 days',
+  'от 120 000 ₽': 'from 120,000 ₽',
+  'от 65 000 ₽': 'from 65,000 ₽',
+  'от 75 000 ₽': 'from 75,000 ₽',
+  'от 60 000 ₽': 'from 60,000 ₽',
+  'от 80 000 ₽': 'from 80,000 ₽',
+  'Подробнее о тарифах': 'View packages',
+  'Посчитать проект': 'Estimate project',
+  'Посчитать бюджет и сроки': 'Estimate budget & timeline',
+  'Свободен на 1 проект': 'Available for 1 project',
+  'Формат задачи': 'Project type',
+  'Сайт или лендинг': 'Website or landing',
+  'Интернет-магазин': 'Online store',
+  'Telegram Mini App': 'Telegram Mini App',
+  'ИИ и автоматизация': 'AI & automation',
+  'Масштаб и глубина': 'Scope & depth',
+  'Старт': 'Start',
+  'Флагман': 'Flagship',
+  'Экосистема': 'Ecosystem',
+  'Темп запуска': 'Launch pace',
+  'Спокойный темп': 'Standard pace',
+  'Ускоренный запуск': 'Fast-track',
+  'Ориентир бюджета': 'Estimated budget',
+  'Перенести расчёт в бриф': 'Transfer estimate to brief',
+  'Точную смету фиксируем до старта. Работа официально по НПД (чек) или договору с ИП и ООО, оплата 50/50.':
+    'Final scope and price are fixed before kickoff. Official contract & invoices, 50/50 payment split.',
+  'КАК ИДЁТ РАБОТА': 'HOW WE WORK',
+  'Без менеджеров-посредников и размытых смет. На каждом этапе вы видите живой результат и управляете сроками.':
+    'No middlemen or vague estimates. Clear milestones, live previews, and direct communication at every step.',
+  'Этап первый': 'Stage one',
+  'Результат этапа': 'Stage deliverable',
+  '2-3 дня': '2-3 days',
+  '4-6 дней': '4-6 days',
+  '5-10 дней': '5-10 days',
+  '1-2 дня': '1-2 days',
+  'Этап второй': 'Stage two',
+  'Этап третий': 'Stage three',
+  'Этап четвёртый': 'Stage four',
+  'Разбор и стратегия': 'Discovery & strategy',
+  'Прототип и арт-дирекшн': 'Prototype & art direction',
+  'Чистый код и моушн': 'Clean code & motion',
+  'Запуск и поддержка': 'Launch & support',
+  'Бриф, структура и фикс-смета': 'Brief, architecture & fixed quote',
+  'Макеты и UI-кит в Figma': 'Figma layouts & UI system',
+  'PageSpeed 95+, 152-ФЗ, чистый код': '95+ PageSpeed & clean code',
+  'Домен, исходники и 30 дней гарантии': 'Domain, source handoff & 30d warranty',
+  'НАМ': 'TRUSTED',
+  'ДОВЕРЯЮТ': 'BY BRANDS',
+  'ОБО': 'ABOUT',
+  'МНЕ': 'ME',
+  'ЧАСТЫЕ ВОПРОСЫ': 'FAQ',
+  'Коротко по деньгам, срокам, договору, передаче исходников и отличию чистого кода от конструкторов.':
+    'Clear answers on budgets, timelines, contracts, source handoff, and custom code vs builders.',
+  'Задать свой вопрос в Telegram': 'Ask on Telegram',
+  'ОБСУДИТЬ ПРОЕКТ': 'START A PROJECT',
+  'Что нужно сделать?': 'What do you need?',
+  'Когда нужен результат?': 'Target timeline?',
+  'Срочно': 'Urgent',
+  'В течение месяца': 'Within a month',
+  'В течение квартала': 'Within a quarter',
+  'Сроки не горят': 'Flexible timeline',
+  'Файлы и ТЗ': 'Files & brief',
+  'Прикрепить файл или перетащить сюда': 'Attach file or drop here',
+  'Ваше имя и контакт': 'Your name & contact',
+  'Как к вам обращаться': 'Your name',
+  'Оставить заявку': 'Send request',
+  'Подписаться на TG канал': 'Follow Telegram channel',
+  'Все статьи в блоге': 'All blog articles',
+  'Открыть весь блог': 'Open full blog',
+  'ДИЗАЙН, КОД И БРЕНДИНГ': 'DESIGN, CODE & BRANDING',
+  'НАПРЯМУЮ, БЕЗ МЕНЕДЖЕРОВ': 'DIRECTLY, NO MIDDLEMEN',
+  'РАБОТЫ': 'WORKS',
+  'И СРОКИ': 'PRICING',
   'СТАТЬИ': 'ARTICLES',
+  'ПЛОЩАДКИ': 'PLATFORMS',
+  'Конфиденциальность': 'Privacy',
+  'Условия': 'Terms',
+  'Оферта': 'Offer',
+  'Звук: Выкл': 'Sound: Off',
+  'Звук: Вкл': 'Sound: On',
+  'Хорошо': 'Accept',
   'БЛОГ': 'BLOG',
   'ЖУРНАЛ И ЗАМЕТКИ': 'JOURNAL & NOTES',
   'Об авторе': 'About the author',
@@ -30,14 +142,10 @@ const RU_TO_EN: Record<string, string> = {
   'Пришлите задачу в Telegram, оценю сроки и бюджет за 15 минут':
     'Send your brief on Telegram for a 15-minute scope and budget estimate',
   'Написать в Telegram ↗': 'Message on Telegram ↗',
-  'Контакты': 'Contact',
-  'Написать': 'Contact',
   'Меню': 'Menu',
   'Закрыть': 'Close',
   'Папки портфолио': 'Portfolio folders',
   'Лендинги и сайты': 'Landing Pages & Websites',
-  'Интернет-магазины': 'Online Stores',
-  'Карточки WB и Ozon': 'WB & Ozon Cards',
   'Логотип и стиль': 'Logo & Brand Style',
   'Калькулятор сроков на главной ↓': 'Project estimator on home ↓',
   'Калькулятор': 'Estimator',
@@ -70,11 +178,8 @@ const RU_TO_EN: Record<string, string> = {
   'Смотреть работы': 'View work',
   'Смотреть работы ↓': 'View work ↓',
   'Обсудить ↗': 'Discuss ↗',
-  'Обсудить проект': 'Discuss project',
 
   // Portfolio Section & Showcase
-  'КЕЙСЫ': 'CASES',
-  'РАБОТЫ': 'WORK',
   'Избранные кейсы и папки по направлениям.': 'Featured case studies and category folders.',
   'Кликни по папке, откроется раздел.': 'Click any folder to open the full category.',
   'Дизайн в Figma, чистый код без конструкторов, 100/100 PageSpeed.':
@@ -110,7 +215,6 @@ const RU_TO_EN: Record<string, string> = {
 
   // Editorial Sentence Builder (ServicesSection)
   'Мне нужен': 'I need',
-  'Интернет-магазин': 'Online store',
   'Telegram-бот / Mini App': 'Telegram bot / Mini App',
   'Мобильное приложение': 'Mobile app',
   'SEO-оптимизация': 'SEO growth',
@@ -277,7 +381,6 @@ const RU_TO_EN: Record<string, string> = {
     '"Needed a wholesale catalog bot synced with inventory sheets and instant invoicing. Running rock-solid for two months now, saving our sales managers half a day of manual replies."',
 
   // FAQ Section (Open SEO Matrix — 8 Questions & Answers)
-  'ЧАСТЫЕ ВОПРОСЫ': 'FAQ',
   'Коротко и по делу перед стартом.': 'Clear answers before we start.',
   'Чем разработка сайта на чистом коде лучше конструкторов вроде Tilda?':
     'Why is a custom-coded website better than builders like Tilda or Wix?',
@@ -321,7 +424,6 @@ const RU_TO_EN: Record<string, string> = {
   'Telegram напрямую': 'Direct Telegram',
   'Открыть чат ↗': 'Open chat ↗',
   'Скопировать': 'Copy',
-  'Оставить заявку': 'Send a brief',
   'Удобнее с телефона?': 'Prefer texting on your phone?',
   'Наведите камеру на QR-код, чтобы сразу открыть чат с @vladpetroov.':
     'Scan the QR code with your camera to open @vladpetroov directly.',
@@ -336,9 +438,7 @@ const RU_TO_EN: Record<string, string> = {
   'Отправить заявку →': 'Send request →',
 
   // Footer (Salt & Pepper style)
-  'ДИЗАЙН, КОД И БРЕНДИНГ': 'DESIGN, CODE & BRANDING',
   'СВЯЗАТЬСЯ:': 'CONTACT:',
-  'НАПРЯМУЮ, БЕЗ МЕНЕДЖЕРОВ': 'DIRECTLY, NO MIDDLEMEN',
   'ПРОЕКТИРУЮ И СОБИРАЮ САЙТЫ,': 'DESIGNING & BUILDING WEBSITES,',
   'АЙДЕНТИКУ И КАРТОЧКИ WB / OZON': 'BRAND IDENTITY & MARKETPLACE CARDS',
   'Кейсы': 'Cases',
@@ -348,8 +448,6 @@ const RU_TO_EN: Record<string, string> = {
   'АВИТО': 'VERIFIED',
   'Процесс': 'Process',
   'КАК ИДЁМ': 'WORKFLOW',
-  'Оферта': 'Offer',
-  'Конфиденциальность': 'Privacy',
   'Соглашение': 'Terms',
 
   // Cookie Banner
@@ -360,7 +458,6 @@ const RU_TO_EN: Record<string, string> = {
 
   // Folders
   'Сайты на коде': 'Coded Websites',
-  'Сайты': 'Websites',
   'Figma + Чистый код': 'Figma + Clean Code',
   'Сайты под ключ от прототипа и дизайна в Figma до быстрой адаптивной вёрстки и запуска.':
     'Turnkey websites from Figma prototypes to fast responsive code and launch.',
@@ -400,7 +497,6 @@ const RU_TO_EN: Record<string, string> = {
   'Сайт под ключ': 'Turnkey Website',
   'Делаю лендинги, сайты и интернет-магазины под ключ: от макета в Figma до быстрого кода, оплаты и админки. Без тормозных конструкторов.':
     'End-to-end landing pages, sites, and online stores: Figma design, clean code, payments, and admin panels. No sluggish builders.',
-  'от 7 дней': 'from 7 days',
   'Figma + Код': 'Figma + Code',
   'Продуманная структура, каталог, корзина и живые тексты без воды':
     'Clear structure, product catalog, cart, and sharp copy',
@@ -415,7 +511,6 @@ const RU_TO_EN: Record<string, string> = {
   'Нарисую знак, за который не стыдно ни в мелкой аватарке, ни на вывеске. Отдам все исходники в векторе.':
     'A mark that works as a tiny avatar and on a storefront sign. Delivered with full vector source files.',
   '3-5 дней': '3-5 days',
-  'Брендинг': 'Branding',
   '2-3 разных направления на выбор': '2-3 distinct visual directions to choose from',
   'Исходники в SVG, PDF и PNG на прозрачном фоне': 'Vector SVG, PDF, and transparent PNG sources',
   'Рабочая пара шрифтов и фирменные цвета': 'Curated font pairing and brand color palette',
@@ -774,6 +869,9 @@ function syncToggleButtons(lang: Lang) {
   document.querySelectorAll<HTMLElement>('[data-lang-toggle]').forEach((btn) => {
     btn.dataset.lang = lang;
     btn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+    if (btn.classList.contains('glass-lang')) {
+      btn.textContent = lang.toUpperCase();
+    }
   });
 }
 

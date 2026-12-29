@@ -1,17 +1,27 @@
 /**
- * Klein Column Stairs cross-route transition for Astro ClientRouter.
- * Lazily mounts the 5-column curtain onto <html> only during cross-route
- * navigation so initial page load keeps zero extra DOM nodes and 0ms LCP cost.
+ * Unified Organic Pixel Mosaic Cross-Route Transitions for Astro ClientRouter.
+ * Matches the homepage square pixel mosaic (~19 columns on 1440px, matte charcoal #070707..#1D1D1D)
+ * across every route navigation on the site (zero 5-column curtain, zero text overlay).
  */
 
-const EASE_EXPO = 'cubic-bezier(0.83, 0, 0.17, 1)';
-const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+interface MosaicTile {
+  x: number;
+  y: number;
+  size: number;
+  coverDelay: number;
+  revealDelay: number;
+  dur: number;
+  baseTone: number;
+  shimmerTone: number;
+}
 
 let bound = false;
-let curtainEl: HTMLElement | null = null;
-let colEls: HTMLElement[] = [];
-let wordEl: HTMLElement | null = null;
-let isCurtainActive = false;
+let canvasEl: HTMLCanvasElement | null = null;
+let activeTiles: MosaicTile[] = [];
+let activeW = 0;
+let activeH = 0;
+let rafId = 0;
+let isMosaicActive = false;
 let navEpoch = 0;
 let safetyTimer = 0;
 
@@ -24,184 +34,187 @@ function normalizePath(path: string): string {
   return clean || '/';
 }
 
-function resolveRouteLabel(pathname: string): string {
-  const isEn = document.documentElement.lang === 'en';
-  const clean = normalizePath(pathname);
+function ensureCanvas(): HTMLCanvasElement {
+  if (canvasEl && document.documentElement.contains(canvasEl)) return canvasEl;
+  document.getElementById('vp-route-mosaic')?.remove();
 
-  if (clean === '/') return 'BYPETROV';
-  if (clean === '/blog') return isEn ? 'BLOG' : 'БЛОГ';
-  if (clean.startsWith('/blog/')) return isEn ? 'ARTICLE' : 'СТАТЬЯ';
-  if (clean === '/case/focus') return isEn ? 'FOCUS' : 'ФОКУС';
-  if (clean === '/case/duplex') return 'DЮПЛЕКС';
-  if (clean === '/case/kinishop') return 'KINI';
-  if (clean === '/case/cocos') return 'COCOS BEAUTY';
-  if (clean.startsWith('/case/')) return isEn ? 'CASE' : 'КЕЙС';
-  if (clean === '/portfolio/web') return isEn ? 'WEBSITES' : 'САЙТЫ';
-  if (clean === '/portfolio/logo') return isEn ? 'LOGOTYPES' : 'ЛОГОТИПЫ';
-  if (clean === '/portfolio/info') return isEn ? 'INFOGRAPHICS' : 'ИНФОГРАФИКА';
-  if (clean === '/portfolio/ads') return isEn ? 'CREATIVES' : 'КРЕАТИВЫ';
-  if (clean.startsWith('/portfolio/')) return isEn ? 'CASES' : 'КЕЙСЫ';
-  if (clean.startsWith('/services/')) return isEn ? 'SERVICES' : 'УСЛУГИ';
-  if (clean === '/about') return isEn ? 'ABOUT' : 'ОБО МНЕ';
-  return 'BYPETROV';
+  const c = document.createElement('canvas');
+  c.id = 'vp-route-mosaic';
+  c.setAttribute('aria-hidden', 'true');
+  c.style.cssText =
+    'position:fixed;inset:0;width:100%;height:100%;z-index:99999;pointer-events:none;display:none;';
+  document.documentElement.appendChild(c);
+  canvasEl = c;
+  return c;
 }
 
-function ensureCurtain(): void {
-  if (curtainEl && document.documentElement.contains(curtainEl)) return;
+function buildTiles(w: number, h: number): MosaicTile[] {
+  const cols = Math.max(10, Math.round(w / 76));
+  const tile = w / cols;
+  const rows = Math.ceil(h / tile);
+  const cx = cols * 0.5;
+  const cy = rows * 0.48;
+  const maxDist = Math.hypot(cx, cy) || 1;
 
-  const existing = document.getElementById('vp-route-curtain');
-  if (existing) existing.remove();
+  const tiles: MosaicTile[] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const dist = Math.hypot(c + 0.5 - cx, r + 0.5 - cy) / maxDist;
+      const cluster =
+        Math.sin(Math.floor(c / 2) * 12.9898 + Math.floor(r / 2) * 78.233) * 43758.5453;
+      const clusterRand = cluster - Math.floor(cluster);
+      const rand = Math.random();
 
-  const root = document.createElement('div');
-  root.id = 'vp-route-curtain';
-  root.className = 'vp-route-curtain';
-  root.setAttribute('aria-hidden', 'true');
+      const coverDelay = (1 - dist) * 0.06 + clusterRand * 0.08 + rand * 0.09;
+      const revealDelay = 0.02 + dist * 0.14 + clusterRand * 0.15 + rand * 0.18;
+      const dur = 0.10 + Math.random() * 0.08;
+      const baseTone = 7 + Math.floor(Math.random() * 11);
+      const shimmerTone = baseTone + 6 + Math.floor(Math.random() * 10);
 
-  const colsWrap = document.createElement('div');
-  colsWrap.className = 'vp-route-cols';
-
-  colEls = [];
-  for (let i = 0; i < 5; i++) {
-    const col = document.createElement('div');
-    col.className = i === 2 ? 'vp-route-col vp-route-col--accent' : 'vp-route-col';
-    colsWrap.appendChild(col);
-    colEls.push(col);
+      tiles.push({
+        x: c * tile,
+        y: r * tile,
+        size: tile + 0.6,
+        coverDelay,
+        revealDelay,
+        dur,
+        baseTone,
+        shimmerTone,
+      });
+    }
   }
-
-  const wordBox = document.createElement('div');
-  wordBox.className = 'vp-route-word';
-  const wordMask = document.createElement('div');
-  wordMask.className = 'vp-route-word-mask';
-  const wordInner = document.createElement('div');
-  wordInner.className = 'vp-route-word-inner';
-  wordMask.appendChild(wordInner);
-  wordBox.appendChild(wordMask);
-  wordEl = wordInner;
-
-  root.appendChild(colsWrap);
-  root.appendChild(wordBox);
-  document.documentElement.appendChild(root);
-  curtainEl = root;
+  return tiles;
 }
 
-function cancelCurtainAnimations(): void {
-  colEls.forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
-  wordEl?.getAnimations().forEach((a) => a.cancel());
-}
-
-function hideCurtainImmediate(): void {
+function hideMosaicImmediate(): void {
   if (safetyTimer) {
     window.clearTimeout(safetyTimer);
     safetyTimer = 0;
   }
-  cancelCurtainAnimations();
-  if (curtainEl) {
-    curtainEl.classList.remove('is-active');
+  if (rafId) {
+    cancelAnimationFrame(rafId);
+    rafId = 0;
   }
-  colEls.forEach((c) => {
-    c.style.transform = 'translate3d(0, 102%, 0)';
-  });
-  if (wordEl) {
-    wordEl.style.transform = 'translate3d(0, 110%, 0)';
-    wordEl.style.opacity = '1';
+  if (canvasEl) {
+    const ctx = canvasEl.getContext('2d');
+    ctx?.clearRect(0, 0, canvasEl.width, canvasEl.height);
+    canvasEl.style.display = 'none';
   }
-  isCurtainActive = false;
+  isMosaicActive = false;
 }
 
-async function playCover(pathname: string, epoch: number): Promise<void> {
-  ensureCurtain();
-  if (!curtainEl || !wordEl) return;
+function playCover(epoch: number): Promise<void> {
+  return new Promise((resolve) => {
+    const c = ensureCanvas();
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    activeW = w;
+    activeH = h;
+    c.width = w;
+    c.height = h;
+    c.style.display = 'block';
 
-  cancelCurtainAnimations();
-  wordEl.textContent = resolveRouteLabel(pathname);
-  wordEl.style.transform = 'translate3d(0, 110%, 0)';
-  wordEl.style.opacity = '1';
-  colEls.forEach((c) => {
-    c.style.transform = 'translate3d(0, 102%, 0)';
+    const ctx = c.getContext('2d');
+    if (!ctx) {
+      resolve();
+      return;
+    }
+
+    activeTiles = buildTiles(w, h);
+    const start = performance.now();
+
+    function frame(now: number): void {
+      if (epoch !== navEpoch) {
+        resolve();
+        return;
+      }
+      const t = (now - start) * 0.001;
+      ctx!.clearRect(0, 0, w, h);
+
+      let pending = 0;
+      for (let i = 0; i < activeTiles.length; i++) {
+        const o = activeTiles[i];
+        const p = (t - o.coverDelay) / o.dur;
+        if (p <= 0) {
+          pending++;
+          continue;
+        }
+        const clamped = p >= 1 ? 1 : p;
+        if (clamped < 1) pending++;
+        const alpha = Math.pow(clamped, 0.75);
+        const tone = Math.round(
+          o.baseTone + (o.shimmerTone - o.baseTone) * Math.sin(clamped * Math.PI)
+        );
+        ctx!.fillStyle = `rgba(${tone},${tone},${tone},${alpha.toFixed(3)})`;
+        ctx!.fillRect(o.x, o.y, o.size, o.size);
+      }
+
+      if (pending > 0 && t < 0.42) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        // Ensure solid full cover frame before DOM swap
+        for (let i = 0; i < activeTiles.length; i++) {
+          const o = activeTiles[i];
+          ctx!.fillStyle = `rgb(${o.baseTone},${o.baseTone},${o.baseTone})`;
+          ctx!.fillRect(o.x, o.y, o.size, o.size);
+        }
+        resolve();
+      }
+    }
+
+    rafId = requestAnimationFrame(frame);
   });
-  curtainEl.classList.add('is-active');
-
-  const currentMain = document.querySelector<HTMLElement>('main');
-  if (currentMain && typeof currentMain.animate === 'function') {
-    currentMain.animate(
-      [
-        { transform: 'translate3d(0, 0, 0) scale(1)' },
-        { transform: 'translate3d(0, -16px, 0) scale(0.985)' },
-      ],
-      { duration: 260, easing: EASE_OUT }
-    );
-  }
-
-  const colsDone = Promise.all(
-    colEls.map(
-      (col, idx) =>
-        col.animate(
-          [
-            { transform: 'translate3d(0, 102%, 0)' },
-            { transform: 'translate3d(0, 0%, 0)' },
-          ],
-          { duration: 260, delay: idx * 22, easing: EASE_EXPO, fill: 'forwards' }
-        ).finished
-    )
-  );
-
-  const wordDone = wordEl.animate(
-    [
-      { transform: 'translate3d(0, 112%, 0)' },
-      { transform: 'translate3d(0, 0%, 0)' },
-    ],
-    { duration: 210, delay: 140, easing: EASE_OUT, fill: 'forwards' }
-  ).finished;
-
-  await Promise.all([colsDone, wordDone]);
-  if (epoch !== navEpoch) return;
 }
 
-async function playReveal(epoch: number): Promise<void> {
-  if (!curtainEl || !wordEl) {
-    isCurtainActive = false;
+function playReveal(epoch: number): void {
+  const c = canvasEl;
+  if (!c) {
+    isMosaicActive = false;
+    return;
+  }
+  const ctx = c.getContext('2d');
+  if (!ctx) {
+    hideMosaicImmediate();
     return;
   }
 
-  const nextMain = document.querySelector<HTMLElement>('main');
-  if (nextMain && typeof nextMain.animate === 'function') {
-    nextMain.animate(
-      [
-        { transform: 'translate3d(0, 20px, 0)' },
-        { transform: 'translate3d(0, 0, 0)' },
-      ],
-      { duration: 340, delay: 50, easing: EASE_OUT }
-    );
-  }
+  const w = activeW || window.innerWidth;
+  const h = activeH || window.innerHeight;
+  if (!activeTiles.length) activeTiles = buildTiles(w, h);
 
-  try {
-    const wordOut = wordEl.animate(
-      [
-        { transform: 'translate3d(0, 0%, 0)' },
-        { transform: 'translate3d(0, -112%, 0)' },
-      ],
-      { duration: 160, delay: 20, easing: EASE_EXPO, fill: 'forwards' }
-    ).finished;
+  const start = performance.now();
+  function frame(now: number): void {
+    if (epoch !== navEpoch) return;
+    const t = (now - start) * 0.001;
+    ctx!.clearRect(0, 0, w, h);
 
-    const colsOut = Promise.all(
-      colEls.map(
-        (col, idx) =>
-          col.animate(
-            [
-              { transform: 'translate3d(0, 0%, 0)' },
-              { transform: 'translate3d(0, -104%, 0)' },
-            ],
-            { duration: 280, delay: 110 + (4 - idx) * 20, easing: EASE_EXPO, fill: 'forwards' }
-          ).finished
-      )
-    );
+    let alive = 0;
+    for (let i = 0; i < activeTiles.length; i++) {
+      const o = activeTiles[i];
+      const p = (t - o.revealDelay) / o.dur;
+      if (p >= 1) continue;
+      alive++;
 
-    await Promise.all([wordOut, colsOut]);
-  } finally {
-    if (epoch === navEpoch) {
-      hideCurtainImmediate();
+      let alpha = 1;
+      let tone = o.baseTone;
+      if (p > 0) {
+        alpha = 1 - Math.pow(p, 1.5);
+        tone = Math.round(
+          o.baseTone + (o.shimmerTone - o.baseTone) * Math.sin(p * Math.PI)
+        );
+      }
+      ctx!.fillStyle = `rgba(${tone},${tone},${tone},${alpha.toFixed(3)})`;
+      ctx!.fillRect(o.x, o.y, o.size, o.size);
+    }
+
+    if (alive > 0 && t < 0.78) {
+      rafId = requestAnimationFrame(frame);
+    } else if (epoch === navEpoch) {
+      hideMosaicImmediate();
     }
   }
+
+  rafId = requestAnimationFrame(frame);
 }
 
 export function initRouteTransitions(): void {
@@ -217,7 +230,7 @@ export function initRouteTransitions(): void {
     };
 
     if (!event.to || prefersReduced()) {
-      hideCurtainImmediate();
+      hideMosaicImmediate();
       return;
     }
 
@@ -226,50 +239,37 @@ export function initRouteTransitions(): void {
     }
 
     const epoch = ++navEpoch;
-    isCurtainActive = true;
+    isMosaicActive = true;
     if (safetyTimer) window.clearTimeout(safetyTimer);
     safetyTimer = window.setTimeout(() => {
-      if (epoch === navEpoch) hideCurtainImmediate();
-    }, 2500);
+      if (epoch === navEpoch) hideMosaicImmediate();
+    }, 2200);
 
     const origLoader = event.loader;
-
     event.signal.addEventListener(
       'abort',
       () => {
-        if (epoch === navEpoch) hideCurtainImmediate();
+        if (epoch === navEpoch) hideMosaicImmediate();
       },
       { once: true }
     );
 
     event.loader = async () => {
       try {
-        await Promise.all([origLoader(), playCover(event.to.pathname, epoch)]);
+        await Promise.all([origLoader(), playCover(epoch)]);
       } catch (err) {
-        if (epoch === navEpoch) hideCurtainImmediate();
+        if (epoch === navEpoch) hideMosaicImmediate();
         throw err;
       }
-      if (event.signal.aborted && epoch === navEpoch) {
-        hideCurtainImmediate();
-      }
+      if (event.signal.aborted && epoch === navEpoch) hideMosaicImmediate();
     };
   });
 
-  document.addEventListener('astro:before-swap', (ev) => {
-    if (!isCurtainActive) return;
-    const event = ev as Event & { viewTransition?: { skipTransition?: () => void } };
-    try {
-      event.viewTransition?.skipTransition?.();
-    } catch {}
-  });
-
   document.addEventListener('astro:after-swap', () => {
-    if (!isCurtainActive) return;
+    if (!isMosaicActive) return;
     const epoch = navEpoch;
     requestAnimationFrame(() => {
-      if (epoch === navEpoch && isCurtainActive) {
-        playReveal(epoch);
-      }
+      if (epoch === navEpoch && isMosaicActive) playReveal(epoch);
     });
   });
 }

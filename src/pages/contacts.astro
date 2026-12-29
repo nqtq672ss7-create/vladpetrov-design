@@ -1,0 +1,331 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeaderV2 from '../components/v2/HeaderV2.astro';
+import FooterV2 from '../components/v2/FooterV2.astro';
+import BriefFormV2 from '../components/v2/BriefFormV2.astro';
+import BrandMark from '../components/v2/BrandMark.astro';
+import { contacts } from '../data/contacts';
+
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: 'https://bypetrov.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Контакты', item: 'https://bypetrov.com/contacts/' },
+  ],
+};
+---
+
+<BaseLayout
+  title="Контакты: обсудить проект напрямую | BYPETROV"
+  description="Связаться с Владиславом Петровым напрямую в Telegram (@vladpetroov), по почте hello@bypetrov.com или через быстрый бриф на сайте."
+  jsonLd={breadcrumbSchema}
+>
+  <HeaderV2 active="contacts" />
+
+  <main class="v2-subpage-main" id="top">
+    <div class="v2-wrap">
+      <div class="ct-split">
+        <!-- LEFT: Monumental Airy Editorial Channels -->
+        <div class="ct-left">
+          <header class="ct-hero">
+            <h1 class="ct-title">КОНТАКТЫ</h1>
+            <p class="ct-sub">Напрямую, без менеджеров. В Telegram отвечаю за 15-30 минут.</p>
+          </header>
+
+          <div class="ct-channels">
+            <a href={contacts.telegram} target="_blank" rel="noreferrer" class="ct-row" data-ym-goal="contacts_tg_click">
+              <span class="ct-row-kicker">Telegram</span>
+              <strong class="ct-row-val">{contacts.telegramUsername}</strong>
+              <span class="ct-row-arr" aria-hidden="true">↗</span>
+            </a>
+
+            <a href={`mailto:${contacts.email}`} class="ct-row" data-copy={contacts.email}>
+              <span class="ct-row-kicker">Почта</span>
+              <strong class="ct-row-val">{contacts.email}</strong>
+              <span class="ct-row-arr ct-row-copy" aria-hidden="true">Копировать</span>
+            </a>
+
+            <div class="ct-row ct-row--static">
+              <span class="ct-row-kicker">Формат</span>
+              <strong class="ct-row-val">{contacts.city} · {contacts.legalStatus}</strong>
+              <span class="ct-row-arr" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Airy Archival QR Monolith (Zero Clutter) -->
+        <aside class="ct-monolith" aria-label="QR-код Telegram">
+          <div class="ct-mono-top">
+            <BrandMark width={32} height={26} />
+            <div class="ct-mono-clock">
+              <span class="ct-clock-val" id="ctLiveTime">--:--</span>
+              <span class="ct-clock-tz">MSK</span>
+            </div>
+          </div>
+
+          <a href={contacts.telegram} target="_blank" rel="noreferrer" class="ct-qr-stage" data-ym-goal="contacts_qr_click">
+            <div class="ct-qr-plate">
+              <img src="/qr-telegram.svg" alt="QR-код Telegram @vladpetroov" width="164" height="164" decoding="async" />
+            </div>
+            <div class="ct-qr-foot">
+              <span class="ct-qr-handle">{contacts.telegramUsername}</span>
+              <span class="ct-qr-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        </aside>
+      </div>
+    </div>
+
+    <section class="contact-section" id="contact" style="padding-top:16px;">
+      <BriefFormV2 heading="ЗАПОЛНИТЬ БРИФ" />
+      <FooterV2 />
+    </section>
+  </main>
+
+  <script>
+    import { initEstimatorAndBrief } from '../scripts/v2Brief';
+    let cleanup: (() => void) | null = null;
+    let clockTimer: number | null = null;
+
+    function startMskClock() {
+      if (clockTimer) window.clearInterval(clockTimer);
+      const el = document.getElementById('ctLiveTime');
+      if (!el) return;
+      const fmt = new Intl.DateTimeFormat('ru-RU', {
+        timeZone: 'Europe/Moscow',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+      const update = () => {
+        el.textContent = fmt.format(new Date());
+      };
+      update();
+      clockTimer = window.setInterval(update, 15000);
+    }
+
+    document.addEventListener('astro:before-swap', () => {
+      cleanup?.();
+      cleanup = null;
+      if (clockTimer) {
+        window.clearInterval(clockTimer);
+        clockTimer = null;
+      }
+    });
+    document.addEventListener('astro:page-load', () => {
+      cleanup?.();
+      cleanup = initEstimatorAndBrief();
+      startMskClock();
+    });
+    startMskClock();
+  </script>
+</BaseLayout>
+
+<style>
+  .ct-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: clamp(48px, 7vw, 128px);
+    align-items: end;
+    padding-top: clamp(16px, 3vh, 36px);
+    margin-bottom: clamp(88px, 13vh, 148px);
+  }
+
+  .ct-hero { max-width: 620px; margin-bottom: clamp(48px, 7vh, 76px); }
+  .ct-title {
+    margin: 0 0 18px;
+    font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+    font-weight: 250;
+    letter-spacing: -0.038em;
+    line-height: 0.92;
+  }
+  .ct-sub {
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.55;
+    font-weight: 320;
+    color: rgba(255, 255, 255, 0.52);
+  }
+
+  .ct-channels {
+    display: flex;
+    flex-direction: column;
+  }
+  .ct-row {
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    padding: 28px 0;
+    text-decoration: none;
+    color: #FFFFFF;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 20px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ct-row:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .ct-row::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #FFFFFF;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  a.ct-row:hover { transform: translateX(6px); }
+  a.ct-row:hover::before { transform: scaleX(1); }
+
+  .ct-row-kicker {
+    font-size: 11px;
+    font-weight: 450;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.36);
+  }
+  .ct-row-val {
+    font-size: clamp(1.25rem, 1.85vw, 1.7rem);
+    font-weight: 320;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .ct-row--static .ct-row-val {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  }
+  .ct-row-arr {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.42);
+    transition: color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ct-row-copy {
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+  }
+  a.ct-row:hover .ct-row-arr {
+    color: #FFFFFF;
+    transform: translate(2px, -2px);
+  }
+
+  /* Airy Archival QR Monolith (Frameless, Quiet, Monumental) */
+  .ct-monolith {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 44px;
+    padding-bottom: 6px;
+  }
+
+  .ct-mono-top {
+    width: 100%;
+    max-width: 248px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
+  }
+
+  .ct-mono-clock {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .ct-clock-val {
+    font-size: 15px;
+    font-weight: 420;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .ct-clock-tz {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  .ct-qr-stage {
+    width: 100%;
+    max-width: 248px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-decoration: none;
+    color: #FFFFFF;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ct-qr-stage:hover {
+    transform: translateY(-4px);
+  }
+
+  .ct-qr-plate {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 22px;
+    background: #EAEAE6;
+    display: grid;
+    place-items: center;
+  }
+  .ct-qr-plate img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  .ct-qr-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2px;
+  }
+  .ct-qr-handle {
+    font-size: 13px;
+    font-weight: 440;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.64);
+    transition: color 0.25s ease;
+  }
+  .ct-qr-arrow {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.42);
+    transition: color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ct-qr-stage:hover .ct-qr-handle,
+  .ct-qr-stage:hover .ct-qr-arrow {
+    color: #FFFFFF;
+  }
+  .ct-qr-stage:hover .ct-qr-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 960px) {
+    .ct-split {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 56px;
+    }
+    .ct-monolith {
+      align-items: flex-start;
+    }
+  }
+  @media (max-width: 560px) {
+    .ct-row {
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      padding: 22px 0;
+    }
+    .ct-row-kicker {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
