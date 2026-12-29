@@ -2470,13 +2470,17 @@
       .cat-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 14px;
+        gap: 10px 16px;
         max-width: none;
       }
       .cat-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 4px 2px;
         font-size: 11px;
         letter-spacing: 0.04em;
-        opacity: 0.64;
+        opacity: 0.82;
       }
 
       /* Section 02: Cases */
@@ -3419,11 +3423,11 @@
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.44);
+  color: rgba(255, 255, 255, 0.72);
   margin-bottom: 14px;
 }
 .proc-dot {
-  opacity: 0.5;
+  opacity: 0.68;
 }
 .proc-name {
   margin: 0 0 18px;
@@ -3437,7 +3441,7 @@
 .proc-word {
   display: inline-block;
   margin-right: 0.24em;
-  color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.56);
   transition: color 0.55s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.55s ease;
 }
 .proc-word.is-on {
@@ -3450,7 +3454,7 @@
   font-size: 15.5px;
   line-height: 1.62;
   font-weight: 320;
-  color: rgba(255, 255, 255, 0.64);
+  color: rgba(255, 255, 255, 0.76);
 }
 .proc-artifact {
   display: flex;
@@ -3463,7 +3467,7 @@
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.70);
 }
 .proc-art-val {
   font-size: clamp(1.1rem, 1.55vw, 1.42rem);

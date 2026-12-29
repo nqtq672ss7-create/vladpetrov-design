@@ -479,7 +479,7 @@ export function initV2Home() {
           const persp = rx ? 'perspective(1150px) ' : '';
           const rotPart = rx ? ` rotateX(${rx.toFixed(2)}deg)` : '';
           const scPart = sc !== 1 ? ` scale(${sc.toFixed(3)})` : '';
-          el.style.opacity = (0.08 + ease * 0.92).toFixed(3);
+          el.style.opacity = (0.50 + ease * 0.50).toFixed(3);
           el.style.transform = `${persp}translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)${rotPart}${scPart}`;
           el.style.filter = `blur(${blur.toFixed(1)}px)`;
         }
@@ -527,6 +527,17 @@ export function initV2Home() {
 
         // 1. Cases, Services & Reviews glide up together over the TRULY sticky Hero (-22vh parallax boost, zero gaps)
         let liftSection = 0;
+        // Batch layout reads BEFORE any style writes to prevent forced reflow
+        const preEstRect = (estimateSection && estArcStage && estPanelEl && !reducedMotion)
+          ? estimateSection.getBoundingClientRect()
+          : null;
+        const preProcRect = (procSpineWrap && procSpineBeam && procSpineHead && !reducedMotion)
+          ? procSpineWrap.getBoundingClientRect()
+          : null;
+        const preProcRowRects = preProcRect
+          ? procRows.map((row) => row.getBoundingClientRect())
+          : null;
+
         if (casesSection && !reducedMotion) {
           const boostP = Math.min(1, Math.max(0, sy / (vh * 0.95)));
           const boostEase = 1 - Math.pow(1 - boostP, 2.2);
@@ -548,25 +559,23 @@ export function initV2Home() {
         }
 
         // 1a. Subtle opposing vertical depth parallax inside #estimate
-        if (estimateSection && estArcStage && estPanelEl && !reducedMotion) {
-          const er = estimateSection.getBoundingClientRect();
-          const eMid = er.top + er.height * 0.5;
+        if (preEstRect && estArcStage && estPanelEl) {
+          const eMid = preEstRect.top + preEstRect.height * 0.5;
           const eNorm = Math.max(-1, Math.min(1, (eMid - vh * 0.5) / (vh * 0.85)));
           estArcStage.style.transform = `translate3d(0, ${(eNorm * 22).toFixed(1)}px, 0)`;
           estPanelEl.style.transform = `translate3d(0, ${(-eNorm * 16).toFixed(1)}px, 0)`;
         }
 
         // 1b. Luminous Spine & Counter-Parallax (#process)
-        if (procSpineWrap && procSpineBeam && procSpineHead && !reducedMotion) {
-          const r = procSpineWrap.getBoundingClientRect();
-          const rawSpine = Math.max(0, Math.min(1, (vh * 0.55 - r.top) / Math.max(1, r.height)));
+        if (preProcRect && preProcRowRects && procSpineBeam && procSpineHead) {
+          const rawSpine = Math.max(0, Math.min(1, (vh * 0.55 - preProcRect.top) / Math.max(1, preProcRect.height)));
           procSpineSmooth += (rawSpine - procSpineSmooth) * 0.14;
           procSpineBeam.style.transform = `scaleY(${procSpineSmooth.toFixed(4)})`;
-          procSpineHead.style.transform = `translate(-50%, ${(procSpineSmooth * r.height).toFixed(1)}px)`;
+          procSpineHead.style.transform = `translate(-50%, ${(procSpineSmooth * preProcRect.height).toFixed(1)}px)`;
 
           for (let i = 0; i < procRows.length; i++) {
             const row = procRows[i];
-            const rr = row.getBoundingClientRect();
+            const rr = preProcRowRects[i];
             const rowMid = rr.top + rr.height * 0.5;
             const prog = Math.max(0, Math.min(1, (vh * 0.88 - rowMid) / (vh * 0.52)));
             row.classList.toggle('is-lit', rowMid < vh * 0.58);
@@ -578,7 +587,7 @@ export function initV2Home() {
             }
 
             const offset = (1 - prog) * 38;
-            const op = Math.max(0.28, Math.min(1, 0.28 + prog * 0.72)).toFixed(3);
+            const op = Math.max(0.74, Math.min(1, 0.74 + prog * 0.26)).toFixed(3);
             const shifts = row.querySelectorAll('[data-proc-shift]');
             for (let si = 0; si < shifts.length; si++) {
               const el = shifts[si];
