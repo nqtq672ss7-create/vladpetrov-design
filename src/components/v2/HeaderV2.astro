@@ -42,6 +42,14 @@ const { active = 'home' } = Astro.props;
       <span></span>
     </button>
   </div>
+
+  <nav class="m-mob-subnav" aria-label="Быстрая навигация">
+    <a href="/portfolio/" class={`m-mob-sublink${active === 'portfolio' ? ' is-active' : ''}`}>Портфолио</a>
+    <a href="/services/" class={`m-mob-sublink${active === 'services' ? ' is-active' : ''}`}>Услуги</a>
+    <a href="/blog/" class={`m-mob-sublink${active === 'blog' ? ' is-active' : ''}`}>Блог</a>
+    <a href="/contacts/" class={`m-mob-sublink${active === 'contacts' ? ' is-active' : ''}`}>Контакты</a>
+    <a href={contacts.telegram} target="_blank" rel="noreferrer" class="m-mob-sublink" data-ym-goal="header_tg_click">Telegram</a>
+  </nav>
 </header>
 
 <div class="m-drawer" id="mobileDrawer" aria-hidden="true">
