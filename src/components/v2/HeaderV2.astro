@@ -73,3 +73,15 @@ const { active = 'home' } = Astro.props;
     </div>
   </div>
 </div>
+
+<style is:global>
+  @media (max-width: 820px) {
+    .m-nav-bar {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border-bottom: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+</style>

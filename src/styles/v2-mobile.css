@@ -5,8 +5,7 @@
    ============================================================ */
 
 .est-arc-svg-mob,
-.m-mob-subnav,
-.case-mob-meta {
+.m-mob-subnav {
   display: none;
 }
 
@@ -318,57 +317,44 @@
     opacity: 1;
   }
 
-  /* 4. Selected Cases: ultra-clean editorial framing (100% unobstructed image + centered caption below) */
+  /* 4. Selected Cases: widescreen desktop-grade framing, crisp image, tags + white pill + marquee */
   .cases-section {
-    padding: 56px var(--inset) 64px;
+    padding: 52px var(--inset) 64px;
   }
 
   .cases-header {
     justify-content: center;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .cases-heading {
     text-align: center;
-    font-size: clamp(1.25rem, 5.6vw, 1.55rem);
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
     font-weight: 400;
     letter-spacing: 0.08em;
   }
 
   .cases-stack {
-    gap: 44px;
+    gap: 16px;
   }
 
   .case-card {
-    display: flex;
-    flex-direction: column;
-    height: auto;
-    min-height: 0;
-    border-radius: 0;
-    background: transparent;
-    overflow: visible;
+    height: clamp(248px, 66vw, 320px);
+    min-height: 248px;
+    border-radius: 6px;
   }
 
-  .case-card::after,
-  .case-tags,
-  .case-open-pill,
-  .case-marquee {
-    display: none;
+  .case-card::after {
+    background: rgba(5, 6, 8, 0.22);
   }
 
   .case-bg-wrap {
-    position: relative;
-    left: auto !important;
-    top: auto !important;
+    left: -3% !important;
+    top: -3% !important;
     right: auto !important;
     bottom: auto !important;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    background: #0A0B0D;
+    width: 106%;
+    height: 106%;
   }
 
   .case-bg {
@@ -379,54 +365,54 @@
     object-fit: cover;
   }
 
-  .case-mob-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding-top: 16px;
-    gap: 6px;
+  .case-tags {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    gap: 5px;
   }
 
-  .case-mob-tags {
+  .case-tag {
+    height: 25px;
+    padding: 0 10px;
     font-size: 9.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.42);
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(5, 5, 7, 0.36);
   }
 
-  .case-mob-title {
-    font-size: 16px;
-    font-weight: 400;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #FFFFFF;
+  .case-open-pill {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    height: 32px;
+    padding: 0 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    background: #FFFFFF;
+    color: #050506;
+    border-color: #FFFFFF;
+    opacity: 1;
   }
 
-  .case-mob-link {
-    margin-top: 4px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
-    padding-bottom: 3px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+  .case-title-chunk {
+    font-size: clamp(2.35rem, 11vw, 3.6rem);
+    padding-right: 1.8rem;
   }
 
   .cases-all-wrap {
-    margin-top: 42px;
+    margin-top: 32px;
   }
 
   .cases-all-btn {
-    width: auto;
-    min-width: 210px;
-    height: 44px;
-    padding: 0 28px;
+    width: 100%;
+    max-width: 340px;
+    height: 74px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    font-size: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    font-size: clamp(1.25rem, 5.4vw, 1.7rem);
     font-weight: 400;
-    letter-spacing: 0.14em;
+    letter-spacing: -0.02em;
   }
 
   /* 5. Services: fine Swiss list without chunky pill bubbles */
