@@ -84,25 +84,25 @@ const processSteps = [
 const featuredReviews = [
   {
     author: 'Дмитрий Соколов',
-    category: 'Интернет-магазин · Telegram · апрель 2026',
+    category: 'Интернет-магазин, Telegram',
     avatar: '/avatars/m-02.webp?v=2',
     text: '«Заказывал интернет-магазин цветов на коде, до этого мучились с конструктором. <em>Собрали каталог, корзину и оплату по СБП</em>, заявки сразу падают в телеграм. <em>С телефона открывается моментально</em>, клиенты перестали отваливаться.»',
   },
   {
     author: 'Игорь Белов',
-    category: 'Лендинг и логотип · Авито · Постоянный клиент',
+    category: 'Лендинг и логотип, Авито',
     avatar: '/avatars/m-13.webp?v=2',
     text: '«Второй раз обращаюсь, сначала делали логотип, теперь лендинг под детейлинг. <em>За 9 дней запустили на моём домене</em>, подключили метрику и формы. <em>Окупился с первых двух машин.</em>»',
   },
   {
     author: 'Артур Альфизович',
-    category: 'Инфографика и соцсети · Авито · Сделка состоялась',
+    category: 'Инфографика, Авито',
     avatar: '/avatars/m-15.webp?v=2',
     text: '«Попросил сделать инфографику для своих услуг, <em>результат превзошёл ожидания</em>. Все правки выполнялись сразу. Влад помогал с идеями, <em>придумал даже отдельный слайд</em>. Советую.»',
   },
   {
     author: 'Анна Вадимовна',
-    category: 'Упаковка и инфографика · Авито · Сделка состоялась',
+    category: 'Упаковка и инфографика, Авито',
     avatar: '/avatars/w-01.webp?v=2',
     text: '«<em>Всё быстро, ясно и по делу.</em> Прислушался к пожеланиям и корректно довёл до нужного результата. До этого обращалась ко многим исполнителям и получала отказы. <em>Владислав, вы мастер своего дела.</em>»',
   },
@@ -456,7 +456,7 @@ const featuredReviews = [
 
         <div class="rev-avito-foot">
           <a href={contacts.avito} target="_blank" rel="noreferrer" class="rev-avito-link">
-            Профиль и отзывы (рейтинг 5.0) на Авито ↗
+            Профиль и отзывы 5.0 на Авито ↗
           </a>
         </div>
       </div>
@@ -493,7 +493,7 @@ const featuredReviews = [
 
         <div class="rev-avito-foot">
           <a href={contacts.avito} target="_blank" rel="noreferrer" class="rev-avito-link">
-            Профиль и отзывы (рейтинг 5.0) на Авито ↗
+            Профиль и отзывы 5.0 на Авито ↗
           </a>
         </div>
       </div>
@@ -609,9 +609,8 @@ const featuredReviews = [
       justify-content: center;
     }
     .rev-avito-link {
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: -0.005em;
       color: rgba(255, 255, 255, 0.72);
       text-decoration: none;
       padding-bottom: 4px;
@@ -628,6 +627,26 @@ const featuredReviews = [
         top: 0;
         transform: translate(-50%, 0);
       }
+    }
+  </style>
+
+  <style is:global>
+    /* Clean sentence-case labels instead of wide-tracked uppercase eyebrows */
+    .rev-tele-cat,
+    .proc-kicker,
+    .proc-art-label,
+    .est-optic-label,
+    .est-scope-kicker,
+    .blog-meta {
+      text-transform: none !important;
+      letter-spacing: -0.005em !important;
+      font-size: 13px !important;
+      font-weight: 400 !important;
+    }
+    .proc-art-label,
+    .est-optic-label,
+    .est-scope-kicker {
+      color: rgba(255, 255, 255, 0.46) !important;
     }
   </style>
 
