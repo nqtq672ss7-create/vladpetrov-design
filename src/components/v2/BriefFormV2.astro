@@ -17,9 +17,9 @@ const servicesList = [
   'Интернет-магазин',
   'Сайт или лендинг',
   'Telegram Mini App',
-  'Приложение',
   'ИИ и автоматизация',
   'Брендинг',
+  'Карточки WB и Ozon',
   'Нужна консультация',
   'Другое',
 ];
@@ -114,7 +114,7 @@ const servicesList = [
     <div class="seg-wrap" id="briefSeg">
       <div class="seg-thumb" id="briefSegThumb"></div>
       <button type="button" class="seg-btn is-active" data-idx="0" data-ph="Ник в Telegram (@username)">Telegram</button>
-      <button type="button" class="seg-btn" data-idx="1" data-ph="Номер телефона для WhatsApp">WhatsApp</button>
+      <button type="button" class="seg-btn" data-idx="1" data-ph="Ваш Email для ответа">Email</button>
       <button type="button" class="seg-btn" data-idx="2" data-ph="Номер телефона для звонка">Позвонить</button>
     </div>
 
@@ -134,14 +134,14 @@ const servicesList = [
     </button>
 
     <label class="consent-row">
-      <input type="checkbox" id="briefConsent" checked required />
+      <input type="checkbox" id="briefConsent" required />
       <span class="consent-box">
         <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
           <path d="M2.2 6.2L4.8 8.8L9.8 3.2" stroke="#050505" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </span>
       <span>
-        Я даю <a href="/privacy/">согласие на обработку персональных данных</a> и принимаю политику конфиденциальности
+        Даю отдельное согласие на обработку указанных персональных данных для ответа на заявку (ст. 9 152-ФЗ). <a href="/privacy/">Политика конфиденциальности</a>
       </span>
     </label>
     <div class="brief-toast" id="briefToast" role="status" aria-live="polite"></div>

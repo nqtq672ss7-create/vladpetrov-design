@@ -6,11 +6,12 @@ export const contacts = {
   telegramUsername: "@vladpetroov",
   telegramChannel: "https://t.me/vladpetrovdzn",
   email: "hello@bypetrov.com",
-  backupEmail: "vladislavpetroov723@gmail.com",
+  avito: "https://www.avito.ru/user/6d8f9e5b300ffea22c6f4ead85ee7887/profile",
   behance: "https://www.behance.net/cc9e9130",
   dprofile: "https://dprofile.ru/bypetrov",
   leadEndpoint: "https://functions.yandexcloud.net/d4eol4vdsj50hdcoumkk",
   legalStatus: "Самозанятый (НПД)",
+  inn: "165126911570",
   city: "Казань / Москва",
   availability: "Свободен на 1 проект",
 };

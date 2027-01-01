@@ -388,7 +388,7 @@ const RU_TO_EN: Record<string, string> = {
     'A custom-coded site (Astro, React, Next.js) loads in milliseconds even on slow mobile networks, ranks higher in Google and Yandex, and carries zero monthly builder fees. You pay once and own 100% of the code and domain.',
   'Сколько стоит разработка и как проходит оплата для ИП, ООО и физлиц?':
     'How much does it cost and how does payment work for individuals and companies?',
-  'Точную стоимость и срок называю в Telegram за 15 минут: лендинги и сайты под ключ от 15 000 ₽, интернет-магазины от 35 000 ₽, логотипы от 4 990 ₽. Работаю официально как самозанятый (НПД), выдаю электронный чек из «Мой налог» для бухгалтерии ИП и ООО. Стандартная схема оплаты: 50% на старте и 50% перед переносом готового проекта на ваш домен.':
+  'Точную стоимость и срок называю в Telegram за 15 минут: лендинги и сайты под ключ от 65 000 ₽, интернет-магазины от 120 000 ₽, логотипы от 60 000 ₽. Работаю официально как самозанятый (НПД), выдаю электронный чек из «Мой налог» для бухгалтерии ИП и ООО. Стандартная схема оплаты: 50% на старте и 50% перед переносом готового проекта на ваш домен.':
     'I send an exact quote and timeline in Telegram within 15 minutes: turnkey websites from ₽15,000, online stores from ₽35,000, logos from ₽4,990. Official invoicing is included for both individuals and businesses. Standard split: 50% upfront and 50% before deploying to your domain.',
   'Можно ли подключить онлайн-оплату (ЮKassa, Т-Банк, СБП), корзину и заявки в Telegram?':
     'Can you integrate online checkout, a shopping cart, and Telegram lead notifications?',
@@ -396,7 +396,7 @@ const RU_TO_EN: Record<string, string> = {
     'Yes. For online stores and services I build catalogs, carts, user accounts, admin panels, and official online checkout with automated receipts. Every form submission and order arrives instantly in your Telegram.',
   'Делаете ли вы Telegram-ботов, Mini Apps и мобильные приложения под iOS и Android?':
     'Do you build Telegram bots, Mini Apps, and iOS / Android mobile apps?',
-  'Да, разрабатываю Telegram-ботов и полноценные Telegram Mini Apps с каталогом, записью и оплатой прямо внутри мессенджера (от 15 000 ₽), а также мобильные приложения под iOS и Android от кликабельного прототипа в Figma до публикации в сторах.':
+  'Да, разрабатываю простых Telegram-ботов для заявок (от 15 000 ₽) и полноценные Telegram Mini Apps с каталогом, записью и оплатой прямо внутри мессенджера (от 75 000 ₽).':
     'Yes — I build Telegram bots and full Telegram Mini Apps with catalogs, booking, and in-app checkout (from ₽15,000), as well as iOS and Android apps from interactive Figma prototypes to App Store & Google Play release.',
   'Входит ли SEO-оптимизация в разработку или можно заказать продвижение отдельно?':
     'Is SEO included in web development, or can I order SEO growth separately?',

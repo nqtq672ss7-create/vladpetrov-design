@@ -233,7 +233,7 @@ export function initV2Home() {
       document.querySelectorAll('[data-proc-words]').forEach((el) => {
         if (el.querySelector('.proc-word')) return;
         const words = (el.textContent || '').trim().split(/\s+/).filter(Boolean);
-        el.innerHTML = words.map((w) => `<span class="proc-word">${w}</span>`).join('');
+        el.innerHTML = words.map((w) => `<span class="proc-word">${w}</span>`).join(' ');
       });
       const servicesHeader = document.getElementById('servicesHeader');
       const srvListEl = servicesSection ? servicesSection.querySelector('.srv-list') : null;
@@ -259,7 +259,7 @@ export function initV2Home() {
             }
           });
         });
-        el.innerHTML = tokens.map((t) => `<span class="rev-sw${t.em ? ' is-em' : ''}">${t.word}</span>`).join('');
+        el.innerHTML = tokens.map((t) => `<span class="rev-sw${t.em ? ' is-em' : ''}">${t.word}</span>`).join(' ');
       });
 
       function updateReviewsTeleprompter(vhNow, isMob) {

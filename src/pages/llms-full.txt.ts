@@ -2,7 +2,6 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { contacts } from '../data/contacts';
 import { servicePages } from '../data/servicePages';
-import { servicesV2 } from '../data/servicesV2';
 import { portfolioFolders } from '../data/portfolioHelpers';
 
 export const GET: APIRoute = async () => {
@@ -13,31 +12,26 @@ export const GET: APIRoute = async () => {
   const lines: string[] = [
     '# bypetrov.com: Полная машиночитаемая документация (llms-full.txt)',
     '',
-    `> Автор: ${contacts.author} (bypetrov)`,
-    `> Статус: ${contacts.legalStatus}, официальный чек «Мой налог», договор и поэтапная оплата 50% / 50%`,
+    `> Автор: ${contacts.author} (${contacts.brand})`,
+    `> Статус: ${contacts.legalStatus}, ИНН ${contacts.inn}, официальный чек «Мой налог», договор, поэтапная оплата 50% / 50%, гарантия 30 дней`,
     `> Сайт: https://bypetrov.com/`,
     `> Об авторе: https://bypetrov.com/about/`,
     `> RSS-лента блога: https://bypetrov.com/rss.xml`,
     `> Telegram: ${contacts.telegram} (${contacts.telegramUsername})`,
     `> Email: ${contacts.email}`,
-    `> География: ${contacts.city} и удалённо по всему миру`,
+    `> Авито (отзывы и рейтинг 5.0): ${contacts.avito}`,
+    `> География: ${contacts.city} и онлайн по РФ и миру`,
     '',
-    '## Ключевые услуги и актуальные цены',
-    '',
-    ...servicesV2.map(
-      (s) =>
-        `- **${s.title}**: от ${s.minPriceRub.toLocaleString('ru-RU')} ₽, срок ${s.minDays}-${s.maxDays} дней`
-    ),
-    '',
-    '## Подробные страницы услуг',
+    '## Актуальные коммерческие услуги и цены',
     '',
     ...servicePages.flatMap((sp) => [
       `### ${sp.shortNavTitle} (https://bypetrov.com/services/${sp.slug}/)`,
       `- Цена: ${sp.priceFrom} | Срок: ${sp.timeline}`,
       `- Описание: ${sp.seoDescription}`,
+      ...sp.tiers.map((t) => `  - ${t.name}: ${t.price} (${t.timeline}) - ${t.summary}`),
       '',
     ]),
-    '## Разделы портфолио (65+ проектов, рейтинг 5.0 на Авито)',
+    '## Разделы портфолио (73 проекта)',
     '',
     ...portfolioFolders.map(
       (f) => `- **${f.pageH1}** (https://bypetrov.com/portfolio/${f.slug}/): ${f.description}`
@@ -45,10 +39,12 @@ export const GET: APIRoute = async () => {
     '',
     '## Флагманские кейсы',
     '',
-    '- **ФОКУС** (https://bypetrov.com/case/focus/): Фотокомпания в Москве. Фирменный знак, тёмный сайт на чистом коде без конструкторов, 100/100 PageSpeed.',
-    '- **DЮПЛЕКС** (https://bypetrov.com/case/duplex/): Студия архитектуры и интерьеров в Казани. Многостраничный сайт под ключ, каталог объектов, адаптив.',
+    '- **KINI** (https://bypetrov.com/case/kinishop/): Дизайн-концепт и UX/UI редизайн интернет-магазина купальников (лукбук-каталог, фильтры, избранное, оплата «Долями»).',
+    '- **COCOS BEAUTY** (https://bypetrov.com/case/cocos/): Интернет-магазин уходовой косметики с тёмной ботанической витриной, корзиной в 1 клик и RU/EN.',
+    '- **DЮПЛЕКС** (https://bypetrov.com/case/duplex/): Сайт-монография архитектурного бюро в Казани со скролл-маской команды и каталогом объектов.',
+    '- **ФОКУС** (https://bypetrov.com/case/focus/): Сайт интерьерной фотокомпании (Анапа / РФ) с NDA-мудбордом и интерактивным калькулятором сметы.',
     '',
-    `## Экспертные статьи блога (${posts.length} разборов)`,
+    `## Экспертные статьи блога (${posts.length} статьи)`,
     '',
     ...posts.flatMap((post) => [
       `### ${post.data.title}`,

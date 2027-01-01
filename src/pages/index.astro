@@ -84,27 +84,27 @@ const processSteps = [
 const featuredReviews = [
   {
     author: 'Дмитрий Соколов',
-    category: 'Интернет-магазин',
+    category: 'Интернет-магазин · Telegram · апрель 2026',
     avatar: '/avatars/m-02.webp?v=2',
-    text: '«Нужен был быстрый магазин цветов на чистом коде. <em>Оплату по СБП</em> подключили сразу, заявки улетают напрямую в телеграм. <em>С телефона всё открывается за секунду.</em> Отвалы в корзине исчезли.»',
+    text: '«Заказывал интернет-магазин цветов на коде, до этого мучились с конструктором. <em>Собрали каталог, корзину и оплату по СБП</em>, заявки сразу падают в телеграм. <em>С телефона открывается моментально</em>, клиенты перестали отваливаться.»',
   },
   {
-    author: 'Илья Громов',
-    category: 'Telegram Mini App',
+    author: 'Игорь Белов',
+    category: 'Лендинг и логотип · Авито · Постоянный клиент',
     avatar: '/avatars/m-13.webp?v=2',
-    text: '«Запустили Mini App в Telegram для записи на детейлинг: выбор услуги и свободные окна прямо внутри мессенджера. <em>Уложились в 8 дней.</em> Записей с мобильного <em>стало заметно больше</em>.»',
+    text: '«Второй раз обращаюсь, сначала делали логотип, теперь лендинг под детейлинг. <em>За 9 дней запустили на моём домене</em>, подключили метрику и формы. <em>Окупился с первых двух машин.</em>»',
   },
   {
-    author: 'Олег Тарасов',
-    category: 'Мобильное приложение',
+    author: 'Артур Альфизович',
+    category: 'Инфографика и соцсети · Авито · Сделка состоялась',
     avatar: '/avatars/m-15.webp?v=2',
-    text: '«Делали мобильное приложение для сети кофеен с картой лояльности. Прототип согласовали быстро, затем <em>вышли в релиз на iOS и Android без тормозов</em>. По срокам ни разу не подвели.»',
+    text: '«Попросил сделать инфографику для своих услуг, <em>результат превзошёл ожидания</em>. Все правки выполнялись сразу. Влад помогал с идеями, <em>придумал даже отдельный слайд</em>. Советую.»',
   },
   {
-    author: 'Елена Морозова',
-    category: 'Брендинг',
+    author: 'Анна Вадимовна',
+    category: 'Упаковка и инфографика · Авито · Сделка состоялась',
     avatar: '/avatars/w-01.webp?v=2',
-    text: '«Обновляли айдентику для студии пилатеса. <em>Из предложенных концепций одна попала в точку с первого раза.</em> Вывеску и форму уже напечатали: смотрится дорого.»',
+    text: '«<em>Всё быстро, ясно и по делу.</em> Прислушался к пожеланиям и корректно довёл до нужного результата. До этого обращалась ко многим исполнителям и получала отказы. <em>Владислав, вы мастер своего дела.</em>»',
   },
 ];
 ---
@@ -144,7 +144,7 @@ const featuredReviews = [
 
           <div class="cta-slot">
             <a href={contacts.telegram} target="_blank" rel="noreferrer" class="cta-v1" data-spotlight data-ym-goal="hero_tg_click">
-              <span class="k-roll"><b>Обсудить проект</b><i>Обсудить проект</i></span>
+              <span class="k-roll"><b>Обсудить проект</b><i aria-hidden="true">Обсудить проект</i></span>
               <span class="cta-v1-orb">
                 <span class="k-arrows">
                   <svg viewBox="0 0 16 16" fill="none"><path d="M4.25 11.75L11.75 4.25M11.75 4.25H5.75M11.75 4.25V10.25" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" /></svg>
@@ -382,7 +382,7 @@ const featuredReviews = [
           </button>
           <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
             <p class="srv-desc">Простые боты для заявок (от 15 000 ₽) или полноценные Mini Apps с витриной и приёмом оплаты внутри мессенджера (от 75 000 ₽). Покупатель оформляет заказ без перехода в браузер и повторного ввода контактов.</p>
-            <a href="#estimate" class="srv-cta">Посчитать проект <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
+            <a href="/services/telegram-mini-apps/" class="srv-cta">Подробнее о тарифах <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
           </div></div></div>
         </article>
 
@@ -412,7 +412,7 @@ const featuredReviews = [
           </button>
           <div class="srv-body"><div class="srv-body-inner"><div class="srv-drawer">
             <p class="srv-desc">Ассистенты для первичной обработки обращений и связка с CRM: типовые вопросы закрываются ночью и в выходные без участия менеджера.</p>
-            <a href="#estimate" class="srv-cta">Посчитать проект <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
+            <a href="/services/ai/" class="srv-cta">Подробнее о тарифах <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" stroke-width="1.5" /></svg></a>
           </div></div></div>
         </article>
       </div>
@@ -453,6 +453,12 @@ const featuredReviews = [
             </article>
           ))}
         </div>
+
+        <div class="rev-avito-foot">
+          <a href={contacts.avito} target="_blank" rel="noreferrer" class="rev-avito-link">
+            Профиль и отзывы (рейтинг 5.0) на Авито ↗
+          </a>
+        </div>
       </div>
     </section>
 
@@ -483,6 +489,12 @@ const featuredReviews = [
               <p class="rev-tele-quote" data-rev-words set:html={r.text} />
             </article>
           ))}
+        </div>
+
+        <div class="rev-avito-foot">
+          <a href={contacts.avito} target="_blank" rel="noreferrer" class="rev-avito-link">
+            Профиль и отзывы (рейтинг 5.0) на Авито ↗
+          </a>
         </div>
       </div>
     </section>
@@ -589,6 +601,25 @@ const featuredReviews = [
     }
     .proc-row.is-lit::before {
       background: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+    .rev-avito-foot {
+      margin-top: clamp(32px, 5vh, 52px);
+      display: flex;
+      justify-content: center;
+    }
+    .rev-avito-link {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .rev-avito-link:hover {
+      color: #FFFFFF;
       border-color: #FFFFFF;
     }
     @media (max-width: 820px) {

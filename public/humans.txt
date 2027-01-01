@@ -1,11 +1,12 @@
 /* TEAM */
-Designer & Developer: Vladislav Petrov (bypetrov)
-Site: https://bypetrov.com
+Author: Vladislav Petrov (BYPETROV)
+Role: Art Director & Senior Web Developer
+Location: Kazan / Moscow, Russia (Remote worldwide)
+Site: https://bypetrov.com/
+Email: hello@bypetrov.com
 Telegram: https://t.me/vladpetroov
-Email: vladislavpetroov723@gmail.com
-Location: Russia (remote worldwide)
 
 /* SITE */
-Stack: Astro 5, Tailwind CSS, TypeScript, Motion, Lenis
-Typography: Unbounded, Golos Text, JetBrains Mono
-Built by hand without website builders.
+Last update: 2027-01-01
+Standards: HTML5, CSS3, TypeScript, Astro SSG, Schema.org JSON-LD, 152-FZ
+Language: Russian / English

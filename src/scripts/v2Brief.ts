@@ -143,15 +143,16 @@ function formatSpaced(n: number): string {
 function setOdometer(el: HTMLElement | null, num: number): void {
   if (!el) return;
   const formatted = formatSpaced(num);
+  el.setAttribute('aria-label', formatted);
   const chars = formatted.split('');
   if (el.dataset.len !== String(chars.length)) {
     el.dataset.len = String(chars.length);
     el.innerHTML = chars
       .map((ch) => {
-        if (ch === ' ') return '<span class="est-odo-sep"></span>';
+        if (ch === ' ') return '<span class="est-odo-sep" aria-hidden="true"></span>';
         let digs = '';
         for (let d = 0; d <= 9; d++) digs += `<span>${d}</span>`;
-        return `<span class="est-odo-col"><span class="est-odo-strip">${digs}</span></span>`;
+        return `<span class="est-odo-col" aria-hidden="true"><span class="est-odo-strip">${digs}</span></span>`;
       })
       .join('');
   }

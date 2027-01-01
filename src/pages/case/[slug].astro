@@ -211,7 +211,13 @@ const caseSchemas = [
               <div class="cs-kicker">Интерактивный просмотр</div>
               <h2 class="cs-h2">Потяните шторку, чтобы сравнить экраны</h2>
             </div>
-            <span class="cs-compare-hint">Главный экран ↔ Каталог и конверсия</span>
+            <span class="cs-compare-hint">
+              {study.slug === 'duplex'
+                ? 'Главный экран ↔ Архитектура и проекты'
+                : study.slug === 'focus'
+                  ? 'Главный экран ↔ Мудборд и расчёт'
+                  : 'Главный экран ↔ Каталог и конверсия'}
+            </span>
           </div>
 
           <div class="cs-compare" id="csCompare" style="--split: 50%;">

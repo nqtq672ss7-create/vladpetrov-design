@@ -448,22 +448,22 @@ export const caseStudies: CaseStudy[] = [
       en: 'Swimwear brand online store with price/color filtering, wishlist, and split checkout',
     },
     summary: {
-      ru: 'Собрал витрину и каталог интернет-магазина бренда купальников: лукбук-подача на первом экране, фильтрация по категории, цене и цвету, добавление в избранное, быстрый поиск и онлайн-оплата картой или через «Долями».',
-      en: 'Built an editorial swimwear e-commerce store pairing lookbook hero visuals with category, price, and color filters, wishlist support, catalog search, and card + split installment checkout.',
+      ru: 'Спроектировал дизайн-систему и UX/UI интернет-магазина бренда купальников: лукбук-подача на первом экране, фильтрация по категории, цене и цвету, избранное, быстрый поиск и сценарий оплаты картой или «Долями». Текущая сборка на домене поддерживается на стороне клиента.',
+      en: 'Designed the editorial swimwear e-commerce UX/UI system pairing lookbook hero visuals with category, price, and color filters, wishlist, catalog search, and card + split installment checkout. Production build is maintained client-side.',
     },
     heroPoster: '/cases/kinishop/desktop-01-hero.webp',
     meta: {
       role: {
-        ru: 'Дизайн, каталог, сборка магазина',
-        en: 'UI/UX Design, Catalog, Storefront Build',
+        ru: 'UX/UI дизайн и арт-дирекшн (продакшн на стороне клиента)',
+        en: 'UX/UI Design & Art Direction (client-side build)',
       },
       client: {
         ru: 'Бренд купальников KINI (kinishop.ru)',
         en: 'KINI Swimwear Brand (kinishop.ru)',
       },
       stack: {
-        ru: 'E-commerce каталог, фильтры, корзина, оплата',
-        en: 'E-commerce Catalog, Filters, Cart & Checkout',
+        ru: 'Figma, UX-архитектура каталога, адаптив 390px',
+        en: 'Figma, E-commerce UX Architecture, 390px Mobile',
       },
       languages: {
         ru: 'RU',
